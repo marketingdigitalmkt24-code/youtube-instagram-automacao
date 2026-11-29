@@ -130,7 +130,7 @@ def build_copy(topic: dict, angle: int):
     description = (
         f"Aprenda uma dica prática sobre {keyword.lower()} e veja como aplicar no seu perfil.\n\n"
         f"Conheça os serviços e opções da Agência MKT: "
-        f"https://www.agenciamkt.top/?utm_source=youtube&utm_medium=video&utm_campaign=instagram_crescimento\n\n"
+        f"https://www.agenciamkt.top/?ig=Youtube\n\n"
         "Conteúdo educativo. Cada perfil tem contexto e resultados diferentes. Não há garantia de alcance, seguidores ou vendas. "
         "Consulte as informações e condições dos serviços diretamente no site.\n\n"
         "#Instagram #MarketingDigital #DicasInstagram #Reels #CrescimentoNoInstagram"
