@@ -94,9 +94,16 @@ def expected_channel_id(youtube, channel: str) -> str:
     else:
         expected = os.getenv("YOUTUBE_CHANNEL_ID_INSTAGRAM", "UCohMWgbxtcAyp8HBFVIdNrQ").strip()
     if not expected or expected not in mine_ids:
+        available = []
+        for item in mine.get("items", []):
+            snippet = item.get("snippet") or {}
+            available.append(f"{snippet.get('title', 'Canal sem título')} [{item.get('id', 'sem ID')}]")
+        available_text = "; ".join(available) if available else "nenhum canal retornado pela conta OAuth"
         raise RuntimeError(
             f"O OAuth conectado não tem acesso ao canal configurado ({expected}). "
-            "Nenhum vídeo foi enviado; confira a autorização do canal e o refresh token."
+            f"Canais acessíveis por este token: {available_text}. "
+            "Autorize novamente com a conta Google proprietária/gerenciadora do canal correto. "
+            "Nenhum vídeo foi enviado."
         )
     print(f"YOUTUBE_TARGET_CHANNEL_OK: {expected} ({channel})", flush=True)
     return expected
