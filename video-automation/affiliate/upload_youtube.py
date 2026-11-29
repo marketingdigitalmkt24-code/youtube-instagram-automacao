@@ -92,7 +92,7 @@ def expected_channel_id(youtube, channel: str) -> str:
             raise RuntimeError(f"Não foi possível resolver o canal Shopee pelo identificador @{handle}.")
         expected = matches[0]["id"]
     else:
-        expected = os.getenv("YOUTUBE_CHANNEL_ID_INSTAGRAM", "UCohMWgbxtcAyp8HBFVIdNrQ").strip()
+        expected = os.getenv("YOUTUBE_CHANNEL_ID_INSTAGRAM", "UCvSLu2M778ex3WsBlGtGv3g").strip()
     if not expected or expected not in mine_ids:
         available = []
         for item in mine.get("items", []):
