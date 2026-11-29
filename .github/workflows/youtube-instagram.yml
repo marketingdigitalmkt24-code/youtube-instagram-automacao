@@ -1,0 +1,133 @@
+name: YouTube — Marketing e crescimento no Instagram
+
+on:
+  schedule:
+    # Horários locais de São Paulo: 08:30, 10:00, 11:30, 13:00, 14:30,
+    # 16:00, 17:30, 19:00, 20:30 e 22:00 (UTC-3).
+    - cron: "30 11 * * *"
+    - cron: "0 13 * * *"
+    - cron: "30 14 * * *"
+    - cron: "0 16 * * *"
+    - cron: "30 17 * * *"
+    - cron: "0 19 * * *"
+    - cron: "30 20 * * *"
+    - cron: "0 22 * * *"
+    - cron: "30 23 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Horário de 1 a 10; vazio = detectar pelo horário local"
+        required: false
+        type: string
+        default: ""
+      publish_public:
+        description: "Publicar publicamente depois das validações"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-instagram-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ vars.ENABLE_YOUTUBE_INSTAGRAM == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
+      YOUTUBE_CHANNEL_ID_INSTAGRAM: UCohMWgbxtcAyp8HBFVIdNrQ
+      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
+      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Python and free video tools
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -n 1
+      - name: Install Python dependencies
+        run: python -m pip install -r video-automation/affiliate/requirements.txt
+      - name: Resolve local date and slot
+        id: schedule
+        env:
+          REQUESTED_SLOT: ${{ inputs.slot }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          run_date="$(TZ=America/Sao_Paulo date +%F)"
+          if [ -n "$REQUESTED_SLOT" ]; then
+            slot="$REQUESTED_SLOT"
+          elif [ -n "$SCHEDULE_CRON" ]; then
+            case "$SCHEDULE_CRON" in
+              "30 11 * * *") slot=1 ;;
+              "0 13 * * *") slot=2 ;;
+              "30 14 * * *") slot=3 ;;
+              "0 16 * * *") slot=4 ;;
+              "30 17 * * *") slot=5 ;;
+              "0 19 * * *") slot=6 ;;
+              "30 20 * * *") slot=7 ;;
+              "0 22 * * *") slot=8 ;;
+              "30 23 * * *") slot=9 ;;
+              "0 1 * * *") slot=10 ;;
+              *) echo "Unknown Instagram schedule: $SCHEDULE_CRON"; exit 1 ;;
+            esac
+          else
+            slot="$(python - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          times = [(8,30),(10,0),(11,30),(13,0),(14,30),(16,0),(17,30),(19,0),(20,30),(22,0)]
+          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+          current = now.hour * 60 + now.minute
+          print(min(range(10), key=lambda i: abs(current - (times[i][0] * 60 + times[i][1]))) + 1)
+          PY
+          )"
+          fi
+          echo "date=$run_date" >> "$GITHUB_OUTPUT"
+          echo "slot=$slot" >> "$GITHUB_OUTPUT"
+          echo "Instagram schedule: $run_date slot $slot"
+      - name: Validate YouTube channel credentials
+        if: ${{ env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        run: |
+          set -euo pipefail
+          for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET; do
+            if [ -z "${!name:-}" ]; then echo "Missing required secret: $name"; exit 1; fi
+          done
+          if [ -z "$YOUTUBE_REFRESH_TOKEN_INSTAGRAM" ]; then
+            echo "Missing Instagram-only OAuth refresh token: YOUTUBE_REFRESH_TOKEN_INSTAGRAM"; exit 1
+          fi
+      - name: Generate original Instagram marketing video, narration, subtitles and SEO
+        env:
+          RUN_DATE: ${{ steps.schedule.outputs.date }}
+          RUN_SLOT: ${{ steps.schedule.outputs.slot }}
+        run: |
+          python video-automation/affiliate/generate_instagram_video.py \
+            --date "$RUN_DATE" --slot "$RUN_SLOT"
+      - name: Validate MP4, thumbnail, subtitles and SEO package
+        env:
+          RUN_DATE: ${{ steps.schedule.outputs.date }}
+          RUN_SLOT: ${{ steps.schedule.outputs.slot }}
+        run: |
+          python video-automation/affiliate/upload_youtube.py \
+            --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT" --dry-run
+      - name: Publish publicly to Instagram marketing channel
+        if: ${{ env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        env:
+          RUN_DATE: ${{ steps.schedule.outputs.date }}
+          RUN_SLOT: ${{ steps.schedule.outputs.slot }}
+        run: |
+          python video-automation/affiliate/upload_youtube.py \
+            --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT"
