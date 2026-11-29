@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "video-automation" / "affiliate"))
+
+import generate_instagram_video as instagram
+import upload_youtube
+
+
+class InstagramYouTubeAutomationTests(unittest.TestCase):
+    def test_topic_bank_is_large_and_unique(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(topics), 60)
+        ids = [item["id"] for item in topics]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(item.get("keyword") and item.get("tip") for item in topics))
+
+    def test_ten_daily_slots_have_distinct_content(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        with patch.object(instagram, "used_content_ids", return_value=set()):
+            ids = [instagram.select_topic("2026-11-29", slot, topics)[2] for slot in range(1, 11)]
+        self.assertEqual(len(ids), 10)
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_seo_copy_includes_agency_site_and_no_guarantee_disclosure(self):
+        topic = {"id": "bio-clara", "keyword": "bio do Instagram", "tip": "Deixe sua proposta clara."}
+        narration, title, description, tags = instagram.build_copy(topic, 0)
+        self.assertIn("https://www.agenciamkt.top/", description)
+        self.assertIn("Não há garantia", description)
+        self.assertIn("bio do Instagram", title)
+        self.assertTrue(narration)
+        self.assertTrue(tags)
+
+    def test_all_five_scene_styles_render_full_hd(self):
+        from PIL import Image
+        topic = {"id": "bio-clara", "keyword": "bio do Instagram", "tip": "Deixe sua proposta clara e fácil de entender."}
+        with tempfile.TemporaryDirectory() as directory:
+            for angle in range(5):
+                output = Path(directory) / f"angle-{angle}.jpg"
+                instagram.make_scene(topic, angle, output)
+                with Image.open(output) as rendered:
+                    self.assertEqual(rendered.size, (1920, 1080))
+                self.assertGreater(output.stat().st_size, 20_000)
+
+
+    def test_instagram_requires_its_own_refresh_token(self):
+        # A generic/VivaLeve token must never be accepted as an Instagram credential.
+        with patch.dict(os.environ, {
+            "YOUTUBE_CLIENT_ID": "client-id",
+            "YOUTUBE_CLIENT_SECRET": "client-secret",
+            "YOUTUBE_REFRESH_TOKEN": "viva-leve-token",
+        }, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "YOUTUBE_REFRESH_TOKEN_INSTAGRAM"):
+                upload_youtube.youtube_client("instagram")
+
+    def test_instagram_uses_only_its_dedicated_refresh_token(self):
+        with patch.dict(os.environ, {
+            "YOUTUBE_CLIENT_ID": "client-id",
+            "YOUTUBE_CLIENT_SECRET": "client-secret",
+            "YOUTUBE_REFRESH_TOKEN": "viva-leve-token",
+            "YOUTUBE_REFRESH_TOKEN_INSTAGRAM": "instagram-only-token",
+        }, clear=True), patch.object(upload_youtube, "Credentials") as credentials,  patch.object(upload_youtube, "Request"), patch.object(upload_youtube, "build"):
+            upload_youtube.youtube_client("instagram")
+            self.assertEqual(credentials.call_args.kwargs["refresh_token"], "instagram-only-token")
+
+    def test_shopee_uses_only_its_dedicated_refresh_token(self):
+        with patch.dict(os.environ, {
+            "YOUTUBE_CLIENT_ID": "client-id",
+            "YOUTUBE_CLIENT_SECRET": "client-secret",
+            "YOUTUBE_REFRESH_TOKEN": "viva-leve-token",
+            "YOUTUBE_REFRESH_TOKEN_SHOPEE": "shopee-only-token",
+        }, clear=True), patch.object(upload_youtube, "Credentials") as credentials,  patch.object(upload_youtube, "Request"), patch.object(upload_youtube, "build"):
+            upload_youtube.youtube_client("shopee")
+            self.assertEqual(credentials.call_args.kwargs["refresh_token"], "shopee-only-token")
+
+
+if __name__ == "__main__":
+    unittest.main()
