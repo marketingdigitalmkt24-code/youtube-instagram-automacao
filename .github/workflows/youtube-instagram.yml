@@ -43,7 +43,7 @@ jobs:
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
-      YOUTUBE_CHANNEL_ID_INSTAGRAM: UCohMWgbxtcAyp8HBFVIdNrQ
+      YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
       YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
       AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
       GITHUB_TOKEN: ${{ github.token }}
