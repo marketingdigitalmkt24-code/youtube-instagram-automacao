@@ -61,6 +61,22 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "YOUTUBE_REFRESH_TOKEN_INSTAGRAM"):
                 upload_youtube.youtube_client("instagram")
 
+    def test_channel_mismatch_reports_channels_available_to_oauth(self):
+        class Channels:
+            def list(self, **kwargs):
+                class Call:
+                    def execute(self):
+                        if kwargs.get("mine"):
+                            return {"items": [{"id": "UC_WRONG", "snippet": {"title": "Canal autorizado"}}]}
+                        return {"items": []}
+                return Call()
+        class YouTube:
+            def channels(self):
+                return Channels()
+        with patch.dict(os.environ, {"YOUTUBE_CHANNEL_ID_INSTAGRAM": "UC_EXPECTED"}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "Canal autorizado.*UC_WRONG"):
+                upload_youtube.expected_channel_id(YouTube(), "instagram")
+
     def test_instagram_uses_only_its_dedicated_refresh_token(self):
         with patch.dict(os.environ, {
             "YOUTUBE_CLIENT_ID": "client-id",
