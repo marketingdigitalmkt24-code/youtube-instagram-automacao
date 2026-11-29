@@ -1,0 +1,357 @@
+[
+  {
+    "id": "bio-clara",
+    "keyword": "bio do Instagram",
+    "tip": "Deixe claro quem você ajuda, o que publica e qual próximo passo a pessoa deve dar."
+  },
+  {
+    "id": "foto-perfil",
+    "keyword": "foto de perfil",
+    "tip": "Use uma imagem nítida, reconhecível em tamanho pequeno e coerente com a identidade do perfil."
+  },
+  {
+    "id": "nome-pesquisavel",
+    "keyword": "nome pesquisável",
+    "tip": "Inclua no campo nome uma expressão que descreva seu nicho, sem empilhar palavras-chave."
+  },
+  {
+    "id": "destaques",
+    "keyword": "destaques do Instagram",
+    "tip": "Organize respostas frequentes, serviços, provas autorizadas e informações úteis em destaques objetivos."
+  },
+  {
+    "id": "gancho-reels",
+    "keyword": "gancho para Reels",
+    "tip": "Comece com uma pergunta específica, um problema real ou o resultado que o vídeo vai explicar."
+  },
+  {
+    "id": "retencao",
+    "keyword": "retenção em Reels",
+    "tip": "Retire introduções longas, mantenha uma ideia por trecho e entregue o que o gancho prometeu."
+  },
+  {
+    "id": "legendas",
+    "keyword": "legendas em vídeos",
+    "tip": "Adicione legendas legíveis, revise a transcrição e mantenha contraste com o fundo."
+  },
+  {
+    "id": "capa-reels",
+    "keyword": "capa de Reels",
+    "tip": "Escolha uma capa que explique o assunto e continue legível na grade do perfil."
+  },
+  {
+    "id": "carrossel",
+    "keyword": "carrossel educativo",
+    "tip": "Divida o assunto em etapas, use títulos curtos e conclua com uma ação prática."
+  },
+  {
+    "id": "stories",
+    "keyword": "Stories com intenção",
+    "tip": "Alterne bastidores, perguntas, respostas e chamadas úteis sem transformar todos os Stories em propaganda."
+  },
+  {
+    "id": "enquetes",
+    "keyword": "enquetes nos Stories",
+    "tip": "Faça perguntas simples que ajudem a entender dúvidas reais do público."
+  },
+  {
+    "id": "comentarios",
+    "keyword": "respostas a comentários",
+    "tip": "Responda com contexto, complemente a informação e transforme dúvidas recorrentes em novos conteúdos."
+  },
+  {
+    "id": "dm",
+    "keyword": "mensagens diretas",
+    "tip": "Use respostas claras e respeitosas, sem disparos em massa nem mensagens não solicitadas."
+  },
+  {
+    "id": "hashtags",
+    "keyword": "hashtags relevantes",
+    "tip": "Prefira poucas hashtags específicas e relacionadas ao conteúdo, em vez de listas genéricas."
+  },
+  {
+    "id": "palavras-chave",
+    "keyword": "palavras-chave Instagram",
+    "tip": "Use termos que descrevam o tema naturalmente no nome, na legenda e no texto falado."
+  },
+  {
+    "id": "calendario",
+    "keyword": "calendário de conteúdo",
+    "tip": "Planeje temas por semana, reserve espaço para perguntas do público e revise o desempenho."
+  },
+  {
+    "id": "pilares",
+    "keyword": "pilares de conteúdo",
+    "tip": "Escolha três ou quatro temas centrais para que o público entenda o foco do perfil."
+  },
+  {
+    "id": "nicho",
+    "keyword": "definição de nicho",
+    "tip": "Combine assunto, público e problema atendido para evitar um perfil sem direção."
+  },
+  {
+    "id": "horarios",
+    "keyword": "horários de publicação",
+    "tip": "Compare os horários em que seus próprios seguidores estão ativos usando os Insights da conta."
+  },
+  {
+    "id": "insights",
+    "keyword": "Instagram Insights",
+    "tip": "Observe alcance, retenção, compartilhamentos, salvamentos e visitas ao perfil, não apenas curtidas."
+  },
+  {
+    "id": "salvamentos",
+    "keyword": "conteúdo salvável",
+    "tip": "Crie listas, checklists e tutoriais que a pessoa queira consultar novamente."
+  },
+  {
+    "id": "compartilhamentos",
+    "keyword": "conteúdo compartilhável",
+    "tip": "Explique algo útil de forma simples e pense em quem poderia enviar aquilo para outra pessoa."
+  },
+  {
+    "id": "cta",
+    "keyword": "chamada para ação",
+    "tip": "Peça uma ação específica e coerente com o conteúdo, sem acumular vários pedidos no mesmo vídeo."
+  },
+  {
+    "id": "consistencia",
+    "keyword": "consistência editorial",
+    "tip": "Mantenha uma frequência sustentável e uma linha temática reconhecível."
+  },
+  {
+    "id": "colaboracoes",
+    "keyword": "publicações em colaboração",
+    "tip": "Escolha parceiros com público compatível e combine claramente o tema e a entrega."
+  },
+  {
+    "id": "audio",
+    "keyword": "áudio em Reels",
+    "tip": "Use áudio permitido para sua conta e confira se a fala continua compreensível sem música alta."
+  },
+  {
+    "id": "iluminacao",
+    "keyword": "iluminação para vídeos",
+    "tip": "Posicione a luz à frente ou em diagonal e evite uma janela muito clara atrás de você."
+  },
+  {
+    "id": "enquadramento",
+    "keyword": "enquadramento vertical",
+    "tip": "Deixe o assunto no centro seguro e confira como textos e elementos aparecem na tela do celular."
+  },
+  {
+    "id": "edicao",
+    "keyword": "edição de Reels",
+    "tip": "Corte pausas, mantenha transições simples e não esconda a mensagem com efeitos excessivos."
+  },
+  {
+    "id": "originalidade",
+    "keyword": "conteúdo original",
+    "tip": "Acrescente experiência, demonstração ou explicação própria em vez de apenas copiar tendências."
+  },
+  {
+    "id": "tendencias",
+    "keyword": "tendências do Instagram",
+    "tip": "Adapte tendências somente quando fizerem sentido para o público e para a mensagem do perfil."
+  },
+  {
+    "id": "prova-social",
+    "keyword": "prova social responsável",
+    "tip": "Use depoimentos e resultados reais somente com autorização e contexto, sem prometer resultados iguais."
+  },
+  {
+    "id": "oferta",
+    "keyword": "apresentação de serviços",
+    "tip": "Explique o que está incluído, para quem serve e quais condições a pessoa deve conferir."
+  },
+  {
+    "id": "perfil-comercial",
+    "keyword": "perfil comercial",
+    "tip": "Revise categoria, formas de contato e informações públicas para facilitar a navegação."
+  },
+  {
+    "id": "link-bio",
+    "keyword": "link na bio",
+    "tip": "Direcione para uma página clara, com destino e próxima etapa fáceis de entender."
+  },
+  {
+    "id": "reels-curtos",
+    "keyword": "Reels objetivos",
+    "tip": "Escolha uma pergunta por vídeo e encerre quando a resposta estiver completa."
+  },
+  {
+    "id": "tutorial",
+    "keyword": "tutoriais rápidos",
+    "tip": "Mostre o caminho em passos numerados e destaque onde a pessoa deve tocar."
+  },
+  {
+    "id": "erros",
+    "keyword": "erros de perfil",
+    "tip": "Revise bio confusa, link quebrado, capa ilegível e temas sem relação entre si."
+  },
+  {
+    "id": "perguntas",
+    "keyword": "perguntas frequentes",
+    "tip": "Transforme dúvidas reais recebidas no atendimento em vídeos curtos e específicos."
+  },
+  {
+    "id": "comunidade",
+    "keyword": "relacionamento com público",
+    "tip": "Reconheça comentários úteis, faça perguntas abertas e mantenha uma conversa respeitosa."
+  },
+  {
+    "id": "analise",
+    "keyword": "análise de conteúdo",
+    "tip": "Compare vídeos de temas semelhantes e observe padrões antes de mudar toda a estratégia."
+  },
+  {
+    "id": "teste",
+    "keyword": "testes de conteúdo",
+    "tip": "Altere uma variável por vez, como gancho ou capa, para entender melhor o resultado."
+  },
+  {
+    "id": "series",
+    "keyword": "séries de conteúdo",
+    "tip": "Crie episódios com tema e formato reconhecíveis para incentivar o retorno do público."
+  },
+  {
+    "id": "mitos",
+    "keyword": "mitos sobre alcance",
+    "tip": "Evite fórmulas milagrosas; teste recomendações no contexto e nas métricas da sua conta."
+  },
+  {
+    "id": "seguranca",
+    "keyword": "segurança da conta",
+    "tip": "Ative autenticação em dois fatores, proteja o e-mail e desconfie de promessas de verificação."
+  },
+  {
+    "id": "diretrizes",
+    "keyword": "diretrizes do Instagram",
+    "tip": "Consulte as regras da plataforma e evite automações, spam ou práticas de engajamento artificial."
+  },
+  {
+    "id": "acessibilidade",
+    "keyword": "acessibilidade no Instagram",
+    "tip": "Use contraste, texto legível, descrição contextual e linguagem direta."
+  },
+  {
+    "id": "conteudo-produto",
+    "keyword": "demonstração de produto",
+    "tip": "Mostre uso, detalhes e limitações reais do produto sem exagerar benefícios."
+  },
+  {
+    "id": "antes-depois",
+    "keyword": "comparações responsáveis",
+    "tip": "Contextualize comparações, use imagens autorizadas e não apresente resultados atípicos como garantia."
+  },
+  {
+    "id": "perfil-local",
+    "keyword": "perfil de negócio local",
+    "tip": "Informe cidade, região, horários e formas de contato quando isso ajudar o cliente."
+  },
+  {
+    "id": "reels-produto",
+    "keyword": "Reels de produto",
+    "tip": "Apresente primeiro o problema, depois a demonstração e por fim onde conferir detalhes."
+  },
+  {
+    "id": "bastidores",
+    "keyword": "bastidores de criação",
+    "tip": "Mostre etapas reais do trabalho e explique decisões que agreguem valor ao público."
+  },
+  {
+    "id": "conteudo-educativo",
+    "keyword": "conteúdo educativo",
+    "tip": "Ensine uma ação que a pessoa consiga aplicar imediatamente no próprio perfil."
+  },
+  {
+    "id": "storytelling",
+    "keyword": "storytelling curto",
+    "tip": "Conte uma situação real, o desafio, a decisão tomada e o aprendizado."
+  },
+  {
+    "id": "publico-alvo",
+    "keyword": "público-alvo",
+    "tip": "Descreva dúvidas, necessidades e linguagem do público antes de escolher os temas."
+  },
+  {
+    "id": "funil",
+    "keyword": "jornada do visitante",
+    "tip": "Conecte descoberta, confiança e próxima ação sem pressionar a pessoa em cada publicação."
+  },
+  {
+    "id": "metricas",
+    "keyword": "métricas importantes",
+    "tip": "Escolha a métrica conforme o objetivo: alcance, retenção, visitas, contatos ou vendas."
+  },
+  {
+    "id": "frequencia",
+    "keyword": "frequência sustentável",
+    "tip": "Defina uma rotina que consiga manter com qualidade, em vez de publicar sem planejamento."
+  },
+  {
+    "id": "revisao",
+    "keyword": "revisão antes de postar",
+    "tip": "Confira ortografia, áudio, enquadramento, direitos de uso e se a chamada corresponde ao conteúdo."
+  },
+  {
+    "id": "reputacao",
+    "keyword": "confiança no perfil",
+    "tip": "Mantenha informações consistentes, responda dúvidas com transparência e evite promessas absolutas."
+  },
+  {
+    "id": "conteudo-para-vendas",
+    "keyword": "conteúdo para vendas",
+    "tip": "Mostre contexto, benefícios verificáveis, condições e como consultar a oferta completa."
+  },
+  {
+    "id": "legenda-estrategica",
+    "keyword": "legenda estratégica para Instagram",
+    "tip": "Comece com a informação principal, acrescente contexto útil e finalize com uma pergunta ou ação coerente."
+  },
+  {
+    "id": "story-em-sequencia",
+    "keyword": "sequência de Stories",
+    "tip": "Organize os Stories em começo, desenvolvimento e próximo passo, evitando publicar telas sem ligação entre si."
+  },
+  {
+    "id": "conteudo-de-bastidor",
+    "keyword": "conteúdo de bastidores",
+    "tip": "Mostre uma etapa real do processo e explique por que ela importa para quem acompanha o perfil."
+  },
+  {
+    "id": "resposta-publico",
+    "keyword": "como ouvir o público",
+    "tip": "Reúna perguntas, comentários e mensagens recorrentes para escolher temas que realmente ajudem sua audiência."
+  },
+  {
+    "id": "perfil-organizado",
+    "keyword": "organização do perfil Instagram",
+    "tip": "Revise bio, destaques, capas e links para que uma pessoa nova entenda rapidamente o que encontrará ali."
+  },
+  {
+    "id": "reels-explicativo",
+    "keyword": "Reels explicativo",
+    "tip": "Apresente o problema, mostre uma demonstração curta e resuma o principal aprendizado no final."
+  },
+  {
+    "id": "conteudo-comparativo",
+    "keyword": "conteúdo comparativo",
+    "tip": "Compare opções com critérios claros e informe limitações para que o público consiga decidir com contexto."
+  },
+  {
+    "id": "planejamento-semanal",
+    "keyword": "planejamento semanal de conteúdo",
+    "tip": "Distribua temas educativos, demonstrações, respostas e ofertas ao longo da semana sem repetir a mesma mensagem."
+  },
+  {
+    "id": "analise-de-legibilidade",
+    "keyword": "legibilidade de posts",
+    "tip": "Confira tamanho da fonte, contraste e quantidade de texto em uma tela pequena antes de publicar."
+  },
+  {
+    "id": "conteudo-de-servico",
+    "keyword": "conteúdo para apresentar serviços",
+    "tip": "Explique o que o serviço entrega, quais condições se aplicam e onde consultar os detalhes antes de contratar."
+  }
+]
