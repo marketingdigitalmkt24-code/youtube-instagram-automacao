@@ -23,7 +23,9 @@ def read_feed(url):
  # Some publisher feeds contain illegal XML control characters. Decode and
  # remove only characters forbidden by XML 1.0 before parsing; keep all text.
  xml_text=response.content.decode("utf-8-sig",errors="replace")
- xml_text=re.sub(r"[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\uFFFE\\uFFFF]","",xml_text)
+ xml_text=re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]","",xml_text)
+ # Escape bare ampersands but preserve valid XML entities.
+ xml_text=re.sub(r"&(?!#\d+;|#x[0-9a-fA-F]+;|amp;|lt;|gt;|quot;|apos;)","&amp;",xml_text)
  # Escape bare ampersands but preserve valid XML entities.
  xml_text=re.sub(r"&(?!#\\d+;|#x[0-9a-fA-F]+;|amp;|lt;|gt;|quot;|apos;)","&amp;",xml_text)
  root=ET.fromstring(xml_text); result=[]
