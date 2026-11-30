@@ -35,8 +35,9 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         narration, title, description, tags = instagram.build_copy(topic, 0)
         self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube"))
         self.assertIn("Como aumentar as visualizações", title)
-        _, alternate_title, _, _ = instagram.build_copy(topic, 1)
-        self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
+        _, next_title, _, _ = instagram.build_copy(topic, 1)
+        self.assertTrue(next_title.startswith("Como aumentar as visualizações | visualizações nos Reels"))
+        self.assertLessEqual(len(next_title), 100)
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
         self.assertIn("não garantem engajamento, vendas ou resultados", narration)
         self.assertIn("curta o vídeo", narration)
@@ -72,15 +73,31 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertTrue(description.splitlines()[0].endswith(expected_url))
             self.assertEqual(instagram.get_offer_for_topic(topic)[0], expected_category)
 
-    def test_problem_topics_and_rotating_title_order(self):
+    def test_all_topics_have_complete_editorial_fields_and_fixed_seo_title_order(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        problem_topics = [item for item in topics if item.get("problem") and item.get("search_keyword") and item.get("thumbnail_hook")]
-        self.assertGreaterEqual(len(problem_topics), 15)
-        topic = problem_topics[0]
-        first = instagram.build_copy(topic, 0)[1]
-        second = instagram.build_copy(topic, 1)[1]
-        self.assertTrue(first.startswith(topic["subject"]))
-        self.assertTrue(second.startswith(topic["search_keyword"] + ":"))
+        self.assertGreaterEqual(len(topics), 80)
+        for topic in topics:
+            instagram.validate_topic(topic)
+            for angle in range(5):
+                narration, title, description, tags = instagram.build_copy(topic, angle)
+                self.assertTrue(title.startswith(topic["subject"] + " | " + topic["search_keyword"]))
+                self.assertLessEqual(len(title), 100)
+                self.assertIn(topic["problem"], narration)
+                self.assertIn(topic["tip"], narration)
+                self.assertTrue(description)
+                self.assertTrue(tags)
+
+    def test_incomplete_topic_is_rejected_before_video_generation(self):
+        with self.assertRaisesRegex(ValueError, "Tema Instagram incompleto"):
+            instagram.build_copy({"id": "broken", "keyword": "Instagram", "tip": "Uma dica suficientemente longa para passar no tamanho."}, 0)
+
+    def test_funil_topic_explains_a_concrete_visitor_journey(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        topic = next(item for item in topics if item["id"] == "funil")
+        narration, title, _, _ = instagram.build_copy(topic, 2)
+        self.assertIn("descobrem seu perfil", narration)
+        self.assertIn("conhecer seu trabalho", narration)
+        self.assertIn("Como transformar visitas em próximos passos", title)
 
     def test_custom_thumbnail_is_distinct_full_hd_youtube_format(self):
         from PIL import Image
