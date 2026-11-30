@@ -38,7 +38,7 @@ def current_slot() -> int:
 def topic_family_id(content_id: str) -> str:
     """Group niche variants of the same lesson (e.g. seg-04-01 and seg-04-10)."""
     clean_id = re.sub(r"-angle[1-5]$", "", str(content_id))
-    return re.sub(r"-\\d{2}$", "", clean_id)
+    return re.sub(r"-\d{2}$", "", clean_id)
 
 
 def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
@@ -340,19 +340,19 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
     title_format = "beneficio_primeiro"
     source_note = (
-        f"\\n\\nFonte da atualização: {topic['trend_source']}"
+        f"\n\nFonte da atualização: {topic['trend_source']}"
         if topic.get("trend_source") else ""
     )
     description = (
-        f"{offer_line}\\n\\n"
-        + f"APRENDA NESTE VÍDEO\\n{subject}. O foco é {search_keyword.lower()}, com uma orientação prática para aplicar no seu perfil.\\n\\n"
+        f"{offer_line}\n\n"
+        + f"APRENDA NESTE VÍDEO\n{subject}. O foco é {search_keyword.lower()}, com uma orientação prática para aplicar no seu perfil.\n\n"
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
             "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site."
         }[offer_category]
-        + "\\n\\n"
-        "IMPORTANTE\\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\\n\\n"
+        + "\n\n"
+        "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
         "#Instagram #MarketingDigital #DicasInstagram #Reels"
         + source_note
     )
