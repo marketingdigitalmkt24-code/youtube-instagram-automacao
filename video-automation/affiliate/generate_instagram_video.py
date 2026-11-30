@@ -95,6 +95,7 @@ def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0,
 def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> list[dict]:
     """Download four distinct real CC0 photographs from a verified Wikimedia library."""
     import hashlib
+    import time
     import requests
 
     if len(output_paths) != 4:
@@ -166,7 +167,29 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
     if rotation:
         groups[0], groups[1] = groups[1], groups[0]
 
-    headers = {"User-Agent": "AgenciaMKTYouTube/1.0 (CC0 visual assets)"}
+    headers = {
+        "User-Agent": "AgenciaMKTYouTube/1.0 (https://www.agenciamkt.top/)",
+        "Referer": "https://commons.wikimedia.org/",
+    }
+    def download_asset(url: str):
+        last_response = None
+        for attempt in range(5):
+            response = requests.get(url, headers=headers, timeout=35)
+            if response.status_code == 429 or response.status_code >= 500:
+                last_response = response
+                retry_after = response.headers.get("Retry-After", "")
+                try:
+                    delay = min(30, max(3, int(retry_after)))
+                except ValueError:
+                    delay = min(30, 3 * (attempt + 1))
+                time.sleep(delay)
+                continue
+            response.raise_for_status()
+            return response
+        if last_response is not None:
+            last_response.raise_for_status()
+        raise RuntimeError("Download de imagem falhou após várias tentativas.")
+
     used_titles: set[str] = set()
     attributions: list[dict] = []
     for index, (candidates, destination) in enumerate(zip(groups, output_paths)):
@@ -176,8 +199,7 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
             if asset["title"] in used_titles:
                 continue
             try:
-                response = requests.get(asset["url"], headers=headers, timeout=30)
-                response.raise_for_status()
+                response = download_asset(asset["url"])
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(response.content)
                 with Image.open(destination) as photo:
