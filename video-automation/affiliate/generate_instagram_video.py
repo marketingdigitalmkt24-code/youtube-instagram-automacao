@@ -337,8 +337,6 @@ def main():
     args = parser.parse_args()
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
-    for candidate in topics:
-        validate_topic(candidate)
     topic, angle, content_id = select_topic(args.date, slot, topics)
     narration, title, description, tags = build_copy(topic, angle)
     offer_category = get_offer_for_topic(topic)[0]
