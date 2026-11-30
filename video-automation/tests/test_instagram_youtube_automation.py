@@ -27,7 +27,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
     def test_topic_bank_is_large_and_unique(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(topics), 60)
+        self.assertGreaterEqual(sum(item.get("campaign") == "followers_growth" for item in topics), 300)
         ids = [item["id"] for item in topics]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(item.get("keyword") and item.get("tip") for item in topics))
@@ -96,13 +96,31 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             instagram.validate_topic(topic)
             for angle in range(5):
                 narration, title, description, tags = instagram.build_copy(topic, angle)
-                self.assertTrue(title.endswith(" | " + topic["search_keyword"][:95]))
+                self.assertTrue(title.endswith(" | Seguidores Instagram"))
                 self.assertLessEqual(len(title), 100)
-                self.assertIn(topic["search_keyword"].casefold(), narration.casefold())
+                self.assertIn("seguidores instagram", narration.casefold())
                 self.assertIn(topic["problem"].casefold(), narration.casefold())
                 self.assertIn(topic["tip"].casefold(), narration.casefold())
                 self.assertTrue(description)
                 self.assertTrue(tags)
+
+    def test_active_topics_are_unique_and_all_titles_use_follower_keyword(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        active = [item for item in topics if item.get("campaign") == "followers_growth"]
+        self.assertGreaterEqual(len(active), 300)
+        self.assertEqual(len({item["id"] for item in active}), len(active))
+        self.assertEqual(len({item["subject"] for item in active}), len(active))
+        for topic in active:
+            _, title, _, _ = instagram.build_copy(topic, 0)
+            self.assertTrue(title.endswith(" | Seguidores Instagram"))
+            self.assertLessEqual(len(title), 100)
+
+    def test_topic_is_not_reused_after_it_was_published(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        with patch.object(instagram, "used_content_ids", return_value={"seg-01-01", "seg-01-02"}):
+            selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics)
+        self.assertNotIn(content_id, {"seg-01-01", "seg-01-02"})
+        self.assertEqual(content_id, selected["id"])
 
     def test_incomplete_topic_is_rejected_before_video_generation(self):
         with self.assertRaisesRegex(ValueError, "Tema Instagram incompleto"):
