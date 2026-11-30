@@ -402,3 +402,4 @@ if __name__ == "__main__":
 # Retry end-to-end publish after CC BY attribution fallback was added.
 # Retry: recognize CC0 1.0 labels returned by Wikimedia Commons.
 # Trigger public publish retest with curated Wikimedia CC0 fallbacks.
+# Retry generation with direct, verified CC0 scene-photo URLs.
