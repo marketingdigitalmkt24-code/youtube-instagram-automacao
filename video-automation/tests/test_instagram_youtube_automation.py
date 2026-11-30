@@ -400,3 +400,4 @@ if __name__ == "__main__":
 # Re-trigger controlled public end-to-end test after workflow guard fix.
 # Re-run the public publish test with expanded CC0 image-search fallbacks.
 # Retry end-to-end publish after CC BY attribution fallback was added.
+# Retry: recognize CC0 1.0 labels returned by Wikimedia Commons.
