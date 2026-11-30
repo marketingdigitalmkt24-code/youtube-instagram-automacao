@@ -49,8 +49,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             keyword = "visualizações nos Reels"
             upload_youtube.validate_spoken_keyword(subtitles, {"primary_keyword": keyword, "spoken_keyword": keyword})
             subtitles.write_text(
-                "1\\n00:00:00,000 --> 00:00:01,500\\nVocê pode conquistar mais\\n\\n"
-                "2\\n00:00:01,500 --> 00:00:03,000\\nseguidores no Instagram com conteúdo útil.\\n",
+                "1\n00:00:00,000 --> 00:00:01,500\nVocê pode conquistar mais\n\n"
+                "2\n00:00:01,500 --> 00:00:03,000\nseguidores no Instagram com conteúdo útil.\n",
                 encoding="utf-8",
             )
             upload_youtube.validate_spoken_keyword(subtitles, {"primary_keyword": "Seguidores Instagram", "spoken_keyword": "conquistar mais seguidores no Instagram"})
