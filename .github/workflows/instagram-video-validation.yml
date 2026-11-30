@@ -61,7 +61,7 @@ jobs:
           assert len(slots) == 11, f"Expected 11 slots, found {len(slots)}"
           assert len(set(slots)) == 11, "Instagram schedule contains duplicate slots"
           assert ("16", "30") in slots, "16:30 test slot missing"
-          assert "range(len(times))" in workflow, "Nearest-slot fallback must include every slot"
+          assert "0 <= current - (hour * 60 + minute) <= 60" in workflow, "Manual dispatch must only recover a due slot"
           assert "due.sort(key=lambda item: item[1], reverse=True)" in workflow, "Delayed slots must prefer the most recent due slot"
           assert "<= 60" in workflow, "Instagram one-off 17:50 test must recover recent slots"
           print("11 horários únicos, canal, link e confirmação de upload público validados.")
