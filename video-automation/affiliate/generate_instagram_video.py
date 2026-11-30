@@ -35,12 +35,23 @@ def current_slot() -> int:
     ) + 1
 
 
+def topic_family_id(content_id: str) -> str:
+    """Group niche variants of the same lesson (e.g. seg-04-01 and seg-04-10)."""
+    clean_id = re.sub(r"-angle[1-5]$", "", str(content_id))
+    return re.sub(r"-\\d{2}$", "", clean_id)
+
+
 def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
     # Safe educational lessons take priority over automated news discovery.
     evergreen = [t for t in topics if t.get("campaign") == "followers_growth" and not t.get("trend_source")]
     trends = [t for t in reversed(topics) if t.get("campaign") == "followers_growth" and t.get("trend_source") and t.get("editorial_status") == "approved"]
     used = used_content_ids("instagram", run_date, "topic", all_months=True)
     used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
+    # Exact topic IDs are blocked forever; sibling niche variants are blocked
+    # only for this publishing date, so ten daily videos cover ten distinct ideas.
+    used_today = used_content_ids("instagram", run_date, "topic", all_months=False)
+    used_today_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used_today}
+    used_today_families = {topic_family_id(item) for item in used_today_ids}
     sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
     for group in (evergreen, trends):
         for offset in range(len(group)):
@@ -50,10 +61,12 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
             except ValueError as exc:
                 print(f"TOPIC_REJECTED_EDITORIAL: {topic.get('id')}: {exc}")
                 continue
-            if topic["id"] not in used_ids:
+            if (
+                topic["id"] not in used_ids
+                and topic_family_id(topic["id"]) not in used_today_families
+            ):
                 return topic, (sequence + offset) % len(ANGLES), topic["id"]
-    raise RuntimeError("Não há temas inéditos e aprovados. Publicação bloqueada para evitar conteúdo fora do tema.")
-
+    raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")
 
 def make_scene(topic: dict, angle: int, output: Path):
     palettes = [
@@ -327,21 +340,21 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
     title_format = "beneficio_primeiro"
     source_note = (
-        f"Fonte da atualização: {topic['trend_source']}\\n\\n"
+        f"\\n\\nFonte da atualização: {topic['trend_source']}"
         if topic.get("trend_source") else ""
     )
     description = (
-        source_note
-        + f"Aprenda uma solução prática: {subject.lower()}. Neste vídeo, o tema é {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil.\\n\\n"
         f"{offer_line}\\n\\n"
+        + f"APRENDA NESTE VÍDEO\\n{subject}. O foco é {search_keyword.lower()}, com uma orientação prática para aplicar no seu perfil.\\n\\n"
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
-            "followers": "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site."
+            "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site."
         }[offer_category]
-        + "\n\n"
-        "Os serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
+        + "\\n\\n"
+        "IMPORTANTE\\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\\n\\n"
         "#Instagram #MarketingDigital #DicasInstagram #Reels"
+        + source_note
     )
     tags = list(dict.fromkeys([
         "seguidores instagram", "como ganhar seguidores no Instagram",
