@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import edge_tts
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from video_common import (
     W, H, gradient_background, get_font, draw_wrapped, wrap_text, build_srt,
@@ -93,59 +93,120 @@ def make_scene(topic: dict, angle: int, output: Path):
 
 
 
-def make_instagram_thumbnail(topic: dict, angle: int, output: Path):
-    """Create a topic-specific 1280x720 thumbnail, independent from the video scene."""
-    from PIL import Image, ImageDraw
+def fetch_free_instagram_photo() -> tuple[Path | None, dict]:
+    """Fetch a freely licensed person-with-phone photo from Wikimedia Commons."""
+    import requests
 
-    image = Image.new("RGB", (1280, 720), (13, 18, 34))
+    api = "https://commons.wikimedia.org/w/api.php"
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": "woman using smartphone portrait", "gsrnamespace": 6,
+        "gsrlimit": 12, "prop": "imageinfo", "iiprop": "url|extmetadata",
+        "iiurlwidth": 760,
+    }
+    headers = {"User-Agent": "AgenciaMKTYouTubeThumbnails/1.0 (free thumbnail builder)"}
+    try:
+        response = requests.get(api, params=params, headers=headers, timeout=12)
+        response.raise_for_status()
+        pages = response.json().get("query", {}).get("pages", {})
+        allowed = {"cc0", "public domain", "cc by 4.0", "cc by 3.0", "cc by-sa 4.0", "cc by-sa 3.0"}
+        for page in pages.values():
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata") or {}
+            license_name = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
+            if license_name.lower() not in allowed:
+                continue
+            url = info.get("thumburl") or info.get("url")
+            if not url:
+                continue
+            image_response = requests.get(url, headers=headers, timeout=15)
+            image_response.raise_for_status()
+            photo_path = OUT / "free_thumbnail_person.jpg"
+            photo_path.parent.mkdir(parents=True, exist_ok=True)
+            photo_path.write_bytes(image_response.content)
+            with Image.open(photo_path) as photo:
+                photo.verify()
+            attribution = {
+                "source": "Wikimedia Commons",
+                "title": page.get("title", ""),
+                "artist": re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")),
+                "license": license_name,
+                "license_url": meta.get("LicenseUrl", {}).get("value", ""),
+                "source_url": info.get("descriptionurl", ""),
+            }
+            return photo_path, attribution
+    except Exception as exc:
+        print(f"FREE_THUMBNAIL_PHOTO_FALLBACK: {type(exc).__name__}: {exc}")
+    return None, {}
+
+
+def make_instagram_thumbnail(
+    topic: dict, angle: int, output: Path,
+    title: str | None = None, photo_path: Path | None = None,
+):
+    """Build a bold orange 1280x720 thumbnail using a free photo when available."""
+    image = Image.new("RGB", (1280, 720), (255, 105, 0))
     pixels = image.load()
-    top, bottom = (18, 25, 47), (61, 24, 42)
     for y in range(720):
-        t = y / 719
-        color = tuple(round(top[i] * (1 - t) + bottom[i] * t) for i in range(3))
         for x in range(1280):
-            pixels[x, y] = color
+            glow = max(0.0, 1.0 - (((x - 930) / 650) ** 2 + ((y - 350) / 620) ** 2) ** 0.5)
+            pixels[x, y] = (255, int(82 + 82 * glow), int(0 + 28 * glow))
     draw = ImageDraw.Draw(image)
-    # Strong orange shape creates contrast without relying on tiny text.
-    draw.polygon([(0, 0), (830, 0), (650, 720), (0, 720)], fill=(24, 31, 53))
-    draw.rounded_rectangle((48, 38, 390, 96), radius=16, fill=(255, 132, 35))
-    draw.text((70, 50), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(24, True), fill=(20, 24, 36))
-    draw.rounded_rectangle((48, 135, 480, 184), radius=14, fill=(255, 255, 255))
-    draw.text((68, 145), "SOLUÇÃO PRÁTICA", font=get_font(23, True), fill=(25, 32, 48))
 
-    hook = topic.get("thumbnail_hook") or topic.get("subject") or f"COMO MELHORAR {topic['keyword']}"
-    hook = str(hook).upper()
-    font = get_font(68, True)
-    lines = wrap_text(draw, hook, font, 660)
-    while len(lines) > 3 and font.size > 42:
-        font = get_font(font.size - 4, True)
-        lines = wrap_text(draw, hook, font, 660)
-    y = 230
-    for line in lines[:3]:
-        draw.text((54, y), line, font=font, fill=(255, 255, 255),
-                  stroke_width=3, stroke_fill=(5, 8, 18))
-        y += font.size + 12
-    draw.rounded_rectangle((50, 610, 630, 674), radius=18, fill=(255, 132, 35))
-    draw.text((76, 625), "VEJA COMO RESOLVER", font=get_font(27, True), fill=(20, 24, 36))
+    # Photo occupies the left side like the supplied reference. The image is
+    # fetched only from Commons under an explicit free license; no paid API.
+    if photo_path and Path(photo_path).is_file():
+        try:
+            with Image.open(photo_path) as original:
+                photo = original.convert("RGB")
+                photo = ImageOps.fit(photo, (560, 720), method=Image.Resampling.LANCZOS, centering=(0.5, 0.45))
+                image.paste(photo, (0, 0))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((520, 0, 590, 720), fill=(255, 112, 0))
+        except (OSError, ValueError):
+            photo_path = None
 
-    # Original smartphone/profile illustration; no stock-photo or watermark dependency.
-    draw.rounded_rectangle((850, 72, 1218, 660), radius=54, fill=(4, 7, 15), outline=(255, 145, 60), width=8)
-    draw.rounded_rectangle((875, 112, 1193, 620), radius=30, fill=(246, 247, 250))
-    draw.rounded_rectangle((975, 88, 1090, 103), radius=8, fill=(80, 85, 98))
-    draw.text((900, 130), "instagram", font=get_font(28, True), fill=(28, 31, 42))
-    draw.ellipse((900, 184, 1000, 284), fill=(255, 145, 60))
-    draw.ellipse((924, 204, 976, 256), fill=(255, 230, 210))
-    draw.rounded_rectangle((1018, 190, 1165, 210), radius=8, fill=(50, 55, 70))
-    draw.rounded_rectangle((1018, 224, 1140, 240), radius=7, fill=(145, 150, 160))
-    draw.rounded_rectangle((1018, 251, 1165, 267), radius=7, fill=(145, 150, 160))
-    draw.rounded_rectangle((900, 305, 1168, 355), radius=13, fill=(255, 132, 35))
-    draw.text((924, 316), "PERFIL EM FOCO", font=get_font(22, True), fill=(20, 24, 36))
-    tile_colors = [(255, 180, 105), (80, 110, 160), (40, 55, 80), (255, 205, 150), (120, 135, 160), (225, 115, 75)]
-    for i, color in enumerate(tile_colors):
-        row, col = divmod(i, 3)
-        x, yy = 900 + col * 92, 378 + row * 100
-        draw.rounded_rectangle((x, yy, x + 82, yy + 88), radius=10, fill=color)
-    image.save(output, "JPEG", quality=95, optimize=True)
+    # If Commons is unavailable, keep the workflow fully offline-capable with
+    # a clean illustrated smartphone/profile instead of a broken thumbnail.
+    if not photo_path:
+        draw.ellipse((65, 105, 480, 520), fill=(255, 190, 105), outline=(255, 230, 180), width=10)
+        draw.rounded_rectangle((180, 155, 430, 610), radius=42, fill=(22, 25, 38), outline=(255, 255, 255), width=8)
+        draw.rounded_rectangle((200, 195, 410, 570), radius=24, fill=(250, 245, 238))
+        draw.ellipse((260, 230, 350, 320), fill=(255, 128, 40))
+        draw.rounded_rectangle((230, 345, 380, 365), radius=8, fill=(35, 40, 52))
+        draw.rounded_rectangle((230, 385, 380, 405), radius=8, fill=(120, 125, 135))
+        draw.rounded_rectangle((230, 440, 380, 505), radius=16, fill=(255, 30, 55))
+
+    draw.rounded_rectangle((615, 38, 1218, 105), radius=20, fill=(255, 255, 255))
+    draw.text((650, 55), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(28, True), fill=(20, 20, 20))
+
+    # Use the actual YouTube title (benefit portion), not a generic slogan.
+    headline = (title or topic.get("thumbnail_hook") or topic.get("subject") or topic["keyword"])
+    headline = str(headline).split("|", 1)[0].strip().upper()
+    font = get_font(64, True)
+    lines = wrap_text(draw, headline, font, 610)
+    while len(lines) > 4 and font.size > 39:
+        font = get_font(font.size - 3, True)
+        lines = wrap_text(draw, headline, font, 610)
+    y = 150
+    for index, line in enumerate(lines[:4]):
+        color = (255, 255, 255) if index < len(lines[:4]) - 1 else (20, 20, 20)
+        draw.rounded_rectangle((610, y - 4, 1230, y + font.size + 14), radius=15,
+                               fill=(232, 25, 30) if index == 1 else ((255, 215, 0) if color == (20,20,20) else (255,255,255)))
+        draw.text((632, y), line, font=font, fill=color, stroke_width=1, stroke_fill=(15, 15, 15))
+        y += font.size + 23
+
+    keyword = str(topic.get("search_keyword") or topic.get("keyword") or "INSTAGRAM").upper()
+    draw.rounded_rectangle((645, 555, 1200, 625), radius=24, fill=(255, 215, 0), outline=(255,255,255), width=4)
+    keyword_font = get_font(32, True)
+    while draw.textbbox((0, 0), keyword, font=keyword_font)[2] > 510 and keyword_font.size > 20:
+        keyword_font = get_font(keyword_font.size - 2, True)
+    draw.text((670, 570), keyword, font=keyword_font, fill=(18, 18, 18))
+    draw.rounded_rectangle((800, 642, 1195, 700), radius=22, fill=(232, 25, 30), outline=(255,255,255), width=3)
+    draw.text((842, 655), "VEJA COMO FAZER", font=get_font(27, True), fill=(255,255,255))
+    image.save(output, "JPEG", quality=94, optimize=True)
+
+
 
 
 async def make_audio(text: str, path: Path):
@@ -283,7 +344,7 @@ def main():
     duration = float(probe.stdout.strip())
     build_srt(narration, duration, subtitles)
     render_video(scene, audio, subtitles, video)
-    make_instagram_thumbnail(topic, angle, thumbnail)
+    photo_path, photo_attribution = fetch_free_instagram_photo()\n    make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
 
     metadata = {
         "channel": "instagram", "date": args.date, "slot": slot,
@@ -292,7 +353,7 @@ def main():
         "search_keyword": topic.get("search_keyword", topic["keyword"]),
         "primary_keyword": topic["search_keyword"], "spoken_keyword": topic["search_keyword"],
         "title_format": "assunto_primeiro",
-        "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
+        "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),\n        "thumbnail_photo_attribution": photo_attribution,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
