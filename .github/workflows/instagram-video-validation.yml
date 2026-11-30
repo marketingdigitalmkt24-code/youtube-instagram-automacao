@@ -46,7 +46,8 @@ jobs:
           workflow = Path(".github/workflows/youtube-instagram.yml").read_text()
           generator = Path("video-automation/affiliate/generate_instagram_video.py").read_text()
           uploader = Path("video-automation/affiliate/upload_youtube.py").read_text()
-          assert workflow.count("    - cron:") == 10
+          assert '- cron: "*/15 * * * *"' in workflow
+          assert "08:30" in workflow or "(8,30)" in workflow
           assert "UCvSLu2M778ex3WsBlGtGv3g" in workflow
           assert "https://www.agenciamkt.top/" in generator
           assert "YOUTUBE_CHANNEL_ID_INSTAGRAM" in uploader
