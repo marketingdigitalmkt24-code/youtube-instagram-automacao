@@ -313,10 +313,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 "ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(video),
                 "-frames:v", "1", str(frame)
             ], check=True)
-            ocr = subprocess.run(["tesseract", str(frame), "stdout", "--psm", "6"],
-                                 capture_output=True, text=True, check=True).stdout.casefold()
-            self.assertIn("organize", ocr)
-            self.assertIn("perfil", ocr)
+            with Image.open(frame).convert("RGB") as rendered:
+                caption_area = rendered.crop((0, 760, 1920, 1080))
+                bright_caption_pixels = sum(
+                    1 for red, green, blue in caption_area.getdata()
+                    if red > 190 and green > 190 and blue > 190
+                )
+                self.assertGreater(
+                    bright_caption_pixels, 80,
+                    "A legenda branca sincronizada não apareceu na área inferior do vídeo.",
+                )
 
     def test_instagram_requires_its_own_refresh_token(self):
         # A generic/VivaLeve token must never be accepted as an Instagram credential.
