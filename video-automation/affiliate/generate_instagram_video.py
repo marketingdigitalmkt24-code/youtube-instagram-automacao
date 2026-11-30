@@ -36,32 +36,23 @@ def current_slot() -> int:
 
 
 def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
-    # Use only the curated follower-growth campaign. A topic is consumed once,
-    # not five times with cosmetic angle changes.
-    trend_topics = [
-        topic for topic in reversed(topics)
-        if topic.get("campaign") == "followers_growth" and topic.get("trend_source")
-    ]
-    evergreen_topics = [
-        topic for topic in topics
-        if topic.get("campaign") == "followers_growth" and not topic.get("trend_source")
-    ]
-    # Freshly discovered updates/trends take priority; evergreen topics are the
-    # fallback whenever the feeds have no new relevant item.
-    if not trend_topics and not evergreen_topics:
-        raise RuntimeError("Nenhum tema ativo da campanha Seguidores Instagram.")
+    # Safe educational lessons take priority over automated news discovery.
+    evergreen = [t for t in topics if t.get("campaign") == "followers_growth" and not t.get("trend_source")]
+    trends = [t for t in reversed(topics) if t.get("campaign") == "followers_growth" and t.get("trend_source") and t.get("editorial_status") == "approved"]
     used = used_content_ids("instagram", run_date, "topic", all_months=True)
     used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
     sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
-    # Rotate through the fresh-trend pool first. Once its unused items are
-    # consumed, fall back to the larger evergreen pool without repeating IDs.
-    for group in (trend_topics, evergreen_topics):
+    for group in (evergreen, trends):
         for offset in range(len(group)):
             topic = group[(sequence + offset) % len(group)]
+            try:
+                validate_topic(topic)
+            except ValueError as exc:
+                print(f"TOPIC_REJECTED_EDITORIAL: {topic.get('id')}: {exc}")
+                continue
             if topic["id"] not in used_ids:
-                angle = (sequence + offset) % len(ANGLES)
-                return topic, angle, topic["id"]
-    raise RuntimeError("Todos os temas ativos já foram publicados anteriormente. Adicione novos temas inéditos ao catálogo.")
+                return topic, (sequence + offset) % len(ANGLES), topic["id"]
+    raise RuntimeError("Não há temas inéditos e aprovados. Publicação bloqueada para evitar conteúdo fora do tema.")
 
 
 def make_scene(topic: dict, angle: int, output: Path):
@@ -267,8 +258,15 @@ def validate_topic(topic: dict) -> None:
     missing = [field for field in required if not str(topic.get(field, "")).strip()]
     if missing:
         raise ValueError(f"Tema Instagram incompleto ({topic.get('id', 'sem-id')}): {', '.join(missing)}")
-    if len(str(topic["tip"]).strip()) < 12:
-        raise ValueError(f"Dica muito curta para o tema Instagram: {topic['id']}")
+    body = " ".join(str(topic.get(k, "")) for k in ("problem", "tip", "subject")).lower()
+    if re.search(r"zendaya|tom holland|celebr|fofoca|futebol|flamengo|polític|guerra|mc livinho", body):
+        raise ValueError("Assunto de celebridade, notícia geral ou tema fora do foco")
+    if topic.get("trend_source") and topic.get("editorial_status") != "approved":
+        raise ValueError("Novidade sem aprovação editorial")
+    if len(str(topic["tip"]).strip()) < 100 or len(str(topic["problem"]).strip()) < 25:
+        raise ValueError("Explicação prática ou problema do público insuficiente")
+    if not re.search(r"instagram|reels|stories|perfil|seguidores", body):
+        raise ValueError("Tema sem relação direta com Instagram e crescimento do perfil")
 
 
 def build_copy(topic: dict, angle: int, title_variant: int | None = None):
@@ -300,12 +298,12 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
-    # Commercial SEO keyword is fixed and literal in every title.
+    # Benefit-led title with the requested exact keyword suffix.
     primary_keyword = "Seguidores Instagram"
+    benefit = subject.strip().rstrip(" .,:;!?")
     suffix = f" | {primary_keyword}"
-    subject_limit = 100 - len(suffix)
-    title = f"{subject[:subject_limit].rstrip()}{suffix}"
-    title_format = "assunto_primeiro"
+    title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
+    title_format = "beneficio_primeiro"
     source_note = (
         f"Fonte da atualização: {topic['trend_source']}\\n\\n"
         if topic.get("trend_source") else ""
