@@ -394,7 +394,7 @@ def main():
         capture_output=True, text=True, check=True,
     )
     duration = float(probe.stdout.strip())
-    build_srt(narration, duration, subtitles)
+    build_dynamic_captions(narration, duration, subtitles)
     render_video(scene, audio, subtitles, video)
     photo_path, photo_attribution = fetch_free_instagram_photo()
     make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
