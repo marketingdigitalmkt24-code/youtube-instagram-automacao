@@ -62,7 +62,7 @@ jobs:
           run_date="$(TZ=America/Sao_Paulo date +%F)"
           if [ -n "$REQUESTED_SLOT" ]; then
             slot="$REQUESTED_SLOT"
-          elif [ -n "$SCHEDULE_CRON" ]; then
+          else
             slot="$(python - <<'PY'
           from datetime import datetime
           from zoneinfo import ZoneInfo
@@ -78,16 +78,6 @@ jobs:
             if [ "$slot" = "0" ]; then
               echo "No Instagram slot due in the 60-minute recovery window; skipping this check."
             fi
-          else
-            slot="$(python - <<'PY'
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          times = [(8,30),(10,0),(11,30),(13,0),(14,30),(16,0),(17,30),(19,0),(20,30),(22,0),(16,30)]
-          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
-          current = now.hour * 60 + now.minute
-          print(min(range(len(times)), key=lambda i: abs(current - (times[i][0] * 60 + times[i][1]))) + 1)
-          PY
-          )"
           fi
           echo "date=$run_date" >> "$GITHUB_OUTPUT"
           echo "slot=$slot" >> "$GITHUB_OUTPUT"
