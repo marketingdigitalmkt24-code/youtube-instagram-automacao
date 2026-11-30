@@ -48,16 +48,19 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
     ]
     # Freshly discovered updates/trends take priority; evergreen topics are the
     # fallback whenever the feeds have no new relevant item.
-    eligible = trend_topics + evergreen_topics
-    if not eligible:
+    if not trend_topics and not evergreen_topics:
         raise RuntimeError("Nenhum tema ativo da campanha Seguidores Instagram.")
     used = used_content_ids("instagram", run_date, "topic", all_months=True)
     used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
     sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
-    for offset, topic in enumerate(eligible):
-        if topic["id"] not in used_ids:
-            angle = (sequence + offset) % len(ANGLES)
-            return topic, angle, topic["id"]
+    # Rotate through the fresh-trend pool first. Once its unused items are
+    # consumed, fall back to the larger evergreen pool without repeating IDs.
+    for group in (trend_topics, evergreen_topics):
+        for offset in range(len(group)):
+            topic = group[(sequence + offset) % len(group)]
+            if topic["id"] not in used_ids:
+                angle = (sequence + offset) % len(ANGLES)
+                return topic, angle, topic["id"]
     raise RuntimeError("Todos os temas ativos já foram publicados anteriormente. Adicione novos temas inéditos ao catálogo.")
 
 
