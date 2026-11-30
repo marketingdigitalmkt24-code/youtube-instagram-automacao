@@ -3,10 +3,10 @@ name: YouTube — Marketing e crescimento no Instagram
 on:
   schedule:
     # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
-    # Recupera slots com até 45 min de atraso; o ledger bloqueia duplicidades.
+    # Recupera slots com até 60 min de atraso; o ledger bloqueia duplicidades.
     - cron: "*/5 * * * *"
-    # Teste único em 30/11/2026 às 17:33 America/Sao_Paulo (20:33 UTC); remover após execução.
-    - cron: "33 20 30 11 *"
+    # Teste único em 30/11/2026 às 17:50 America/Sao_Paulo (20:50 UTC); remover após execução.
+    - cron: "50 20 30 11 *"
   workflow_dispatch:
     inputs:
       slot:
@@ -72,13 +72,13 @@ jobs:
           now = datetime.now(ZoneInfo("America/Sao_Paulo"))
           current = now.hour * 60 + now.minute
           due = [(i + 1, hour * 60 + minute) for i, (hour, minute) in enumerate(times)
-                 if 0 <= current - (hour * 60 + minute) <= 45]
+                 if 0 <= current - (hour * 60 + minute) <= 60]
           due.sort(key=lambda item: item[1], reverse=True)
           print(due[0][0] if due else 0)
           PY
           )"
             if [ "$slot" = "0" ]; then
-              echo "No Instagram slot due in the 29-minute recovery window; skipping this check."
+              echo "No Instagram slot due in the 60-minute recovery window; skipping this check."
             fi
           else
             slot="$(python - <<'PY'
