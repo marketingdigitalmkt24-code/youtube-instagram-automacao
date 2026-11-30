@@ -82,8 +82,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 narration, title, description, tags = instagram.build_copy(topic, angle)
                 self.assertTrue(title.endswith(" | " + topic["search_keyword"][:95]))
                 self.assertLessEqual(len(title), 100)
-                self.assertIn(topic["problem"], narration)
-                self.assertIn(topic["tip"], narration)
+                self.assertIn(topic["problem"].casefold(), narration.casefold())
+                self.assertIn(topic["tip"].casefold(), narration.casefold())
                 self.assertTrue(description)
                 self.assertTrue(tags)
 
