@@ -70,56 +70,94 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
                 return topic, (sequence + offset) % len(ANGLES), topic["id"]
     raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")
 
-def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0):
-    """Create one of four readable storyboard cards, not an empty static backdrop."""
-    palettes = [
-        ((18, 34, 62), (20, 80, 102), (72, 218, 174)),
-        ((48, 20, 38), (100, 35, 65), (255, 112, 145)),
-        ((20, 30, 60), (42, 66, 126), (118, 174, 255)),
-        ((43, 32, 18), (105, 68, 24), (255, 198, 82)),
-        ((20, 38, 43), (36, 77, 78), (122, 225, 190)),
+def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0,
+              photo_path: Path | None = None):
+    """Prepare a clean photographic scene; narration captions are rendered separately."""
+    if photo_path is None or not Path(photo_path).is_file():
+        raise RuntimeError("Cena fotográfica licenciada ausente; cartões gráficos não são aceitos.")
+    with Image.open(photo_path) as source:
+        image = ImageOps.fit(
+            source.convert("RGB"), (1920, 1080),
+            method=Image.Resampling.LANCZOS, centering=(0.5, 0.48),
+        ).convert("RGBA")
+    # Subtle lower gradient preserves photographic detail while improving
+    # contrast for the separately timed captions. No title cards or logos.
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    pixels = overlay.load()
+    for y in range(650, 1080):
+        alpha = int(150 * ((y - 650) / 430) ** 1.7)
+        for x in range(1920):
+            pixels[x, y] = (5, 8, 14, alpha)
+    image = Image.alpha_composite(image, overlay).convert("RGB")
+    image.save(output, "JPEG", quality=93, optimize=True)
+
+
+def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> list[dict]:
+    """Download four distinct CC0/public-domain photos from Wikimedia Commons."""
+    import requests
+
+    if len(output_paths) != 4:
+        raise RuntimeError("A produção exige quatro cenas fotográficas distintas.")
+    api = "https://commons.wikimedia.org/w/api.php"
+    headers = {"User-Agent": "AgenciaMKTYouTube/1.0 (open educational video production)"}
+    subject = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram").strip()
+    queries = [
+        f"{subject} smartphone",
+        "small business owner using smartphone",
+        "content creator filming video with smartphone",
+        "social media analytics computer workspace",
     ]
-    top, bottom, accent = palettes[(angle + scene_index) % len(palettes)]
-    image = gradient_background(top, bottom)
-    draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((70, 55, 690, 132), radius=22, fill=accent)
-    draw.text((98, 78), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(30, True), fill=(16, 20, 34))
-
-    subject = str(topic.get("subject") or topic.get("keyword") or "Dica para Instagram")
-    problem = str(topic.get("problem") or "Seu perfil precisa de uma comunicação mais clara.")
-    tip = str(topic.get("tip") or "Escolha uma ação simples e teste no próximo conteúdo.")
-    cards = [
-        ("DICA PRÁTICA", subject, "ENTENDA A IDEIA"),
-        ("O DESAFIO", problem, "IDENTIFIQUE O QUE PRECISA MELHORAR"),
-        ("COMO FAZER", tip, "PASSO A PASSO"),
-        ("APLIQUE HOJE", "Teste esta orientação em uma publicação e acompanhe os resultados nos Insights.", "SALVE PARA CONSULTAR DEPOIS"),
-    ]
-    eyebrow, headline, footer = cards[scene_index % len(cards)]
-    draw.rounded_rectangle((95, 205, 1280, 825), radius=42, fill=(9, 16, 31), outline=accent, width=7)
-    draw.rounded_rectangle((145, 255, 650, 330), radius=20, fill=accent)
-    draw.text((175, 270), eyebrow, font=get_font(38, True), fill=(15, 20, 30))
-
-    font = get_font(68, True)
-    lines = wrap_text(draw, headline, font, 1030)
-    while len(lines) > 6 and font.size > 42:
-        font = get_font(font.size - 4, True)
-        lines = wrap_text(draw, headline, font, 1030)
-    y = 385
-    for line in lines[:6]:
-        draw.text((155, y), line, font=font, fill=(255, 255, 255),
-                  stroke_width=2, stroke_fill=(5, 10, 20))
-        y += font.size + 18
-
-    draw.rounded_rectangle((145, 735, 1185, 790), radius=18, fill=accent)
-    footer_font = get_font(27, True)
-    draw.text((175, 748), footer, font=footer_font, fill=(15, 20, 30))
-    # A distinct visual marker changes with each chapter of the lesson.
-    cx, cy = 1580, 490
-    draw.ellipse((cx - 175, cy - 175, cx + 175, cy + 175), outline=accent, width=18)
-    draw.ellipse((cx - 95, cy - 95, cx + 95, cy + 95), fill=accent)
-    draw.text((cx - 45, cy - 34), str(scene_index + 1), font=get_font(78, True), fill=(15, 20, 30))
-    draw.rounded_rectangle((95, 930, 1825, 940), radius=5, fill=accent)
-    image.save(output, "JPEG", quality=94, optimize=True)
+    used_titles: set[str] = set()
+    attributions: list[dict] = []
+    for index, (query, destination) in enumerate(zip(queries, output_paths)):
+        params = {
+            "action": "query", "format": "json", "generator": "search",
+            "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 18,
+            "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
+        }
+        response = requests.get(api, params=params, headers=headers, timeout=18)
+        response.raise_for_status()
+        pages = response.json().get("query", {}).get("pages", {})
+        selected = None
+        for page in pages.values():
+            title = str(page.get("title") or "")
+            if title in used_titles:
+                continue
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata") or {}
+            license_name = re.sub(
+                r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
+            ).strip()
+            if license_name.casefold() not in {"cc0", "public domain"}:
+                continue
+            mime = str(info.get("mime") or "")
+            url = info.get("thumburl") or info.get("url")
+            if not url or not mime.startswith("image/"):
+                continue
+            selected = (page, info, meta, license_name, url)
+            break
+        if selected is None:
+            raise RuntimeError(
+                f"Não foi encontrada foto CC0/domínio público para a cena {index + 1} ({query})."
+            )
+        page, info, meta, license_name, url = selected
+        image_response = requests.get(url, headers=headers, timeout=25)
+        image_response.raise_for_status()
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(image_response.content)
+        with Image.open(destination) as photo:
+            photo.verify()
+        used_titles.add(str(page.get("title") or ""))
+        attributions.append({
+            "source": "Wikimedia Commons",
+            "title": page.get("title", ""),
+            "artist": re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")),
+            "license": license_name,
+            "license_url": meta.get("LicenseUrl", {}).get("value", ""),
+            "source_url": info.get("descriptionurl", ""),
+            "search_query": query,
+        })
+    return attributions
 
 
 def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path, output: Path):
@@ -520,8 +558,9 @@ def main():
     video = day / f"{slot:02d}-topic-{safe}.mp4"
     thumbnail = day / f"{slot:02d}-topic-{safe}.jpg"
 
+    scene_attributions = fetch_free_instagram_scene_photos(topic, scenes)
     for scene_index, scene_path in enumerate(scenes):
-        make_scene(topic, angle, scene_path, scene_index)
+        make_scene(topic, angle, scene_path, scene_index, photo_path=scene_path)
     asyncio.run(make_audio(narration, audio))
     import subprocess
     probe = subprocess.run(
@@ -544,6 +583,7 @@ def main():
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
+        "scene_photo_attributions": scene_attributions,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
