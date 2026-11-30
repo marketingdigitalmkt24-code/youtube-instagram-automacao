@@ -115,29 +115,29 @@ def build_copy(topic: dict, angle: int):
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
     narration = (
         opening + tip + " " + middle
-        + " Resultados variam conforme o perfil, o conteúdo e o público; desconfie de promessas de crescimento garantido. "
-        + "Para conhecer os serviços e opções da Agência MKT, acesse o link na descrição. "
-        + "Inscreva-se no canal para mais orientações práticas sobre Instagram."
+        + " Se você está pensando em comprar seguidores no Instagram, lembre-se: esse serviço é voltado a ampliar a visibilidade e reforçar a credibilidade percebida do perfil, mas não garante engajamento, vendas ou resultados. "
+        + "Para conhecer os pacotes de seguidores disponíveis, acesse o link que está na descrição. "
+        + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
-    title_prefix = {
-        0: "Checklist",
-        1: "Erros comuns",
-        2: "Como melhorar",
-        3: "Mito ou verdade",
-        4: "Plano de ação",
+    angle_label = {
+        0: "como funciona",
+        1: "o que avaliar",
+        2: "dica prática",
+        3: "vale a pena",
+        4: "como escolher",
     }[angle]
-    title = f"{title_prefix}: {keyword} | Dicas para Instagram"
+    title = f"Comprar Seguidores Instagram: {keyword} | {angle_label}"
     description = (
-        f"Aprenda uma dica prática sobre {keyword.lower()} e veja como aplicar no seu perfil.\n\n"
-        f"Conheça os serviços e opções da Agência MKT: "
-        f"https://www.agenciamkt.top/?ig=Youtube\n\n"
-        "Conteúdo educativo. Cada perfil tem contexto e resultados diferentes. Não há garantia de alcance, seguidores ou vendas. "
-        "Consulte as informações e condições dos serviços diretamente no site.\n\n"
-        "#Instagram #MarketingDigital #DicasInstagram #Reels #CrescimentoNoInstagram"
+        f"👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube\\n\\n"
+        f"Veja uma dica prática sobre {keyword.lower()} e entenda como apresentar melhor seu perfil. "
+        "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site.\\n\\n"
+        "Comprar seguidores não garante engajamento, vendas ou crescimento orgânico. O serviço é voltado à visibilidade e à credibilidade percebida do perfil; resultados dependem também do conteúdo, público e estratégia.\\n\\n"
+        "#ComprarSeguidoresInstagram #SeguidoresInstagram #Instagram #MarketingDigital #PacotesDeSeguidores"
     )
     tags = list(dict.fromkeys([
-        "instagram", "dicas instagram", "marketing digital", "crescimento instagram",
-        "como crescer no instagram", "reels", "engajamento instagram",
+        "comprar seguidores instagram", "seguidores instagram", "comprar seguidores",
+        "pacotes de seguidores", "seguidores para instagram", "visibilidade instagram",
+        "credibilidade instagram", "marketing digital", "instagram",
         *re.findall(r"[A-Za-zÀ-ÿ0-9]+", keyword.lower()),
     ]))[:20]
     return narration, title[:100], description, tags
