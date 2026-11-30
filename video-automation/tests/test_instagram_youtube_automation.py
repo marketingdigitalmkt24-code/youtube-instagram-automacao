@@ -395,3 +395,5 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# One-time controlled end-to-end publication test trigger.
