@@ -291,7 +291,9 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
                 or license_lower.startswith("cc by")
             ):
                 continue
-            if any(term in license_lower for term in ("noncommercial", "non-commercial", "nd ", "no derivatives")):
+            if any(term in license_lower for term in (
+                "noncommercial", "non-commercial", " nc", "-nc", "nd ", "-nd", "no derivatives"
+            )):
                 continue
             url = info.get("url")
             if not url:
@@ -346,6 +348,21 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
                 duration_values = [float(value) for value in values if re.fullmatch(r"\d+(?:\.\d+)?", value)]
                 if not duration_values or max(duration_values) < 3:
                     raise RuntimeError("Clipe sem faixa de vídeo válida ou com menos de 3 segundos.")
+                # Reject files that merely wrap a still image in a video container.
+                with tempfile.TemporaryDirectory() as motion_dir:
+                    frame_a = Path(motion_dir) / "a.jpg"
+                    frame_b = Path(motion_dir) / "b.jpg"
+                    for stamp, frame in (("1", frame_a), ("2", frame_b)):
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-ss", stamp, "-i",
+                             str(destination), "-frames:v", "1", str(frame)],
+                            capture_output=True, check=True,
+                        )
+                    from PIL import Image, ImageChops, ImageStat
+                    with Image.open(frame_a).convert("RGB") as first, Image.open(frame_b).convert("RGB") as second:
+                        motion = sum(ImageStat.Stat(ImageChops.difference(first, second)).mean) / 3
+                    if motion < 1.5:
+                        raise RuntimeError("Arquivo rejeitado: não foi detectado movimento real entre quadros.")
                 selected_titles.add(asset["title"])
                 attributions.append({
                     "source": "Wikimedia Commons",
