@@ -150,18 +150,52 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
             f"crop=1920:1080,setsar=1,setpts=PTS-STARTPTS[v{index}]"
         )
         scene_labels.append(f"[v{index}]")
-    subtitle_path = str(subtitles.resolve()).replace(":", "\\:")
-    style = (
-        "FontName=DejaVu Sans,FontSize=44,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00101010,BorderStyle=3,Outline=3,"
-        "BackColour=&HCC080E18,Shadow=1,Alignment=2,MarginV=85"
+    # Burn captions with drawtext at a deliberate bottom-center position.
+    # This avoids renderer-dependent ASS alignment that previously put captions
+    # at the top edge on the uploaded video.
+    caption_text = subtitles.read_text(encoding="utf-8")
+    cue_pattern = re.compile(
+        r"\\d+\\s*\\n(\\d{2}:\\d{2}:\\d{2},\\d{3}) --> "
+        r"(\\d{2}:\\d{2}:\\d{2},\\d{3})\\n(.*?)(?=\\n\\s*\\n|$)",
+        re.S,
     )
-    filters = (
-        ";".join(scene_filters)
-        + ";" + "".join(scene_labels) + "concat=n=4:v=1:a=0,"
-        + "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30,"
-        + f"subtitles=filename='{subtitle_path}':force_style='{style}',format=yuv420p[v]"
-    )
+    def cue_seconds(stamp: str) -> float:
+        hours, minutes, remainder = stamp.split(":")
+        seconds, millis = remainder.split(",")
+        return int(hours) * 3600 + int(minutes) * 60 + int(seconds) + int(millis) / 1000
+    cues = [
+        (cue_seconds(match.group(1)), cue_seconds(match.group(2)),
+         " ".join(match.group(3).split()))
+        for match in cue_pattern.finditer(caption_text)
+    ]
+    if not cues:
+        raise RuntimeError("Nenhuma legenda válida encontrada para queimar no vídeo.")
+    with tempfile.TemporaryDirectory() as caption_dir:
+        draw_filters = []
+        font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        for index, (start_time, end_time, text) in enumerate(cues):
+            caption_file = Path(caption_dir) / f"caption-{index:03d}.txt"
+            caption_file.write_text(text, encoding="utf-8")
+            safe_path = str(caption_file).replace("\\\\", "\\\\\\\\").replace(":", "\\\\:")
+            draw_filters.append(
+                f"drawtext=textfile='{safe_path}':fontfile='{font_path}':"
+                "fontsize=44:fontcolor=white:borderw=2:bordercolor=black:"
+                "box=1:boxcolor=black@0.68:boxborderw=18:"
+                "x=(w-text_w)/2:y=h-text_h-95:"
+                f"enable='between(t\\\\,{start_time:.3f}\\\\,{end_time:.3f})'"
+            )
+        filters = (
+            ";".join(scene_filters)
+            + ";" + "".join(scene_labels) + "concat=n=4:v=1:a=0,"
+            + "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30"
+            + "," + ",".join(draw_filters)
+            + ",format=yuv420p[v]"
+        )
+        args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
+                 "-r", "30", "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
+                 "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
+        subprocess.run(args, check=True)
     args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
              "-r", "30", "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
              "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
