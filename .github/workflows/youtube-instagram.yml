@@ -12,6 +12,7 @@ on:
     - cron: "3 22 * * *"
     - cron: "33 23 * * *"
     - cron: "3 1 * * *"
+    - cron: "45 22 30 11 *" # one-time test: 2026-11-30 19:45 America/Sao_Paulo; guarded by date below
   workflow_dispatch:
     inputs:
       slot:
@@ -67,7 +68,17 @@ jobs:
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
-          if [ -n "$REQUESTED_SLOT" ]; then
+          if [ "$SCHEDULE_CRON" = "45 22 30 11 *" ] && [ "$run_date" = "2026-11-30" ]; then
+            slot="$(python - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+          minute = now.hour * 60 + now.minute
+          print(9 if 19 * 60 + 45 <= minute <= 20 * 60 + 45 else 0)
+          PY
+          )"
+            echo "One-time Instagram test gate: date=$run_date slot=$slot"
+          elif [ -n "$REQUESTED_SLOT" ]; then
             slot="$REQUESTED_SLOT"
           else
             slot="$(python - <<'PY'
