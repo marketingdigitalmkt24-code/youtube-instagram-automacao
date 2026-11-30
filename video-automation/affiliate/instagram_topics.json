@@ -137,356 +137,640 @@
   {
     "id": "bio-clara",
     "keyword": "bio do Instagram",
-    "tip": "Deixe claro quem você ajuda, o que publica e qual próximo passo a pessoa deve dar."
+    "tip": "Deixe claro quem você ajuda, o que publica e qual próximo passo a pessoa deve dar.",
+    "subject": "Como escrever uma bio clara no Instagram",
+    "search_keyword": "bio do Instagram",
+    "problem": "as pessoas visitam seu perfil, mas não entendem rapidamente o que você oferece",
+    "thumbnail_hook": "SUA BIO NÃO EXPLICA?"
   },
   {
     "id": "foto-perfil",
     "keyword": "foto de perfil",
-    "tip": "Use uma imagem nítida, reconhecível em tamanho pequeno e coerente com a identidade do perfil."
+    "tip": "Use uma imagem nítida, reconhecível em tamanho pequeno e coerente com a identidade do perfil.",
+    "subject": "Como aplicar foto de perfil no Instagram",
+    "search_keyword": "foto de perfil",
+    "problem": "Você tem dificuldade para aplicar foto de perfil no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR FOTO DE PERFIL"
   },
   {
     "id": "nome-pesquisavel",
     "keyword": "nome pesquisável",
-    "tip": "Inclua no campo nome uma expressão que descreva seu nicho, sem empilhar palavras-chave."
+    "tip": "Inclua no campo nome uma expressão que descreva seu nicho, sem empilhar palavras-chave.",
+    "subject": "Como aplicar nome pesquisável no Instagram",
+    "search_keyword": "nome pesquisável",
+    "problem": "Você tem dificuldade para aplicar nome pesquisável no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR NOME PESQUISÁVEL"
   },
   {
     "id": "destaques",
     "keyword": "destaques do Instagram",
-    "tip": "Organize respostas frequentes, serviços, provas autorizadas e informações úteis em destaques objetivos."
+    "tip": "Organize respostas frequentes, serviços, provas autorizadas e informações úteis em destaques objetivos.",
+    "subject": "Como aplicar destaques do Instagram no Instagram",
+    "search_keyword": "destaques do Instagram",
+    "problem": "Você tem dificuldade para aplicar destaques do Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR DESTAQUES DO INSTAGRAM"
   },
   {
     "id": "gancho-reels",
     "keyword": "gancho para Reels",
-    "tip": "Comece com uma pergunta específica, um problema real ou o resultado que o vídeo vai explicar."
+    "tip": "Comece com uma pergunta específica, um problema real ou o resultado que o vídeo vai explicar.",
+    "subject": "Como criar um gancho forte para Reels",
+    "search_keyword": "gancho para Reels",
+    "problem": "as pessoas passam pelo seu Reel antes de entender por que deveriam assistir",
+    "thumbnail_hook": "SEU REEL PRENDE?"
   },
   {
     "id": "retencao",
     "keyword": "retenção em Reels",
-    "tip": "Retire introduções longas, mantenha uma ideia por trecho e entregue o que o gancho prometeu."
+    "tip": "Retire introduções longas, mantenha uma ideia por trecho e entregue o que o gancho prometeu.",
+    "subject": "Como melhorar a retenção dos Reels",
+    "search_keyword": "retenção em Reels",
+    "problem": "as pessoas começam a assistir seus Reels, mas saem antes da dica principal",
+    "thumbnail_hook": "PESSOAS SAEM DO REEL?"
   },
   {
     "id": "legendas",
     "keyword": "legendas em vídeos",
-    "tip": "Adicione legendas legíveis, revise a transcrição e mantenha contraste com o fundo."
+    "tip": "Adicione legendas legíveis, revise a transcrição e mantenha contraste com o fundo.",
+    "subject": "Como aplicar legendas em vídeos no Instagram",
+    "search_keyword": "legendas em vídeos",
+    "problem": "Você tem dificuldade para aplicar legendas em vídeos no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR LEGENDAS EM VÍDEOS"
   },
   {
     "id": "capa-reels",
     "keyword": "capa de Reels",
-    "tip": "Escolha uma capa que explique o assunto e continue legível na grade do perfil."
+    "tip": "Escolha uma capa que explique o assunto e continue legível na grade do perfil.",
+    "subject": "Como aplicar capa de Reels no Instagram",
+    "search_keyword": "capa de Reels",
+    "problem": "Você tem dificuldade para aplicar capa de Reels no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CAPA DE REELS"
   },
   {
     "id": "carrossel",
     "keyword": "carrossel educativo",
-    "tip": "Divida o assunto em etapas, use títulos curtos e conclua com uma ação prática."
+    "tip": "Divida o assunto em etapas, use títulos curtos e conclua com uma ação prática.",
+    "subject": "Como aplicar carrossel educativo no Instagram",
+    "search_keyword": "carrossel educativo",
+    "problem": "Você tem dificuldade para aplicar carrossel educativo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CARROSSEL EDUCATIVO"
   },
   {
     "id": "stories",
     "keyword": "Stories com intenção",
-    "tip": "Alterne bastidores, perguntas, respostas e chamadas úteis sem transformar todos os Stories em propaganda."
+    "tip": "Alterne bastidores, perguntas, respostas e chamadas úteis sem transformar todos os Stories em propaganda.",
+    "subject": "Como usar Stories para conversar com seguidores",
+    "search_keyword": "Stories com intenção",
+    "problem": "seus Stories parecem desconectados e não conduzem a uma conversa",
+    "thumbnail_hook": "SEUS STORIES TÊM SEQUÊNCIA?"
   },
   {
     "id": "enquetes",
     "keyword": "enquetes nos Stories",
-    "tip": "Faça perguntas simples que ajudem a entender dúvidas reais do público."
+    "tip": "Faça perguntas simples que ajudem a entender dúvidas reais do público.",
+    "subject": "Como aplicar enquetes nos Stories no Instagram",
+    "search_keyword": "enquetes nos Stories",
+    "problem": "Você tem dificuldade para aplicar enquetes nos Stories no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ENQUETES NOS STORIES"
   },
   {
     "id": "comentarios",
     "keyword": "respostas a comentários",
-    "tip": "Responda com contexto, complemente a informação e transforme dúvidas recorrentes em novos conteúdos."
+    "tip": "Responda com contexto, complemente a informação e transforme dúvidas recorrentes em novos conteúdos.",
+    "subject": "Como aplicar respostas a comentários no Instagram",
+    "search_keyword": "respostas a comentários",
+    "problem": "Você tem dificuldade para aplicar respostas a comentários no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR RESPOSTAS A COMENTÁRIOS"
   },
   {
     "id": "dm",
     "keyword": "mensagens diretas",
-    "tip": "Use respostas claras e respeitosas, sem disparos em massa nem mensagens não solicitadas."
+    "tip": "Use respostas claras e respeitosas, sem disparos em massa nem mensagens não solicitadas.",
+    "subject": "Como aplicar mensagens diretas no Instagram",
+    "search_keyword": "mensagens diretas",
+    "problem": "Você tem dificuldade para aplicar mensagens diretas no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR MENSAGENS DIRETAS"
   },
   {
     "id": "hashtags",
     "keyword": "hashtags relevantes",
-    "tip": "Prefira poucas hashtags específicas e relacionadas ao conteúdo, em vez de listas genéricas."
+    "tip": "Prefira poucas hashtags específicas e relacionadas ao conteúdo, em vez de listas genéricas.",
+    "subject": "Como aplicar hashtags relevantes no Instagram",
+    "search_keyword": "hashtags relevantes",
+    "problem": "Você tem dificuldade para aplicar hashtags relevantes no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR HASHTAGS RELEVANTES"
   },
   {
     "id": "palavras-chave",
     "keyword": "palavras-chave Instagram",
-    "tip": "Use termos que descrevam o tema naturalmente no nome, na legenda e no texto falado."
+    "tip": "Use termos que descrevam o tema naturalmente no nome, na legenda e no texto falado.",
+    "subject": "Como aplicar palavras-chave Instagram no Instagram",
+    "search_keyword": "palavras-chave Instagram",
+    "problem": "Você tem dificuldade para aplicar palavras-chave Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PALAVRAS-CHAVE INSTAGRAM"
   },
   {
     "id": "calendario",
     "keyword": "calendário de conteúdo",
-    "tip": "Planeje temas por semana, reserve espaço para perguntas do público e revise o desempenho."
+    "tip": "Planeje temas por semana, reserve espaço para perguntas do público e revise o desempenho.",
+    "subject": "Como aplicar calendário de conteúdo no Instagram",
+    "search_keyword": "calendário de conteúdo",
+    "problem": "Você tem dificuldade para aplicar calendário de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CALENDÁRIO DE CONTEÚDO"
   },
   {
     "id": "pilares",
     "keyword": "pilares de conteúdo",
-    "tip": "Escolha três ou quatro temas centrais para que o público entenda o foco do perfil."
+    "tip": "Escolha três ou quatro temas centrais para que o público entenda o foco do perfil.",
+    "subject": "Como aplicar pilares de conteúdo no Instagram",
+    "search_keyword": "pilares de conteúdo",
+    "problem": "Você tem dificuldade para aplicar pilares de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PILARES DE CONTEÚDO"
   },
   {
     "id": "nicho",
     "keyword": "definição de nicho",
-    "tip": "Combine assunto, público e problema atendido para evitar um perfil sem direção."
+    "tip": "Combine assunto, público e problema atendido para evitar um perfil sem direção.",
+    "subject": "Como aplicar definição de nicho no Instagram",
+    "search_keyword": "definição de nicho",
+    "problem": "Você tem dificuldade para aplicar definição de nicho no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR DEFINIÇÃO DE NICHO"
   },
   {
     "id": "horarios",
     "keyword": "horários de publicação",
-    "tip": "Compare os horários em que seus próprios seguidores estão ativos usando os Insights da conta."
+    "tip": "Compare os horários em que seus próprios seguidores estão ativos usando os Insights da conta.",
+    "subject": "Como aplicar horários de publicação no Instagram",
+    "search_keyword": "horários de publicação",
+    "problem": "Você tem dificuldade para aplicar horários de publicação no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR HORÁRIOS DE PUBLICAÇÃO"
   },
   {
     "id": "insights",
     "keyword": "Instagram Insights",
-    "tip": "Observe alcance, retenção, compartilhamentos, salvamentos e visitas ao perfil, não apenas curtidas."
+    "tip": "Observe alcance, retenção, compartilhamentos, salvamentos e visitas ao perfil, não apenas curtidas.",
+    "subject": "Como analisar o Instagram Insights",
+    "search_keyword": "Instagram Insights",
+    "problem": "você olha apenas curtidas e deixa de observar métricas que mostram o comportamento do público",
+    "thumbnail_hook": "VOCÊ LÊ OS INSIGHTS?"
   },
   {
     "id": "salvamentos",
     "keyword": "conteúdo salvável",
-    "tip": "Crie listas, checklists e tutoriais que a pessoa queira consultar novamente."
+    "tip": "Crie listas, checklists e tutoriais que a pessoa queira consultar novamente.",
+    "subject": "Como aplicar conteúdo salvável no Instagram",
+    "search_keyword": "conteúdo salvável",
+    "problem": "Você tem dificuldade para aplicar conteúdo salvável no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO SALVÁVEL"
   },
   {
     "id": "compartilhamentos",
     "keyword": "conteúdo compartilhável",
-    "tip": "Explique algo útil de forma simples e pense em quem poderia enviar aquilo para outra pessoa."
+    "tip": "Explique algo útil de forma simples e pense em quem poderia enviar aquilo para outra pessoa.",
+    "subject": "Como aplicar conteúdo compartilhável no Instagram",
+    "search_keyword": "conteúdo compartilhável",
+    "problem": "Você tem dificuldade para aplicar conteúdo compartilhável no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO COMPARTILHÁVEL"
   },
   {
     "id": "cta",
     "keyword": "chamada para ação",
-    "tip": "Peça uma ação específica e coerente com o conteúdo, sem acumular vários pedidos no mesmo vídeo."
+    "tip": "Peça uma ação específica e coerente com o conteúdo, sem acumular vários pedidos no mesmo vídeo.",
+    "subject": "Como criar uma chamada para ação",
+    "search_keyword": "chamada para ação",
+    "problem": "seu vídeo termina sem orientar o público sobre qual é o próximo passo",
+    "thumbnail_hook": "FALTA UMA AÇÃO NO FINAL?"
   },
   {
     "id": "consistencia",
     "keyword": "consistência editorial",
-    "tip": "Mantenha uma frequência sustentável e uma linha temática reconhecível."
+    "tip": "Mantenha uma frequência sustentável e uma linha temática reconhecível.",
+    "subject": "Como aplicar consistência editorial no Instagram",
+    "search_keyword": "consistência editorial",
+    "problem": "Você tem dificuldade para aplicar consistência editorial no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONSISTÊNCIA EDITORIAL"
   },
   {
     "id": "colaboracoes",
     "keyword": "publicações em colaboração",
-    "tip": "Escolha parceiros com público compatível e combine claramente o tema e a entrega."
+    "tip": "Escolha parceiros com público compatível e combine claramente o tema e a entrega.",
+    "subject": "Como aplicar publicações em colaboração no Instagram",
+    "search_keyword": "publicações em colaboração",
+    "problem": "Você tem dificuldade para aplicar publicações em colaboração no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PUBLICAÇÕES EM COLABORAÇÃO"
   },
   {
     "id": "audio",
     "keyword": "áudio em Reels",
-    "tip": "Use áudio permitido para sua conta e confira se a fala continua compreensível sem música alta."
+    "tip": "Use áudio permitido para sua conta e confira se a fala continua compreensível sem música alta.",
+    "subject": "Como aplicar áudio em Reels no Instagram",
+    "search_keyword": "áudio em Reels",
+    "problem": "Você tem dificuldade para aplicar áudio em Reels no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ÁUDIO EM REELS"
   },
   {
     "id": "iluminacao",
     "keyword": "iluminação para vídeos",
-    "tip": "Posicione a luz à frente ou em diagonal e evite uma janela muito clara atrás de você."
+    "tip": "Posicione a luz à frente ou em diagonal e evite uma janela muito clara atrás de você.",
+    "subject": "Como aplicar iluminação para vídeos no Instagram",
+    "search_keyword": "iluminação para vídeos",
+    "problem": "Você tem dificuldade para aplicar iluminação para vídeos no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ILUMINAÇÃO PARA VÍDEOS"
   },
   {
     "id": "enquadramento",
     "keyword": "enquadramento vertical",
-    "tip": "Deixe o assunto no centro seguro e confira como textos e elementos aparecem na tela do celular."
+    "tip": "Deixe o assunto no centro seguro e confira como textos e elementos aparecem na tela do celular.",
+    "subject": "Como aplicar enquadramento vertical no Instagram",
+    "search_keyword": "enquadramento vertical",
+    "problem": "Você tem dificuldade para aplicar enquadramento vertical no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ENQUADRAMENTO VERTICAL"
   },
   {
     "id": "edicao",
     "keyword": "edição de Reels",
-    "tip": "Corte pausas, mantenha transições simples e não esconda a mensagem com efeitos excessivos."
+    "tip": "Corte pausas, mantenha transições simples e não esconda a mensagem com efeitos excessivos.",
+    "subject": "Como aplicar edição de Reels no Instagram",
+    "search_keyword": "edição de Reels",
+    "problem": "Você tem dificuldade para aplicar edição de Reels no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR EDIÇÃO DE REELS"
   },
   {
     "id": "originalidade",
     "keyword": "conteúdo original",
-    "tip": "Acrescente experiência, demonstração ou explicação própria em vez de apenas copiar tendências."
+    "tip": "Acrescente experiência, demonstração ou explicação própria em vez de apenas copiar tendências.",
+    "subject": "Como aplicar conteúdo original no Instagram",
+    "search_keyword": "conteúdo original",
+    "problem": "Você tem dificuldade para aplicar conteúdo original no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO ORIGINAL"
   },
   {
     "id": "tendencias",
     "keyword": "tendências do Instagram",
-    "tip": "Adapte tendências somente quando fizerem sentido para o público e para a mensagem do perfil."
+    "tip": "Adapte tendências somente quando fizerem sentido para o público e para a mensagem do perfil.",
+    "subject": "Como aplicar tendências do Instagram no Instagram",
+    "search_keyword": "tendências do Instagram",
+    "problem": "Você tem dificuldade para aplicar tendências do Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR TENDÊNCIAS DO INSTAGRAM"
   },
   {
     "id": "prova-social",
     "keyword": "prova social responsável",
-    "tip": "Use depoimentos e resultados reais somente com autorização e contexto, sem prometer resultados iguais."
+    "tip": "Use depoimentos e resultados reais somente com autorização e contexto, sem prometer resultados iguais.",
+    "subject": "Como aplicar prova social responsável no Instagram",
+    "search_keyword": "prova social responsável",
+    "problem": "Você tem dificuldade para aplicar prova social responsável no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PROVA SOCIAL RESPONSÁVEL"
   },
   {
     "id": "oferta",
     "keyword": "apresentação de serviços",
-    "tip": "Explique o que está incluído, para quem serve e quais condições a pessoa deve conferir."
+    "tip": "Explique o que está incluído, para quem serve e quais condições a pessoa deve conferir.",
+    "subject": "Como aplicar apresentação de serviços no Instagram",
+    "search_keyword": "apresentação de serviços",
+    "problem": "Você tem dificuldade para aplicar apresentação de serviços no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR APRESENTAÇÃO DE SERVIÇOS"
   },
   {
     "id": "perfil-comercial",
     "keyword": "perfil comercial",
-    "tip": "Revise categoria, formas de contato e informações públicas para facilitar a navegação."
+    "tip": "Revise categoria, formas de contato e informações públicas para facilitar a navegação.",
+    "subject": "Como aplicar perfil comercial no Instagram",
+    "search_keyword": "perfil comercial",
+    "problem": "Você tem dificuldade para aplicar perfil comercial no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PERFIL COMERCIAL"
   },
   {
     "id": "link-bio",
     "keyword": "link na bio",
-    "tip": "Direcione para uma página clara, com destino e próxima etapa fáceis de entender."
+    "tip": "Direcione para uma página clara, com destino e próxima etapa fáceis de entender.",
+    "subject": "Como organizar o link da bio",
+    "search_keyword": "link na bio",
+    "problem": "a pessoa clica no link da bio e não encontra claramente a próxima etapa",
+    "thumbnail_hook": "LINK DA BIO CONFUSO?"
   },
   {
     "id": "reels-curtos",
     "keyword": "Reels objetivos",
-    "tip": "Escolha uma pergunta por vídeo e encerre quando a resposta estiver completa."
+    "tip": "Escolha uma pergunta por vídeo e encerre quando a resposta estiver completa.",
+    "subject": "Como aplicar Reels objetivos no Instagram",
+    "search_keyword": "Reels objetivos",
+    "problem": "Você tem dificuldade para aplicar Reels objetivos no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR REELS OBJETIVOS"
   },
   {
     "id": "tutorial",
     "keyword": "tutoriais rápidos",
-    "tip": "Mostre o caminho em passos numerados e destaque onde a pessoa deve tocar."
+    "tip": "Mostre o caminho em passos numerados e destaque onde a pessoa deve tocar.",
+    "subject": "Como aplicar tutoriais rápidos no Instagram",
+    "search_keyword": "tutoriais rápidos",
+    "problem": "Você tem dificuldade para aplicar tutoriais rápidos no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR TUTORIAIS RÁPIDOS"
   },
   {
     "id": "erros",
     "keyword": "erros de perfil",
-    "tip": "Revise bio confusa, link quebrado, capa ilegível e temas sem relação entre si."
+    "tip": "Revise bio confusa, link quebrado, capa ilegível e temas sem relação entre si.",
+    "subject": "Como aplicar erros de perfil no Instagram",
+    "search_keyword": "erros de perfil",
+    "problem": "Você tem dificuldade para aplicar erros de perfil no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ERROS DE PERFIL"
   },
   {
     "id": "perguntas",
     "keyword": "perguntas frequentes",
-    "tip": "Transforme dúvidas reais recebidas no atendimento em vídeos curtos e específicos."
+    "tip": "Transforme dúvidas reais recebidas no atendimento em vídeos curtos e específicos.",
+    "subject": "Como aplicar perguntas frequentes no Instagram",
+    "search_keyword": "perguntas frequentes",
+    "problem": "Você tem dificuldade para aplicar perguntas frequentes no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PERGUNTAS FREQUENTES"
   },
   {
     "id": "comunidade",
     "keyword": "relacionamento com público",
-    "tip": "Reconheça comentários úteis, faça perguntas abertas e mantenha uma conversa respeitosa."
+    "tip": "Reconheça comentários úteis, faça perguntas abertas e mantenha uma conversa respeitosa.",
+    "subject": "Como aplicar relacionamento com público no Instagram",
+    "search_keyword": "relacionamento com público",
+    "problem": "Você tem dificuldade para aplicar relacionamento com público no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR RELACIONAMENTO COM PÚBLICO"
   },
   {
     "id": "analise",
     "keyword": "análise de conteúdo",
-    "tip": "Compare vídeos de temas semelhantes e observe padrões antes de mudar toda a estratégia."
+    "tip": "Compare vídeos de temas semelhantes e observe padrões antes de mudar toda a estratégia.",
+    "subject": "Como aplicar análise de conteúdo no Instagram",
+    "search_keyword": "análise de conteúdo",
+    "problem": "Você tem dificuldade para aplicar análise de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ANÁLISE DE CONTEÚDO"
   },
   {
     "id": "teste",
     "keyword": "testes de conteúdo",
-    "tip": "Altere uma variável por vez, como gancho ou capa, para entender melhor o resultado."
+    "tip": "Altere uma variável por vez, como gancho ou capa, para entender melhor o resultado.",
+    "subject": "Como aplicar testes de conteúdo no Instagram",
+    "search_keyword": "testes de conteúdo",
+    "problem": "Você tem dificuldade para aplicar testes de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR TESTES DE CONTEÚDO"
   },
   {
     "id": "series",
     "keyword": "séries de conteúdo",
-    "tip": "Crie episódios com tema e formato reconhecíveis para incentivar o retorno do público."
+    "tip": "Crie episódios com tema e formato reconhecíveis para incentivar o retorno do público.",
+    "subject": "Como aplicar séries de conteúdo no Instagram",
+    "search_keyword": "séries de conteúdo",
+    "problem": "Você tem dificuldade para aplicar séries de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR SÉRIES DE CONTEÚDO"
   },
   {
     "id": "mitos",
     "keyword": "mitos sobre alcance",
-    "tip": "Evite fórmulas milagrosas; teste recomendações no contexto e nas métricas da sua conta."
+    "tip": "Evite fórmulas milagrosas; teste recomendações no contexto e nas métricas da sua conta.",
+    "subject": "Como aplicar mitos sobre alcance no Instagram",
+    "search_keyword": "mitos sobre alcance",
+    "problem": "Você tem dificuldade para aplicar mitos sobre alcance no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR MITOS SOBRE ALCANCE"
   },
   {
     "id": "seguranca",
     "keyword": "segurança da conta",
-    "tip": "Ative autenticação em dois fatores, proteja o e-mail e desconfie de promessas de verificação."
+    "tip": "Ative autenticação em dois fatores, proteja o e-mail e desconfie de promessas de verificação.",
+    "subject": "Como proteger sua conta do Instagram",
+    "search_keyword": "segurança da conta",
+    "problem": "sua conta pode ficar vulnerável por falta de autenticação em dois fatores e proteção do e-mail",
+    "thumbnail_hook": "PROTEJA SUA CONTA"
   },
   {
     "id": "diretrizes",
     "keyword": "diretrizes do Instagram",
-    "tip": "Consulte as regras da plataforma e evite automações, spam ou práticas de engajamento artificial."
+    "tip": "Consulte as regras da plataforma e evite automações, spam ou práticas de engajamento artificial.",
+    "subject": "Como seguir as diretrizes do Instagram",
+    "search_keyword": "diretrizes do Instagram",
+    "problem": "práticas de spam ou automação inadequada podem colocar a conta em risco",
+    "thumbnail_hook": "EVITE PRÁTICAS DE RISCO"
   },
   {
     "id": "acessibilidade",
     "keyword": "acessibilidade no Instagram",
-    "tip": "Use contraste, texto legível, descrição contextual e linguagem direta."
+    "tip": "Use contraste, texto legível, descrição contextual e linguagem direta.",
+    "subject": "Como aplicar acessibilidade no Instagram no Instagram",
+    "search_keyword": "acessibilidade no Instagram",
+    "problem": "Você tem dificuldade para aplicar acessibilidade no Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ACESSIBILIDADE NO INSTAGRAM"
   },
   {
     "id": "conteudo-produto",
     "keyword": "demonstração de produto",
-    "tip": "Mostre uso, detalhes e limitações reais do produto sem exagerar benefícios."
+    "tip": "Mostre uso, detalhes e limitações reais do produto sem exagerar benefícios.",
+    "subject": "Como demonstrar um produto no Instagram",
+    "search_keyword": "demonstração de produto",
+    "problem": "o público vê a foto do produto, mas não entende como ele funciona nem suas limitações",
+    "thumbnail_hook": "MOSTRE O PRODUTO EM USO"
   },
   {
     "id": "antes-depois",
     "keyword": "comparações responsáveis",
-    "tip": "Contextualize comparações, use imagens autorizadas e não apresente resultados atípicos como garantia."
+    "tip": "Contextualize comparações, use imagens autorizadas e não apresente resultados atípicos como garantia.",
+    "subject": "Como aplicar comparações responsáveis no Instagram",
+    "search_keyword": "comparações responsáveis",
+    "problem": "Você tem dificuldade para aplicar comparações responsáveis no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR COMPARAÇÕES RESPONSÁVEIS"
   },
   {
     "id": "perfil-local",
     "keyword": "perfil de negócio local",
-    "tip": "Informe cidade, região, horários e formas de contato quando isso ajudar o cliente."
+    "tip": "Informe cidade, região, horários e formas de contato quando isso ajudar o cliente.",
+    "subject": "Como otimizar o perfil de um negócio local",
+    "search_keyword": "perfil de negócio local",
+    "problem": "clientes próximos não encontram a localização, os horários ou as formas de contato",
+    "thumbnail_hook": "CLIENTE LOCAL ACHA VOCÊ?"
   },
   {
     "id": "reels-produto",
     "keyword": "Reels de produto",
-    "tip": "Apresente primeiro o problema, depois a demonstração e por fim onde conferir detalhes."
+    "tip": "Apresente primeiro o problema, depois a demonstração e por fim onde conferir detalhes.",
+    "subject": "Como aplicar Reels de produto no Instagram",
+    "search_keyword": "Reels de produto",
+    "problem": "Você tem dificuldade para aplicar Reels de produto no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR REELS DE PRODUTO"
   },
   {
     "id": "bastidores",
     "keyword": "bastidores de criação",
-    "tip": "Mostre etapas reais do trabalho e explique decisões que agreguem valor ao público."
+    "tip": "Mostre etapas reais do trabalho e explique decisões que agreguem valor ao público.",
+    "subject": "Como aplicar bastidores de criação no Instagram",
+    "search_keyword": "bastidores de criação",
+    "problem": "Você tem dificuldade para aplicar bastidores de criação no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR BASTIDORES DE CRIAÇÃO"
   },
   {
     "id": "conteudo-educativo",
     "keyword": "conteúdo educativo",
-    "tip": "Ensine uma ação que a pessoa consiga aplicar imediatamente no próprio perfil."
+    "tip": "Ensine uma ação que a pessoa consiga aplicar imediatamente no próprio perfil.",
+    "subject": "Como aplicar conteúdo educativo no Instagram",
+    "search_keyword": "conteúdo educativo",
+    "problem": "Você tem dificuldade para aplicar conteúdo educativo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO EDUCATIVO"
   },
   {
     "id": "storytelling",
     "keyword": "storytelling curto",
-    "tip": "Conte uma situação real, o desafio, a decisão tomada e o aprendizado."
+    "tip": "Conte uma situação real, o desafio, a decisão tomada e o aprendizado.",
+    "subject": "Como aplicar storytelling curto no Instagram",
+    "search_keyword": "storytelling curto",
+    "problem": "Você tem dificuldade para aplicar storytelling curto no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR STORYTELLING CURTO"
   },
   {
     "id": "publico-alvo",
     "keyword": "público-alvo",
-    "tip": "Descreva dúvidas, necessidades e linguagem do público antes de escolher os temas."
+    "tip": "Descreva dúvidas, necessidades e linguagem do público antes de escolher os temas.",
+    "subject": "Como aplicar público-alvo no Instagram",
+    "search_keyword": "público-alvo",
+    "problem": "Você tem dificuldade para aplicar público-alvo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PÚBLICO-ALVO"
   },
   {
     "id": "funil",
     "keyword": "jornada do visitante",
-    "tip": "Conecte descoberta, confiança e próxima ação sem pressionar a pessoa em cada publicação."
+    "tip": "Conecte descoberta, confiança e próxima ação sem pressionar a pessoa em cada publicação.",
+    "subject": "Como transformar visitas em próximos passos",
+    "search_keyword": "jornada do visitante",
+    "problem": "as pessoas descobrem seu perfil, mas não encontram uma sequência clara entre conhecer seu trabalho, confiar e agir",
+    "thumbnail_hook": "VISITA NÃO VIRA AÇÃO?"
   },
   {
     "id": "metricas",
     "keyword": "métricas importantes",
-    "tip": "Escolha a métrica conforme o objetivo: alcance, retenção, visitas, contatos ou vendas."
+    "tip": "Escolha a métrica conforme o objetivo: alcance, retenção, visitas, contatos ou vendas.",
+    "subject": "Quais métricas acompanhar no Instagram",
+    "search_keyword": "métricas importantes",
+    "problem": "você acompanha números sem relacioná-los ao objetivo de cada publicação",
+    "thumbnail_hook": "VOCÊ ACOMPANHA A MÉTRICA CERTA?"
   },
   {
     "id": "frequencia",
     "keyword": "frequência sustentável",
-    "tip": "Defina uma rotina que consiga manter com qualidade, em vez de publicar sem planejamento."
+    "tip": "Defina uma rotina que consiga manter com qualidade, em vez de publicar sem planejamento.",
+    "subject": "Como aplicar frequência sustentável no Instagram",
+    "search_keyword": "frequência sustentável",
+    "problem": "Você tem dificuldade para aplicar frequência sustentável no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR FREQUÊNCIA SUSTENTÁVEL"
   },
   {
     "id": "revisao",
     "keyword": "revisão antes de postar",
-    "tip": "Confira ortografia, áudio, enquadramento, direitos de uso e se a chamada corresponde ao conteúdo."
+    "tip": "Confira ortografia, áudio, enquadramento, direitos de uso e se a chamada corresponde ao conteúdo.",
+    "subject": "Como aplicar revisão antes de postar no Instagram",
+    "search_keyword": "revisão antes de postar",
+    "problem": "Você tem dificuldade para aplicar revisão antes de postar no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR REVISÃO ANTES DE POSTAR"
   },
   {
     "id": "reputacao",
     "keyword": "confiança no perfil",
-    "tip": "Mantenha informações consistentes, responda dúvidas com transparência e evite promessas absolutas."
+    "tip": "Mantenha informações consistentes, responda dúvidas com transparência e evite promessas absolutas.",
+    "subject": "Como aplicar confiança no perfil no Instagram",
+    "search_keyword": "confiança no perfil",
+    "problem": "Você tem dificuldade para aplicar confiança no perfil no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONFIANÇA NO PERFIL"
   },
   {
     "id": "conteudo-para-vendas",
     "keyword": "conteúdo para vendas",
-    "tip": "Mostre contexto, benefícios verificáveis, condições e como consultar a oferta completa."
+    "tip": "Mostre contexto, benefícios verificáveis, condições e como consultar a oferta completa.",
+    "subject": "Como criar conteúdo que apoia vendas",
+    "search_keyword": "conteúdo para vendas",
+    "problem": "o público não entende os benefícios verificáveis, as condições ou como consultar a oferta",
+    "thumbnail_hook": "CONTEÚDO QUE AJUDA A DECIDIR"
   },
   {
     "id": "legenda-estrategica",
     "keyword": "legenda estratégica para Instagram",
-    "tip": "Comece com a informação principal, acrescente contexto útil e finalize com uma pergunta ou ação coerente."
+    "tip": "Comece com a informação principal, acrescente contexto útil e finalize com uma pergunta ou ação coerente.",
+    "subject": "Como aplicar legenda estratégica para Instagram no Instagram",
+    "search_keyword": "legenda estratégica para Instagram",
+    "problem": "Você tem dificuldade para aplicar legenda estratégica para Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR LEGENDA ESTRATÉGICA PARA INSTAGRAM"
   },
   {
     "id": "story-em-sequencia",
     "keyword": "sequência de Stories",
-    "tip": "Organize os Stories em começo, desenvolvimento e próximo passo, evitando publicar telas sem ligação entre si."
+    "tip": "Organize os Stories em começo, desenvolvimento e próximo passo, evitando publicar telas sem ligação entre si.",
+    "subject": "Como aplicar sequência de Stories no Instagram",
+    "search_keyword": "sequência de Stories",
+    "problem": "Você tem dificuldade para aplicar sequência de Stories no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR SEQUÊNCIA DE STORIES"
   },
   {
     "id": "conteudo-de-bastidor",
     "keyword": "conteúdo de bastidores",
-    "tip": "Mostre uma etapa real do processo e explique por que ela importa para quem acompanha o perfil."
+    "tip": "Mostre uma etapa real do processo e explique por que ela importa para quem acompanha o perfil.",
+    "subject": "Como aplicar conteúdo de bastidores no Instagram",
+    "search_keyword": "conteúdo de bastidores",
+    "problem": "Você tem dificuldade para aplicar conteúdo de bastidores no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO DE BASTIDORES"
   },
   {
     "id": "resposta-publico",
     "keyword": "como ouvir o público",
-    "tip": "Reúna perguntas, comentários e mensagens recorrentes para escolher temas que realmente ajudem sua audiência."
+    "tip": "Reúna perguntas, comentários e mensagens recorrentes para escolher temas que realmente ajudem sua audiência.",
+    "subject": "Como aplicar como ouvir o público no Instagram",
+    "search_keyword": "como ouvir o público",
+    "problem": "Você tem dificuldade para aplicar como ouvir o público no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR COMO OUVIR O PÚBLICO"
   },
   {
     "id": "perfil-organizado",
     "keyword": "organização do perfil Instagram",
-    "tip": "Revise bio, destaques, capas e links para que uma pessoa nova entenda rapidamente o que encontrará ali."
+    "tip": "Revise bio, destaques, capas e links para que uma pessoa nova entenda rapidamente o que encontrará ali.",
+    "subject": "Como aplicar organização do perfil Instagram no Instagram",
+    "search_keyword": "organização do perfil Instagram",
+    "problem": "Você tem dificuldade para aplicar organização do perfil Instagram no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR ORGANIZAÇÃO DO PERFIL INSTAGRAM"
   },
   {
     "id": "reels-explicativo",
     "keyword": "Reels explicativo",
-    "tip": "Apresente o problema, mostre uma demonstração curta e resuma o principal aprendizado no final."
+    "tip": "Apresente o problema, mostre uma demonstração curta e resuma o principal aprendizado no final.",
+    "subject": "Como aplicar Reels explicativo no Instagram",
+    "search_keyword": "Reels explicativo",
+    "problem": "Você tem dificuldade para aplicar Reels explicativo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR REELS EXPLICATIVO"
   },
   {
     "id": "conteudo-comparativo",
     "keyword": "conteúdo comparativo",
-    "tip": "Compare opções com critérios claros e informe limitações para que o público consiga decidir com contexto."
+    "tip": "Compare opções com critérios claros e informe limitações para que o público consiga decidir com contexto.",
+    "subject": "Como aplicar conteúdo comparativo no Instagram",
+    "search_keyword": "conteúdo comparativo",
+    "problem": "Você tem dificuldade para aplicar conteúdo comparativo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO COMPARATIVO"
   },
   {
     "id": "planejamento-semanal",
     "keyword": "planejamento semanal de conteúdo",
-    "tip": "Distribua temas educativos, demonstrações, respostas e ofertas ao longo da semana sem repetir a mesma mensagem."
+    "tip": "Distribua temas educativos, demonstrações, respostas e ofertas ao longo da semana sem repetir a mesma mensagem.",
+    "subject": "Como aplicar planejamento semanal de conteúdo no Instagram",
+    "search_keyword": "planejamento semanal de conteúdo",
+    "problem": "Você tem dificuldade para aplicar planejamento semanal de conteúdo no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR PLANEJAMENTO SEMANAL DE CONTEÚDO"
   },
   {
     "id": "analise-de-legibilidade",
     "keyword": "legibilidade de posts",
-    "tip": "Confira tamanho da fonte, contraste e quantidade de texto em uma tela pequena antes de publicar."
+    "tip": "Confira tamanho da fonte, contraste e quantidade de texto em uma tela pequena antes de publicar.",
+    "subject": "Como aplicar legibilidade de posts no Instagram",
+    "search_keyword": "legibilidade de posts",
+    "problem": "Você tem dificuldade para aplicar legibilidade de posts no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR LEGIBILIDADE DE POSTS"
   },
   {
     "id": "conteudo-de-servico",
     "keyword": "conteúdo para apresentar serviços",
-    "tip": "Explique o que o serviço entrega, quais condições se aplicam e onde consultar os detalhes antes de contratar."
+    "tip": "Explique o que o serviço entrega, quais condições se aplicam e onde consultar os detalhes antes de contratar.",
+    "subject": "Como aplicar conteúdo para apresentar serviços no Instagram",
+    "search_keyword": "conteúdo para apresentar serviços",
+    "problem": "Você tem dificuldade para aplicar conteúdo para apresentar serviços no seu perfil e não sabe qual ajuste fazer primeiro",
+    "thumbnail_hook": "COMO MELHORAR CONTEÚDO PARA APRESENTAR SERVIÇOS"
   }
 ]
