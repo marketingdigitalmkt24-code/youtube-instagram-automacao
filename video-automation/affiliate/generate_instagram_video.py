@@ -132,7 +132,14 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
                 license_name = re.sub(
                     r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
                 ).strip()
-                if license_name.casefold() not in {"cc0", "public domain"}:
+                normalized_license = license_name.casefold().replace("-", " ").strip()
+                # CC BY permits commercial reuse and adaptations when full attribution is supplied.
+                # Exclude NC (non-commercial), ND (no-derivatives), and SA (share-alike) licenses.
+                reusable = normalized_license in {"cc0", "public domain"} or (
+                    normalized_license.startswith("cc by ")
+                    and not any(restriction in normalized_license for restriction in (" nc", " nd", " sa"))
+                )
+                if not reusable:
                     continue
                 mime = str(info.get("mime") or "")
                 url = info.get("thumburl") or info.get("url")
@@ -581,6 +588,16 @@ def main():
     render_instagram_storyboard(scenes, audio, subtitles, video)
     photo_path, photo_attribution = fetch_free_instagram_photo()
     make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
+    # CC BY photographs require attribution in the published description.
+    credit_items = [*scene_attributions]
+    if photo_attribution:
+        credit_items.append(photo_attribution)
+    if credit_items:
+        description += "\n\nCRÉDITOS DAS IMAGENS (licenças abertas; imagens recortadas/ajustadas)\n" + "\n".join(
+            f"- {item.get('title', 'Imagem')} — {item.get('artist') or 'autor não informado'} — "
+            f"{item.get('license', 'licença aberta')} — {item.get('source_url', '')} — {item.get('license_url', '')}"
+            for item in credit_items
+        )
 
     metadata = {
         "channel": "instagram", "date": args.date, "slot": slot,
