@@ -38,15 +38,23 @@ def current_slot() -> int:
 def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
     # Use only the curated follower-growth campaign. A topic is consumed once,
     # not five times with cosmetic angle changes.
-    eligible = [topic for topic in topics if topic.get("campaign") == "followers_growth"]
+    trend_topics = [
+        topic for topic in reversed(topics)
+        if topic.get("campaign") == "followers_growth" and topic.get("trend_source")
+    ]
+    evergreen_topics = [
+        topic for topic in topics
+        if topic.get("campaign") == "followers_growth" and not topic.get("trend_source")
+    ]
+    # Freshly discovered updates/trends take priority; evergreen topics are the
+    # fallback whenever the feeds have no new relevant item.
+    eligible = trend_topics + evergreen_topics
     if not eligible:
         raise RuntimeError("Nenhum tema ativo da campanha Seguidores Instagram.")
     used = used_content_ids("instagram", run_date, "topic", all_months=True)
     used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
     sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
-    for offset in range(len(eligible)):
-        position = (sequence + offset) % len(eligible)
-        topic = eligible[position]
+    for offset, topic in enumerate(eligible):
         if topic["id"] not in used_ids:
             angle = (sequence + offset) % len(ANGLES)
             return topic, angle, topic["id"]
