@@ -57,7 +57,7 @@ jobs:
           assert 'verify_uploaded_video(youtube, video_id, channel_id, "public")' in uploader
           schedule_block = workflow.split("times = [", 1)[1].split("]", 1)[0]
           import re
-          slots = re.findall(r"\\((\\d+),(\\d+)\\)", schedule_block)
+          slots = re.findall(r"\((\d+),(\d+)\)", schedule_block)
           assert len(slots) == 11, f"Expected 11 slots, found {len(slots)}"
           assert len(set(slots)) == 11, "Instagram schedule contains duplicate slots"
           assert ("16", "30") in slots, "16:30 test slot missing"
