@@ -1,18 +1,6 @@
 name: Instagram scheduled publisher dispatcher
 
 on:
-  schedule:
-    - cron: "33 11 * * *"
-    - cron: "3 13 * * *"
-    - cron: "33 14 * * *"
-    - cron: "3 16 * * *"
-    - cron: "33 17 * * *"
-    - cron: "3 19 * * *"
-    - cron: "33 19 * * *"
-    - cron: "33 20 * * *"
-    - cron: "3 22 * * *"
-    - cron: "33 23 * * *"
-    - cron: "3 1 * * *"
   workflow_dispatch:
 
 permissions:
