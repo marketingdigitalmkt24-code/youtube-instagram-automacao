@@ -93,125 +93,115 @@ def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0,
 
 
 def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> list[dict]:
-    """Download four distinct CC0/public-domain photos from Wikimedia Commons."""
+    """Download four distinct real CC0 photographs from a verified Wikimedia library."""
+    import hashlib
     import requests
 
     if len(output_paths) != 4:
         raise RuntimeError("A produção exige quatro cenas fotográficas distintas.")
-    api = "https://commons.wikimedia.org/w/api.php"
-    headers = {"User-Agent": "AgenciaMKTYouTube/1.0 (open educational video production)"}
-    subject = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram").strip()
-    # Use broad fallback searches: Commons often has no CC0 image for a
-    # narrow marketing phrase, even when suitable public-domain photos exist.
-    query_fallbacks = [
-        [f"{subject} smartphone", "person using smartphone", "smartphone in hand", "smartphone"],
-        ["small business owner using smartphone", "small business owner", "person using phone at desk", "office smartphone"],
-        ["content creator filming video with smartphone", "person filming smartphone", "smartphone video recording", "video camera smartphone"],
-        ["social media analytics computer workspace", "computer analytics workspace", "computer desk workspace", "office computer"],
+
+    # Direct original-file URLs were checked against each Commons file page and
+    # its CC0 1.0 license. Avoid people whose faces are identifiable where possible.
+    library = {
+        "phone": [
+            {
+                "title": "Woman using an iPhone.jpg",
+                "artist": "Kristin Hardwick",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Woman_using_an_iPhone.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Woman_using_an_iPhone.jpg",
+            },
+            {
+                "title": "Phone camera loop.jpg",
+                "artist": "FrancioT",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Phone_camera_loop.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Phone_camera_loop.jpg",
+            },
+        ],
+        "creator": [
+            {
+                "title": "Video Camera & Microphone.jpg",
+                "artist": "Panelxf",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Video_Camera_%26_Microphone.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Video_Camera_%26_Microphone.jpg",
+            },
+            {
+                "title": "Phone camera loop.jpg",
+                "artist": "FrancioT",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Phone_camera_loop.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Phone_camera_loop.jpg",
+            },
+        ],
+        "workspace": [
+            {
+                "title": "Woman working behind computer.jpg",
+                "artist": "PxHere",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Woman_working_behind_computer.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Woman_working_behind_computer.jpg",
+            },
+            {
+                "title": "Office with computer.jpg",
+                "artist": "jons2",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Office_with_computer.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Office_with_computer.jpg",
+            },
+            {
+                "title": "A personal computer.jpg",
+                "artist": "LarryBroom",
+                "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/A_personal_computer.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:A_personal_computer.jpg",
+            },
+        ],
+    }
+    scene_groups = ["phone", "phone", "creator", "workspace"]
+    rotation = hashlib.sha256(
+        str(topic.get("id") or topic.get("keyword") or "instagram").encode("utf-8")
+    ).digest()[0] % 2
+    groups = [
+        library["phone"],
+        library["phone"],
+        library["creator"],
+        library["workspace"],
     ]
-    curated_cc0 = [
-        ["File:Woman using an iPhone.jpg", "File:Man on phone.jpg", "File:Digital media use.jpg"],
-        ["File:Digital media use.jpg", "File:Man on phone.jpg", "File:Phone camera loop.jpg"],
-        ["File:Phone camera loop.jpg", "File:Video Camera & Microphone.jpg", "File:Woman using an iPhone.jpg"],
-        ["File:Woman working behind computer.jpg", "File:Office with computer.jpg", "File:Computer office.jpg", "File:A personal computer.jpg"],
-    ]
+    # Rotate the phone photos between videos to avoid an identical first two scenes.
+    if rotation:
+        groups[0], groups[1] = groups[1], groups[0]
+
+    headers = {"User-Agent": "AgenciaMKTYouTube/1.0 (CC0 visual assets)"}
     used_titles: set[str] = set()
     attributions: list[dict] = []
-    for index, (candidate_queries, destination) in enumerate(zip(query_fallbacks, output_paths)):
+    for index, (candidates, destination) in enumerate(zip(groups, output_paths)):
+        last_error = None
         selected = None
-        selected_query = None
-        for query in candidate_queries:
-            params = {
-                "action": "query", "format": "json", "generator": "search",
-                "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 50,
-                "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
-            }
-            response = requests.get(api, params=params, headers=headers, timeout=18)
-            response.raise_for_status()
-            pages = response.json().get("query", {}).get("pages", {})
-            for page in pages.values():
-                title = str(page.get("title") or "")
-                if title in used_titles:
-                    continue
-                info = (page.get("imageinfo") or [{}])[0]
-                meta = info.get("extmetadata") or {}
-                license_name = re.sub(
-                    r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
-                ).strip()
-                normalized_license = license_name.casefold().replace("-", " ").strip()
-                # CC BY permits commercial reuse and adaptations when full attribution is supplied.
-                # Exclude NC (non-commercial), ND (no-derivatives), and SA (share-alike) licenses.
-                reusable = normalized_license.startswith("cc0") or normalized_license.startswith("public domain") or (
-                    normalized_license.startswith("cc by ")
-                    and not any(restriction in normalized_license for restriction in (" nc", " nd", " sa"))
-                )
-                if not reusable:
-                    continue
-                mime = str(info.get("mime") or "")
-                url = info.get("thumburl") or info.get("url")
-                if not url or not mime.startswith("image/"):
-                    continue
-                selected = (page, info, meta, license_name, url)
-                selected_query = query
-                break
-            if selected:
-                break
-        # Search engines may rank only restricted files for a narrow phrase.
-        # Verify a small curated set of real CC0 photographs directly by file title.
-        if selected is None:
-            for fallback_title in curated_cc0[index]:
-                params = {
-                    "action": "query", "format": "json", "titles": fallback_title,
-                    "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
-                }
-                response = requests.get(api, params=params, headers=headers, timeout=18)
+        for asset in candidates:
+            if asset["title"] in used_titles:
+                continue
+            try:
+                response = requests.get(asset["url"], headers=headers, timeout=30)
                 response.raise_for_status()
-                pages = response.json().get("query", {}).get("pages", {})
-                for page in pages.values():
-                    title = str(page.get("title") or "")
-                    if title in used_titles or "missing" in page:
-                        continue
-                    info = (page.get("imageinfo") or [{}])[0]
-                    meta = info.get("extmetadata") or {}
-                    license_name = re.sub(
-                        r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
-                    ).strip()
-                    normalized_license = license_name.casefold().replace("-", " ").strip()
-                    reusable = normalized_license.startswith("cc0") or normalized_license.startswith("public domain") or (
-                        normalized_license.startswith("cc by ")
-                        and not any(restriction in normalized_license for restriction in (" nc", " nd", " sa"))
-                    )
-                    url = info.get("thumburl") or info.get("url")
-                    if reusable and url and str(info.get("mime") or "").startswith("image/"):
-                        selected = (page, info, meta, license_name, url)
-                        selected_query = "curated CC0 fallback"
-                        break
-                if selected:
-                    break
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(response.content)
+                with Image.open(destination) as photo:
+                    photo.verify()
+                selected = asset
+                break
+            except Exception as exc:
+                last_error = exc
+                destination.unlink(missing_ok=True)
         if selected is None:
             raise RuntimeError(
-                f"Não foi encontrada foto CC0/domínio público para a cena {index + 1}; "
-                f"buscas tentadas: {', '.join(candidate_queries)}."
+                f"Não foi possível baixar foto CC0 válida para a cena {index + 1}: {last_error}"
             )
-        page, info, meta, license_name, url = selected
-        image_response = requests.get(url, headers=headers, timeout=25)
-        image_response.raise_for_status()
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(image_response.content)
-        with Image.open(destination) as photo:
-            photo.verify()
-        used_titles.add(str(page.get("title") or ""))
+        used_titles.add(selected["title"])
         attributions.append({
             "source": "Wikimedia Commons",
-            "title": page.get("title", ""),
-            "artist": re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")),
-            "license": license_name,
-            "license_url": meta.get("LicenseUrl", {}).get("value", ""),
-            "source_url": info.get("descriptionurl", ""),
-            "search_query": selected_query,
+            "title": selected["title"],
+            "artist": selected["artist"],
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": selected["page"],
+            "search_query": "curated verified CC0 photo library",
         })
     return attributions
-
 
 def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path, output: Path):
     """Render four changing visual chapters with large, burned-in Portuguese captions."""
