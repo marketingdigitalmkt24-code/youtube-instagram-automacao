@@ -21,7 +21,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         import discover_instagram_topics as discovery
 
         class Response:
-            content = b'<?xml version="1.0"?><rss><channel><item><title>Instagram tutorial\x0b de Reels</title><link>https://example.com/a</link><description>Como criar um Reel</description></item></channel></rss>'
+            content = b'<?xml version="1.0"?><rss><channel><item><title>Instagram tutorial & dicas\x0b de Reels</title><link>https://example.com/a</link><description>Como criar um Reel</description></item></channel></rss>'
             def raise_for_status(self):
                 pass
 
