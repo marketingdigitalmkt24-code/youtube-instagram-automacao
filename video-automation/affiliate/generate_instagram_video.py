@@ -306,9 +306,14 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     subject_limit = 100 - len(suffix)
     title = f"{subject[:subject_limit].rstrip()}{suffix}"
     title_format = "assunto_primeiro"
+    source_note = (
+        f"Fonte da atualização: {topic['trend_source']}\\n\\n"
+        if topic.get("trend_source") else ""
+    )
     description = (
-        f"Aprenda uma solução prática: {subject.lower()}. Neste vídeo, o tema é {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil.\n\n"
-        f"{offer_line}\n\n"
+        source_note
+        + f"Aprenda uma solução prática: {subject.lower()}. Neste vídeo, o tema é {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil.\\n\\n"
+        f"{offer_line}\\n\\n"
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
