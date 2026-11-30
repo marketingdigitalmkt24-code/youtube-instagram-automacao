@@ -3,7 +3,7 @@ name: YouTube — Marketing e crescimento no Instagram
 on:
   schedule:
     # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
-    # Recupera slots com até 29 min de atraso; o ledger bloqueia duplicidades.
+    # Recupera slots com até 35 min de atraso; o ledger bloqueia duplicidades.
     - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
     inputs:
@@ -70,8 +70,8 @@ jobs:
           now = datetime.now(ZoneInfo("America/Sao_Paulo"))
           current = now.hour * 60 + now.minute
           due = [(i + 1, hour * 60 + minute) for i, (hour, minute) in enumerate(times)
-                 if 0 <= current - (hour * 60 + minute) <= 29]
-          print(due[0][0] if len(due) == 1 else 0)
+                 if 0 <= current - (hour * 60 + minute) <= 35]
+          due.sort(key=lambda item: item[1])\n          print(due[0][0] if due else 0)
           PY
           )"
             if [ "$slot" = "0" ]; then
