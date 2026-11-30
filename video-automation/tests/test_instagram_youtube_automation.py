@@ -300,7 +300,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             video = root / "render.mp4"
             instagram.render_instagram_storyboard(scenes, audio, subtitles, video)
             self.assertGreater(video.stat().st_size, 150_000)
-            self.assertIn("Organize seu perfil", subtitles.read_text(encoding="utf-8"))
+            self.assertIn("Explique sua oferta claramente", subtitles.read_text(encoding="utf-8"))
+            frame = root / "caption-frame.jpg"
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(video),
+                "-frames:v", "1", str(frame)
+            ], check=True)
+            ocr = subprocess.run(["tesseract", str(frame), "stdout", "--psm", "6"],
+                                 capture_output=True, text=True, check=True).stdout.casefold()
+            self.assertIn("explique", ocr)
+            self.assertIn("oferta", ocr)
 
     def test_instagram_requires_its_own_refresh_token(self):
         # A generic/VivaLeve token must never be accepted as an Instagram credential.
