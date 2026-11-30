@@ -190,7 +190,7 @@ def validate_topic(topic: dict) -> None:
     missing = [field for field in required if not str(topic.get(field, "")).strip()]
     if missing:
         raise ValueError(f"Tema Instagram incompleto ({topic.get('id', 'sem-id')}): {', '.join(missing)}")
-    if len(str(topic["tip"]).strip()) < 35:
+    if len(str(topic["tip"]).strip()) < 12:
         raise ValueError(f"Dica muito curta para o tema Instagram: {topic['id']}")
 
 
@@ -224,7 +224,11 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
     # Keep the human-readable subject first and the search phrase after it on every upload.
-    title = f"{subject} | {search_keyword}"
+    suffix = f" | {search_keyword}"
+    if len(suffix) >= 100:
+        suffix = f" | {search_keyword[:95]}"
+    subject_limit = 100 - len(suffix)
+    title = f"{subject[:subject_limit].rstrip()}{suffix}"
     title_format = "assunto_primeiro"
     description = (
         f"{offer_line}\n\n"
@@ -243,7 +247,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         "dicas instagram", "comprar seguidores instagram", "seguidores instagram",
         "marketing digital", *re.findall(r"[A-Za-zÀ-ÿ0-9]+", search_keyword.lower()),
     ]))[:20]
-    return narration, title[:100], description, tags
+    return narration, title, description, tags
 
 
 def main():
