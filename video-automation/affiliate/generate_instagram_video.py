@@ -151,6 +151,38 @@ async def make_audio(text: str, path: Path):
     await edge_tts.Communicate(text, VOICE, rate="+2%").save(str(path))
 
 
+def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
+    """Choose the matching agency landing page from the video's actual subject."""
+    explicit = str(topic.get("offer_category", "")).strip().lower()
+    subject_text = " ".join(str(topic.get(key, "")) for key in (
+        "id", "keyword", "subject", "search_keyword", "thumbnail_hook", "problem"
+    )).lower()
+    normalized = re.sub(r"[^a-z0-9 ]+", " ", subject_text)
+    if explicit in {"views", "visualizacoes", "visualizações"} or re.search(
+        r"\b(visualizacoes|visualizações|views|visualizacoes nos reels|reproducoes|reproduções)\b",
+        normalized,
+    ):
+        return (
+            "views",
+            "👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube",
+            "Se o seu objetivo é ampliar as visualizações, conheça os pacotes e detalhes no link da descrição."
+        )
+    if explicit in {"engagement", "engajamento", "curtidas"} or re.search(
+        r"\b(curtidas|likes|engajamento|engagement|interacoes|interações)\b",
+        normalized,
+    ):
+        return (
+            "engagement",
+            "👉 CONHEÇA OS PACOTES DE CURTIDAS E ENGAJAMENTO: https://www.agenciamkt.top/curtidas?ig=Youtube",
+            "Se você quer conhecer opções de curtidas e engajamento, confira os pacotes no link da descrição."
+        )
+    return (
+        "followers",
+        "👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube",
+        "Se você está pensando em comprar seguidores no Instagram, confira os pacotes e detalhes no link da descrição."
+    )
+
+
 def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     keyword = topic["keyword"]
     tip = topic["tip"]
@@ -172,10 +204,11 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     else:
         opening = f"Uma solução simples para quem enfrenta isto: {problem}. "
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
+    offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
     narration = (
         opening + tip + " " + middle
-        + " Se você está pensando em comprar seguidores no Instagram, lembre-se: esse serviço é voltado a ampliar a visibilidade e reforçar a credibilidade percebida do perfil, mas não garante engajamento, vendas ou resultados. "
-        + "Para conhecer os pacotes de seguidores disponíveis, acesse o link que está na descrição. "
+        + " Os pacotes de serviços são uma opção para ampliar a presença e a visibilidade do perfil, mas não garantem engajamento, vendas ou resultados. "
+        + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
     # Alternate title order: problem/subject first, then the searched keyword; next video reverses it.
@@ -187,11 +220,16 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         title = f"{search_keyword}: {subject}"
         title_format = "palavra_chave_primeiro"
     description = (
-        f"👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube\n\n"
+        f"{offer_line}\n\n"
         f"Aprenda uma solução prática: {subject.lower()}. Conteúdo sobre {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil. "
-        "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site.\n\n"
-        "Comprar seguidores não garante engajamento, vendas ou crescimento orgânico. O serviço é voltado à visibilidade e à credibilidade percebida do perfil; resultados dependem também do conteúdo, público e estratégia.\n\n"
-        "#Instagram #SeguidoresInstagram #DicasInstagram #MarketingDigital #Reels"
+        + {
+            "views": "Confira os pacotes de visualizações e as condições no link acima.",
+            "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
+            "followers": "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site."
+        }[offer_category]
+        + "\n\n"
+        "Os serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
+        "#Instagram #MarketingDigital #DicasInstagram #Reels"
     )
     tags = list(dict.fromkeys([
         search_keyword.lower(), keyword.lower(), "instagram", "como melhorar instagram",
@@ -241,7 +279,7 @@ def main():
         "search_keyword": topic.get("search_keyword", topic["keyword"]),
         "title_format": "assunto_primeiro" if title_variant % 2 == 0 else "palavra_chave_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
-        "title": title, "description": description, "tags": tags,
+        "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
