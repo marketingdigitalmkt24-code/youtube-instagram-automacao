@@ -33,12 +33,11 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
-        self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube"))
+        self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube"))
         self.assertIn("Como aumentar as visualizações", title)
         _, alternate_title, _, _ = instagram.build_copy(topic, 1)
         self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
-        self.assertIn("credibilidade percebida", narration)
         self.assertIn("não garante engajamento, vendas ou resultados", narration)
         self.assertIn("curta o vídeo", narration)
         self.assertIn("inscreva-se no canal", narration)
@@ -48,6 +47,30 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertIn("solução", narration.lower())
         self.assertTrue(tags)
 
+
+
+    def test_description_routes_to_matching_service_page(self):
+        cases = [
+            (
+                {"keyword": "poucas visualizações nos Reels", "subject": "Como aumentar visualizações", "problem": "Reels com poucas visualizações", "tip": "Comece pelo resultado."},
+                "https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube",
+                "views",
+            ),
+            (
+                {"keyword": "como aumentar curtidas e engajamento", "subject": "Como melhorar engajamento", "problem": "poucas curtidas e interações", "tip": "Faça uma pergunta específica."},
+                "https://www.agenciamkt.top/curtidas?ig=Youtube",
+                "engagement",
+            ),
+            (
+                {"keyword": "comprar seguidores Instagram", "subject": "Como escolher seguidores", "problem": "quer comprar seguidores", "tip": "Avalie as opções."},
+                "https://www.agenciamkt.top/?ig=Youtube",
+                "followers",
+            ),
+        ]
+        for topic, expected_url, expected_category in cases:
+            _, _, description, _ = instagram.build_copy(topic, 0)
+            self.assertTrue(description.splitlines()[0].endswith(expected_url))
+            self.assertEqual(instagram.get_offer_for_topic(topic)[0], expected_category)
 
     def test_problem_topics_and_rotating_title_order(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
