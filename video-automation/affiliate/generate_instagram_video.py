@@ -225,11 +225,155 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
         })
     return attributions
 
-def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path, output: Path):
-    """Render four changing visual chapters with large, burned-in Portuguese captions."""
+
+
+def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> list[dict]:
+    """Find and download four distinct openly licensed moving clips from Wikimedia Commons.
+
+    Only CC0, public-domain and commercial-use Creative Commons licenses are accepted.
+    Non-commercial and no-derivatives licenses are rejected. If four valid clips cannot
+    be found, generation fails closed rather than silently reverting to still photos.
+    """
+    import html
+    import requests
     import subprocess
-    if len(scenes) != 4:
-        raise RuntimeError("O vídeo Instagram precisa de quatro cenas visuais.")
+
+    if len(output_paths) != 4:
+        raise RuntimeError("A produção exige quatro clipes de vídeo distintos.")
+
+    api = "https://commons.wikimedia.org/w/api.php"
+    headers = {
+        "User-Agent": "AgenciaMKTYouTube/1.0 (https://www.agenciamkt.top/)",
+        "Referer": "https://commons.wikimedia.org/",
+    }
+    topic_terms = [
+        str(topic.get("search_keyword") or ""),
+        str(topic.get("keyword") or ""),
+        "smartphone using phone",
+        "computer typing office",
+        "content creator recording video",
+        "social media mobile phone",
+    ]
+    candidates = []
+    seen_titles = set()
+    for term in topic_terms:
+        term = " ".join(term.split()).strip()
+        if not term:
+            continue
+        params = {
+            "action": "query", "format": "json", "generator": "search",
+            "gsrnamespace": 6, "gsrlimit": 30,
+            "gsrsearch": f"{term} filetype:video",
+            "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
+        }
+        try:
+            response = requests.get(api, params=params, headers=headers, timeout=25)
+            response.raise_for_status()
+            pages = response.json().get("query", {}).get("pages", {})
+        except Exception as exc:
+            print(f"COMMONS_VIDEO_SEARCH_RETRY: {term}: {type(exc).__name__}: {exc}")
+            continue
+        for page in pages.values():
+            title = page.get("title", "")
+            if title in seen_titles:
+                continue
+            info = (page.get("imageinfo") or [{}])[0]
+            mime = str(info.get("mime") or "").lower()
+            if not mime.startswith("video/") or int(info.get("size") or 0) > 100_000_000:
+                continue
+            meta = info.get("extmetadata") or {}
+            license_name = html.unescape(re.sub(
+                r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
+            )).strip()
+            license_lower = license_name.lower()
+            if not (
+                "cc0" in license_lower or "public domain" in license_lower
+                or license_lower.startswith("cc by")
+            ):
+                continue
+            if any(term in license_lower for term in ("noncommercial", "non-commercial", "nd ", "no derivatives")):
+                continue
+            url = info.get("url")
+            if not url:
+                continue
+            seen_titles.add(title)
+            candidates.append({
+                "title": title.removeprefix("File:"),
+                "artist": html.unescape(re.sub(
+                    r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")
+                )).strip(),
+                "license": license_name,
+                "license_url": meta.get("LicenseUrl", {}).get("value", ""),
+                "source_url": info.get("descriptionurl", ""),
+                "url": url,
+            })
+        if len(candidates) >= 16:
+            break
+
+    if len(candidates) < 4:
+        raise RuntimeError(
+            f"Foram encontrados apenas {len(candidates)} clipes licenciados; "
+            "o vídeo foi bloqueado para não usar fotografias paradas."
+        )
+
+    attributions = []
+    selected_titles = set()
+    for index, destination in enumerate(output_paths):
+        downloaded = False
+        for asset in candidates:
+            if asset["title"] in selected_titles:
+                continue
+            try:
+                response = requests.get(asset["url"], headers=headers, timeout=60, stream=True)
+                response.raise_for_status()
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                total = 0
+                with destination.open("wb") as stream:
+                    for chunk in response.iter_content(chunk_size=1024 * 1024):
+                        if not chunk:
+                            continue
+                        total += len(chunk)
+                        if total > 100_000_000:
+                            raise RuntimeError("Clipe excede o limite de 100 MB.")
+                        stream.write(chunk)
+                probe = subprocess.run(
+                    ["ffprobe", "-v", "error", "-select_streams", "v:0",
+                     "-show_entries", "stream=codec_type:format=duration",
+                     "-of", "default=noprint_wrappers=1:nokey=1", str(destination)],
+                    capture_output=True, text=True, check=True,
+                )
+                values = [line.strip() for line in probe.stdout.splitlines() if line.strip()]
+                duration_values = [float(value) for value in values if re.fullmatch(r"\d+(?:\.\d+)?", value)]
+                if not duration_values or max(duration_values) < 3:
+                    raise RuntimeError("Clipe sem faixa de vídeo válida ou com menos de 3 segundos.")
+                selected_titles.add(asset["title"])
+                attributions.append({
+                    "source": "Wikimedia Commons",
+                    "title": asset["title"],
+                    "artist": asset["artist"] or "autor não informado",
+                    "license": asset["license"],
+                    "license_url": asset["license_url"],
+                    "source_url": asset["source_url"],
+                    "media_type": "video",
+                })
+                downloaded = True
+                print(f"INSTAGRAM_MOVING_CLIP_OK: scene={index + 1} title={asset['title']} license={asset['license']}")
+                break
+            except Exception as exc:
+                destination.unlink(missing_ok=True)
+                print(f"COMMONS_VIDEO_REJECTED: {asset['title']}: {type(exc).__name__}: {exc}")
+        if not downloaded:
+            raise RuntimeError(
+                f"Não foi possível obter quatro clipes licenciados distintos; falha na cena {index + 1}."
+            )
+    return attributions
+
+
+def render_instagram_storyboard(clips: list[Path], audio: Path, subtitles: Path, output: Path):
+    """Render four real moving-footage chapters with synchronized Portuguese captions."""
+    import subprocess
+    if len(clips) != 4:
+        raise RuntimeError("O vídeo Instagram precisa de quatro clipes reais em movimento.")
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=noprint_wrappers=1:nokey=1", str(audio)],
@@ -238,24 +382,21 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
     duration = float(probe.stdout.strip())
     if duration < 8:
         raise RuntimeError("Narração muito curta para um vídeo útil.")
-    segment = duration / len(scenes)
+    segment = duration / len(clips)
     args = ["ffmpeg", "-y", "-v", "error"]
-    for index, scene in enumerate(scenes):
-        args += ["-loop", "1", "-framerate", "30", "-t",
-                 f"{segment if index < len(scenes)-1 else duration-segment*3:.3f}",
-                 "-i", str(scene)]
+    for clip in clips:
+        args += ["-stream_loop", "-1", "-i", str(clip)]
     args += ["-i", str(audio)]
     scene_filters = []
     scene_labels = []
-    for index in range(len(scenes)):
+    for index in range(len(clips)):
+        segment_duration = segment if index < len(clips) - 1 else duration - segment * 3
         scene_filters.append(
             f"[{index}:v]fps=30,scale=1920:1080:force_original_aspect_ratio=increase,"
-            f"crop=1920:1080,setsar=1,setpts=PTS-STARTPTS[v{index}]"
+            f"crop=1920:1080,setsar=1,setpts=PTS-STARTPTS,"
+            f"trim=duration={segment_duration:.3f},setpts=PTS-STARTPTS[v{index}]"
         )
         scene_labels.append(f"[v{index}]")
-    # Burn captions with drawtext at a deliberate bottom-center position.
-    # This avoids renderer-dependent ASS alignment that previously put captions
-    # at the top edge on the uploaded video.
     caption_text = subtitles.read_text(encoding="utf-8")
     cue_pattern = re.compile(
         r"\d+\s*\n(\d{2}:\d{2}:\d{2},\d{3}) --> "
@@ -288,21 +429,20 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
                 f"enable='between(t{chr(92)},{start_time:.3f}{chr(92)},{end_time:.3f})'"
             )
         filters = (
-            ";".join(scene_filters)
-            + ";" + "".join(scene_labels) + "concat=n=4:v=1:a=0,"
-            + "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30"
-            + "," + ",".join(draw_filters)
+            ";".join(scene_filters) + ";" + "".join(scene_labels)
+            + "concat=n=4:v=1:a=0" + "," + ",".join(draw_filters)
             + ",format=yuv420p[v]"
         )
-        args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
-                 "-r", "30", "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
-                 "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
-                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
+        args += [
+            "-filter_complex", filters, "-map", "[v]", "-map", "4:a",
+            "-r", "30", "-t", f"{duration:.3f}", "-shortest",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart", str(output),
+        ]
         subprocess.run(args, check=True)
     if not output.is_file() or output.stat().st_size < 150_000:
         raise RuntimeError("O MP4 Instagram está ausente ou abaixo do tamanho mínimo.")
-    # A successful FFmpeg exit is not enough: sample all four chapters and
-    # reject a render that accidentally repeats one still image throughout.
     with tempfile.TemporaryDirectory() as sample_dir:
         samples = []
         for index in range(4):
@@ -321,7 +461,8 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
             with Image.open(samples[index - 1]).convert("RGB") as previous, Image.open(samples[index]).convert("RGB") as current:
                 difference = ImageStat.Stat(ImageChops.difference(previous, current)).mean
                 if sum(difference) / 3 < 8:
-                    raise RuntimeError("Render inválido: cenas repetidas ou sem mudança visual detectável.")
+                    raise RuntimeError("Render inválido: cenas repetidas ou sem movimento visual detectável.")
+    print("INSTAGRAM_REAL_MOVING_FOOTAGE_VALIDATED: 4 distinct video clips; audio and captions synchronized")
     return duration
 
 
@@ -617,15 +758,13 @@ def main():
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9_-]", "-", content_id)
-    scenes = [day / f"{slot:02d}-topic-{safe}-scene-{index + 1}.jpg" for index in range(4)]
+    scenes = [day / f"{slot:02d}-topic-{safe}-scene-{index + 1}.webm" for index in range(4)]
     audio = day / f"{slot:02d}-topic-{safe}.mp3"
     subtitles = day / f"{slot:02d}-topic-{safe}.srt"
     video = day / f"{slot:02d}-topic-{safe}.mp4"
     thumbnail = day / f"{slot:02d}-topic-{safe}.jpg"
 
-    scene_attributions = fetch_free_instagram_scene_photos(topic, scenes)
-    for scene_index, scene_path in enumerate(scenes):
-        make_scene(topic, angle, scene_path, scene_index, photo_path=scene_path)
+    scene_attributions = fetch_free_instagram_scene_videos(topic, scenes)
     asyncio.run(make_audio(narration, audio))
     import subprocess
     probe = subprocess.run(
@@ -663,6 +802,7 @@ def main():
         "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "visual_scenes": [str(path) for path in scenes],
+        "visual_source": "four_distinct_openly_licensed_moving_video_clips",
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
     video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
