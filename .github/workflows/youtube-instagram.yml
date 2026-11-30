@@ -71,7 +71,7 @@ jobs:
           current = now.hour * 60 + now.minute
           due = [(i + 1, hour * 60 + minute) for i, (hour, minute) in enumerate(times)
                  if 0 <= current - (hour * 60 + minute) <= 35]
-          due.sort(key=lambda item: item[1])\n          print(due[0][0] if due else 0)
+          due.sort(key=lambda item: item[1], reverse=True)\n          print(due[0][0] if due else 0)
           PY
           )"
             if [ "$slot" = "0" ]; then
