@@ -13,6 +13,9 @@ on:
     - cron: "33 23 * * *"
     - cron: "3 1 * * *"
     - cron: "45 22 30 11 *" # one-time test: 2026-11-30 19:45 America/Sao_Paulo; guarded by date below
+  push:
+    paths:
+      - ".github/test-publish-20261130-1945.txt"
   workflow_dispatch:
     inputs:
       slot:
@@ -35,7 +38,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ vars.ENABLE_YOUTUBE_INSTAGRAM == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ vars.ENABLE_YOUTUBE_INSTAGRAM == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ONE_TIME_1945_TEST')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -43,7 +46,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
       YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
-      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
+      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ONE_TIME_1945_TEST')) }}
       AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -65,10 +68,12 @@ jobs:
         env:
           REQUESTED_SLOT: ${{ inputs.slot }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
-          if [ "$SCHEDULE_CRON" = "45 22 30 11 *" ] && [ "$run_date" = "2026-11-30" ]; then
+          if { [ "$SCHEDULE_CRON" = "45 22 30 11 *" ] || { [ "$EVENT_NAME" = "push" ] && [[ "$HEAD_COMMIT_MESSAGE" == *"ONE_TIME_1945_TEST"* ]]; }; } && [ "$run_date" = "2026-11-30" ]; then
             slot="$(python - <<'PY'
           from datetime import datetime
           from zoneinfo import ZoneInfo
