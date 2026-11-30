@@ -814,7 +814,7 @@ def main():
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
-        "scene_photo_attributions": scene_attributions,
+        "scene_video_attributions": scene_attributions,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
