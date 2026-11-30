@@ -8,6 +8,7 @@ on:
       - "video-automation/tests/test_instagram_youtube_automation.py"
       - ".github/workflows/instagram-video-validation.yml"
       - ".github/workflows/youtube-instagram.yml"
+      - ".github/workflows/instagram-schedule-dispatcher.yml"
   pull_request:
     branches: [main]
     paths:
@@ -44,9 +45,10 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           workflow = Path(".github/workflows/youtube-instagram.yml").read_text()
+          dispatcher = Path(".github/workflows/instagram-schedule-dispatcher.yml").read_text()
           generator = Path("video-automation/affiliate/generate_instagram_video.py").read_text()
           uploader = Path("video-automation/affiliate/upload_youtube.py").read_text()
-          assert '- cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"' in workflow
+          assert '- cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"' in dispatcher
           assert "08:30" in workflow or "(8,30)" in workflow
           assert "UCvSLu2M778ex3WsBlGtGv3g" in workflow
           assert "https://www.agenciamkt.top/" in generator
@@ -55,14 +57,14 @@ jobs:
           assert "YOUTUBE_UPLOAD_VERIFIED:" in uploader
           assert "videos().list" in uploader
           assert 'verify_uploaded_video(youtube, video_id, channel_id, "public")' in uploader
-          schedule_block = workflow.split("times = [", 1)[1].split("]", 1)[0]
+          schedule_block = dispatcher.split("times = [", 1)[1].split("]", 1)[0]
           import re
           slots = re.findall(r"\((\d+),(\d+)\)", schedule_block)
           assert len(slots) == 11, f"Expected 11 slots, found {len(slots)}"
           assert len(set(slots)) == 11, "Instagram schedule contains duplicate slots"
           assert ("16", "30") in slots, "16:30 test slot missing"
-          assert "0 <= current - (hour * 60 + minute) <= 60" in workflow, "Manual dispatch must only recover a due slot"
-          assert "due.sort(key=lambda item: item[1], reverse=True)" in workflow, "Delayed slots must prefer the most recent due slot"
+          assert "0 <= current - (hour * 60 + minute) <= 60" in dispatcher, "Dispatcher must only recover a due slot"
+          assert "due.sort(key=lambda item: item[1], reverse=True)" in dispatcher, "Delayed slots must prefer the most recent due slot"
           assert "<= 60" in workflow, "Instagram one-off 17:50 test must recover recent slots"
           print("11 horários únicos, canal, link e confirmação de upload público validados.")
           PY
