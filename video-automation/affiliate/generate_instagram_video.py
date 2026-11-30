@@ -63,7 +63,7 @@ def make_scene(topic: dict, angle: int, output: Path):
     draw.rounded_rectangle((68, 65, 710, 148), radius=24, fill=accent)
     draw.text((102, 86), "AGÊNCIA MKT • INSTAGRAM", font=get_font(31, True), fill=(16, 20, 34))
     draw.text((78, 215), ANGLES[angle].upper(), font=get_font(30, True), fill=(225, 235, 255))
-    y = draw_wrapped(draw, topic["keyword"], 76, 285, get_font(72, True), (255, 255, 255), 1640, 18, 3)
+    y = draw_wrapped(draw, topic["search_keyword"], 76, 285, get_font(72, True), (255, 255, 255), 1640, 18, 3)
 
     panel_top = min(y + 28, 700)
     panel_bottom = min(panel_top + 250, 790)
@@ -218,7 +218,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
     narration = (
-        opening + tip + " " + middle
+        f"Neste vídeo, vamos falar sobre {search_keyword}. " + opening + tip + " " + middle
         + " Os pacotes de serviços são uma opção para ampliar a presença e a visibilidade do perfil, mas não garantem engajamento, vendas ou resultados. "
         + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
@@ -231,8 +231,8 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     title = f"{subject[:subject_limit].rstrip()}{suffix}"
     title_format = "assunto_primeiro"
     description = (
+        f"Aprenda uma solução prática: {subject.lower()}. Neste vídeo, o tema é {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil.\n\n"
         f"{offer_line}\n\n"
-        f"Aprenda uma solução prática: {subject.lower()}. Conteúdo sobre {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil. "
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
@@ -244,8 +244,8 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     )
     tags = list(dict.fromkeys([
         search_keyword.lower(), keyword.lower(), "instagram", "como melhorar instagram",
-        "dicas instagram", "comprar seguidores instagram", "seguidores instagram",
-        "marketing digital", *re.findall(r"[A-Za-zÀ-ÿ0-9]+", search_keyword.lower()),
+        "dicas instagram", "marketing digital", subject.lower(),
+        *re.findall(r"[A-Za-zÀ-ÿ0-9]+", search_keyword.lower()),
     ]))[:20]
     return narration, title, description, tags
 
