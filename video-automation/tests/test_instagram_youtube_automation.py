@@ -64,7 +64,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(item.get("keyword") and item.get("tip") for item in topics))
 
-    def test_ten_daily_slots_have_distinct_content_families(self):
+    def test_eleven_daily_slots_have_distinct_content_families(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         used_today = set()
 
@@ -73,14 +73,14 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
         selected = []
         with patch.object(instagram, "used_content_ids", side_effect=used_ids):
-            for slot in range(1, 11):
+            for slot in range(1, 12):
                 topic, _, content_id = instagram.select_topic("2026-11-29", slot, topics)
                 selected.append((topic, content_id))
                 used_today.add(content_id)
 
         ids = [content_id for _, content_id in selected]
         families = [instagram.topic_family_id(content_id) for content_id in ids]
-        self.assertEqual(len(ids), 10)
+        self.assertEqual(len(ids), 11)
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(families), len(set(families)))
 
