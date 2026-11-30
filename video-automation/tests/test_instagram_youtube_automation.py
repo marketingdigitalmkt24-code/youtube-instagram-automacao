@@ -34,7 +34,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
         self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube"))
-        self.assertIn("Como aumentar as visualizações", title)\n        _, alternate_title, _, _ = instagram.build_copy(topic, 1)\n        self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
+        self.assertIn("Como aumentar as visualizações", title)
+        _, alternate_title, _, _ = instagram.build_copy(topic, 1)\n        self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
         self.assertIn("credibilidade percebida", narration)
         self.assertIn("não garante engajamento, vendas ou resultados", narration)
