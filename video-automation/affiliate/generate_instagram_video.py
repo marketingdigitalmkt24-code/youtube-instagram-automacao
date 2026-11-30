@@ -109,7 +109,7 @@ def fetch_free_instagram_photo() -> tuple[Path | None, dict]:
         response = requests.get(api, params=params, headers=headers, timeout=12)
         response.raise_for_status()
         pages = response.json().get("query", {}).get("pages", {})
-        allowed = {"cc0", "public domain", "cc by 4.0", "cc by 3.0", "cc by-sa 4.0", "cc by-sa 3.0"}
+        allowed = {"cc0", "public domain"}
         for page in pages.values():
             info = (page.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata") or {}
