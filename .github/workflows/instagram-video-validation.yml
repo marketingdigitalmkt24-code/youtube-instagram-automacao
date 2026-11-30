@@ -39,7 +39,7 @@ jobs:
         run: python -m py_compile video-automation/affiliate/generate_instagram_video.py video-automation/affiliate/upload_youtube.py video-automation/affiliate/video_common.py
       - name: Run Instagram automation regression tests
         run: python -m unittest discover -s video-automation/tests -p 'test_instagram_youtube_automation.py' -v
-      - name: Validate ten daily publication times, destination and upload read-back
+      - name: Validate eleven daily publication times, destination and upload read-back
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -55,5 +55,12 @@ jobs:
           assert "YOUTUBE_UPLOAD_VERIFIED:" in uploader
           assert "videos().list" in uploader
           assert 'verify_uploaded_video(youtube, video_id, channel_id, "public")' in uploader
-          print("Agenda, canal, link e confirmação de upload público pelo YouTube validados.")
+          schedule_block = workflow.split("times = [", 1)[1].split("]", 1)[0]
+          import re
+          slots = re.findall(r"\\((\\d+),(\\d+)\\)", schedule_block)
+          assert len(slots) == 11, f"Expected 11 slots, found {len(slots)}"
+          assert len(set(slots)) == 11, "Instagram schedule contains duplicate slots"
+          assert ("16", "30") in slots, "16:30 test slot missing"
+          assert "range(len(times))" in workflow, "Nearest-slot fallback must include every slot"
+          print("11 horários únicos, canal, link e confirmação de upload público validados.")
           PY
