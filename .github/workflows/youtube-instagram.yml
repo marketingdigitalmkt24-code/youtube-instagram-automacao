@@ -4,7 +4,7 @@ on:
   schedule:
     # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
     # Recupera slots com até 35 min de atraso; o ledger bloqueia duplicidades.
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
+    - cron: "2,7,12,15,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
     inputs:
       slot:
