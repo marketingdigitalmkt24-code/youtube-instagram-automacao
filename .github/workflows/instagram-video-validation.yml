@@ -32,7 +32,7 @@ jobs:
       - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core tesseract-ocr
       - name: Install Python dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
       - name: Compile Instagram automation
