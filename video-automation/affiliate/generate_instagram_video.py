@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 import edge_tts
 from PIL import Image, ImageDraw, ImageOps
+from youtube_agent_research import research_keyword
 
 from video_common import (
     W, H, gradient_background, get_font, draw_wrapped, wrap_text, build_srt,
@@ -375,6 +376,7 @@ def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
     narration, title, description, tags = build_copy(topic, angle)
+    research = research_keyword(topic.get("search_keyword") or topic["keyword"], "instagram")
     offer_category = get_offer_for_topic(topic)[0]
 
     day = OUT / args.date
@@ -410,6 +412,7 @@ def main():
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
+        "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
