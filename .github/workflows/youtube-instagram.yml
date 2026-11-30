@@ -2,18 +2,9 @@ name: YouTube — Marketing e crescimento no Instagram
 
 on:
   schedule:
-    # Horários locais de São Paulo: 08:30, 10:00, 11:30, 13:00, 14:30,
-    # 16:00, 17:30, 19:00, 20:30 e 22:00 (UTC-3).
-    - cron: "30 11 * * *"
-    - cron: "0 13 * * *"
-    - cron: "30 14 * * *"
-    - cron: "0 16 * * *"
-    - cron: "30 17 * * *"
-    - cron: "0 19 * * *"
-    - cron: "30 20 * * *"
-    - cron: "0 22 * * *"
-    - cron: "30 23 * * *"
-    - cron: "0 1 * * *"
+    # Verifica a cada 15 minutos para recuperar atrasos do agendador do GitHub.
+    # O resolvedor publica somente quando há um slot vencido há no máximo 29 min.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -72,19 +63,21 @@ jobs:
           if [ -n "$REQUESTED_SLOT" ]; then
             slot="$REQUESTED_SLOT"
           elif [ -n "$SCHEDULE_CRON" ]; then
-            case "$SCHEDULE_CRON" in
-              "30 11 * * *") slot=1 ;;
-              "0 13 * * *") slot=2 ;;
-              "30 14 * * *") slot=3 ;;
-              "0 16 * * *") slot=4 ;;
-              "30 17 * * *") slot=5 ;;
-              "0 19 * * *") slot=6 ;;
-              "30 20 * * *") slot=7 ;;
-              "0 22 * * *") slot=8 ;;
-              "30 23 * * *") slot=9 ;;
-              "0 1 * * *") slot=10 ;;
-              *) echo "Unknown Instagram schedule: $SCHEDULE_CRON"; exit 1 ;;
-            esac
+            slot="$(python - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          times = [(8,30),(10,0),(11,30),(13,0),(14,30),(16,0),(17,30),(19,0),(20,30),(22,0)]
+          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+          current = now.hour * 60 + now.minute
+          due = [(i + 1, hour * 60 + minute) for i, (hour, minute) in enumerate(times)
+                 if 0 <= current - (hour * 60 + minute) <= 29]
+          print(due[0][0] if len(due) == 1 else 0)
+          PY
+          )"
+            if [ "$slot" = "0" ]; then
+              echo "No Instagram slot due in the 29-minute recovery window."
+              exit 0
+            fi
           else
             slot="$(python - <<'PY'
           from datetime import datetime
