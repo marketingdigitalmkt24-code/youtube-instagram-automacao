@@ -94,8 +94,8 @@ def render_video(scene: Path, audio: Path, subtitles: Path, output: Path):
     vf = (
         "zoompan=z='min(zoom+0.00035,1.06)':d=1:s=1920x1080:fps=30,"
         f"subtitles=filename='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=22,"
-        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=3,"
-        "Shadow=1,Alignment=2,MarginV=58'"
+        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=3,Outline=2,"
+        "BackColour=&H90000000,Shadow=1,Alignment=5,MarginV=0'"
     )
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", str(scene),
