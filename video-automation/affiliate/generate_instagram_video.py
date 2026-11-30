@@ -309,8 +309,13 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         opening = f"Uma solução simples para quem enfrenta isto: {problem}. "
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
+    # Start with the viewer's real problem and explain the video's subject first.
+    # Mention the commercial keyword later in natural Portuguese, never as a
+    # detached phrase or an artificial opening.
     narration = (
-        f"Neste vídeo, vamos falar sobre Seguidores Instagram. " + opening + tip + " " + middle
+        opening + tip + " " + middle
+        + " Essa prática pode ajudar quem busca conquistar mais seguidores no Instagram, "
+        + "mas o resultado depende da qualidade do conteúdo e do interesse do público. "
         + " Os pacotes de serviços são uma opção para ampliar a presença e a visibilidade do perfil, mas não garantem engajamento, vendas ou resultados. "
         + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
