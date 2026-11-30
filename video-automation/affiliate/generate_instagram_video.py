@@ -799,7 +799,7 @@ def main():
     if photo_attribution:
         credit_items.append(photo_attribution)
     if credit_items:
-        description += "\n\nCRÉDITOS DAS IMAGENS (licenças abertas; imagens recortadas/ajustadas)\n" + "\n".join(
+        description += "\n\nCRÉDITOS DO MATERIAL VISUAL (clipes licenciados; trechos editados para o vídeo)\n" + "\n".join(
             f"- {item.get('title', 'Imagem')} — {item.get('artist') or 'autor não informado'} — "
             f"{item.get('license', 'licença aberta')} — {item.get('source_url', '')} — {item.get('license_url', '')}"
             for item in credit_items
