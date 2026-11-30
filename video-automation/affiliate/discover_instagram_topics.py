@@ -20,7 +20,11 @@ def clean(value):
  return re.sub(r"\s+"," ",value).strip()
 def read_feed(url):
  response=requests.get(url,headers=HEADERS,timeout=20); response.raise_for_status()
- root=ET.fromstring(response.content); result=[]
+ # Some publisher feeds contain illegal XML control characters. Decode and
+ # remove only characters forbidden by XML 1.0 before parsing; keep all text.
+ xml_text=response.content.decode("utf-8-sig",errors="replace")
+ xml_text=re.sub(r"[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\uFFFE\\uFFFF]","",xml_text)
+ root=ET.fromstring(xml_text); result=[]
  for node in root.findall(".//item"):
   title=clean(node.findtext("title","")); summary=clean(node.findtext("description","")); link=clean(node.findtext("link",""))
   if title and link: result.append({"title":title,"summary":summary[:900],"url":link,"published":clean(node.findtext("pubDate",""))})
@@ -42,7 +46,7 @@ def make_topic(item):
   "problem":"Você viu uma novidade do Instagram, mas ainda não sabe onde encontrar a função e como testar na sua conta.",
   "tip":f"A notícia informa: {item['summary'][:350]}. Para conferir, abra o Instagram, entre na área indicada pela notícia e veja se a função aparece na sua conta. Se estiver disponível, teste primeiro em um conteúdo simples. Compare o resultado com uma publicação anterior e só mantenha a mudança se ela ajudar seu público a entender, encontrar ou acompanhar seu perfil. A liberação pode variar entre contas.",
   "campaign":"followers_growth","trend_kind":"news_update","trend_source":item["url"],
-  "trend_published":item["published"],"trend_headline":item["title"],"editorial_status":"approved"
+  "trend_published":item["published"],"trend_headline":item["title"],"editorial_status":"pending_review"
  }
 def main():
  existing=json.loads(TOPICS.read_text(encoding="utf-8"))
