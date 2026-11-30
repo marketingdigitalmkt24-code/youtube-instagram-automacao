@@ -116,13 +116,37 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertTrue(title.endswith(" | Seguidores Instagram"))
             self.assertLessEqual(len(title), 100)
 
-    def test_freshly_discovered_trend_topics_are_selected_before_evergreen(self):
+    def test_evergreen_topics_are_selected_before_fresh_trends(self):
+        base = {
+            "campaign": "followers_growth",
+            "keyword": "Instagram para pequenos negócios",
+            "search_keyword": "perfil do Instagram",
+            "problem": "o perfil não deixa claro o que a empresa oferece",
+            "thumbnail_hook": "PERFIL CONFUSO?",
+            "tip": "Explique o serviço na bio e fixe três publicações úteis.",
+        }
         topics = [
-            {"id": "evergreen-first", "campaign": "followers_growth", "subject": "Dica antiga"},
-            {"id": "fresh-trend", "campaign": "followers_growth", "subject": "Atualização nova", "trend_source": "https://example.com/news"},
+            {**base, "id": "evergreen-first", "subject": "Como deixar o perfil mais claro"},
+            {**base, "id": "fresh-trend", "subject": "Como testar uma novidade do Instagram",
+             "trend_source": "https://example.com/news", "editorial_status": "approved"},
         ]
         with patch.object(instagram, "used_content_ids", return_value=set()):
             selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics)
+        self.assertEqual(selected["id"], "evergreen-first")
+        self.assertEqual(content_id, "evergreen-first")
+
+    def test_approved_trend_is_fallback_when_no_evergreen_is_available(self):
+        trend = {
+            "id": "fresh-trend", "campaign": "followers_growth",
+            "keyword": "recurso do Instagram", "search_keyword": "Instagram",
+            "subject": "Como testar um recurso do Instagram",
+            "problem": "você não sabe como aplicar o recurso no perfil",
+            "thumbnail_hook": "TESTE O RECURSO",
+            "tip": "Abra a ferramenta, teste em um conteúdo simples e compare o resultado.",
+            "trend_source": "https://example.com/news", "editorial_status": "approved",
+        }
+        with patch.object(instagram, "used_content_ids", return_value=set()):
+            selected, _, content_id = instagram.select_topic("2026-11-30", 1, [trend])
         self.assertEqual(selected["id"], "fresh-trend")
         self.assertEqual(content_id, "fresh-trend")
 
