@@ -5,6 +5,8 @@ on:
     # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
     # Recupera slots com até 45 min de atraso; o ledger bloqueia duplicidades.
     - cron: "*/5 * * * *"
+    # Teste único em 30/11/2026 às 17:33 America/Sao_Paulo (20:33 UTC); remover após execução.
+    - cron: "33 20 30 11 *"
   workflow_dispatch:
     inputs:
       slot:
