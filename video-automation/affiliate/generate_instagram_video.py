@@ -91,7 +91,7 @@ def make_scene(topic: dict, angle: int, output: Path):
 
 def build_dynamic_captions(text: str, duration: float, output: Path, words_per_caption: int = 8):
     """Split narration at sentence boundaries into short timed caption cards."""
-    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\\s+", text.strip()) if part.strip()]
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
     chunks = []
     for sentence in sentences or [text.strip()]:
         words = sentence.split()
@@ -108,9 +108,9 @@ def build_dynamic_captions(text: str, duration: float, output: Path, words_per_c
     for index, (chunk, weight) in enumerate(zip(chunks, weights), start=1):
         start = cursor
         end = duration if index == len(chunks) else min(duration, cursor + duration * weight / total)
-        rows.append(f"{index}\\n{stamp(start)} --> {stamp(end)}\\n{chunk}\\n")
+        rows.append(f"{index}\n{stamp(start)} --> {stamp(end)}\n{chunk}\n")
         cursor = end
-    output.write_text("\\n".join(rows), encoding="utf-8")
+    output.write_text("\n".join(rows), encoding="utf-8")
 
 
 def fetch_free_instagram_photo() -> tuple[Path | None, dict]:
