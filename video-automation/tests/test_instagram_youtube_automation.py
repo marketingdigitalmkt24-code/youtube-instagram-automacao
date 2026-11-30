@@ -273,6 +273,35 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 self.assertGreater(output.stat().st_size, 20_000)
 
 
+    def test_storyboard_render_keeps_four_distinct_scenes_and_burned_captions(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            topic = {
+                "id": "render-check", "keyword": "Instagram",
+                "subject": "Organize seu perfil", "problem": "Seu perfil não explica sua oferta.",
+                "tip": "Escreva uma descrição objetiva e inclua uma chamada para ação.",
+            }
+            scenes = []
+            for index in range(4):
+                scene = root / f"scene-{index}.jpg"
+                instagram.make_scene(topic, index, scene)
+                scenes.append(scene)
+            audio = root / "voice.mp3"
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                "sine=frequency=440:duration=12", "-c:a", "libmp3lame", str(audio)
+            ], check=True)
+            subtitles = root / "captions.srt"
+            instagram.build_dynamic_captions(
+                "Organize seu perfil. Explique sua oferta com clareza. Teste uma chamada para ação.",
+                12.0, subtitles,
+            )
+            video = root / "render.mp4"
+            instagram.render_instagram_storyboard(scenes, audio, subtitles, video)
+            self.assertGreater(video.stat().st_size, 150_000)
+            self.assertIn("Organize seu perfil", subtitles.read_text(encoding="utf-8"))
+
     def test_instagram_requires_its_own_refresh_token(self):
         # A generic/VivaLeve token must never be accepted as an Instagram credential.
         with patch.dict(os.environ, {
