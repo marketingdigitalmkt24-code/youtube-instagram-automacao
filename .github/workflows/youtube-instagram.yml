@@ -134,6 +134,16 @@ jobs:
         run: |
           python video-automation/affiliate/upload_youtube.py \
             --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT" --dry-run
+      - name: Save generated video package for review (7 days)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-video-${{ github.run_id }}-${{ github.run_attempt }}
+          path: video-automation/output/affiliate/instagram/${{ steps.schedule.outputs.date }}/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+          include-hidden-files: false
       - name: Validate YouTube OAuth and Instagram channel without publishing
         run: |
           python video-automation/affiliate/upload_youtube.py --channel instagram --date "${{ steps.schedule.outputs.date }}" --slot "${{ steps.schedule.outputs.slot }}" --check-channel
