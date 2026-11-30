@@ -22,6 +22,7 @@ FEEDS = [
         '(Instagram OR Reels OR Stories OR Edits) (novidade OR atualização OR recurso OR mudança OR dica)',
         safe="",
     ) + "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "https://trends.google.com/trending/rss?geo=BR",
 ]
 RELEVANT = re.compile(r"instagram|reels|stories|edits|criador|criadores|perfil|seguidores|meta ai", re.I)
 EXCLUDE = re.compile(r"eleiç|polític|crime|guerra|futebol|celebridade|fofoca", re.I)
