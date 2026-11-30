@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Discover actionable Instagram growth updates from free RSS feeds."""
 from __future__ import annotations
-import hashlib, json, re, xml.etree.ElementTree as ET
+import hashlib, json, os, re, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 import requests
@@ -60,7 +60,15 @@ def main():
    topic=make_topic(item)
    if topic["id"] not in known_ids: found.append(topic); known_ids.add(topic["id"]); known_urls.add(item["url"])
  if found:
-  existing.extend(found); TOPICS.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+  existing.extend(found)
+  # Validate before an atomic replacement so concurrent readers never see a
+  # partially written topic bank.
+  payload=json.dumps(existing,ensure_ascii=False,indent=2)+"\n"
+  json.loads(payload)
+  temporary=TOPICS.with_suffix(TOPICS.suffix+".tmp")
+  temporary.write_text(payload,encoding="utf-8")
+  json.loads(temporary.read_text(encoding="utf-8"))
+  os.replace(temporary,TOPICS)
  print(f"INSTAGRAM_NEW_TREND_TOPICS: {len(found)}")
  for topic in found[:15]: print(f"DISCOVERED_TOPIC: {topic['subject']} | source={topic['trend_source']}")
  return 0
