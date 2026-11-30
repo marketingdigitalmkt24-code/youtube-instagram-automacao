@@ -391,7 +391,7 @@ def main():
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
         "search_keyword": "Seguidores Instagram",
-        "primary_keyword": "Seguidores Instagram", "spoken_keyword": "Seguidores Instagram",
+        "primary_keyword": "Seguidores Instagram", "spoken_keyword": "conquistar mais seguidores no Instagram",
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
