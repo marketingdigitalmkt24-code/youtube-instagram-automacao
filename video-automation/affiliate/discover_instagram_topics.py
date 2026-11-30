@@ -17,7 +17,7 @@ PLATFORM = re.compile(r"instagram|reels|stories|direct|meta business suite",re.I
 ACTION = re.compile(r"como (usar|fazer|criar|editar|ativar|configurar|publicar)|tutorial|passo a passo|recurso|ferramenta|atualizaç|função|editar|criar",re.I)
 def clean(value):
  value=re.sub(r"<[^>]+>"," ",value or "")
- return re.sub(r"\\s+"," ",value).strip()
+ return re.sub(r"\s+"," ",value).strip()
 def read_feed(url):
  response=requests.get(url,headers=HEADERS,timeout=20); response.raise_for_status()
  root=ET.fromstring(response.content); result=[]
