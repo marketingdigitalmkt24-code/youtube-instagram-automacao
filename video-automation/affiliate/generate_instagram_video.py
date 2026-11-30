@@ -89,6 +89,30 @@ def make_scene(topic: dict, angle: int, output: Path):
     image.save(output, "JPEG", quality=94, optimize=True)
 
 
+def build_dynamic_captions(text: str, duration: float, output: Path, words_per_caption: int = 8):
+    """Split narration at sentence boundaries into short timed caption cards."""
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\\s+", text.strip()) if part.strip()]
+    chunks = []
+    for sentence in sentences or [text.strip()]:
+        words = sentence.split()
+        for offset in range(0, len(words), words_per_caption):
+            chunks.append(" ".join(words[offset:offset + words_per_caption]))
+    weights = [max(1, len(chunk.split())) for chunk in chunks]
+    total, cursor, rows = sum(weights), 0.0, []
+    def stamp(value):
+        ms = int(round(value * 1000))
+        h, ms = divmod(ms, 3_600_000)
+        m, ms = divmod(ms, 60_000)
+        sec, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{sec:02d},{ms:03d}"
+    for index, (chunk, weight) in enumerate(zip(chunks, weights), start=1):
+        start = cursor
+        end = duration if index == len(chunks) else min(duration, cursor + duration * weight / total)
+        rows.append(f"{index}\\n{stamp(start)} --> {stamp(end)}\\n{chunk}\\n")
+        cursor = end
+    output.write_text("\\n".join(rows), encoding="utf-8")
+
+
 def fetch_free_instagram_photo() -> tuple[Path | None, dict]:
     """Fetch a freely licensed person-with-phone photo from Wikimedia Commons."""
     import requests
