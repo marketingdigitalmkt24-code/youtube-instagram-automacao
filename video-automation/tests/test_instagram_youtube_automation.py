@@ -33,7 +33,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
-        self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube"))
+         self.assertIn("Neste vídeo, o tema é visualizações nos reels", description.lower())
+        self.assertIn("👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube", description)
         self.assertIn("Como aumentar as visualizações", title)
         _, next_title, _, _ = instagram.build_copy(topic, 1)
         self.assertTrue(next_title.startswith("Como aumentar as visualizações | visualizações nos Reels"))
@@ -44,6 +45,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertIn("inscreva-se no canal", narration)
         self.assertNotIn("desconfie de promessas de crescimento garantido", narration)
         self.assertNotIn("Dicas para Instagram", title)
+        self.assertIn("visualizações nos Reels", narration)
         self.assertIn("poucas visualizações", narration)
         self.assertIn("solução", narration.lower())
         self.assertTrue(tags)
@@ -73,7 +75,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             topic.setdefault("search_keyword", topic["keyword"])
             topic.setdefault("thumbnail_hook", topic["subject"].upper())
             _, _, description, _ = instagram.build_copy(topic, 0)
-            self.assertTrue(description.splitlines()[0].endswith(expected_url))
+            self.assertIn(expected_url, description)
             self.assertEqual(instagram.get_offer_for_topic(topic)[0], expected_category)
 
     def test_all_topics_have_complete_editorial_fields_and_fixed_seo_title_order(self):
@@ -87,6 +89,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 narration, title, description, tags = instagram.build_copy(topic, angle)
                 self.assertTrue(title.endswith(" | " + topic["search_keyword"][:95]))
                 self.assertLessEqual(len(title), 100)
+                self.assertIn(topic["search_keyword"].casefold(), narration.casefold())
                 self.assertIn(topic["problem"].casefold(), narration.casefold())
                 self.assertIn(topic["tip"].casefold(), narration.casefold())
                 self.assertTrue(description)
