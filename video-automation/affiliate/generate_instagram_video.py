@@ -258,7 +258,12 @@ def validate_topic(topic: dict) -> None:
     missing = [field for field in required if not str(topic.get(field, "")).strip()]
     if missing:
         raise ValueError(f"Tema Instagram incompleto ({topic.get('id', 'sem-id')}): {', '.join(missing)}")
-    # Include the actual search terms: several valid legacy lessons describe the\n    # Instagram use case in their keyword fields rather than repeating the brand\n    # name in every sentence.\n    body = " ".join(str(topic.get(k, "")) for k in (\n        "keyword", "search_keyword", "problem", "tip", "subject", "thumbnail_hook"\n    )).lower()
+    # Include the actual search terms: several valid legacy lessons describe the
+    # Instagram use case in their keyword fields rather than repeating the brand
+    # name in every sentence.
+    body = " ".join(str(topic.get(k, "")) for k in (
+        "keyword", "search_keyword", "problem", "tip", "subject", "thumbnail_hook"
+    )).lower()
     if re.search(r"zendaya|tom holland|celebr|fofoca|futebol|flamengo|polític|guerra|mc livinho", body):
         raise ValueError("Assunto de celebridade, notícia geral ou tema fora do foco")
     if topic.get("trend_source") and topic.get("editorial_status") != "approved":
