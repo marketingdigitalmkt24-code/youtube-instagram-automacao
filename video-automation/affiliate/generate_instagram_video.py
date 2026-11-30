@@ -345,7 +345,8 @@ def main():
     duration = float(probe.stdout.strip())
     build_srt(narration, duration, subtitles)
     render_video(scene, audio, subtitles, video)
-    photo_path, photo_attribution = fetch_free_instagram_photo()\n    make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
+    photo_path, photo_attribution = fetch_free_instagram_photo()
+    make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
 
     metadata = {
         "channel": "instagram", "date": args.date, "slot": slot,
