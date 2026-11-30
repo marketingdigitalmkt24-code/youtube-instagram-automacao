@@ -92,10 +92,10 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         }
         _, _, description, _ = instagram.build_copy(topic, 0)
         self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM:"))
-        self.assertIn("\\n\\n", description)
-        self.assertNotIn("\\\\n", description)
+        self.assertIn("\n\n", description)
+        self.assertNotIn("\\n", description)
         self.assertIn("APRENDA NESTE VÍDEO", description)
-        self.assertIn("IMPORTANTE\\n", description)
+        self.assertIn("IMPORTANTE\n", description)
 
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
