@@ -49,7 +49,7 @@ jobs:
           generator = Path("video-automation/affiliate/generate_instagram_video.py").read_text()
           uploader = Path("video-automation/affiliate/upload_youtube.py").read_text()
           assert '- cron: "33 11 * * *"' in workflow
-          assert workflow.count('    - cron: "') == 10
+          assert workflow.count('    - cron: "') == 11
           assert "08:30" in workflow or "(8,30)" in workflow
           assert "UCvSLu2M778ex3WsBlGtGv3g" in workflow
           assert "https://www.agenciamkt.top/" in generator
@@ -67,5 +67,6 @@ jobs:
           assert "0 <= current - (hour * 60 + minute) <= 60" in workflow, "Dispatcher must only recover a due slot"
           assert "due.sort(key=lambda item: item[1], reverse=True)" in workflow, "Delayed slots must prefer the most recent due slot"
           assert "  schedule:" in workflow and "  schedule:" not in dispatcher, "Only the publisher workflow must own cron triggers"
+          assert 'cron: "45 22 30 11 *"' in workflow and 'SCHEDULE_CRON' in workflow and '2026-11-30' in workflow, "One-time test must be date-gated"
           print("10 horários de produção, canal, link e confirmação de upload público validados.")
           PY
