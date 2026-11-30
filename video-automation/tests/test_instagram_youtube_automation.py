@@ -403,3 +403,4 @@ if __name__ == "__main__":
 # Retry: recognize CC0 1.0 labels returned by Wikimedia Commons.
 # Trigger public publish retest with curated Wikimedia CC0 fallbacks.
 # Retry generation with direct, verified CC0 scene-photo URLs.
+# Retry CC0 photo download with Wikimedia rate-limit backoff.
