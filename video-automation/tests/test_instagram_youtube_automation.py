@@ -68,7 +68,10 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 "followers",
             ),
         ]
-        for topic, expected_url, expected_category in cases:
+        for index, (topic, expected_url, expected_category) in enumerate(cases):
+            topic.setdefault("id", f"routing-case-{index}")
+            topic.setdefault("search_keyword", topic["keyword"])
+            topic.setdefault("thumbnail_hook", topic["subject"].upper())
             _, _, description, _ = instagram.build_copy(topic, 0)
             self.assertTrue(description.splitlines()[0].endswith(expected_url))
             self.assertEqual(instagram.get_offer_for_topic(topic)[0], expected_category)
