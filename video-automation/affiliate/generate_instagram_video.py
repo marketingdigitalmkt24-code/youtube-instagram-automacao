@@ -109,6 +109,12 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
         ["content creator filming video with smartphone", "person filming smartphone", "smartphone video recording", "video camera smartphone"],
         ["social media analytics computer workspace", "computer analytics workspace", "computer desk workspace", "office computer"],
     ]
+    curated_cc0 = [
+        ["File:Woman using an iPhone.jpg", "File:Man on phone.jpg", "File:Digital media use.jpg"],
+        ["File:Digital media use.jpg", "File:Man on phone.jpg", "File:Phone camera loop.jpg"],
+        ["File:Phone camera loop.jpg", "File:Video Camera & Microphone.jpg", "File:Woman using an iPhone.jpg"],
+        ["File:Woman working behind computer.jpg", "File:Office with computer.jpg", "File:Computer office.jpg", "File:A personal computer.jpg"],
+    ]
     used_titles: set[str] = set()
     attributions: list[dict] = []
     for index, (candidate_queries, destination) in enumerate(zip(query_fallbacks, output_paths)):
@@ -150,6 +156,38 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
                 break
             if selected:
                 break
+        # Search engines may rank only restricted files for a narrow phrase.
+        # Verify a small curated set of real CC0 photographs directly by file title.
+        if selected is None:
+            for fallback_title in curated_cc0[index]:
+                params = {
+                    "action": "query", "format": "json", "titles": fallback_title,
+                    "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
+                }
+                response = requests.get(api, params=params, headers=headers, timeout=18)
+                response.raise_for_status()
+                pages = response.json().get("query", {}).get("pages", {})
+                for page in pages.values():
+                    title = str(page.get("title") or "")
+                    if title in used_titles or "missing" in page:
+                        continue
+                    info = (page.get("imageinfo") or [{}])[0]
+                    meta = info.get("extmetadata") or {}
+                    license_name = re.sub(
+                        r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
+                    ).strip()
+                    normalized_license = license_name.casefold().replace("-", " ").strip()
+                    reusable = normalized_license.startswith("cc0") or normalized_license.startswith("public domain") or (
+                        normalized_license.startswith("cc by ")
+                        and not any(restriction in normalized_license for restriction in (" nc", " nd", " sa"))
+                    )
+                    url = info.get("thumburl") or info.get("url")
+                    if reusable and url and str(info.get("mime") or "").startswith("image/"):
+                        selected = (page, info, meta, license_name, url)
+                        selected_query = "curated CC0 fallback"
+                        break
+                if selected:
+                    break
         if selected is None:
             raise RuntimeError(
                 f"Não foi encontrada foto CC0/domínio público para a cena {index + 1}; "
