@@ -30,13 +30,18 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertEqual(len(ids), 10)
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_seo_copy_includes_agency_site_and_no_guarantee_disclosure(self):
+    def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "bio-clara", "keyword": "bio do Instagram", "tip": "Deixe sua proposta clara."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
-        self.assertIn("https://www.agenciamkt.top/", description)
-        self.assertIn("Não há garantia", description)
-        self.assertIn("bio do Instagram", title)
-        self.assertTrue(narration)
+        self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube"))
+        self.assertIn("Comprar Seguidores Instagram", title)
+        self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
+        self.assertIn("credibilidade percebida", narration)
+        self.assertIn("não garante engajamento, vendas ou resultados", narration)
+        self.assertIn("curta o vídeo", narration)
+        self.assertIn("inscreva-se no canal", narration)
+        self.assertNotIn("desconfie de promessas de crescimento garantido", narration)
+        self.assertNotIn("Dicas para Instagram", title)
         self.assertTrue(tags)
 
     def test_all_five_scene_styles_render_full_hd(self):
