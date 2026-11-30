@@ -25,11 +25,14 @@ SCOPES = [
 def validate_spoken_keyword(subtitles: Path, metadata: dict) -> None:
     keyword = str(metadata.get("primary_keyword") or "").strip()
     spoken = str(metadata.get("spoken_keyword") or "").strip()
-    if not keyword or spoken.casefold() != keyword.casefold():
-        raise RuntimeError("Palavra-chave principal ausente ou diferente da palavra-chave planejada para a narração.")
+    if not keyword or not spoken:
+        raise RuntimeError("Palavra-chave principal e expressão falada precisam estar configuradas.")
     subtitle_text = subtitles.read_text(encoding="utf-8").casefold()
-    if keyword.casefold() not in subtitle_text:
-        raise RuntimeError(f"A palavra-chave principal não aparece na legenda/narração: {keyword}")
+    # The SEO keyword may be a compact search phrase ("Seguidores Instagram"),
+    # while the spoken version must sound natural in Brazilian Portuguese.
+    # Validate the exact natural phrase planned for the narration.
+    if spoken.casefold() not in subtitle_text:
+        raise RuntimeError(f"A expressão natural planejada não aparece na legenda/narração: {spoken}")
 
 
 def validate_video(video: Path, metadata: dict):
