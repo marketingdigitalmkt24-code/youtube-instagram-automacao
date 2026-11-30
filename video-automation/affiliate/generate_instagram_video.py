@@ -141,7 +141,14 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
                  f"{segment if index < len(scenes)-1 else duration-segment*3:.3f}",
                  "-i", str(scene)]
     args += ["-i", str(audio)]
-    inputs = "".join(f"[{i}:v]" for i in range(len(scenes)))
+    scene_filters = []
+    scene_labels = []
+    for index in range(len(scenes)):
+        scene_filters.append(
+            f"[{index}:v]fps=30,scale=1920:1080:force_original_aspect_ratio=increase,"
+            f"crop=1920:1080,setsar=1,setpts=PTS-STARTPTS[v{index}]"
+        )
+        scene_labels.append(f"[v{index}]")
     subtitle_path = str(subtitles.resolve()).replace(":", "\\:")
     style = (
         "FontName=DejaVu Sans,FontSize=44,PrimaryColour=&H00FFFFFF,"
@@ -149,17 +156,39 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
         "BackColour=&HCC080E18,Shadow=1,Alignment=2,MarginV=85"
     )
     filters = (
-        f"{inputs}concat=n=4:v=1:a=0,"
-        "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30,"
-        f"subtitles=filename='{subtitle_path}':force_style='{style}'[v]"
+        ";".join(scene_filters)
+        + ";" + "".join(scene_labels) + "concat=n=4:v=1:a=0,"
+        + "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30,"
+        + f"subtitles=filename='{subtitle_path}':force_style='{style}',format=yuv420p[v]"
     )
     args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
-             "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
+             "-r", "30", "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
              "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
     subprocess.run(args, check=True)
     if not output.is_file() or output.stat().st_size < 150_000:
         raise RuntimeError("O MP4 Instagram está ausente ou abaixo do tamanho mínimo.")
+    # A successful FFmpeg exit is not enough: sample all four chapters and
+    # reject a render that accidentally repeats one still image throughout.
+    with tempfile.TemporaryDirectory() as sample_dir:
+        samples = []
+        for index in range(4):
+            sample = Path(sample_dir) / f"chapter-{index}.jpg"
+            timestamp = duration * (index + 0.5) / 4
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-ss", f"{timestamp:.3f}",
+                 "-i", str(output), "-frames:v", "1", str(sample)],
+                check=True,
+            )
+            if not sample.is_file() or sample.stat().st_size < 5_000:
+                raise RuntimeError(f"Falha ao extrair quadro de validação da cena {index + 1}.")
+            samples.append(sample)
+        from PIL import Image, ImageChops, ImageStat
+        for index in range(1, len(samples)):
+            with Image.open(samples[index - 1]).convert("RGB") as previous, Image.open(samples[index]).convert("RGB") as current:
+                difference = ImageStat.Stat(ImageChops.difference(previous, current)).mean
+                if sum(difference) / 3 < 8:
+                    raise RuntimeError("Render inválido: cenas repetidas ou sem mudança visual detectável.")
     return duration
 
 
