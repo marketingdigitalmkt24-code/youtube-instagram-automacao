@@ -308,9 +308,10 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         "#Instagram #MarketingDigital #DicasInstagram #Reels"
     )
     tags = list(dict.fromkeys([
+        "seguidores instagram", "como ganhar seguidores no Instagram",
         search_keyword.lower(), keyword.lower(), "instagram", "como melhorar instagram",
         "dicas instagram", "marketing digital", subject.lower(),
-        *re.findall(r"[A-Za-zÀ-ÿ0-9]+", search_keyword.lower()),
+        *re.findall(r"[A-Za-zÀ-ÿ0-9]+", primary_keyword.lower()),
     ]))[:20]
     return narration, title, description, tags
 
