@@ -316,5 +316,27 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertEqual(credentials.call_args.kwargs["refresh_token"], "shopee-only-token")
 
 
+    def test_dynamic_captions_split_narration_into_changing_phrases(self):
+        narration = (
+            "Primeiro observe seu perfil. Depois escolha uma dúvida real. "
+            "Grave um exemplo simples e publique para comparar os resultados."
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "captions.srt"
+            instagram.build_dynamic_captions(narration, 12.0, output)
+            content = output.read_text(encoding="utf-8")
+        self.assertGreaterEqual(content.count("-->"), 3)
+        self.assertIn("Primeiro observe seu perfil.", content)
+        self.assertIn("Depois escolha uma dúvida real.", content)
+
+    def test_new_instagram_topic_bank_contains_distinct_practical_topics(self):
+        topics = json.loads(instagram.TOPICS.read_text(encoding="utf-8"))
+        added = [topic for topic in topics if topic["id"].startswith("ig-variedade-")]
+        self.assertGreaterEqual(len(added), 30)
+        self.assertEqual(len({topic["subject"] for topic in added}), len(added))
+        for topic in added:
+            instagram.validate_topic(topic)
+
+
 if __name__ == "__main__":
     unittest.main()
