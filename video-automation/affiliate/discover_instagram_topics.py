@@ -60,7 +60,7 @@ def main():
    topic=make_topic(item)
    if topic["id"] not in known_ids: found.append(topic); known_ids.add(topic["id"]); known_urls.add(item["url"])
  if found:
-  existing.extend(found); TOPICS.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+  existing.extend(found); TOPICS.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(f"INSTAGRAM_NEW_TREND_TOPICS: {len(found)}")
  for topic in found[:15]: print(f"DISCOVERED_TOPIC: {topic['subject']} | source={topic['trend_source']}")
  return 0
