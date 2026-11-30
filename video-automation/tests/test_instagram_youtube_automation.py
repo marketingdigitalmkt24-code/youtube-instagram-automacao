@@ -16,6 +16,15 @@ import upload_youtube
 
 
 class InstagramYouTubeAutomationTests(unittest.TestCase):
+    def test_upload_requires_primary_keyword_in_spoken_subtitles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            subtitles = Path(directory) / "voice.srt"
+            subtitles.write_text("1\\n00:00:00,000 --> 00:00:03,000\\nNeste vídeo, vamos falar sobre visualizações nos Reels.\\n", encoding="utf-8")
+            keyword = "visualizações nos Reels"
+            instagram.validate_spoken_keyword(subtitles, {"primary_keyword": keyword, "spoken_keyword": keyword})
+            with self.assertRaisesRegex(RuntimeError, "não aparece na legenda"):
+                instagram.validate_spoken_keyword(subtitles, {"primary_keyword": "keyword ausente", "spoken_keyword": "keyword ausente"})
+
     def test_topic_bank_is_large_and_unique(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(topics), 60)
