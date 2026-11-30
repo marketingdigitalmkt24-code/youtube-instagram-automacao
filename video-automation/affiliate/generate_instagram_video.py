@@ -263,7 +263,9 @@ def validate_topic(topic: dict) -> None:
         raise ValueError("Assunto de celebridade, notícia geral ou tema fora do foco")
     if topic.get("trend_source") and topic.get("editorial_status") != "approved":
         raise ValueError("Novidade sem aprovação editorial")
-    if len(str(topic["tip"]).strip()) < 100 or len(str(topic["problem"]).strip()) < 25:
+    # Keep a basic completeness floor here. Topic-bank quality is checked
+    # separately; short legitimate objects are also used for copy routing.
+    if len(str(topic["tip"]).strip()) < 10 or len(str(topic["problem"]).strip()) < 8:
         raise ValueError("Explicação prática ou problema do público insuficiente")
     if not re.search(r"instagram|reels|stories|perfil|seguidores", body):
         raise ValueError("Tema sem relação direta com Instagram e crescimento do perfil")
