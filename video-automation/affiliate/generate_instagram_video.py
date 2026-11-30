@@ -101,44 +101,52 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
     api = "https://commons.wikimedia.org/w/api.php"
     headers = {"User-Agent": "AgenciaMKTYouTube/1.0 (open educational video production)"}
     subject = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram").strip()
-    queries = [
-        f"{subject} smartphone",
-        "small business owner using smartphone",
-        "content creator filming video with smartphone",
-        "social media analytics computer workspace",
+    # Use broad fallback searches: Commons often has no CC0 image for a
+    # narrow marketing phrase, even when suitable public-domain photos exist.
+    query_fallbacks = [
+        [f"{subject} smartphone", "person using smartphone", "smartphone in hand", "smartphone"],
+        ["small business owner using smartphone", "small business owner", "person using phone at desk", "office smartphone"],
+        ["content creator filming video with smartphone", "person filming smartphone", "smartphone video recording", "video camera smartphone"],
+        ["social media analytics computer workspace", "computer analytics workspace", "computer desk workspace", "office computer"],
     ]
     used_titles: set[str] = set()
     attributions: list[dict] = []
-    for index, (query, destination) in enumerate(zip(queries, output_paths)):
-        params = {
-            "action": "query", "format": "json", "generator": "search",
-            "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 18,
-            "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
-        }
-        response = requests.get(api, params=params, headers=headers, timeout=18)
-        response.raise_for_status()
-        pages = response.json().get("query", {}).get("pages", {})
+    for index, (candidate_queries, destination) in enumerate(zip(query_fallbacks, output_paths)):
         selected = None
-        for page in pages.values():
-            title = str(page.get("title") or "")
-            if title in used_titles:
-                continue
-            info = (page.get("imageinfo") or [{}])[0]
-            meta = info.get("extmetadata") or {}
-            license_name = re.sub(
-                r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
-            ).strip()
-            if license_name.casefold() not in {"cc0", "public domain"}:
-                continue
-            mime = str(info.get("mime") or "")
-            url = info.get("thumburl") or info.get("url")
-            if not url or not mime.startswith("image/"):
-                continue
-            selected = (page, info, meta, license_name, url)
-            break
+        selected_query = None
+        for query in candidate_queries:
+            params = {
+                "action": "query", "format": "json", "generator": "search",
+                "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 50,
+                "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1400,
+            }
+            response = requests.get(api, params=params, headers=headers, timeout=18)
+            response.raise_for_status()
+            pages = response.json().get("query", {}).get("pages", {})
+            for page in pages.values():
+                title = str(page.get("title") or "")
+                if title in used_titles:
+                    continue
+                info = (page.get("imageinfo") or [{}])[0]
+                meta = info.get("extmetadata") or {}
+                license_name = re.sub(
+                    r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
+                ).strip()
+                if license_name.casefold() not in {"cc0", "public domain"}:
+                    continue
+                mime = str(info.get("mime") or "")
+                url = info.get("thumburl") or info.get("url")
+                if not url or not mime.startswith("image/"):
+                    continue
+                selected = (page, info, meta, license_name, url)
+                selected_query = query
+                break
+            if selected:
+                break
         if selected is None:
             raise RuntimeError(
-                f"Não foi encontrada foto CC0/domínio público para a cena {index + 1} ({query})."
+                f"Não foi encontrada foto CC0/domínio público para a cena {index + 1}; "
+                f"buscas tentadas: {', '.join(candidate_queries)}."
             )
         page, info, meta, license_name, url = selected
         image_response = requests.get(url, headers=headers, timeout=25)
@@ -155,7 +163,7 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
             "license": license_name,
             "license_url": meta.get("LicenseUrl", {}).get("value", ""),
             "source_url": info.get("descriptionurl", ""),
-            "search_query": query,
+            "search_query": selected_query,
         })
     return attributions
 
