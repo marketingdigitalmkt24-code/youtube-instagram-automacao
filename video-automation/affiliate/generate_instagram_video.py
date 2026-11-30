@@ -155,8 +155,8 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
     # at the top edge on the uploaded video.
     caption_text = subtitles.read_text(encoding="utf-8")
     cue_pattern = re.compile(
-        r"\\d+\\s*\\n(\\d{2}:\\d{2}:\\d{2},\\d{3}) --> "
-        r"(\\d{2}:\\d{2}:\\d{2},\\d{3})\\n(.*?)(?=\\n\\s*\\n|$)",
+        r"\d+\s*\n(\d{2}:\d{2}:\d{2},\d{3}) --> "
+        r"(\d{2}:\d{2}:\d{2},\d{3})\n(.*?)(?=\n\s*\n|$)",
         re.S,
     )
     def cue_seconds(stamp: str) -> float:
@@ -196,11 +196,6 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
                  "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                  "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
         subprocess.run(args, check=True)
-    args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
-             "-r", "30", "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
-             "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
-    subprocess.run(args, check=True)
     if not output.is_file() or output.stat().st_size < 150_000:
         raise RuntimeError("O MP4 Instagram está ausente ou abaixo do tamanho mínimo.")
     # A successful FFmpeg exit is not enough: sample all four chapters and
