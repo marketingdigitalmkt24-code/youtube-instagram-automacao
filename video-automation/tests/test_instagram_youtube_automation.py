@@ -265,12 +265,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         from PIL import Image
         topic = {"id": "bio-clara", "keyword": "bio do Instagram", "search_keyword": "bio clara para Instagram", "tip": "Deixe sua proposta clara e fácil de entender."}
         with tempfile.TemporaryDirectory() as directory:
+            photo = Path(directory) / "source-photo.jpg"
+            Image.new("RGB", (1200, 800), (80, 130, 170)).save(photo)
             for angle in range(5):
                 output = Path(directory) / f"angle-{angle}.jpg"
-                instagram.make_scene(topic, angle, output)
+                instagram.make_scene(topic, angle, output, photo_path=photo)
                 with Image.open(output) as rendered:
                     self.assertEqual(rendered.size, (1920, 1080))
                 self.assertGreater(output.stat().st_size, 20_000)
+            with self.assertRaisesRegex(RuntimeError, "Cena fotográfica licenciada ausente"):
+                instagram.make_scene(topic, 0, Path(directory) / "no-photo.jpg")
 
 
     def test_storyboard_render_keeps_four_distinct_scenes_and_burned_captions(self):
@@ -284,8 +288,10 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             }
             scenes = []
             for index in range(4):
+                source_photo = root / f"source-{index}.jpg"
+                Image.new("RGB", (1200, 800), (45 + index * 35, 90 + index * 20, 130)).save(source_photo)
                 scene = root / f"scene-{index}.jpg"
-                instagram.make_scene(topic, index, scene)
+                instagram.make_scene(topic, index, scene, photo_path=source_photo)
                 scenes.append(scene)
             audio = root / "voice.mp3"
             subprocess.run([
