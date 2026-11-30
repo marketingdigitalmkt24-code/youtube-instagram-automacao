@@ -487,7 +487,8 @@ def main():
         "thumbnail_photo_attribution": photo_attribution,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "youtube_agent_research": research,
-        "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),\n        "visual_scenes": [str(path) for path in scenes],
+        "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
+        "visual_scenes": [str(path) for path in scenes],
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
     video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
