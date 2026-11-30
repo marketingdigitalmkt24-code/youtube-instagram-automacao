@@ -151,7 +151,7 @@ async def make_audio(text: str, path: Path):
     await edge_tts.Communicate(text, VOICE, rate="+2%").save(str(path))
 
 
-def build_copy(topic: dict, angle: int):
+def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     keyword = topic["keyword"]
     tip = topic["tip"]
     subject = topic.get("subject", f"Como melhorar {keyword}")
@@ -179,7 +179,8 @@ def build_copy(topic: dict, angle: int):
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
     # Alternate title order: problem/subject first, then the searched keyword; next video reverses it.
-    if angle % 2 == 0:
+    title_order = angle % 2 if title_variant is None else title_variant % 2
+    if title_order == 0:
         title = f"{subject} | {search_keyword}"
         title_format = "assunto_primeiro"
     else:
@@ -209,7 +210,7 @@ def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
     title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2
-    narration, title, description, tags = build_copy(topic, title_variant)
+    narration, title, description, tags = build_copy(topic, angle, title_variant)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
