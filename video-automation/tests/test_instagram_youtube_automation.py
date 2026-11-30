@@ -38,7 +38,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         _, alternate_title, _, _ = instagram.build_copy(topic, 1)
         self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
-        self.assertIn("não garante engajamento, vendas ou resultados", narration)
+        self.assertIn("não garantem engajamento, vendas ou resultados", narration)
         self.assertIn("curta o vídeo", narration)
         self.assertIn("inscreva-se no canal", narration)
         self.assertNotIn("desconfie de promessas de crescimento garantido", narration)
