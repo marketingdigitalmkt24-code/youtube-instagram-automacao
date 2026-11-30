@@ -25,7 +25,7 @@ from video_common import (
 OUT = Path("video-automation/output/affiliate/instagram")
 TOPICS = Path("video-automation/affiliate/instagram_topics.json")
 VOICE = os.getenv("AFFILIATE_TTS_VOICE", "pt-BR-FranciscaNeural")
-SCHEDULE = [(8, 30), (10, 0), (11, 30), (13, 0), (14, 30), (16, 0), (17, 30), (19, 0), (20, 30), (22, 0)]
+SCHEDULE = [(8, 30), (10, 0), (11, 30), (13, 0), (14, 30), (16, 0), (17, 30), (19, 0), (20, 30), (22, 0), (16, 30)]
 ANGLES = ["checklist", "erros comuns", "passo a passo", "mito ou verdade", "plano de ação"]
 
 
@@ -50,11 +50,11 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
     used = used_content_ids("instagram", run_date, "topic", all_months=True)
     used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
     # Exact topic IDs are blocked forever; sibling niche variants are blocked
-    # only for this publishing date, so ten daily videos cover ten distinct ideas.
+    # only for this publishing date, so daily videos cover distinct ideas.
     used_today = used_content_ids("instagram", run_date, "topic", all_months=False)
     used_today_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used_today}
     used_today_families = {topic_family_id(item) for item in used_today_ids}
-    sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
+    sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 11 + slot - 1
     for group in (evergreen, trends):
         for offset in range(len(group)):
             topic = group[(sequence + offset) % len(group)]
@@ -540,7 +540,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat())
-    parser.add_argument("--slot", type=int, choices=range(1, 11), default=None)
+    parser.add_argument("--slot", type=int, choices=range(1, 12), default=None)
     args = parser.parse_args()
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
