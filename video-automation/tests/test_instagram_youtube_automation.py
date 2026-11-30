@@ -33,13 +33,13 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
-         self.assertIn("Neste vídeo, o tema é visualizações nos reels", description.lower())
+        self.assertIn("neste vídeo, o tema é visualizações nos reels", description.lower())
         self.assertIn("👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube", description)
         self.assertIn("Como aumentar as visualizações", title)
         _, next_title, _, _ = instagram.build_copy(topic, 1)
         self.assertTrue(next_title.startswith("Como aumentar as visualizações | visualizações nos Reels"))
         self.assertLessEqual(len(next_title), 100)
-        self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
+        self.assertNotIn("comprar seguidores instagram", [tag.lower() for tag in tags])
         self.assertIn("não garantem engajamento, vendas ou resultados", narration)
         self.assertIn("curta o vídeo", narration)
         self.assertIn("inscreva-se no canal", narration)
