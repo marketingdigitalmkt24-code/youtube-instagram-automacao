@@ -279,6 +279,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
     def test_storyboard_render_keeps_four_distinct_scenes_and_burned_captions(self):
         import subprocess
+        from PIL import Image
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             topic = {
