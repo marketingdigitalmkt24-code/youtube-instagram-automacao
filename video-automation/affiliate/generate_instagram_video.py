@@ -182,7 +182,7 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
                 "fontsize=44:fontcolor=white:borderw=2:bordercolor=black:"
                 "box=1:boxcolor=black@0.68:boxborderw=18:"
                 "x=(w-text_w)/2:y=h-text_h-95:"
-                f"enable='(t>={start_time:.3f})*(t<={end_time:.3f})'"
+                f"enable='between(t{chr(92)},{start_time:.3f}{chr(92)},{end_time:.3f})'"
             )
         filters = (
             ";".join(scene_filters)
