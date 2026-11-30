@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 import re
+import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -157,9 +158,10 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
     subject_text = " ".join(str(topic.get(key, "")) for key in (
         "id", "keyword", "subject", "search_keyword", "thumbnail_hook", "problem"
     )).lower()
-    normalized = re.sub(r"[^a-z0-9 ]+", " ", subject_text)
+    normalized = unicodedata.normalize("NFKD", subject_text).encode("ascii", "ignore").decode("ascii")
+    normalized = re.sub(r"[^a-z0-9 ]+", " ", normalized)
     if explicit in {"views", "visualizacoes", "visualizações"} or re.search(
-        r"\b(visualizacoes|visualizações|views|visualizacoes nos reels|reproducoes|reproduções)\b",
+        r"\b(visualizacoes|views|reproducoes)\b",
         normalized,
     ):
         return (
@@ -168,7 +170,7 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
             "Se o seu objetivo é ampliar as visualizações, conheça os pacotes e detalhes no link da descrição."
         )
     if explicit in {"engagement", "engajamento", "curtidas"} or re.search(
-        r"\b(curtidas|likes|engajamento|engagement|interacoes|interações)\b",
+        r"\b(curtidas|likes|engajamento|engagement|interacoes)\b",
         normalized,
     ):
         return (
