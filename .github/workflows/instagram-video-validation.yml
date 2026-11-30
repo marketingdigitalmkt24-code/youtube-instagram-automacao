@@ -46,7 +46,7 @@ jobs:
           workflow = Path(".github/workflows/youtube-instagram.yml").read_text()
           generator = Path("video-automation/affiliate/generate_instagram_video.py").read_text()
           uploader = Path("video-automation/affiliate/upload_youtube.py").read_text()
-          assert '- cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"' in workflow
+          assert '- cron: "2,7,12,15,17,22,27,32,37,42,47,52,57 * * * *"' in workflow
           assert "08:30" in workflow or "(8,30)" in workflow
           assert "UCvSLu2M778ex3WsBlGtGv3g" in workflow
           assert "https://www.agenciamkt.top/" in generator
@@ -62,7 +62,7 @@ jobs:
           assert len(set(slots)) == 11, "Instagram schedule contains duplicate slots"
           assert ("16", "30") in slots, "16:30 test slot missing"
           assert "range(len(times))" in workflow, "Nearest-slot fallback must include every slot"
-          assert "due.sort(key=lambda item: item[1])" in workflow, "Delayed slots must be recovered oldest first"
+          assert "due.sort(key=lambda item: item[1], reverse=True)" in workflow, "Delayed slots must prefer the most recent due slot"
           assert "<= 35" in workflow, "Instagram delayed-slot recovery window must be 35 minutes"
           print("11 horários únicos, canal, link e confirmação de upload público validados.")
           PY
