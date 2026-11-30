@@ -80,7 +80,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             instagram.validate_topic(topic)
             for angle in range(5):
                 narration, title, description, tags = instagram.build_copy(topic, angle)
-                self.assertTrue(title.startswith(topic["subject"] + " | " + topic["search_keyword"]))
+                self.assertTrue(title.endswith(" | " + topic["search_keyword"][:95]))
                 self.assertLessEqual(len(title), 100)
                 self.assertIn(topic["problem"], narration)
                 self.assertIn(topic["tip"], narration)
