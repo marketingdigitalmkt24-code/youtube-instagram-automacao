@@ -116,6 +116,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertTrue(title.endswith(" | Seguidores Instagram"))
             self.assertLessEqual(len(title), 100)
 
+    def test_freshly_discovered_trend_topics_are_selected_before_evergreen(self):
+        topics = [
+            {"id": "evergreen-first", "campaign": "followers_growth", "subject": "Dica antiga"},
+            {"id": "fresh-trend", "campaign": "followers_growth", "subject": "Atualização nova", "trend_source": "https://example.com/news"},
+        ]
+        with patch.object(instagram, "used_content_ids", return_value=set()):
+            selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics)
+        self.assertEqual(selected["id"], "fresh-trend")
+        self.assertEqual(content_id, "fresh-trend")
+
     def test_topic_is_not_reused_after_it_was_published(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         with patch.object(instagram, "used_content_ids", return_value={"seg-01-01", "seg-01-02"}):
