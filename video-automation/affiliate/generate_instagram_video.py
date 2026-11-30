@@ -190,10 +190,11 @@ def make_instagram_thumbnail(
         lines = wrap_text(draw, headline, font, 610)
     y = 150
     for index, line in enumerate(lines[:4]):
-        color = (255, 255, 255) if index < len(lines[:4]) - 1 else (20, 20, 20)
-        draw.rounded_rectangle((610, y - 4, 1230, y + font.size + 14), radius=15,
-                               fill=(232, 25, 30) if index == 1 else ((255, 215, 0) if color == (20,20,20) else (255,255,255)))
-        draw.text((632, y), line, font=font, fill=color, stroke_width=1, stroke_fill=(15, 15, 15))
+        panel_color = (232, 25, 30) if index % 2 == 0 else (255, 215, 0)
+        text_color = (255, 255, 255) if index % 2 == 0 else (18, 18, 18)
+        draw.rounded_rectangle((610, y - 4, 1230, y + font.size + 14), radius=15, fill=panel_color)
+        draw.text((632, y), line, font=font, fill=text_color, stroke_width=1,
+                  stroke_fill=(15, 15, 15) if index % 2 == 0 else (255, 255, 255))
         y += font.size + 23
 
     keyword = str(topic.get("search_keyword") or topic.get("keyword") or "INSTAGRAM").upper()
