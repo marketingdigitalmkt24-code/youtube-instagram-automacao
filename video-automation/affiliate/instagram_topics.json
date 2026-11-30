@@ -6242,5 +6242,385 @@
     "trend_published": "Thu, 11 Jun 2026 07:00:00 GMT",
     "trend_headline": "Instagram remove ferramenta de localização em tempo real - Pleno.News",
     "editorial_status": "approved"
+  },
+  {
+    "id": "ig-variedade-001",
+    "keyword": "carrossel educativo",
+    "subject": "Como montar um carrossel que ensina uma coisa por vez",
+    "search_keyword": "carrossel Instagram",
+    "thumbnail_hook": "CARROSSEL MAIS CLARO",
+    "problem": "seus carrosséis têm informação demais em cada tela",
+    "tip": "Escolha uma pergunta e divida a resposta em etapas. Use uma ideia por página, exemplos curtos e uma última tela com resumo e próximo passo.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-002",
+    "keyword": "sequência de Stories",
+    "subject": "Como criar uma sequência de Stories com começo, meio e fim",
+    "search_keyword": "sequência Stories Instagram",
+    "thumbnail_hook": "STORIES COM ROTEIRO",
+    "problem": "você publica Stories soltos e a mensagem fica confusa",
+    "tip": "Apresente uma situação, explique o problema, mostre uma solução e indique uma ação. Cada tela deve preparar a seguinte.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-003",
+    "keyword": "atendimento Direct",
+    "subject": "Como organizar mensagens de clientes no Direct",
+    "search_keyword": "atendimento Direct Instagram",
+    "thumbnail_hook": "DIRECT ORGANIZADO",
+    "problem": "mensagens importantes de clientes se perdem entre conversas",
+    "tip": "Use respostas rápidas para dúvidas frequentes, marque conversas que precisam de retorno e registre o próximo passo. Personalize cada resposta.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-004",
+    "keyword": "bastidores",
+    "subject": "Como mostrar bastidores para aproximar seu público",
+    "search_keyword": "bastidores Instagram",
+    "thumbnail_hook": "MOSTRE OS BASTIDORES",
+    "problem": "seu perfil só publica artes prontas e parece distante",
+    "tip": "Mostre uma etapa real do trabalho, explique o que está acontecendo e compartilhe um detalhe útil. Preserve dados e peça autorização para mostrar pessoas.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-005",
+    "keyword": "Reels demonstração",
+    "subject": "Como gravar um Reel mostrando o produto em uso",
+    "search_keyword": "Reels demonstração",
+    "thumbnail_hook": "MOSTRE NA PRÁTICA",
+    "problem": "você fala do produto, mas não mostra como ele funciona",
+    "tip": "Comece com o produto em uso, aproxime a câmera do detalhe importante e mostre o resultado. Explique para quem serve e como obter informações.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-006",
+    "keyword": "post colaborativo",
+    "subject": "Como escolher parceiros para publicações colaborativas",
+    "search_keyword": "post colaborativo Instagram",
+    "thumbnail_hook": "COLAB COM OBJETIVO",
+    "problem": "você faz collabs sem alcançar pessoas interessadas no seu assunto",
+    "tip": "Escolha um perfil com público complementar, combine a pauta e defina o objetivo. Depois avalie visitas, comentários relevantes e contatos.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-007",
+    "keyword": "palavras-chave",
+    "subject": "Como usar palavras-chave naturalmente nas legendas",
+    "search_keyword": "palavras-chave Instagram",
+    "thumbnail_hook": "LEGENDA PESQUISÁVEL",
+    "problem": "suas legendas não deixam claro o assunto da publicação",
+    "tip": "Use a expressão que seu público procuraria de forma natural no começo da legenda. Complete com detalhes úteis e evite listas artificiais.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-008",
+    "keyword": "acessibilidade",
+    "subject": "Como revisar as legendas automáticas dos Reels",
+    "search_keyword": "legendas automáticas Reels",
+    "thumbnail_hook": "REVISE AS LEGENDAS",
+    "problem": "as legendas automáticas podem exibir palavras erradas",
+    "tip": "Ative as legendas quando disponíveis, assista ao vídeo e corrija nomes, números e termos técnicos. Mantenha contraste e tempo de leitura.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-009",
+    "keyword": "texto alternativo",
+    "subject": "Como escrever texto alternativo para imagens",
+    "search_keyword": "texto alternativo Instagram",
+    "thumbnail_hook": "DESCREVA A IMAGEM",
+    "problem": "parte do público pode não compreender o conteúdo visual do post",
+    "tip": "Descreva objetivamente o que aparece na imagem e o que é essencial para entendê-la. Não use o texto alternativo como lista de hashtags.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-010",
+    "keyword": "iluminação",
+    "subject": "Como melhorar a iluminação usando luz natural",
+    "search_keyword": "iluminação Reels",
+    "thumbnail_hook": "LUZ MELHOR NO VÍDEO",
+    "problem": "seus vídeos ficam escuros mesmo com um celular bom",
+    "tip": "Fique de frente para uma janela, evite a luz atrás de você e teste a exposição. Limpe a lente e grave alguns segundos antes da versão final.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-011",
+    "keyword": "áudio",
+    "subject": "Como gravar áudio mais claro com o celular",
+    "search_keyword": "áudio Reels",
+    "thumbnail_hook": "ÁUDIO MAIS CLARO",
+    "problem": "o ruído do ambiente dificulta entender sua explicação",
+    "tip": "Escolha um local silencioso, aproxime o celular sem distorcer a voz e faça um teste com fones antes de gravar tudo.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-012",
+    "keyword": "roteiro",
+    "subject": "Como escrever um roteiro curto sem enrolação",
+    "search_keyword": "roteiro para Reels",
+    "thumbnail_hook": "ROTEIRO DIRETO",
+    "problem": "você grava várias vezes porque não sabe o que falar",
+    "tip": "Escreva quatro partes: problema, explicação, exemplo e próximo passo. Leia em voz alta e corte palavras desnecessárias para soar natural.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-013",
+    "keyword": "capa Reels",
+    "subject": "Como escolher uma capa que explique o vídeo",
+    "search_keyword": "capa Reels Instagram",
+    "thumbnail_hook": "CAPA QUE EXPLICA",
+    "problem": "as capas do seu perfil não deixam claro o tema dos vídeos",
+    "tip": "Escolha um quadro nítido e use poucas palavras que resumam o benefício. Confira a leitura em miniatura e na grade do perfil.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-014",
+    "keyword": "bio prestador",
+    "subject": "Como explicar seu serviço na bio do Instagram",
+    "search_keyword": "bio prestador de serviço",
+    "thumbnail_hook": "SERVIÇO EM UMA FRASE",
+    "problem": "quem visita seu perfil não entende qual serviço você presta",
+    "tip": "Escreva o serviço principal, para quem é e a região atendida quando relevante. Termine com uma instrução clara para orçamento ou agendamento.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-015",
+    "keyword": "perfil de loja",
+    "subject": "Como organizar o perfil de uma loja",
+    "search_keyword": "perfil Instagram loja",
+    "thumbnail_hook": "PERFIL DE LOJA",
+    "problem": "o visitante não encontra informações básicas sobre sua loja",
+    "tip": "Mostre o que vende, como consultar disponibilidade, regiões atendidas e como comprar. Fixe informações essenciais e mantenha tudo atualizado.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-016",
+    "keyword": "oferta",
+    "subject": "Como explicar uma oferta sem confundir o cliente",
+    "search_keyword": "oferta Instagram",
+    "thumbnail_hook": "OFERTA SEM CONFUSÃO",
+    "problem": "as pessoas perguntam repetidamente o que está incluído",
+    "tip": "Explique o que está incluído, para quem é, preço ou forma de consultar, prazo e condições. Deixe claro o que não faz parte da oferta.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-017",
+    "keyword": "jornada de compra",
+    "subject": "Como conectar publicação, perfil e contato",
+    "search_keyword": "jornada de compra Instagram",
+    "thumbnail_hook": "DO POST AO CONTATO",
+    "problem": "suas publicações não conduzem o visitante para uma próxima etapa",
+    "tip": "Planeje a jornada: o conteúdo atrai pela dúvida, o perfil explica a solução e a chamada orienta o contato. Confira se a bio corresponde à promessa do post.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-018",
+    "keyword": "métricas",
+    "subject": "Como medir contatos gerados pelo Instagram",
+    "search_keyword": "métricas de conversão Instagram",
+    "thumbnail_hook": "MEÇA OS CONTATOS",
+    "problem": "você acompanha curtidas, mas não sabe quantos contatos chegam",
+    "tip": "Registre visitas, cliques, mensagens e pedidos recebidos. Compare esses dados para descobrir quais conteúdos geram conversas reais.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-019",
+    "keyword": "relatório",
+    "subject": "Como criar um relatório mensal simples do Instagram",
+    "search_keyword": "relatório Instagram",
+    "thumbnail_hook": "RELATÓRIO SIMPLES",
+    "problem": "você publica bastante, mas não sabe se o mês melhorou",
+    "tip": "Registre alcance, visitas ao perfil, interações, cliques e contatos. Compare com o mês anterior e escolha uma melhoria para testar.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-020",
+    "keyword": "calendário editorial",
+    "subject": "Como montar um calendário editorial realista",
+    "search_keyword": "calendário editorial Instagram",
+    "thumbnail_hook": "CALENDÁRIO REALISTA",
+    "problem": "você decide o que publicar sempre na última hora",
+    "tip": "Reserve um momento semanal para escolher pautas, gravar em lote e preparar legendas. Deixe espaço para assuntos atuais e mantenha qualidade.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-021",
+    "keyword": "pilares conteúdo",
+    "subject": "Como escolher pilares de conteúdo para seu perfil",
+    "search_keyword": "pilares de conteúdo Instagram",
+    "thumbnail_hook": "PILARES DE CONTEÚDO",
+    "problem": "seu calendário mistura assuntos sem uma linha editorial",
+    "tip": "Escolha três ou quatro pilares ligados às dúvidas, ao produto e à experiência do público. Distribua temas e defina a função de cada publicação.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-022",
+    "keyword": "reaproveitar conteúdo",
+    "subject": "Como transformar uma dúvida em três formatos",
+    "search_keyword": "reaproveitar conteúdo Instagram",
+    "thumbnail_hook": "UMA IDEIA, TRÊS FORMATOS",
+    "problem": "você precisa criar tudo do zero para cada publicação",
+    "tip": "Transforme uma dúvida em Reel, carrossel e sequência de Stories. Adapte o formato e o exemplo em vez de copiar o mesmo arquivo.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-023",
+    "keyword": "análise concorrentes",
+    "subject": "Como analisar outros perfis sem copiar",
+    "search_keyword": "análise concorrentes Instagram",
+    "thumbnail_hook": "ANALISE SEM COPIAR",
+    "problem": "você observa concorrentes, mas não transforma isso em aprendizado",
+    "tip": "Compare clareza da oferta, formatos e dúvidas respondidas. Identifique oportunidades pouco explicadas e crie uma abordagem própria.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-024",
+    "keyword": "localização",
+    "subject": "Como usar localização em conteúdos de negócios locais",
+    "search_keyword": "localização Instagram negócio local",
+    "thumbnail_hook": "ALCANCE LOCAL",
+    "problem": "clientes da sua região não identificam onde você atende",
+    "tip": "Marque a localização correta quando fizer sentido e cite bairro ou cidade. Mostre informações práticas e evite localizações enganosas.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-025",
+    "keyword": "depoimentos",
+    "subject": "Como publicar depoimentos com autorização",
+    "search_keyword": "depoimentos Instagram",
+    "thumbnail_hook": "DEPOIMENTO COM CONTEXTO",
+    "problem": "você quer mostrar avaliações sem expor clientes",
+    "tip": "Peça autorização, preserve dados pessoais e mantenha o texto fiel. Explique o contexto e não apresente um caso individual como garantia.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-026",
+    "keyword": "segurança",
+    "subject": "Como proteger a conta profissional do Instagram",
+    "search_keyword": "segurança Instagram",
+    "thumbnail_hook": "PROTEJA SUA CONTA",
+    "problem": "você teme perder o acesso ao perfil profissional",
+    "tip": "Ative autenticação em dois fatores, use senha exclusiva e mantenha os dados de recuperação atualizados. Nunca compartilhe códigos de login.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-027",
+    "keyword": "acesso equipe",
+    "subject": "Como dar acesso à equipe sem compartilhar senha",
+    "search_keyword": "acesso equipe Instagram",
+    "thumbnail_hook": "ACESSO COM SEGURANÇA",
+    "problem": "mais de uma pessoa precisa cuidar do perfil e todos usam a mesma senha",
+    "tip": "Use permissões oficiais quando disponíveis e atribua apenas funções necessárias. Revise os acessos quando alguém sair da equipe.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-028",
+    "keyword": "frequência postagem",
+    "subject": "Como escolher uma frequência sustentável de publicação",
+    "search_keyword": "frequência postagem Instagram",
+    "thumbnail_hook": "FREQUÊNCIA POSSÍVEL",
+    "problem": "você começa postando todo dia e depois fica semanas sem publicar",
+    "tip": "Escolha uma frequência que consiga manter com qualidade. Planeje gravações em lote e ajuste o calendário à sua rotina real.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-029",
+    "keyword": "tendências",
+    "subject": "Como decidir se uma tendência combina com seu perfil",
+    "search_keyword": "tendências Instagram",
+    "thumbnail_hook": "TREND COM ESTRATÉGIA",
+    "problem": "você usa trends que atraem pessoas sem interesse no seu negócio",
+    "tip": "Avalie se a tendência ajuda a explicar seu assunto ou alcançar o público certo. Adapte o formato à mensagem e descarte o que não combina.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-030",
+    "keyword": "perguntas seguidores",
+    "subject": "Como transformar perguntas em novos conteúdos",
+    "search_keyword": "perguntas seguidores Instagram",
+    "thumbnail_hook": "OUÇA SEU PÚBLICO",
+    "problem": "você fica sem ideias porque não sabe quais assuntos abordar",
+    "tip": "Reúna dúvidas de comentários, mensagens e atendimentos. Escolha uma pergunta por publicação e responda com exemplo sem expor quem perguntou.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-031",
+    "keyword": "retenção",
+    "subject": "Como identificar onde as pessoas abandonam um Reel",
+    "search_keyword": "retenção Reels Instagram",
+    "thumbnail_hook": "ONDE PERDEM ATENÇÃO?",
+    "problem": "seus vídeos perdem audiência antes de entregar a dica principal",
+    "tip": "Revise os momentos de queda na retenção quando os dados estiverem disponíveis. Retire introduções longas e antecipe a demonstração.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-032",
+    "keyword": "gancho",
+    "subject": "Como começar um Reel com uma pergunta específica",
+    "search_keyword": "gancho Reels Instagram",
+    "thumbnail_hook": "COMECE COM UMA PERGUNTA",
+    "problem": "seu vídeo demora para mostrar por que vale a pena assistir",
+    "tip": "Abra com uma pergunta que seu público faria e responda logo em seguida. Evite promessas exageradas e entregue o que o começo anuncia.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-033",
+    "keyword": "salvamentos",
+    "subject": "Como transformar posts salvos em novas pautas",
+    "search_keyword": "salvamentos Instagram",
+    "thumbnail_hook": "POST QUE VALE SALVAR",
+    "problem": "você recebe salvamentos, mas não usa esse sinal para planejar conteúdo",
+    "tip": "Revise os posts mais salvos, descubra a dúvida que resolvem e crie uma continuação aprofundando o assunto, sem repetir a mesma publicação.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-034",
+    "keyword": "compartilhamentos",
+    "subject": "Como criar conteúdo que as pessoas enviam a alguém",
+    "search_keyword": "compartilhamentos Instagram",
+    "thumbnail_hook": "MAIS COMPARTILHAMENTOS",
+    "problem": "seus posts são vistos, mas quase ninguém envia para outra pessoa",
+    "tip": "Escolha uma situação reconhecível, entregue orientação útil e facilite o envio. Compare compartilhamentos por alcance entre conteúdos semelhantes.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-035",
+    "keyword": "catálogo",
+    "subject": "Como organizar produtos para facilitar a escolha",
+    "search_keyword": "catálogo Instagram",
+    "thumbnail_hook": "CATÁLOGO CLARO",
+    "problem": "clientes perguntam detalhes porque não encontram informações",
+    "tip": "Use fotos consistentes, nomes claros e dados essenciais como tamanho, variação e disponibilidade. Mantenha tudo atualizado.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-036",
+    "keyword": "objeções",
+    "subject": "Como responder dúvidas antes de o cliente comprar",
+    "search_keyword": "dúvidas clientes Instagram",
+    "thumbnail_hook": "RESPONDA ÀS DÚVIDAS",
+    "problem": "clientes demonstram interesse, mas travam por dúvidas recorrentes",
+    "tip": "Liste as dúvidas mais frequentes e crie conteúdos separados para respondê-las com informações verificáveis e exemplos práticos.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-037",
+    "keyword": "promoção",
+    "subject": "Como divulgar promoções com regras claras",
+    "search_keyword": "promoção Instagram",
+    "thumbnail_hook": "PROMOÇÃO TRANSPARENTE",
+    "problem": "seguidores perguntam as regras porque a promoção não explica as condições",
+    "tip": "Informe período, produtos participantes, disponibilidade e condições. Evite urgência falsa e atualize a publicação quando a oferta terminar.",
+    "campaign": "followers_growth"
+  },
+  {
+    "id": "ig-variedade-038",
+    "keyword": "objetivo post",
+    "subject": "Como definir um objetivo para cada publicação",
+    "search_keyword": "objetivo publicação Instagram",
+    "thumbnail_hook": "UM POST, UM OBJETIVO",
+    "problem": "suas publicações tentam vender, ensinar e entreter ao mesmo tempo",
+    "tip": "Escolha uma função principal: descoberta, educação, relacionamento ou conversão. Ajuste o formato e avalie a métrica correspondente.",
+    "campaign": "followers_growth"
   }
 ]
