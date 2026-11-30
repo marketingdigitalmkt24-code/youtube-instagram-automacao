@@ -208,7 +208,8 @@ def main():
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
-    title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2\n    narration, title, description, tags = build_copy(topic, title_variant)
+    title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2
+    narration, title, description, tags = build_copy(topic, title_variant)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
