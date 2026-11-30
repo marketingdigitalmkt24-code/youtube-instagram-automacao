@@ -92,7 +92,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(topics), 80)
         self.assertTrue(all("Você tem dificuldade para aplicar" not in item["problem"] for item in topics))
-        self.assertEqual(len({item["problem"] for item in topics}), len(topics))
+        generation_topics = [
+            item for item in topics
+            if item.get("campaign") == "followers_growth"
+            and not item.get("trend_source")
+        ]
+        self.assertEqual(
+            len({item["problem"].strip().casefold() for item in generation_topics}),
+            len(generation_topics),
+            "Curated evergreen topics eligible for generation must have distinct problems",
+        )
         for topic in topics:
             # Historical entries and discovered news remain archived for
             # deduplication/audit, but only curated evergreen topics and
