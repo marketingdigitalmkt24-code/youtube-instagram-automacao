@@ -69,6 +69,7 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
     raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")
 
 def make_scene(topic: dict, angle: int, output: Path):
+    """Create a clean background; spoken captions change dynamically with narration."""
     palettes = [
         ((18, 34, 62), (20, 80, 102), (72, 218, 174)),
         ((48, 20, 38), (100, 35, 65), (255, 112, 145)),
@@ -79,37 +80,13 @@ def make_scene(topic: dict, angle: int, output: Path):
     top, bottom, accent = palettes[angle]
     image = gradient_background(top, bottom)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((68, 65, 710, 148), radius=24, fill=accent)
-    draw.text((102, 86), "AGÊNCIA MKT • INSTAGRAM", font=get_font(31, True), fill=(16, 20, 34))
-    draw.text((78, 215), ANGLES[angle].upper(), font=get_font(30, True), fill=(225, 235, 255))
-    y = draw_wrapped(draw, topic["search_keyword"], 76, 285, get_font(72, True), (255, 255, 255), 1640, 18, 3)
-
-    panel_top = min(y + 28, 700)
-    panel_bottom = min(panel_top + 250, 790)
-    draw.rounded_rectangle((70, panel_top, 1845, panel_bottom), radius=34, fill=(9, 13, 32), outline=accent, width=4)
-    draw_wrapped(draw, topic["tip"], 120, panel_top + 48, get_font(43, True), (245, 247, 255), 1660, 16, 5)
-
-    labels = [
-        ["CONFIRA A IDEIA", "ADAPTE AO PÚBLICO", "REVISE ANTES DE POSTAR"],
-        ["EVITE COPIAR", "NÃO EXAGERE", "MEÇA O RESULTADO"],
-        ["1 • OBSERVE", "2 • APLIQUE", "3 • COMPARE"],
-        ["MITO: FÓRMULA MÁGICA", "REALIDADE: CONTEXTO", "TESTE COM DADOS"],
-        ["DIA 1 • PLANEJE", "DIA 2 • PUBLIQUE", "DIA 3 • AJUSTE"],
-    ][angle]
-    card_y = 835
-    card_width = 535
-    for index, label in enumerate(labels):
-        x = 78 + index * 590
-        draw.rounded_rectangle((x, card_y, x + card_width, card_y + 100), radius=22, fill=accent)
-        label_font = get_font(24, True)
-        lines = wrap_text(draw, label, label_font, card_width - 42)
-        text_y = card_y + (100 - len(lines) * 30) // 2
-        for line in lines[:2]:
-            draw.text((x + 22, text_y), line, font=label_font, fill=(14, 18, 30))
-            text_y += 30
-    draw.text((1450, 1000), "DICAS PRÁTICAS", font=get_font(27, True), fill=(220, 230, 255))
+    draw.rounded_rectangle((68, 65, 620, 132), radius=22, fill=accent)
+    draw.text((98, 82), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(27, True), fill=(16, 20, 34))
+    draw.rounded_rectangle((1470, 120, 1810, 460), radius=52, outline=accent, width=8)
+    draw.ellipse((1550, 200, 1730, 380), outline=(235, 242, 255), width=8)
+    draw.arc((1505, 155, 1775, 425), start=205, end=335, fill=accent, width=10)
+    draw.rounded_rectangle((110, 850, 1810, 858), radius=4, fill=accent)
     image.save(output, "JPEG", quality=94, optimize=True)
-
 
 
 def fetch_free_instagram_photo() -> tuple[Path | None, dict]:
