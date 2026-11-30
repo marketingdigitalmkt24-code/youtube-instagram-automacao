@@ -39,7 +39,7 @@ jobs:
         run: python -m py_compile video-automation/affiliate/generate_instagram_video.py video-automation/affiliate/upload_youtube.py video-automation/affiliate/video_common.py
       - name: Run Instagram automation regression tests
         run: python -m unittest discover -s video-automation/tests -p 'test_instagram_youtube_automation.py' -v
-      - name: Validate ten daily publication times and destination
+      - name: Validate ten daily publication times, destination and upload read-back
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -51,5 +51,9 @@ jobs:
           assert "UCvSLu2M778ex3WsBlGtGv3g" in workflow
           assert "https://www.agenciamkt.top/" in generator
           assert "YOUTUBE_CHANNEL_ID_INSTAGRAM" in uploader
-          print("10 horários, canal de destino e link da Agência MKT validados.")
+          assert "def verify_uploaded_video(" in uploader
+          assert "YOUTUBE_UPLOAD_VERIFIED:" in uploader
+          assert "videos().list" in uploader
+          assert 'verify_uploaded_video(youtube, video_id, channel_id, "public")' in uploader
+          print("Agenda, canal, link e confirmação de upload público pelo YouTube validados.")
           PY
