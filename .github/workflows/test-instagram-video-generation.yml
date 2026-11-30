@@ -1,0 +1,81 @@
+name: Teste — gerar vídeo Instagram (sem publicar)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Slot de conteúdo para gerar (11 é reservado para testes)"
+        required: false
+        type: string
+        default: "11"
+  push:
+    paths:
+      - ".github/run-instagram-video-generation-test.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-video-generation-test
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Install Python dependencies
+        run: python -m pip install -r video-automation/affiliate/requirements.txt
+      - name: Generate moving-footage video only
+        id: generate
+        run: |
+          set -euo pipefail
+          run_date="$(TZ=America/Sao_Paulo date +%F)"
+          slot="${{ inputs.slot || '11' }}"
+          echo "date=$run_date" >> "$GITHUB_OUTPUT"
+          echo "slot=$slot" >> "$GITHUB_OUTPUT"
+          python video-automation/affiliate/generate_instagram_video.py --date "$run_date" --slot "$slot"
+      - name: Validate MP4, dimensions, duration and motion footage
+        env:
+          RUN_DATE: ${{ steps.generate.outputs.date }}
+          RUN_SLOT: ${{ steps.generate.outputs.slot }}
+        run: |
+          set -euo pipefail
+          dir="video-automation/output/affiliate/instagram/$RUN_DATE"
+          shopt -s nullglob
+          videos=("$dir/$RUN_SLOT"-topic-*.mp4)
+          test "${#videos[@]}" -eq 1
+          video="${videos[0]}"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$video" | tee /tmp/video-stream.txt
+          grep -q '1920,1080' /tmp/video-stream.txt
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video" | awk '{ if ($1 < 8) exit 1 }'
+          grep -q '"visual_source": "four_distinct_openly_licensed_moving_video_clips"' "${video%.mp4}.json"
+          test -s "${video%.mp4}.jpg"
+          test -s "${video%.mp4}.srt"
+          echo "INSTAGRAM_TEST_VIDEO_VALIDATED: $video"
+      - name: Upload test MP4 and production assets for download
+        if: ${{ always() && steps.generate.outputs.date != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-moving-video-test-${{ github.run_id }}
+          path: video-automation/output/affiliate/instagram/${{ steps.generate.outputs.date }}/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+          include-hidden-files: false
