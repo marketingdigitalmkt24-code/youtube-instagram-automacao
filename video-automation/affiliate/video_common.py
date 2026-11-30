@@ -192,15 +192,34 @@ def list_release_assets(session, repository: str, release: dict) -> list[dict]:
     return assets
 
 
-def used_content_ids(channel: str, date: str, prefix: str) -> set[str]:
+def used_content_ids(channel: str, date: str, prefix: str, all_months: bool = False) -> set[str]:
     repository, session, release = find_monthly_release(channel, date, create=False)
-    if release is None:
+    if release is None and not all_months:
         return set()
+    releases = [release] if release else []
+    if all_months:
+        month_prefix = f"youtube-affiliate-{channel}-"
+        page = 1
+        while True:
+            response = session.get(f"{API}/repos/{repository}/releases",
+                                   params={"per_page": 100, "page": page}, timeout=30)
+            response.raise_for_status()
+            batch = response.json()
+            releases.extend(item for item in batch
+                            if item.get("draft") and str(item.get("tag_name", "")).startswith(month_prefix))
+            if len(batch) < 100:
+                break
+            page += 1
     result = set()
-    for asset in list_release_assets(session, repository, release):
-        match = re.search(rf"-{re.escape(prefix)}-([A-Za-z0-9_-]+)\.json$", asset.get("name", ""))
-        if match:
-            result.add(match.group(1))
+    seen = set()
+    for item in releases:
+        if item["id"] in seen:
+            continue
+        seen.add(item["id"])
+        for asset in list_release_assets(session, repository, item):
+            match = re.search(rf"-{re.escape(prefix)}-([A-Za-z0-9_-]+)\.json$", asset.get("name", ""))
+            if match:
+                result.add(match.group(1))
     return result
 
 
