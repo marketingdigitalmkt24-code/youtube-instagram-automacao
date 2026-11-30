@@ -135,7 +135,7 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
                 normalized_license = license_name.casefold().replace("-", " ").strip()
                 # CC BY permits commercial reuse and adaptations when full attribution is supplied.
                 # Exclude NC (non-commercial), ND (no-derivatives), and SA (share-alike) licenses.
-                reusable = normalized_license in {"cc0", "public domain"} or (
+                reusable = normalized_license.startswith("cc0") or normalized_license.startswith("public domain") or (
                     normalized_license.startswith("cc by ")
                     and not any(restriction in normalized_license for restriction in (" nc", " nd", " sa"))
                 )
