@@ -300,7 +300,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             video = root / "render.mp4"
             instagram.render_instagram_storyboard(scenes, audio, subtitles, video)
             self.assertGreater(video.stat().st_size, 150_000)
-            self.assertIn("Explique sua oferta claramente", subtitles.read_text(encoding="utf-8"))
+            self.assertIn("Explique sua oferta com clareza", subtitles.read_text(encoding="utf-8"))
             frame = root / "caption-frame.jpg"
             subprocess.run([
                 "ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(video),
