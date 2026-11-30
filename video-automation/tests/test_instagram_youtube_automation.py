@@ -31,18 +31,39 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
-        topic = {"id": "bio-clara", "keyword": "bio do Instagram", "tip": "Deixe sua proposta clara."}
+        topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
         narration, title, description, tags = instagram.build_copy(topic, 0)
         self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube"))
-        self.assertIn("Comprar Seguidores Instagram", title)
+        self.assertIn("Como aumentar as visualizações", title)\n        _, alternate_title, _, _ = instagram.build_copy(topic, 1)\n        self.assertTrue(alternate_title.startswith("visualizações nos Reels:"))
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
         self.assertIn("credibilidade percebida", narration)
         self.assertIn("não garante engajamento, vendas ou resultados", narration)
         self.assertIn("curta o vídeo", narration)
         self.assertIn("inscreva-se no canal", narration)
         self.assertNotIn("desconfie de promessas de crescimento garantido", narration)
-        self.assertNotIn("Dicas para Instagram", title)
+        self.assertNotIn("Dicas para Instagram", title)\n        self.assertIn("poucas visualizações", narration)\n        self.assertIn("solução", narration.lower())
         self.assertTrue(tags)
+
+
+    def test_problem_topics_and_rotating_title_order(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        problem_topics = [item for item in topics if item.get("problem") and item.get("search_keyword") and item.get("thumbnail_hook")]
+        self.assertGreaterEqual(len(problem_topics), 15)
+        topic = problem_topics[0]
+        first = instagram.build_copy(topic, 0)[1]
+        second = instagram.build_copy(topic, 1)[1]
+        self.assertTrue(first.startswith(topic["subject"]))
+        self.assertTrue(second.startswith(topic["search_keyword"] + ":"))
+
+    def test_custom_thumbnail_is_distinct_full_hd_youtube_format(self):
+        from PIL import Image
+        topic = {"keyword": "visualizações nos Reels", "subject": "Como aumentar visualizações", "thumbnail_hook": "REELS SEM VIEWS?"}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "thumbnail.jpg"
+            instagram.make_instagram_thumbnail(topic, 0, output)
+            with Image.open(output) as rendered:
+                self.assertEqual(rendered.size, (1280, 720))
+            self.assertGreater(output.stat().st_size, 20_000)
 
     def test_all_five_scene_styles_render_full_hd(self):
         from PIL import Image
