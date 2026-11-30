@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 import re
+import tempfile
 import unicodedata
 from datetime import date, datetime
 from pathlib import Path
