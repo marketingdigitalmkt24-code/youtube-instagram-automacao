@@ -128,10 +128,10 @@ def build_copy(topic: dict, angle: int):
     }[angle]
     title = f"Comprar Seguidores Instagram: {keyword} | {angle_label}"
     description = (
-        f"👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube\\n\\n"
+        f"👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube\n\n"
         f"Veja uma dica prática sobre {keyword.lower()} e entenda como apresentar melhor seu perfil. "
-        "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site.\\n\\n"
-        "Comprar seguidores não garante engajamento, vendas ou crescimento orgânico. O serviço é voltado à visibilidade e à credibilidade percebida do perfil; resultados dependem também do conteúdo, público e estratégia.\\n\\n"
+        "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site.\n\n"
+        "Comprar seguidores não garante engajamento, vendas ou crescimento orgânico. O serviço é voltado à visibilidade e à credibilidade percebida do perfil; resultados dependem também do conteúdo, público e estratégia.\n\n"
         "#ComprarSeguidoresInstagram #SeguidoresInstagram #Instagram #MarketingDigital #PacotesDeSeguidores"
     )
     tags = list(dict.fromkeys([
