@@ -109,6 +109,17 @@ jobs:
           if [ -z "$YOUTUBE_REFRESH_TOKEN_INSTAGRAM" ]; then
             echo "Missing Instagram-only OAuth refresh token: YOUTUBE_REFRESH_TOKEN_INSTAGRAM"; exit 1
           fi
+      - name: Discover fresh Instagram trends and official updates (free RSS)
+        run: |
+          set -euo pipefail
+          python video-automation/affiliate/discover_instagram_topics.py
+          if ! git diff --quiet -- video-automation/affiliate/instagram_topics.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add video-automation/affiliate/instagram_topics.json
+            git commit -m "Update Instagram topics from current trends"
+            git push
+          fi
       - name: Generate original Instagram marketing video, narration, subtitles and SEO
         env:
           RUN_DATE: ${{ steps.schedule.outputs.date }}
