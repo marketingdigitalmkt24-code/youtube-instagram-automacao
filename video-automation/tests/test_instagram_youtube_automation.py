@@ -396,11 +396,4 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
-# One-time controlled end-to-end publication test trigger.
-# Re-trigger controlled public end-to-end test after workflow guard fix.
-# Re-run the public publish test with expanded CC0 image-search fallbacks.
-# Retry end-to-end publish after CC BY attribution fallback was added.
-# Retry: recognize CC0 1.0 labels returned by Wikimedia Commons.
-# Trigger public publish retest with curated Wikimedia CC0 fallbacks.
 # Retry generation with direct, verified CC0 scene-photo URLs.
-# Retry CC0 photo download with Wikimedia rate-limit backoff.
