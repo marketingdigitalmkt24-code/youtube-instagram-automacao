@@ -60,12 +60,42 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(item.get("keyword") and item.get("tip") for item in topics))
 
-    def test_ten_daily_slots_have_distinct_content(self):
+    def test_ten_daily_slots_have_distinct_content_families(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        with patch.object(instagram, "used_content_ids", return_value=set()):
-            ids = [instagram.select_topic("2026-11-29", slot, topics)[2] for slot in range(1, 11)]
+        used_today = set()
+
+        def used_ids(channel, run_date, prefix, all_months=False):
+            return set() if all_months else set(used_today)
+
+        selected = []
+        with patch.object(instagram, "used_content_ids", side_effect=used_ids):
+            for slot in range(1, 11):
+                topic, _, content_id = instagram.select_topic("2026-11-29", slot, topics)
+                selected.append((topic, content_id))
+                used_today.add(content_id)
+
+        ids = [content_id for _, content_id in selected]
+        families = [instagram.topic_family_id(content_id) for content_id in ids]
         self.assertEqual(len(ids), 10)
         self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(families), len(set(families)))
+
+    def test_description_has_real_paragraph_breaks_and_offer_link_first(self):
+        topic = {
+            "id": "description-format",
+            "keyword": "Instagram para lojas",
+            "subject": "Como apresentar seus produtos",
+            "search_keyword": "conteúdo para lojas no Instagram",
+            "thumbnail_hook": "MOSTRE SEUS PRODUTOS",
+            "problem": "o público não entende o que a loja oferece",
+            "tip": "Mostre um produto, explique seu benefício e informe como encontrar os detalhes."
+        }
+        _, _, description, _ = instagram.build_copy(topic, 0)
+        self.assertTrue(description.startswith("👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM:"))
+        self.assertIn("\\n\\n", description)
+        self.assertNotIn("\\\\n", description)
+        self.assertIn("APRENDA NESTE VÍDEO", description)
+        self.assertIn("IMPORTANTE\\n", description)
 
     def test_seo_copy_highlights_packages_and_uses_follower_keywords(self):
         topic = {"id": "views-reels-baixas", "keyword": "visualizações nos Reels", "subject": "Como aumentar as visualizações", "search_keyword": "visualizações nos Reels", "thumbnail_hook": "REELS SEM VIEWS?", "problem": "seus Reels recebem poucas visualizações", "tip": "Comece com a solução."}
