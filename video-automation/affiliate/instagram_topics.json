@@ -1,5 +1,140 @@
 [
   {
+    "id": "views-reels-baixas",
+    "keyword": "visualizações nos Reels",
+    "subject": "Como aumentar as visualizações",
+    "search_keyword": "visualizações nos Reels",
+    "thumbnail_hook": "REELS SEM VIEWS?",
+    "problem": "seus Reels estão recebendo poucas visualizações",
+    "tip": "Comece mostrando o resultado ou a dúvida nos primeiros dois segundos, corte a introdução, mantenha uma ideia por vídeo e confira a retenção nos Insights. Compare os vídeos para descobrir em que momento as pessoas saem."
+  },
+  {
+    "id": "ganhar-seguidores",
+    "keyword": "como ganhar seguidores no Instagram",
+    "subject": "Como ganhar mais seguidores",
+    "search_keyword": "ganhar seguidores no Instagram",
+    "thumbnail_hook": "MAIS SEGUIDORES?",
+    "problem": "você publica, mas quase ninguém começa a seguir seu perfil",
+    "tip": "Deixe claro na bio para quem é o perfil, publique Reels originais que resolvam dúvidas do seu nicho e termine com um convite específico para seguir e acompanhar os próximos conteúdos."
+  },
+  {
+    "id": "alcance-baixo",
+    "keyword": "como aumentar o alcance no Instagram",
+    "subject": "Como aumentar o alcance",
+    "search_keyword": "alcance no Instagram",
+    "thumbnail_hook": "ALCANCE MUITO BAIXO?",
+    "problem": "suas publicações não estão chegando a novas pessoas",
+    "tip": "Crie uma publicação para uma dúvida específica do seu público, use palavras que descrevam o assunto e faça um conteúdo que as pessoas queiram compartilhar. Depois compare alcance de seguidores e não seguidores nos Insights."
+  },
+  {
+    "id": "perfil-sem-visitas",
+    "keyword": "como atrair visitas para o perfil",
+    "subject": "Como atrair mais visitas",
+    "search_keyword": "visitas no perfil Instagram",
+    "thumbnail_hook": "NINGUÉM VISITA SEU PERFIL?",
+    "problem": "seus conteúdos recebem visualizações, mas poucas pessoas visitam seu perfil",
+    "tip": "Faça o conteúdo despertar uma próxima dúvida, use uma chamada coerente para conhecer o perfil e deixe foto, nome e bio explicando rapidamente o que a pessoa encontrará ali."
+  },
+  {
+    "id": "bio-que-converte",
+    "keyword": "como fazer uma bio do Instagram",
+    "subject": "Como melhorar sua bio",
+    "search_keyword": "bio do Instagram",
+    "thumbnail_hook": "SUA BIO AFASTA CLIENTES?",
+    "problem": "as pessoas entram no perfil e não entendem o que você oferece",
+    "tip": "Use uma frase para dizer o que você faz, outra para explicar para quem é e uma chamada para a próxima etapa. Retire informações repetidas e teste se alguém entende sua proposta em poucos segundos."
+  },
+  {
+    "id": "engajamento-baixo",
+    "keyword": "como aumentar o engajamento no Instagram",
+    "subject": "Como melhorar o engajamento",
+    "search_keyword": "engajamento no Instagram",
+    "thumbnail_hook": "NINGUÉM INTERAGE?",
+    "problem": "suas publicações recebem poucas respostas, comentários e compartilhamentos",
+    "tip": "Troque perguntas genéricas por uma pergunta específica sobre a experiência do público. Publique uma dica que possa ser salva ou enviada a alguém e responda aos comentários com informações úteis."
+  },
+  {
+    "id": "ideias-reels",
+    "keyword": "ideias de Reels para Instagram",
+    "subject": "Como encontrar ideias de Reels",
+    "search_keyword": "ideias de Reels",
+    "thumbnail_hook": "SEM IDEIAS DE REELS?",
+    "problem": "você não sabe o que publicar no Instagram",
+    "tip": "Anote as cinco perguntas que clientes ou seguidores mais fazem. Transforme cada pergunta em um vídeo: apresente o problema, demonstre uma solução simples e finalize com um próximo passo."
+  },
+  {
+    "id": "horario-postar",
+    "keyword": "melhor horário para postar no Instagram",
+    "subject": "Como descobrir o melhor horário",
+    "search_keyword": "melhor horário para postar",
+    "thumbnail_hook": "POSTA NA HORA ERRADA?",
+    "problem": "você não sabe em que horário publicar",
+    "tip": "Abra os Insights, confira quando seus próprios seguidores estão mais ativos e teste dois horários em conteúdos parecidos. Compare alcance e interações em vez de confiar em um horário universal."
+  },
+  {
+    "id": "vender-instagram",
+    "keyword": "como vender pelo Instagram",
+    "subject": "Como conseguir mais contatos",
+    "search_keyword": "vender pelo Instagram",
+    "thumbnail_hook": "SEU PERFIL NÃO VENDE?",
+    "problem": "as pessoas veem seus posts, mas não sabem como comprar ou pedir informações",
+    "tip": "Mostre o produto ou serviço em uso, explique para quem serve, informe condições essenciais e deixe um caminho claro para contato ou compra na bio e nas publicações."
+  },
+  {
+    "id": "hashtags-instagram",
+    "keyword": "hashtags para Instagram",
+    "subject": "Como escolher hashtags",
+    "search_keyword": "hashtags para Instagram",
+    "thumbnail_hook": "HASHTAGS NÃO FUNCIONAM?",
+    "problem": "você usa várias hashtags, mas não percebe melhora nos resultados",
+    "tip": "Escolha poucas hashtags específicas que tenham relação direta com o assunto. Inclua também as palavras-chave naturalmente no texto e avalie se o conteúdo está chegando ao público certo."
+  },
+  {
+    "id": "perfil-organizado-problema",
+    "keyword": "como organizar um perfil no Instagram",
+    "subject": "Como organizar seu perfil",
+    "search_keyword": "perfil do Instagram",
+    "thumbnail_hook": "PERFIL CONFUSO?",
+    "problem": "uma pessoa nova entra no perfil e não entende o que você publica",
+    "tip": "Organize a bio, escolha três publicações para fixar e crie destaques com nomes objetivos. Faça o teste de abrir seu perfil como visitante e veja se a próxima ação está clara."
+  },
+  {
+    "id": "reels-retencao",
+    "keyword": "como prender atenção nos Reels",
+    "subject": "Como prender atenção nos primeiros segundos",
+    "search_keyword": "Reels do Instagram",
+    "thumbnail_hook": "PESSOAS SAEM DO REEL?",
+    "problem": "as pessoas começam a assistir, mas abandonam o vídeo rapidamente",
+    "tip": "Abra com a pergunta ou demonstração principal, retire cumprimentos longos e entregue uma informação útil logo no início. Use cortes apenas quando ajudarem a acompanhar a explicação."
+  },
+  {
+    "id": "instagram-explorar",
+    "keyword": "como aparecer no Explorar do Instagram",
+    "subject": "Como alcançar novas pessoas",
+    "search_keyword": "Explorar do Instagram",
+    "thumbnail_hook": "COMO CHEGAR AO EXPLORAR?",
+    "problem": "seu conteúdo aparece quase sempre para as mesmas pessoas",
+    "tip": "Publique conteúdo original sobre um tema bem definido, use termos que descrevam o assunto e acompanhe retenção, compartilhamentos e alcance de não seguidores para entender o que desperta interesse."
+  },
+  {
+    "id": "link-bio-problema",
+    "keyword": "como colocar link na bio do Instagram",
+    "subject": "Como colocar o link certo na bio",
+    "search_keyword": "link na bio do Instagram",
+    "thumbnail_hook": "LINK DA BIO NÃO AJUDA?",
+    "problem": "as pessoas não encontram o site, catálogo ou contato no seu perfil",
+    "tip": "Coloque um link que leve diretamente à página mais importante, confira se abre no celular e explique na bio o que a pessoa encontrará ao tocar nele."
+  },
+  {
+    "id": "stories-sem-resposta",
+    "keyword": "como ter mais respostas nos Stories",
+    "subject": "Como receber mais respostas nos Stories",
+    "search_keyword": "Stories do Instagram",
+    "thumbnail_hook": "SEUS STORIES SEM RESPOSTAS?",
+    "problem": "seus Stories são vistos, mas quase ninguém responde",
+    "tip": "Faça uma pergunta simples, use enquete com opções claras e retome as respostas em outro Story. Dê contexto para a pessoa entender por que vale a pena participar."
+  },
+  {
     "id": "bio-clara",
     "keyword": "bio do Instagram",
     "tip": "Deixe claro quem você ajuda, o que publica e qual próximo passo a pessoa deve dar."
