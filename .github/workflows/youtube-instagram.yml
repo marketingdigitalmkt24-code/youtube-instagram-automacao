@@ -1,6 +1,10 @@
 name: YouTube — Marketing e crescimento no Instagram
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "video-automation/tests/test_instagram_youtube_automation.py"
   schedule:
     # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
     # Recupera slots com até 60 min de atraso; o ledger bloqueia duplicidades.
@@ -35,7 +39,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
       YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
-      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
+      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
       AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -56,11 +60,14 @@ jobs:
         id: schedule
         env:
           REQUESTED_SLOT: ${{ inputs.slot }}
+          EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
-          if [ -n "$REQUESTED_SLOT" ]; then
+          if [ "$EVENT_NAME" = "push" ]; then
+            slot="11"
+          elif [ -n "$REQUESTED_SLOT" ]; then
             slot="$REQUESTED_SLOT"
           else
             slot="$(python - <<'PY'
