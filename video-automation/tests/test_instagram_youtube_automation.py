@@ -94,6 +94,15 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertTrue(all("Você tem dificuldade para aplicar" not in item["problem"] for item in topics))
         self.assertEqual(len({item["problem"] for item in topics}), len(topics))
         for topic in topics:
+            # Historical entries and discovered news remain archived for
+            # deduplication/audit, but only curated evergreen topics and
+            # explicitly approved trends are generation candidates.
+            if topic.get("campaign") != "followers_growth":
+                continue
+            if topic.get("trend_source") and topic.get("editorial_status") != "approved":
+                with self.assertRaises(ValueError):
+                    instagram.validate_topic(topic)
+                continue
             instagram.validate_topic(topic)
             for angle in range(5):
                 narration, title, description, tags = instagram.build_copy(topic, angle)
@@ -107,7 +116,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
     def test_active_topics_are_unique_and_all_titles_use_follower_keyword(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        active = [item for item in topics if item.get("campaign") == "followers_growth"]
+        active = [item for item in topics if item.get("campaign") == "followers_growth" and not item.get("trend_source")]
         self.assertGreaterEqual(len(active), 300)
         self.assertEqual(len({item["id"] for item in active}), len(active))
         self.assertEqual(len({item["subject"] for item in active}), len(active))
