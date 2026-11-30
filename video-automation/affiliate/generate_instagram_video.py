@@ -36,17 +36,21 @@ def current_slot() -> int:
 
 
 def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
-    used = used_content_ids("instagram", run_date, "topic")
+    # Use only the curated follower-growth campaign. A topic is consumed once,
+    # not five times with cosmetic angle changes.
+    eligible = [topic for topic in topics if topic.get("campaign") == "followers_growth"]
+    if not eligible:
+        raise RuntimeError("Nenhum tema ativo da campanha Seguidores Instagram.")
+    used = used_content_ids("instagram", run_date, "topic", all_months=True)
+    used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
     sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 10 + slot - 1
-    total = len(topics) * len(ANGLES)
-    for offset in range(total):
-        position = (sequence + offset) % total
-        topic = topics[position % len(topics)]
-        angle = (position // len(topics)) % len(ANGLES)
-        content_id = f"{topic['id']}-angle{angle + 1}"
-        if content_id not in used:
-            return topic, angle, content_id
-    raise RuntimeError("Todos os temas e formatos disponíveis já foram publicados neste mês.")
+    for offset in range(len(eligible)):
+        position = (sequence + offset) % len(eligible)
+        topic = eligible[position]
+        if topic["id"] not in used_ids:
+            angle = (sequence + offset) % len(ANGLES)
+            return topic, angle, topic["id"]
+    raise RuntimeError("Todos os temas ativos já foram publicados anteriormente. Adicione novos temas inéditos ao catálogo.")
 
 
 def make_scene(topic: dict, angle: int, output: Path):
@@ -280,15 +284,14 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
     narration = (
-        f"Neste vídeo, vamos falar sobre {search_keyword}. " + opening + tip + " " + middle
+        f"Neste vídeo, vamos falar sobre Seguidores Instagram. " + opening + tip + " " + middle
         + " Os pacotes de serviços são uma opção para ampliar a presença e a visibilidade do perfil, mas não garantem engajamento, vendas ou resultados. "
         + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
-    # Keep the human-readable subject first and the search phrase after it on every upload.
-    suffix = f" | {search_keyword}"
-    if len(suffix) >= 100:
-        suffix = f" | {search_keyword[:95]}"
+    # Commercial SEO keyword is fixed and literal in every title.
+    primary_keyword = "Seguidores Instagram"
+    suffix = f" | {primary_keyword}"
     subject_limit = 100 - len(suffix)
     title = f"{subject[:subject_limit].rstrip()}{suffix}"
     title_format = "assunto_primeiro"
@@ -352,8 +355,8 @@ def main():
         "channel": "instagram", "date": args.date, "slot": slot,
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
-        "search_keyword": topic.get("search_keyword", topic["keyword"]),
-        "primary_keyword": topic["search_keyword"], "spoken_keyword": topic["search_keyword"],
+        "search_keyword": "Seguidores Instagram",
+        "primary_keyword": "Seguidores Instagram", "spoken_keyword": "Seguidores Instagram",
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
