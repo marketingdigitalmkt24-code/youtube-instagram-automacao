@@ -176,13 +176,13 @@ def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path
         for index, (start_time, end_time, text) in enumerate(cues):
             caption_file = Path(caption_dir) / f"caption-{index:03d}.txt"
             caption_file.write_text(text, encoding="utf-8")
-            safe_path = str(caption_file).replace("\\\\", "\\\\\\\\").replace(":", "\\\\:")
+            safe_path = str(caption_file).replace(":", "\\:")
             draw_filters.append(
                 f"drawtext=textfile='{safe_path}':fontfile='{font_path}':"
                 "fontsize=44:fontcolor=white:borderw=2:bordercolor=black:"
                 "box=1:boxcolor=black@0.68:boxborderw=18:"
                 "x=(w-text_w)/2:y=h-text_h-95:"
-                f"enable='between(t\\\\,{start_time:.3f}\\\\,{end_time:.3f})'"
+                f"enable='between(t\\,{start_time:.3f}\\,{end_time:.3f})'"
             )
         filters = (
             ";".join(scene_filters)
