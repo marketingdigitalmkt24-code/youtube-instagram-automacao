@@ -84,7 +84,7 @@ jobs:
           times = [(8,30),(10,0),(11,30),(13,0),(14,30),(16,0),(17,30),(19,0),(20,30),(22,0),(16,30)]
           now = datetime.now(ZoneInfo("America/Sao_Paulo"))
           current = now.hour * 60 + now.minute
-          print(min(range(10), key=lambda i: abs(current - (times[i][0] * 60 + times[i][1]))) + 1)
+          print(min(range(len(times)), key=lambda i: abs(current - (times[i][0] * 60 + times[i][1]))) + 1)
           PY
           )"
           fi
