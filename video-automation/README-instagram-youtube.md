@@ -4,7 +4,7 @@ Automação isolada do canal de marketing no Instagram. Este projeto fica isolad
 
 ## Canal e agenda
 
-- Canal: https://www.youtube.com/channel/UCohMWgbxtcAyp8HBFVIdNrQ
+- Canal: https://www.youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g
 - 10 publicações diárias no horário de São Paulo: 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00, 20:30 e 22:00.
 - Conteúdo educativo original sobre perfil, Reels, conteúdo, métricas e marketing.
 - Descrição inclui https://www.agenciamkt.top/
@@ -12,17 +12,14 @@ Automação isolada do canal de marketing no Instagram. Este projeto fica isolad
 
 ## Segurança e ativação
 
-O workflow fica desativado até a variável do repositório `ENABLE_YOUTUBE_INSTAGRAM` ser definida como `true`.
+O workflow executa os horários automáticos configurados e permite execução manual para validação; a publicação manual só ocorre quando explicitamente selecionada.
 
 Configure em Settings → Secrets and variables → Actions → Secrets:
 - `YOUTUBE_CLIENT_ID`
 - `YOUTUBE_CLIENT_SECRET`
 - `YOUTUBE_REFRESH_TOKEN_INSTAGRAM`
 
-O refresh token deve ser obtido com a mesma aplicação OAuth e ter autorização de publicação no canal UCohMWgbxtcAyp8HBFVIdNrQ. O fato de os canais usarem o mesmo e-mail Google não compartilha automaticamente os Secrets entre repositórios e não garante que um token selecionou o canal correto. O uploader consulta os canais autorizados e interrompe a execução se o canal esperado não estiver acessível.
-
-Em Settings → Secrets and variables → Actions → Variables, configure:
-- `ENABLE_YOUTUBE_INSTAGRAM=true`
+O refresh token deve ser obtido com a mesma aplicação OAuth e ter autorização de publicação no canal UCvSLu2M778ex3WsBlGtGv3g. O fato de os canais usarem o mesmo e-mail Google não compartilha automaticamente os Secrets entre repositórios e não garante que um token selecionou o canal correto. O uploader consulta os canais autorizados e interrompe a execução se o canal esperado não estiver acessível.
 
 Não copie tokens para arquivos, código, commits ou mensagens. Não é necessário configurar nada no repositório VivaLeve para esta automação.
 
