@@ -79,6 +79,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
     def test_all_topics_have_complete_editorial_fields_and_fixed_seo_title_order(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(topics), 80)
+        self.assertTrue(all("Você tem dificuldade para aplicar" not in item["problem"] for item in topics))
+        self.assertEqual(len({item["problem"] for item in topics}), len(topics))
         for topic in topics:
             instagram.validate_topic(topic)
             for angle in range(5):
