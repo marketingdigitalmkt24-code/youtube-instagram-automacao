@@ -290,6 +290,7 @@ def main():
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
         "search_keyword": topic.get("search_keyword", topic["keyword"]),
+        "primary_keyword": topic["search_keyword"], "spoken_keyword": topic["search_keyword"],
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
