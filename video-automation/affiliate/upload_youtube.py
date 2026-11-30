@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,11 +28,19 @@ def validate_spoken_keyword(subtitles: Path, metadata: dict) -> None:
     spoken = str(metadata.get("spoken_keyword") or "").strip()
     if not keyword or not spoken:
         raise RuntimeError("Palavra-chave principal e expressão falada precisam estar configuradas.")
-    subtitle_text = subtitles.read_text(encoding="utf-8").casefold()
-    # The SEO keyword may be a compact search phrase ("Seguidores Instagram"),
-    # while the spoken version must sound natural in Brazilian Portuguese.
-    # Validate the exact natural phrase planned for the narration.
-    if spoken.casefold() not in subtitle_text:
+    raw_subtitles = subtitles.read_text(encoding="utf-8")
+    # SRT cues split narration into timed cards. Remove cue numbers/timecodes
+    # and join caption text before matching so a phrase crossing a cue boundary
+    # is still validated as spoken, without weakening the content check.
+    caption_lines = []
+    for line in raw_subtitles.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.isdigit() or "-->" in stripped:
+            continue
+        caption_lines.append(stripped)
+    subtitle_text = re.sub(r"\\s+", " ", " ".join(caption_lines)).casefold()
+    normalized_spoken = re.sub(r"\\s+", " ", spoken.casefold()).strip()
+    if normalized_spoken not in subtitle_text:
         raise RuntimeError(f"A expressão natural planejada não aparece na legenda/narração: {spoken}")
 
 
