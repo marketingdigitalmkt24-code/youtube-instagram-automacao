@@ -185,12 +185,22 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
     )
 
 
+def validate_topic(topic: dict) -> None:
+    required = ("id", "keyword", "subject", "search_keyword", "problem", "thumbnail_hook", "tip")
+    missing = [field for field in required if not str(topic.get(field, "")).strip()]
+    if missing:
+        raise ValueError(f"Tema Instagram incompleto ({topic.get('id', 'sem-id')}): {', '.join(missing)}")
+    if len(str(topic["tip"]).strip()) < 35:
+        raise ValueError(f"Dica muito curta para o tema Instagram: {topic['id']}")
+
+
 def build_copy(topic: dict, angle: int, title_variant: int | None = None):
+    validate_topic(topic)
     keyword = topic["keyword"]
-    tip = topic["tip"]
-    subject = topic.get("subject", f"Como melhorar {keyword}")
-    search_keyword = topic.get("search_keyword", keyword)
-    problem = topic.get("problem", f"você quer melhorar {keyword}")
+    tip = topic["tip"].strip()
+    subject = topic["subject"].strip()
+    search_keyword = topic["search_keyword"].strip()
+    problem = topic["problem"].strip()
     if angle == 0:
         opening = f"Você está com este problema: {problem}. Vamos a uma ação simples: "
         middle = "Aplique esta etapa hoje e observe a diferença nos Insights do seu perfil."
@@ -213,14 +223,9 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         + offer_cta + " "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
-    # Alternate title order: problem/subject first, then the searched keyword; next video reverses it.
-    title_order = angle % 2 if title_variant is None else title_variant % 2
-    if title_order == 0:
-        title = f"{subject} | {search_keyword}"
-        title_format = "assunto_primeiro"
-    else:
-        title = f"{search_keyword}: {subject}"
-        title_format = "palavra_chave_primeiro"
+    # Keep the human-readable subject first and the search phrase after it on every upload.
+    title = f"{subject} | {search_keyword}"
+    title_format = "assunto_primeiro"
     description = (
         f"{offer_line}\n\n"
         f"Aprenda uma solução prática: {subject.lower()}. Conteúdo sobre {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil. "
@@ -248,9 +253,10 @@ def main():
     args = parser.parse_args()
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
+    for candidate in topics:
+        validate_topic(candidate)
     topic, angle, content_id = select_topic(args.date, slot, topics)
-    title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2
-    narration, title, description, tags = build_copy(topic, angle, title_variant)
+    narration, title, description, tags = build_copy(topic, angle)
     offer_category = get_offer_for_topic(topic)[0]
 
     day = OUT / args.date
@@ -280,7 +286,7 @@ def main():
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
         "search_keyword": topic.get("search_keyword", topic["keyword"]),
-        "title_format": "assunto_primeiro" if title_variant % 2 == 0 else "palavra_chave_primeiro",
+        "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
