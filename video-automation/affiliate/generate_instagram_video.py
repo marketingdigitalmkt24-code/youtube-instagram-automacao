@@ -69,8 +69,8 @@ def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, in
                 return topic, (sequence + offset) % len(ANGLES), topic["id"]
     raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")
 
-def make_scene(topic: dict, angle: int, output: Path):
-    """Create a clean background; spoken captions change dynamically with narration."""
+def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0):
+    """Create one of four readable storyboard cards, not an empty static backdrop."""
     palettes = [
         ((18, 34, 62), (20, 80, 102), (72, 218, 174)),
         ((48, 20, 38), (100, 35, 65), (255, 112, 145)),
@@ -78,16 +78,89 @@ def make_scene(topic: dict, angle: int, output: Path):
         ((43, 32, 18), (105, 68, 24), (255, 198, 82)),
         ((20, 38, 43), (36, 77, 78), (122, 225, 190)),
     ]
-    top, bottom, accent = palettes[angle]
+    top, bottom, accent = palettes[(angle + scene_index) % len(palettes)]
     image = gradient_background(top, bottom)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((68, 65, 620, 132), radius=22, fill=accent)
-    draw.text((98, 82), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(27, True), fill=(16, 20, 34))
-    draw.rounded_rectangle((1470, 120, 1810, 460), radius=52, outline=accent, width=8)
-    draw.ellipse((1550, 200, 1730, 380), outline=(235, 242, 255), width=8)
-    draw.arc((1505, 155, 1775, 425), start=205, end=335, fill=accent, width=10)
-    draw.rounded_rectangle((110, 850, 1810, 858), radius=4, fill=accent)
+    draw.rounded_rectangle((70, 55, 690, 132), radius=22, fill=accent)
+    draw.text((98, 78), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(30, True), fill=(16, 20, 34))
+
+    subject = str(topic.get("subject") or topic.get("keyword") or "Dica para Instagram")
+    problem = str(topic.get("problem") or "Seu perfil precisa de uma comunicação mais clara.")
+    tip = str(topic.get("tip") or "Escolha uma ação simples e teste no próximo conteúdo.")
+    cards = [
+        ("DICA PRÁTICA", subject, "ENTENDA A IDEIA"),
+        ("O DESAFIO", problem, "IDENTIFIQUE O QUE PRECISA MELHORAR"),
+        ("COMO FAZER", tip, "PASSO A PASSO"),
+        ("APLIQUE HOJE", "Teste esta orientação em uma publicação e acompanhe os resultados nos Insights.", "SALVE PARA CONSULTAR DEPOIS"),
+    ]
+    eyebrow, headline, footer = cards[scene_index % len(cards)]
+    draw.rounded_rectangle((95, 205, 1280, 825), radius=42, fill=(9, 16, 31), outline=accent, width=7)
+    draw.rounded_rectangle((145, 255, 650, 330), radius=20, fill=accent)
+    draw.text((175, 270), eyebrow, font=get_font(38, True), fill=(15, 20, 30))
+
+    font = get_font(68, True)
+    lines = wrap_text(draw, headline, font, 1030)
+    while len(lines) > 6 and font.size > 42:
+        font = get_font(font.size - 4, True)
+        lines = wrap_text(draw, headline, font, 1030)
+    y = 385
+    for line in lines[:6]:
+        draw.text((155, y), line, font=font, fill=(255, 255, 255),
+                  stroke_width=2, stroke_fill=(5, 10, 20))
+        y += font.size + 18
+
+    draw.rounded_rectangle((145, 735, 1185, 790), radius=18, fill=accent)
+    footer_font = get_font(27, True)
+    draw.text((175, 748), footer, font=footer_font, fill=(15, 20, 30))
+    # A distinct visual marker changes with each chapter of the lesson.
+    cx, cy = 1580, 490
+    draw.ellipse((cx - 175, cy - 175, cx + 175, cy + 175), outline=accent, width=18)
+    draw.ellipse((cx - 95, cy - 95, cx + 95, cy + 95), fill=accent)
+    draw.text((cx - 45, cy - 34), str(scene_index + 1), font=get_font(78, True), fill=(15, 20, 30))
+    draw.rounded_rectangle((95, 930, 1825, 940), radius=5, fill=accent)
     image.save(output, "JPEG", quality=94, optimize=True)
+
+
+def render_instagram_storyboard(scenes: list[Path], audio: Path, subtitles: Path, output: Path):
+    """Render four changing visual chapters with large, burned-in Portuguese captions."""
+    import subprocess
+    if len(scenes) != 4:
+        raise RuntimeError("O vídeo Instagram precisa de quatro cenas visuais.")
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)],
+        capture_output=True, text=True, check=True,
+    )
+    duration = float(probe.stdout.strip())
+    if duration < 8:
+        raise RuntimeError("Narração muito curta para um vídeo útil.")
+    segment = duration / len(scenes)
+    args = ["ffmpeg", "-y", "-v", "error"]
+    for index, scene in enumerate(scenes):
+        args += ["-loop", "1", "-framerate", "30", "-t",
+                 f"{segment if index < len(scenes)-1 else duration-segment*3:.3f}",
+                 "-i", str(scene)]
+    args += ["-i", str(audio)]
+    inputs = "".join(f"[{i}:v]" for i in range(len(scenes)))
+    subtitle_path = str(subtitles.resolve()).replace(":", "\\:")
+    style = (
+        "FontName=DejaVu Sans,FontSize=44,PrimaryColour=&H00FFFFFF,"
+        "OutlineColour=&H00101010,BorderStyle=3,Outline=3,"
+        "BackColour=&HCC080E18,Shadow=1,Alignment=2,MarginV=85"
+    )
+    filters = (
+        f"{inputs}concat=n=4:v=1:a=0,"
+        "zoompan=z='min(zoom+0.00025,1.04)':d=1:s=1920x1080:fps=30,"
+        f"subtitles=filename='{subtitle_path}':force_style='{style}'[v]"
+    )
+    args += ["-filter_complex", filters, "-map", "[v]", "-map", "4:a",
+             "-t", f"{duration:.3f}", "-shortest", "-c:v", "libx264",
+             "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(output)]
+    subprocess.run(args, check=True)
+    if not output.is_file() or output.stat().st_size < 150_000:
+        raise RuntimeError("O MP4 Instagram está ausente ou abaixo do tamanho mínimo.")
+    return duration
 
 
 def build_dynamic_captions(text: str, duration: float, output: Path, words_per_caption: int = 8):
@@ -382,13 +455,14 @@ def main():
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9_-]", "-", content_id)
-    scene = day / f"{slot:02d}-topic-{safe}-scene.jpg"
+    scenes = [day / f"{slot:02d}-topic-{safe}-scene-{index + 1}.jpg" for index in range(4)]
     audio = day / f"{slot:02d}-topic-{safe}.mp3"
     subtitles = day / f"{slot:02d}-topic-{safe}.srt"
     video = day / f"{slot:02d}-topic-{safe}.mp4"
     thumbnail = day / f"{slot:02d}-topic-{safe}.jpg"
 
-    make_scene(topic, angle, scene)
+    for scene_index, scene_path in enumerate(scenes):
+        make_scene(topic, angle, scene_path, scene_index)
     asyncio.run(make_audio(narration, audio))
     import subprocess
     probe = subprocess.run(
@@ -398,7 +472,7 @@ def main():
     )
     duration = float(probe.stdout.strip())
     build_dynamic_captions(narration, duration, subtitles)
-    render_video(scene, audio, subtitles, video)
+    render_instagram_storyboard(scenes, audio, subtitles, video)
     photo_path, photo_attribution = fetch_free_instagram_photo()
     make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
 
@@ -413,7 +487,7 @@ def main():
         "thumbnail_photo_attribution": photo_attribution,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "youtube_agent_research": research,
-        "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
+        "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),\n        "visual_scenes": [str(path) for path in scenes],
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
     video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
