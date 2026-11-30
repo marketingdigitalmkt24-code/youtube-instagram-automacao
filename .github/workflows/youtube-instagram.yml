@@ -75,8 +75,7 @@ jobs:
           PY
           )"
             if [ "$slot" = "0" ]; then
-              echo "No Instagram slot due in the 29-minute recovery window."
-              exit 0
+              echo "No Instagram slot due in the 29-minute recovery window; skipping this check."
             fi
           else
             slot="$(python - <<'PY'
@@ -93,7 +92,7 @@ jobs:
           echo "slot=$slot" >> "$GITHUB_OUTPUT"
           echo "Instagram schedule: $run_date slot $slot"
       - name: Validate YouTube channel credentials
-        if: ${{ env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        if: ${{ steps.schedule.outputs.slot != '0' && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
         run: |
           set -euo pipefail
           for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET; do
@@ -103,6 +102,7 @@ jobs:
             echo "Missing Instagram-only OAuth refresh token: YOUTUBE_REFRESH_TOKEN_INSTAGRAM"; exit 1
           fi
       - name: Discover fresh Instagram trends and official updates (free RSS)
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         run: |
           set -euo pipefail
           python video-automation/affiliate/discover_instagram_topics.py
@@ -114,6 +114,7 @@ jobs:
             git push
           fi
       - name: Generate original Instagram marketing video, narration, subtitles and SEO
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         env:
           RUN_DATE: ${{ steps.schedule.outputs.date }}
           RUN_SLOT: ${{ steps.schedule.outputs.slot }}
@@ -121,6 +122,7 @@ jobs:
           python video-automation/affiliate/generate_instagram_video.py \
             --date "$RUN_DATE" --slot "$RUN_SLOT"
       - name: Validate MP4, thumbnail, subtitles and SEO package
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         env:
           RUN_DATE: ${{ steps.schedule.outputs.date }}
           RUN_SLOT: ${{ steps.schedule.outputs.slot }}
@@ -128,7 +130,7 @@ jobs:
           python video-automation/affiliate/upload_youtube.py \
             --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT" --dry-run
       - name: Save generated video package for review (7 days)
-        if: ${{ always() }}
+        if: ${{ always() && steps.schedule.outputs.slot != '0' }}
         uses: actions/upload-artifact@v4
         with:
           name: instagram-video-${{ github.run_id }}-${{ github.run_attempt }}
@@ -138,10 +140,11 @@ jobs:
           compression-level: 0
           include-hidden-files: false
       - name: Validate YouTube OAuth and Instagram channel without publishing
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         run: |
           python video-automation/affiliate/upload_youtube.py --channel instagram --date "${{ steps.schedule.outputs.date }}" --slot "${{ steps.schedule.outputs.slot }}" --check-channel
       - name: Publish publicly to Instagram marketing channel
-        if: ${{ env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        if: ${{ steps.schedule.outputs.slot != '0' && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
         env:
           RUN_DATE: ${{ steps.schedule.outputs.date }}
           RUN_SLOT: ${{ steps.schedule.outputs.slot }}
