@@ -208,7 +208,7 @@ def main():
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
-    narration, title, description, tags = build_copy(topic, angle)
+    title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2\n    narration, title, description, tags = build_copy(topic, title_variant)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
@@ -235,7 +235,7 @@ def main():
     metadata = {
         "channel": "instagram", "date": args.date, "slot": slot,
         "content_id": content_id, "content_type": "instagram_education",
-        "topic": topic["keyword"], "angle": ANGLES[angle],\n        "search_keyword": topic.get("search_keyword", topic["keyword"]),\n        "title_format": "assunto_primeiro" if angle % 2 == 0 else "palavra_chave_primeiro",\n        "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
+        "topic": topic["keyword"], "angle": ANGLES[angle],\n        "search_keyword": topic.get("search_keyword", topic["keyword"]),\n        "title_format": "assunto_primeiro" if title_variant % 2 == 0 else "palavra_chave_primeiro",\n        "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "title": title, "description": description, "tags": tags,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
