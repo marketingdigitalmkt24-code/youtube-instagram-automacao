@@ -2,9 +2,9 @@ name: YouTube — Marketing e crescimento no Instagram
 
 on:
   schedule:
-    # Verifica a cada 15 minutos para recuperar atrasos do agendador do GitHub.
-    # O resolvedor publica somente quando há um slot vencido há no máximo 29 min.
-    - cron: "*/15 * * * *"
+    # Verifica em minutos deslocados para reduzir atrasos no agendador do GitHub.
+    # Recupera slots com até 29 min de atraso; o ledger bloqueia duplicidades.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       slot:
