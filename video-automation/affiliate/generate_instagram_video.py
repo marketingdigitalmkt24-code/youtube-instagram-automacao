@@ -251,6 +251,7 @@ def main():
     topic, angle, content_id = select_topic(args.date, slot, topics)
     title_variant = (date.fromisoformat(args.date).toordinal() * 10 + slot) % 2
     narration, title, description, tags = build_copy(topic, angle, title_variant)
+    offer_category = get_offer_for_topic(topic)[0]
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
