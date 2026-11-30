@@ -291,6 +291,8 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
                 or license_lower.startswith("cc by")
             ):
                 continue
+            if "cc by-sa" in license_lower:
+                continue
             if any(term in license_lower for term in (
                 "noncommercial", "non-commercial", " nc", "-nc", "nd ", "-nd", "no derivatives"
             )):
