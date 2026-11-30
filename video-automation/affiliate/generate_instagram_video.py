@@ -91,6 +91,62 @@ def make_scene(topic: dict, angle: int, output: Path):
     image.save(output, "JPEG", quality=94, optimize=True)
 
 
+
+def make_instagram_thumbnail(topic: dict, angle: int, output: Path):
+    """Create a topic-specific 1280x720 thumbnail, independent from the video scene."""
+    from PIL import Image, ImageDraw
+
+    image = Image.new("RGB", (1280, 720), (13, 18, 34))
+    pixels = image.load()
+    top, bottom = (18, 25, 47), (61, 24, 42)
+    for y in range(720):
+        t = y / 719
+        color = tuple(round(top[i] * (1 - t) + bottom[i] * t) for i in range(3))
+        for x in range(1280):
+            pixels[x, y] = color
+    draw = ImageDraw.Draw(image)
+    # Strong orange shape creates contrast without relying on tiny text.
+    draw.polygon([(0, 0), (830, 0), (650, 720), (0, 720)], fill=(24, 31, 53))
+    draw.rounded_rectangle((48, 38, 390, 96), radius=16, fill=(255, 132, 35))
+    draw.text((70, 50), "AGÊNCIA MKT  •  INSTAGRAM", font=get_font(24, True), fill=(20, 24, 36))
+    draw.rounded_rectangle((48, 135, 480, 184), radius=14, fill=(255, 255, 255))
+    draw.text((68, 145), "SOLUÇÃO PRÁTICA", font=get_font(23, True), fill=(25, 32, 48))
+
+    hook = topic.get("thumbnail_hook") or topic.get("subject") or f"COMO MELHORAR {topic['keyword']}"
+    hook = str(hook).upper()
+    font = get_font(68, True)
+    lines = wrap_text(draw, hook, font, 660)
+    while len(lines) > 3 and font.size > 42:
+        font = get_font(font.size - 4, True)
+        lines = wrap_text(draw, hook, font, 660)
+    y = 230
+    for line in lines[:3]:
+        draw.text((54, y), line, font=font, fill=(255, 255, 255),
+                  stroke_width=3, stroke_fill=(5, 8, 18))
+        y += font.size + 12
+    draw.rounded_rectangle((50, 610, 630, 674), radius=18, fill=(255, 132, 35))
+    draw.text((76, 625), "VEJA COMO RESOLVER", font=get_font(27, True), fill=(20, 24, 36))
+
+    # Original smartphone/profile illustration; no stock-photo or watermark dependency.
+    draw.rounded_rectangle((850, 72, 1218, 660), radius=54, fill=(4, 7, 15), outline=(255, 145, 60), width=8)
+    draw.rounded_rectangle((875, 112, 1193, 620), radius=30, fill=(246, 247, 250))
+    draw.rounded_rectangle((975, 88, 1090, 103), radius=8, fill=(80, 85, 98))
+    draw.text((900, 130), "instagram", font=get_font(28, True), fill=(28, 31, 42))
+    draw.ellipse((900, 184, 1000, 284), fill=(255, 145, 60))
+    draw.ellipse((924, 204, 976, 256), fill=(255, 230, 210))
+    draw.rounded_rectangle((1018, 190, 1165, 210), radius=8, fill=(50, 55, 70))
+    draw.rounded_rectangle((1018, 224, 1140, 240), radius=7, fill=(145, 150, 160))
+    draw.rounded_rectangle((1018, 251, 1165, 267), radius=7, fill=(145, 150, 160))
+    draw.rounded_rectangle((900, 305, 1168, 355), radius=13, fill=(255, 132, 35))
+    draw.text((924, 316), "PERFIL EM FOCO", font=get_font(22, True), fill=(20, 24, 36))
+    tile_colors = [(255, 180, 105), (80, 110, 160), (40, 55, 80), (255, 205, 150), (120, 135, 160), (225, 115, 75)]
+    for i, color in enumerate(tile_colors):
+        row, col = divmod(i, 3)
+        x, yy = 900 + col * 92, 378 + row * 100
+        draw.rounded_rectangle((x, yy, x + 82, yy + 88), radius=10, fill=color)
+    image.save(output, "JPEG", quality=95, optimize=True)
+
+
 async def make_audio(text: str, path: Path):
     await edge_tts.Communicate(text, VOICE, rate="+2%").save(str(path))
 
@@ -98,20 +154,23 @@ async def make_audio(text: str, path: Path):
 def build_copy(topic: dict, angle: int):
     keyword = topic["keyword"]
     tip = topic["tip"]
+    subject = topic.get("subject", f"Como melhorar {keyword}")
+    search_keyword = topic.get("search_keyword", keyword)
+    problem = topic.get("problem", f"você quer melhorar {keyword}")
     if angle == 0:
-        opening = f"Checklist rápido sobre {keyword}. Antes de publicar, confira este ponto: "
-        middle = "Faça a revisão no próprio celular e veja se a informação está fácil de entender."
+        opening = f"Você está com este problema: {problem}. Vamos a uma ação simples: "
+        middle = "Aplique esta etapa hoje e observe a diferença nos Insights do seu perfil."
     elif angle == 1:
-        opening = f"Um erro comum ao trabalhar {keyword} é ignorar o contexto do público. "
-        middle = "Evite copiar fórmulas prontas: adapte a ideia ao assunto e às dúvidas de quem acompanha seu perfil."
+        opening = f"Se você está tentando resolver isto: {problem}, evite complicar. "
+        middle = "Faça um teste simples, mantenha o que funcionar e ajuste com base nas respostas do seu público."
     elif angle == 2:
-        opening = f"Passo a passo para melhorar {keyword}. Primeiro, observe como seu perfil apresenta esse assunto. "
-        middle = "Depois, aplique a dica em uma publicação e compare os resultados nos Insights."
+        opening = f"Como resolver: {problem}. Primeiro, identifique o ponto que está atrapalhando. "
+        middle = "Depois, aplique esta dica em uma publicação e compare os resultados."
     elif angle == 3:
-        opening = f"Mito ou verdade sobre {keyword}? Não existe ajuste isolado que garanta alcance. "
-        middle = "O melhor caminho é testar com consistência e avaliar os sinais reais do seu público."
+        opening = f"Está passando por isso? {problem.capitalize()}. Veja uma forma prática de melhorar. "
+        middle = "O importante é testar com consistência e avaliar os sinais reais do seu público."
     else:
-        opening = f"Plano de ação para {keyword}. Escolha uma publicação desta semana e faça um pequeno teste. "
+        opening = f"Uma solução simples para quem enfrenta isto: {problem}. "
         middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
     narration = (
         opening + tip + " " + middle
@@ -119,26 +178,24 @@ def build_copy(topic: dict, angle: int):
         + "Para conhecer os pacotes de seguidores disponíveis, acesse o link que está na descrição. "
         + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
     )
-    angle_label = {
-        0: "como funciona",
-        1: "o que avaliar",
-        2: "dica prática",
-        3: "vale a pena",
-        4: "como escolher",
-    }[angle]
-    title = f"Comprar Seguidores Instagram: {keyword} | {angle_label}"
+    # Alternate title order: problem/subject first, then the searched keyword; next video reverses it.
+    if angle % 2 == 0:
+        title = f"{subject} | {search_keyword}"
+        title_format = "assunto_primeiro"
+    else:
+        title = f"{search_keyword}: {subject}"
+        title_format = "palavra_chave_primeiro"
     description = (
         f"👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube\n\n"
-        f"Veja uma dica prática sobre {keyword.lower()} e entenda como apresentar melhor seu perfil. "
+        f"Aprenda uma solução prática: {subject.lower()}. Conteúdo sobre {search_keyword.lower()}, com uma dica simples para aplicar no seu perfil. "
         "Se procura comprar seguidores Instagram, confira os pacotes, condições e detalhes diretamente no site.\n\n"
         "Comprar seguidores não garante engajamento, vendas ou crescimento orgânico. O serviço é voltado à visibilidade e à credibilidade percebida do perfil; resultados dependem também do conteúdo, público e estratégia.\n\n"
-        "#ComprarSeguidoresInstagram #SeguidoresInstagram #Instagram #MarketingDigital #PacotesDeSeguidores"
+        "#Instagram #SeguidoresInstagram #DicasInstagram #MarketingDigital #Reels"
     )
     tags = list(dict.fromkeys([
-        "comprar seguidores instagram", "seguidores instagram", "comprar seguidores",
-        "pacotes de seguidores", "seguidores para instagram", "visibilidade instagram",
-        "credibilidade instagram", "marketing digital", "instagram",
-        *re.findall(r"[A-Za-zÀ-ÿ0-9]+", keyword.lower()),
+        search_keyword.lower(), keyword.lower(), "instagram", "como melhorar instagram",
+        "dicas instagram", "comprar seguidores instagram", "seguidores instagram",
+        "marketing digital", *re.findall(r"[A-Za-zÀ-ÿ0-9]+", search_keyword.lower()),
     ]))[:20]
     return narration, title[:100], description, tags
 
@@ -173,12 +230,12 @@ def main():
     duration = float(probe.stdout.strip())
     build_srt(narration, duration, subtitles)
     render_video(scene, audio, subtitles, video)
-    make_thumbnail(scene, topic["keyword"], thumbnail, "AGÊNCIA MKT", (130, 110, 255))
+    make_instagram_thumbnail(topic, angle, thumbnail)
 
     metadata = {
         "channel": "instagram", "date": args.date, "slot": slot,
         "content_id": content_id, "content_type": "instagram_education",
-        "topic": topic["keyword"], "angle": ANGLES[angle],
+        "topic": topic["keyword"], "angle": ANGLES[angle],\n        "search_keyword": topic.get("search_keyword", topic["keyword"]),\n        "title_format": "assunto_primeiro" if angle % 2 == 0 else "palavra_chave_primeiro",\n        "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "title": title, "description": description, "tags": tags,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
