@@ -128,7 +128,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
     def test_all_five_scene_styles_render_full_hd(self):
         from PIL import Image
-        topic = {"id": "bio-clara", "keyword": "bio do Instagram", "tip": "Deixe sua proposta clara e fácil de entender."}
+        topic = {"id": "bio-clara", "keyword": "bio do Instagram", "search_keyword": "bio clara para Instagram", "tip": "Deixe sua proposta clara e fácil de entender."}
         with tempfile.TemporaryDirectory() as directory:
             for angle in range(5):
                 output = Path(directory) / f"angle-{angle}.jpg"
