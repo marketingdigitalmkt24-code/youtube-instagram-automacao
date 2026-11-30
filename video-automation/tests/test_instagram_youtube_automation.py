@@ -16,6 +16,32 @@ import upload_youtube
 
 
 class InstagramYouTubeAutomationTests(unittest.TestCase):
+
+    def test_feed_parser_ignores_forbidden_xml_control_characters(self):
+        import discover_instagram_topics as discovery
+
+        class Response:
+            content = b'<?xml version="1.0"?><rss><channel><item><title>Instagram tutorial\x0b de Reels</title><link>https://example.com/a</link><description>Como criar um Reel</description></item></channel></rss>'
+            def raise_for_status(self):
+                pass
+
+        with patch.object(discovery.requests, "get", return_value=Response()):
+            items = discovery.read_feed("https://example.com/feed.xml")
+        self.assertEqual(len(items), 1)
+        self.assertIn("Instagram tutorial", items[0]["title"])
+
+    def test_discovered_trends_require_editorial_review(self):
+        import discover_instagram_topics as discovery
+        topic = discovery.make_topic({
+            "url": "https://example.com/instagram-update",
+            "title": "Instagram lança uma nova ferramenta",
+            "summary": "A ferramenta permite editar vídeos.",
+            "published": "2026-11-30",
+        })
+        self.assertEqual(topic["editorial_status"], "pending_review")
+        with self.assertRaises(ValueError):
+            instagram.validate_topic(topic)
+
     def test_upload_requires_primary_keyword_in_spoken_subtitles(self):
         with tempfile.TemporaryDirectory() as directory:
             subtitles = Path(directory) / "voice.srt"
