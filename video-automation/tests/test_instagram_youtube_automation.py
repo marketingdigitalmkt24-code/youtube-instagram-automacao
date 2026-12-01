@@ -235,6 +235,16 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertIn("Quer um impulso pro seu perfil?", short)
         self.assertIn("Visita o nosso canal", short)
 
+    def test_old_real_problem_is_reused_before_generic_lessons(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        real = [t for t in topics if t.get("real_problem")]
+        history = {t["id"]: ["2026-10-01"] for t in real}  # todos reais já publicados há 60+ dias
+        selected, angle, content_id = instagram.select_topic("2026-12-01", 1, topics, history=history)
+        self.assertTrue(selected.get("real_problem"), content_id)
+        recent = {t["id"]: ["2026-11-25"] for t in real}  # publicados há 6 dias: reserva genérica
+        selected, _, _ = instagram.select_topic("2026-12-01", 1, topics, history=recent)
+        self.assertFalse(selected.get("real_problem"))
+
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {
             "campaign": "followers_growth",
