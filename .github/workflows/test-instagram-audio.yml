@@ -1,4 +1,4 @@
-name: Teste — áudio Kokoro PT-BR (sem publicar)
+name: Teste — vozes da narração PT-BR (sem publicar)
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
       - ".github/run-instagram-audio-test.txt"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: instagram-kokoro-audio-test
@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      AFFILIATE_TTS_ENGINE: kokoro
+      AFFILIATE_TTS_ENGINE: neural
+      AFFILIATE_TTS_RATE: "+4%"
       AFFILIATE_TTS_FALLBACK: none
+      GITHUB_TOKEN: ${{ github.token }}
       AFFILIATE_KOKORO_VOICE: pf_dora
       KOKORO_MODEL_DIR: /home/runner/.cache/instagram-kokoro
     steps:
@@ -40,20 +42,27 @@ jobs:
           key: instagram-kokoro-ptbr-v1
       - name: Install dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
-      - name: Generate standalone narration sample
+      - name: Generate voice comparison samples
         run: python video-automation/affiliate/test_instagram_audio.py
-      - name: Validate Kokoro audio output
+      - name: Validate neural voice output
         run: |
           set -euo pipefail
-          audio="video-automation/output/audio-test/kokoro-ptbr-dora.mp3"
-          test -s "$audio"
-          grep -q '"engine": "kokoro-onnx:pf_dora' video-automation/output/audio-test/relatorio_audio.json
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$audio"
-          ffprobe -v error -show_entries format=duration -of csv=p=0 "$audio" | awk '{ if ($1 < 10) exit 1 }'
+          for audio in video-automation/output/audio-test/[1-3]-pt-BR-*.mp3; do
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "$audio" | awk '{ if ($1 < 10) exit 1 }'
+          done
+      - name: Publish samples to preview branch (overwritten)
+        run: |
+          set -euo pipefail
+          cd video-automation/output/audio-test
+          git init -q -b preview-audio-teste
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Amostras de voz ${GITHUB_RUN_ID} (sem publicar)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-audio-teste
       - name: Upload audio sample for listening
         uses: actions/upload-artifact@v4
         with:
-          name: instagram-kokoro-ptbr-audio-${{ github.run_id }}
+          name: instagram-voice-samples-${{ github.run_id }}
           path: video-automation/output/audio-test/
           if-no-files-found: error
           retention-days: 7

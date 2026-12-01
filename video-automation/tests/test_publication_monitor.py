@@ -96,8 +96,14 @@ class PublicationMonitorTests(unittest.TestCase):
         from datetime import date
         day1 = CONFIG.slot_times(date(2026, 12, 1))
         day2 = CONFIG.slot_times(date(2026, 12, 2))
-        self.assertEqual([s for s, _, _ in day1], list(range(1, 11)))
+        longs = [s for s, _, _ in day1 if s <= 10]
+        shorts = [s for s, _, _ in day1 if s >= 21]
+        self.assertEqual(longs, list(range(1, 11)))
+        self.assertEqual(shorts, [21, 22, 23])
         self.assertEqual([(h, m) for _, h, m in day1], sorted((h, m) for _, h, m in day1))
+        times = [h * 60 + m for _, h, m in day1]
+        self.assertGreaterEqual(min(b - a for a, b in zip(times, times[1:])), 20,
+                                "Short e vídeo longo não podem sair quase juntos")
         self.assertNotEqual(day1, day2)
 
     def test_due_slots_respect_grace_and_window(self):

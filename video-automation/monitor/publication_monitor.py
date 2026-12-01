@@ -73,9 +73,10 @@ class ChannelConfig:
             planner_dir = str((HERE / self.dynamic_schedule).resolve())
             if planner_dir not in sys.path:
                 sys.path.insert(0, planner_dir)
-            from schedule_plan import times_for
-            return [(index, hour, minute) for index, (hour, minute)
-                    in enumerate(times_for(day.isoformat()), start=1)]
+            from schedule_plan import short_times_for, times_for
+            longs = [(index, hour, minute) for index, (hour, minute)
+                     in enumerate(times_for(day.isoformat()), start=1)]
+            return sorted(longs + short_times_for(day.isoformat()), key=lambda item: (item[1], item[2]))
         result = []
         for index, value in enumerate(self.publish_times, start=1):
             hour, minute = (int(part) for part in value.split(":"))

@@ -554,8 +554,9 @@ def chapter_durations(narration: str, topic: dict, duration: float, minimum: flo
     total = max(len(words), 1)
 
     def word_index(fragment: str) -> int | None:
-        fragment = " ".join(str(fragment).split()[:6])
-        pos = narration.find(fragment) if fragment else -1
+        fragment = " ".join(str(fragment).split()[:6]).lower()
+        # Case-insensitive: the spoken script capitalizes the problem sentence.
+        pos = narration.lower().find(fragment) if fragment else -1
         return None if pos < 0 else len(narration[:pos].split())
 
     problem_at = word_index(topic.get("problem", ""))
@@ -824,20 +825,20 @@ def make_instagram_thumbnail(
 
 
 async def make_audio(text: str, path: Path) -> str:
-    """Prefer Kokoro's natural PT-BR voice; keep Edge TTS as a safe fallback."""
-    engine = os.getenv("AFFILIATE_TTS_ENGINE", "kokoro").strip().lower()
-    if engine == "edge":
-        await edge_tts.Communicate(text, VOICE, rate="+0%").save(str(path))
-        return f"edge-tts:{VOICE}"
+    """Natural neural PT-BR voice first; Kokoro only as a last-resort fallback."""
+    engine = os.getenv("AFFILIATE_TTS_ENGINE", "neural").strip().lower()
+    if engine == "kokoro":
+        from instagram_kokoro_tts import synthesize as kokoro
+        return await asyncio.to_thread(kokoro, text, path)
     try:
-        from instagram_kokoro_tts import synthesize
-        return synthesize(text, path)
+        from human_voice import synthesize as neural
+        return await asyncio.to_thread(neural, text, path)
     except Exception as exc:
-        if os.getenv("AFFILIATE_TTS_FALLBACK", "edge").lower() != "edge":
+        if os.getenv("AFFILIATE_TTS_FALLBACK", "kokoro").lower() != "kokoro":
             raise
-        print(f"KOKORO_TTS_FAILED_FALLBACK_TO_EDGE: {type(exc).__name__}: {exc}")
-        await edge_tts.Communicate(text, VOICE, rate="+0%").save(str(path))
-        return f"edge-tts-fallback:{VOICE}"
+        print(f"NEURAL_TTS_FAILED_FALLBACK_TO_KOKORO: {type(exc).__name__}: {exc}")
+        from instagram_kokoro_tts import synthesize as kokoro
+        return await asyncio.to_thread(kokoro, text, path)
 
 
 def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
@@ -855,7 +856,7 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
         return (
             "views",
             "👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube",
-            "Se o seu objetivo é ampliar as visualizações, conheça os pacotes e detalhes no link da descrição."
+            "E se o seu objetivo é ter mais visualizações, dá uma olhada nos pacotes no link da descrição."
         )
     if explicit in {"engagement", "engajamento", "curtidas"} or re.search(
         r"\b(curtidas|likes|engajamento|engagement|interacoes)\b",
@@ -864,12 +865,12 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
         return (
             "engagement",
             "👉 CONHEÇA OS PACOTES DE CURTIDAS E ENGAJAMENTO: https://www.agenciamkt.top/curtidas?ig=Youtube",
-            "Se você quer conhecer opções de curtidas e engajamento, confira os pacotes no link da descrição."
+            "E se você quer mais curtidas e engajamento, confere os pacotes no link da descrição."
         )
     return (
         "followers",
         "👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube",
-        "Se você está pensando em comprar seguidores no Instagram, confira os pacotes e detalhes no link da descrição."
+        "E se você está pensando em comprar seguidores no Instagram, confere os pacotes no link da descrição."
     )
 
 
@@ -1005,57 +1006,59 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
     search_keyword = topic["search_keyword"].strip()
     problem = topic["problem"].strip()
 
-    # Distinct editorial structures: do not repeat the same opening/explanation/CTA
-    # template in every upload. Every version is built around the selected lesson.
+    # Conversational structures (spoken Brazilian Portuguese, short sentences):
+    # written-style text made any TTS sound robotic. Problem, tip and subject stay
+    # verbatim for relevance validation and chapter timing.
+    subj = subject[0].lower() + subject[1:]
+    prob = problem[0].upper() + problem[1:]
     variants = [
         (
-            f"Você está tentando resolver isto: {problem} "
-            f"O ponto principal de {subject.lower()} é entender onde a pessoa encontra dificuldade. "
-            f"Faça este ajuste: {tip} "
-            "Antes de publicar, confira o resultado como se fosse alguém que nunca visitou seu perfil. "
-            "Se a informação não estiver evidente em poucos segundos, simplifique e teste novamente."
+            f"Hoje o assunto é {subj}. Sabe quando {problem} "
+            "Isso é mais comum do que parece. E dá pra resolver. "
+            f"Faz assim: {tip} "
+            "Depois, olha o seu perfil como se fosse a primeira vez. "
+            "Se a ideia não ficou clara em poucos segundos, simplifica e testa de novo."
         ),
         (
-            f"Vamos direto ao erro que atrapalha {subject.lower()}. {problem} "
-            f"Em vez de improvisar, aplique esta ação: {tip} "
-            "Observe se a mudança facilita a próxima etapa para quem acompanha seu conteúdo. "
-            "Compare a resposta do público em mais de uma publicação antes de concluir que funcionou."
+            f"Olha só um erro que atrapalha muito quando o assunto é {subj}. {prob} "
+            f"Em vez de improvisar, tenta isso aqui: {tip} "
+            "Aí repara se ficou mais fácil pra quem te acompanha dar o próximo passo. "
+            "E compara em mais de uma postagem antes de decidir se funcionou."
         ),
         (
-            f"Passo a passo para melhorar {subject.lower()}. Primeiro, identifique: {problem} "
-            f"Depois, coloque em prática: {tip} "
-            "Por último, revise o que ficou confuso e retire etapas desnecessárias. "
-            "O objetivo é tornar a experiência do visitante mais simples, não adicionar tarefas sem propósito."
+            f"Bora ver na prática: {subj}. Primeiro, repara se isso acontece com você. {prob} "
+            f"Agora, coloca em prática: {tip} "
+            "Por último, revê o que ficou confuso e tira o que não precisa. "
+            "A ideia é deixar tudo mais simples pra quem chega no seu perfil."
         ),
         (
-            f"Muita gente confunde o que realmente importa em {subject.lower()}. "
-            f"O cenário que merece atenção é este: {problem} "
-            f"A recomendação prática é: {tip} "
-            "Use essa orientação como teste, acompanhe os sinais do próprio perfil e mantenha apenas o que fizer sentido para seu público."
+            f"Tem muita gente errando em {subj}. E o motivo é esse. {prob} "
+            f"O que eu recomendo é bem prático: {tip} "
+            "Faz isso como um teste. Acompanha os sinais do seu perfil e mantém só o que fizer sentido pro seu público."
         ),
         (
-            f"Faça este pequeno diagnóstico sobre {subject.lower()}. Pergunte primeiro: {problem} "
-            f"Se isso acontece no seu perfil, experimente o seguinte: {tip} "
-            "Depois, peça a alguém que não conhece sua página para localizar a informação principal. "
-            "Essa verificação simples ajuda a descobrir se a mudança ficou realmente clara."
+            f"Faz comigo um diagnóstico rápido sobre {subj}. Pensa aí. {prob} "
+            f"Se isso acontece no seu perfil, experimenta o seguinte: {tip} "
+            "Depois, pede pra alguém que não conhece sua página achar a informação principal. "
+            "Esse teste simples mostra se a mudança ficou clara de verdade."
         ),
     ]
     lesson = variants[angle % len(variants)]
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
     endings = [
-        "Teste a mudança em uma publicação e avalie o resultado antes de repetir a estratégia.",
-        "Salve esta orientação para consultar quando for organizar seu próximo conteúdo.",
-        "O mais importante é adaptar a ideia ao seu público e medir a resposta, sem promessas milagrosas.",
-        "Aplique uma mudança por vez para saber qual ajuste realmente ajudou.",
-        "Se esta dica resolveu uma dúvida, compartilhe com alguém que também administra um perfil.",
+        "Testa a mudança em uma postagem e vê o resultado antes de repetir.",
+        "Salva esse vídeo pra consultar quando for planejar o próximo conteúdo.",
+        "O segredo é adaptar a ideia pro seu público e medir a resposta. Sem promessa milagrosa.",
+        "Muda uma coisa por vez. Assim você descobre o que realmente ajudou.",
+        "Se essa dica te ajudou, manda pra alguém que também cuida de um perfil.",
     ]
     narration = (
         lesson
-        + " Com constância, esse cuidado ajuda a conquistar mais seguidores no Instagram que realmente se interessam pelo seu conteúdo. "
+        + " Com constância, esse cuidado ajuda a conquistar mais seguidores no Instagram, gente que realmente se interessa pelo seu conteúdo. "
         + endings[angle % len(endings)]
         + " " + offer_cta
-        + " Os serviços não garantem engajamento, vendas ou resultados; tudo também depende do seu conteúdo."
-        + " Se esta orientação foi útil, curta o vídeo e inscreva-se no canal para acompanhar outras dicas práticas."
+        + " Só lembrando: os serviços não garantem engajamento, vendas ou resultados. Tudo também depende do seu conteúdo."
+        + " Se curtiu, deixa o like e se inscreve no canal pra ver mais dicas assim."
     )
     validate_narration_relevance(topic, narration)
 
@@ -1132,23 +1135,34 @@ def youtube_chapters(segments: list[float]) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat())
-    parser.add_argument("--slot", type=int, choices=range(1, 12), default=None)
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), 21, 22, 23, 29], default=None)
     args = parser.parse_args()
+    from shorts import build_short_copy, is_short_slot, render_short
     slot = args.slot or current_slot()
+    short = is_short_slot(slot)
+    kind = "short" if short else "topic"
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
-    topic, angle, content_id = select_topic(args.date, slot, topics)
+    # Shorts têm histórico próprio: o mesmo tema pode virar um vídeo longo e um Short.
+    history = content_history("instagram", kind)
+    topic, angle, content_id = select_topic(args.date, slot, topics, history=history)
     research = research_keyword(seo_title_core(topic)[1], "instagram")
     narration, title, description, tags = build_copy(topic, angle, research=research)
-    offer_category = get_offer_for_topic(topic)[0]
+    offer_category, offer_line, _ = get_offer_for_topic(topic)
+    if short:
+        offer_name = {"views": "pacotes de visualizações para Reels",
+                      "engagement": "pacotes de curtidas e engajamento",
+                      "followers": "pacotes de seguidores para Instagram"}[offer_category]
+        narration, title, description, tags = build_short_copy(
+            topic, angle, title, tags, offer_line, offer_name)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9_-]", "-", content_id)
-    scenes = [day / f"{slot:02d}-topic-{safe}-scene-{index + 1}.webm" for index in range(4)]
-    audio = day / f"{slot:02d}-topic-{safe}.mp3"
-    subtitles = day / f"{slot:02d}-topic-{safe}.srt"
-    video = day / f"{slot:02d}-topic-{safe}.mp4"
-    thumbnail = day / f"{slot:02d}-topic-{safe}.jpg"
+    scenes = [day / f"{slot:02d}-{kind}-{safe}-scene-{index + 1}.webm" for index in range(4)]
+    audio = day / f"{slot:02d}-{kind}-{safe}.mp3"
+    subtitles = day / f"{slot:02d}-{kind}-{safe}.srt"
+    video = day / f"{slot:02d}-{kind}-{safe}.mp4"
+    thumbnail = day / f"{slot:02d}-{kind}-{safe}.jpg"
 
     audio_engine = asyncio.run(make_audio(narration, audio))
     import subprocess
@@ -1162,15 +1176,19 @@ def main():
     # animation never loops or gets cut in the middle.
     segments = chapter_durations(narration, topic, duration)
     durations = [value + 0.1 for value in segments]
-    chapters = youtube_chapters(segments)
+    chapters = "" if short else youtube_chapters(segments)
     if chapters:
         description = description.replace("\n\nAPRENDA NESTE VÍDEO", f"\n\n{chapters}\n\nAPRENDA NESTE VÍDEO", 1)
     if os.getenv("INSTAGRAM_VISUAL_MODE", "animated").strip().lower() == "footage":
         scene_attributions = fetch_free_instagram_scene_videos(topic, scenes, durations)
     else:
         scene_attributions = generate_original_motion_graphics(topic, scenes, durations)
-    build_dynamic_captions(narration, duration, subtitles)
-    render_instagram_storyboard(scenes, audio, subtitles, video, segments)
+    if short:
+        build_dynamic_captions(narration, duration, subtitles, words_per_caption=5)
+        render_short(scenes, audio, subtitles, video, segments, topic)
+    else:
+        build_dynamic_captions(narration, duration, subtitles)
+        render_instagram_storyboard(scenes, audio, subtitles, video, segments)
     # Click-oriented illustrated thumbnail (own art; no stock photo needed).
     from thumbnails import make_click_thumbnail
     photo_attribution = {}
@@ -1193,7 +1211,7 @@ def main():
     metadata = {
         "seo_audit": audit,
         "channel": "instagram", "date": args.date, "slot": slot,
-        "content_id": content_id, "content_type": "instagram_education",
+        "content_id": content_id, "content_type": "instagram_short" if short else "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
         "search_keyword": topic.get("search_keyword") or topic["keyword"],
         "primary_keyword": topic.get("search_keyword") or topic["keyword"],
@@ -1210,7 +1228,8 @@ def main():
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "visual_scenes": [str(path) for path in scenes],
         "visual_source": ("four_original_topic_led_animated_scenes" if scene_attributions and scene_attributions[0].get("media_type") == "original_motion_graphics" else "four_distinct_openly_licensed_moving_video_clips"),
-        "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
+        "video_format": "vertical_9_16" if short else "landscape_16_9",
+        "video_width": 1080 if short else 1920, "video_height": 1920 if short else 1080,
     }
     video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"INSTAGRAM_VIDEO_READY: {video}")

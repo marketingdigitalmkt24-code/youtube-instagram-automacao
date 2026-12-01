@@ -17,7 +17,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schedule_plan import times_for  # noqa: E402  (horários do dia: dinâmicos, 10 por dia)
+from schedule_plan import short_times_for, times_for  # noqa: E402  (horários dinâmicos do dia)
 CATCHUP_MINUTES = int(os.getenv("INSTAGRAM_CATCHUP_MINUTES", "180"))
 
 
@@ -46,7 +46,7 @@ def published_slots(date: str) -> set[int]:
                              f"?per_page=100&page={asset_page}")
                 for asset in assets:
                     name = asset.get("name", "")
-                    if name.startswith(f"{date}-slot-") and "-topic-" in name:
+                    if name.startswith(f"{date}-slot-") and ("-topic-" in name or "-short-" in name):
                         slots.add(int(name[len(date) + 6:len(date) + 8]))
                 if len(assets) < 100:
                     break
@@ -62,8 +62,10 @@ def main() -> int:
     date = now.date().isoformat()
     current = now.hour * 60 + now.minute
     times = times_for(date)
-    due = [index + 1 for index, (hour, minute) in enumerate(times)
-           if 0 <= current - (hour * 60 + minute) <= CATCHUP_MINUTES]
+    # Vídeos longos (slots 1-10) e Shorts (21-23) em ordem de horário.
+    schedule = sorted([(h * 60 + m, i + 1) for i, (h, m) in enumerate(times)]
+                      + [(h * 60 + m, s) for s, h, m in short_times_for(date)])
+    due = [slot for at, slot in schedule if 0 <= current - at <= CATCHUP_MINUTES]
     done = published_slots(date) if due else set()
     pending = [slot for slot in due if slot not in done]
     slot = pending[0] if pending else 0
