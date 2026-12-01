@@ -13,7 +13,7 @@ on:
       - ".github/run-instagram-video-generation-test.txt"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: instagram-video-generation-test
@@ -90,3 +90,21 @@ jobs:
           retention-days: 7
           compression-level: 0
           include-hidden-files: false
+      - name: Publish latest test MP4 to preview branch (single commit, overwritten)
+        if: ${{ success() }}
+        env:
+          RUN_DATE: ${{ steps.generate.outputs.date }}
+          RUN_SLOT: ${{ steps.generate.outputs.slot }}
+        run: |
+          set -euo pipefail
+          dir="video-automation/output/affiliate/instagram/$RUN_DATE"
+          preview="$(mktemp -d)"
+          cp "$dir/$RUN_SLOT"-topic-*.mp4 "$dir/$RUN_SLOT"-topic-*.jpg "$dir/$RUN_SLOT"-topic-*.json "$preview/"
+          cd "$preview"
+          git init -q -b preview-video-teste
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Vídeo de teste ${GITHUB_RUN_ID} (sem publicar)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-video-teste
+          echo "PREVIEW_BRANCH_UPDATED: preview-video-teste"
