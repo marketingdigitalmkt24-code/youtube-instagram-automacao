@@ -37,9 +37,10 @@ MIN_AGE_DAYS = 1.0
 
 def access_token(refresh_env: str) -> str:
     response = requests.post("https://oauth2.googleapis.com/token", data={
-        "client_id": os.environ["YOUTUBE_CLIENT_ID"],
-        "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
-        "refresh_token": os.environ[refresh_env],
+        # .strip(): secrets colados com quebra de linha davam 401 (o upload já fazia isso).
+        "client_id": os.environ["YOUTUBE_CLIENT_ID"].strip(),
+        "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"].strip(),
+        "refresh_token": os.environ[refresh_env].strip(),
         "grant_type": "refresh_token",
     }, timeout=20)
     response.raise_for_status()
@@ -220,13 +221,25 @@ def main(argv=None) -> int:
     parser.add_argument("--config", type=Path, default=ROOT / "monitor" / "channel.json")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    token = access_token(config["refresh_token_env"])
-    data = summarize(fetch_videos(token, config["channel_id"]), args.channel)
     out = ROOT / "seo"
     out.mkdir(exist_ok=True)
     plan_path = out / f"schedule-{args.channel}.json"
     today = datetime.now(SAO_PAULO).date().isoformat()
-    schedule = schedule_plan.freeze_plans(schedule_plan.load(plan_path), today, data["hour_scores"])
+    previous = schedule_plan.load(plan_path)
+    try:
+        token = access_token(config["refresh_token_env"])
+        data = summarize(fetch_videos(token, config["channel_id"]), args.channel)
+    except Exception as exc:  # sem YouTube: horários seguem com o último aprendizado
+        print(f"::warning::SEO_REVIEW_YOUTUBE_FAILED: {type(exc).__name__}: {exc}")
+        previous_plan = dict(previous)
+        previous_plan = schedule_plan.freeze_plans(previous_plan, today, previous.get("hour_scores", {}))
+        previous_plan["updated_on"] = today
+        plan_path.write_text(json.dumps(previous_plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for day, times in sorted(previous_plan["plans"].items()):
+            if day >= today:
+                print(f"SCHEDULE_PLAN: {day} {' '.join(times)}")
+        return 1
+    schedule = schedule_plan.freeze_plans(previous, today, data["hour_scores"])
     schedule["updated_on"] = today
     schedule["videos_analyzed"] = data["videos_analyzed"]
     plan_path.write_text(json.dumps(schedule, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
