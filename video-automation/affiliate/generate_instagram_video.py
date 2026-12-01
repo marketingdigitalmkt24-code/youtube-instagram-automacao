@@ -259,14 +259,14 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         "ring light smartphone recording setup",
         "smartphone social media app",
     ]
-    relevant_terms = (
-        "smartphone", "smart phone", "mobile phone", "cell phone", "iphone",
-        "android phone", "phone screen", "mobile screen", "touchscreen",
-        "video editing", "editing video", "editing on phone", "social media",
-        "instagram", "ring light", "selfie stick", "phone camera",
-        "recording setup", "content creator", "typing on phone",
-        "hand holding phone", "hands holding phone", "using smartphone",
-        "mobile application", "app interface", "computer screen",
+    required_visual_patterns = (
+        ("smartphone", "hand"), ("smart phone", "hand"),
+        ("mobile phone", "hand"), ("cell phone", "hand"),
+        ("phone screen",), ("smartphone screen",), ("mobile screen",),
+        ("video editing", "screen"), ("editing video", "phone"),
+        ("typing", "phone"), ("touchscreen",), ("app interface",),
+        ("mobile application", "screen"), ("iphone", "screen"),
+        ("android phone", "screen"), ("computer screen", "editing"),
     )
     reject_terms = (
         "landscape", "mountain", "beach", "forest", "waterfall", "sunset",
@@ -275,6 +275,8 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         "news report", "journalist", "protest", "riot", "disaster",
         "hunger", "death", "catastrophic", "new yorker", "nigeria",
         "southwest florida", "celtic knot", "football", "soccer",
+        "travel", "tourist", "cityscape", "portrait", "closeup face",
+        "woman speaking", "man speaking", "people talking",
     )
     candidates = []
     seen_titles = set()
@@ -312,8 +314,8 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
             if any(term in searchable for term in reject_terms):
                 print(f"COMMONS_VIDEO_REJECTED_IRRELEVANT: {title}")
                 continue
-            if not any(term in searchable for term in relevant_terms):
-                print(f"COMMONS_VIDEO_REJECTED_NO_TOPIC_MATCH: {title}")
+            if not any(all(term in searchable for term in pattern) for pattern in required_visual_patterns):
+                print(f"COMMONS_VIDEO_REJECTED_NO_DEVICE_CONTEXT: {title}")
                 continue
             license_name = html.unescape(re.sub(
                 r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
