@@ -525,8 +525,14 @@ def render_instagram_storyboard(clips: list[Path], audio: Path, subtitles: Path,
         segments = [duration / len(clips)] * len(clips)
     segments = [value * duration / sum(segments) for value in segments]
     args = ["ffmpeg", "-y", "-v", "error"]
-    for clip in clips:
-        args += ["-stream_loop", "-1", "-i", str(clip)]
+    for clip, clip_seconds in zip(clips, segments):
+        # Cada entrada é limitada à duração do capítulo (+1 s). Sem esse limite, uma
+        # imagem fixa com -stream_loop -1 nunca termina e o FFmpeg trava (timeout nos testes).
+        limit = f"{clip_seconds + 1:.3f}"
+        if clip.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+            args += ["-loop", "1", "-framerate", "30", "-t", limit, "-i", str(clip)]
+        else:
+            args += ["-stream_loop", "-1", "-t", limit, "-i", str(clip)]
     args += ["-i", str(audio)]
     scene_filters = []
     scene_labels = []

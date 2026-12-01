@@ -5,11 +5,13 @@ on:
     paths:
       - "video-automation/affiliate/**"
       - "video-automation/tests/**"
+      - "video-automation/monitor/**"
       - ".github/workflows/instagram-tests.yml"
   pull_request:
     paths:
       - "video-automation/affiliate/**"
       - "video-automation/tests/**"
+      - "video-automation/monitor/**"
       - ".github/workflows/instagram-tests.yml"
 
 permissions:
@@ -70,7 +72,7 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover(
               "video-automation/tests",
-              pattern="test_instagram_youtube_automation.py",
+              pattern="test_*.py",
           )
           result = ProgressRunner(verbosity=2).run(suite)
           faulthandler.cancel_dump_traceback_later()

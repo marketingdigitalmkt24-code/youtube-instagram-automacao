@@ -228,11 +228,14 @@ def main():
     video_id = response.get("id")
     if not video_id:
         raise RuntimeError("O YouTube não retornou o ID do vídeo enviado.")
-    youtube.thumbnails().set(
-        videoId=video_id,
-        media_body=MediaFileUpload(str(metadata["thumbnail"]), mimetype="image/jpeg"),
-    ).execute()
-    verify_uploaded_video(youtube, video_id, channel_id, "public")
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(str(metadata["thumbnail"]), mimetype="image/jpeg"),
+        ).execute()
+    except Exception as error:
+        # Antes a recusa da thumbnail abortava sem ledger e o próximo disparo duplicava o vídeo.
+        print(f"YOUTUBE_THUMBNAIL_WARNING: vídeo {video_id} publicado sem thumbnail personalizada: {error}", flush=True)
     marker = {
         "channel": args.channel,
         "channel_id": channel_id,
@@ -243,8 +246,21 @@ def main():
         "title": metadata["title"],
         "privacy_status": "public",
         "marker_name": marker_name,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "github_run": os.getenv("GITHUB_RUN_ID", ""),
     }
-    upload_release_marker(args.channel, args.date, marker_name, marker)
+    for attempt in range(3):
+        try:
+            upload_release_marker(args.channel, args.date, marker_name, marker)
+            break
+        except Exception as error:
+            if attempt == 2:
+                print(f"YOUTUBE_LEDGER_WRITE_FAILED: vídeo {video_id} publicado mas não registrado. {error}", flush=True)
+                raise
+            time.sleep(5 * (attempt + 1))
+    # Registrado antes da verificação: se ela falhar, um novo disparo não reenvia o vídeo.
+    verify_uploaded_video(youtube, video_id, channel_id, "public")
     print(f"YOUTUBE_PUBLIC_UPLOAD_OK: https://www.youtube.com/watch?v={video_id}", flush=True)
     return 0
 

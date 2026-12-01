@@ -1,4 +1,5 @@
 name: YouTube — Marketing e crescimento no Instagram
+run-name: "Agência MKT Instagram — ${{ github.event_name }} slot=${{ inputs.slot || 'auto' }} date=${{ inputs.date || 'hoje' }} origem=${{ inputs.source || github.event_name }}"
 
 on:
   schedule:
@@ -18,6 +19,16 @@ on:
         required: false
         type: boolean
         default: false
+      date:
+        description: "Data de São Paulo (YYYY-MM-DD) do horário a publicar; vazio = hoje"
+        required: false
+        type: string
+        default: ""
+      source:
+        description: "Origem do disparo (manual, watchdog ou teste)"
+        required: false
+        type: string
+        default: "manual"
 
 permissions:
   contents: write
@@ -49,9 +60,14 @@ jobs:
         id: schedule
         env:
           REQUESTED_SLOT: ${{ inputs.slot }}
+          REQUESTED_DATE: ${{ inputs.date }}
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
+          if [ -n "${REQUESTED_DATE:-}" ]; then
+            # Horário recuperado pelo monitor: a data vem explícita para não virar o dia.
+            run_date="$(date -d "$REQUESTED_DATE" +%F)"
+          fi
           if [ -n "$REQUESTED_SLOT" ]; then
             slot="$REQUESTED_SLOT"
           else
