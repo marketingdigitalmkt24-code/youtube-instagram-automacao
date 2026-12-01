@@ -4,3 +4,8 @@ requests>=2.31.0
 google-api-python-client>=2.150.0
 google-auth>=2.35.0
 google-auth-httplib2>=0.2.0
+# Open-source, offline Brazilian Portuguese voice (Apache-2.0 model / MIT runtime)
+kokoro-onnx==0.6.1
+numpy>=2.0,<3
+soundfile>=0.12.1
+num2words>=0.5.14
