@@ -247,12 +247,15 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         "Referer": "https://commons.wikimedia.org/",
     }
     topic_terms = [
+        str(topic.get("subject") or ""),
+        str(topic.get("tip") or "")[:120],
+        str(topic.get("problem") or "")[:120],
         str(topic.get("search_keyword") or ""),
         str(topic.get("keyword") or ""),
-        "smartphone using phone",
-        "computer typing office",
         "content creator recording video",
         "social media mobile phone",
+        "smartphone using phone",
+        "computer typing office",
     ]
     candidates = []
     seen_titles = set()
@@ -696,66 +699,77 @@ def validate_topic(topic: dict) -> None:
         raise ValueError("Tema sem relação direta com Instagram e crescimento do perfil")
 
 
+def validate_narration_relevance(topic: dict, narration: str) -> None:
+    """Block scripts that omit the actual lesson selected for this video."""
+    required = {
+        "assunto": str(topic.get("subject", "")).strip(),
+        "problema": str(topic.get("problem", "")).strip(),
+        "orientação prática": str(topic.get("tip", "")).strip(),
+    }
+    missing = [label for label, phrase in required.items() if not phrase or phrase.casefold() not in narration.casefold()]
+    if missing:
+        raise RuntimeError(
+            "Roteiro reprovado: não explica integralmente o tema selecionado. "
+            f"Trechos ausentes: {', '.join(missing)}"
+        )
+    if len(narration.split()) < 55:
+        raise RuntimeError("Roteiro reprovado: conteúdo educativo curto demais.")
+
+
 def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     validate_topic(topic)
-    keyword = topic["keyword"]
+    keyword = topic["keyword"].strip()
     tip = topic["tip"].strip()
     subject = topic["subject"].strip()
     search_keyword = topic["search_keyword"].strip()
     problem = topic["problem"].strip()
-    if angle == 0:
-        opening = f"Você está com este problema: {problem}. Vamos a uma ação simples: "
-        middle = "Aplique esta etapa hoje e observe a diferença nos Insights do seu perfil."
-    elif angle == 1:
-        opening = f"Se você está tentando resolver isto: {problem}, evite complicar. "
-        middle = "Faça um teste simples, mantenha o que funcionar e ajuste com base nas respostas do seu público."
-    elif angle == 2:
-        opening = f"Como resolver: {problem}. Primeiro, identifique o ponto que está atrapalhando. "
-        middle = "Depois, aplique esta dica em uma publicação e compare os resultados."
-    elif angle == 3:
-        opening = f"Está passando por isso? {problem.capitalize()}. Veja uma forma prática de melhorar. "
-        middle = "O importante é testar com consistência e avaliar os sinais reais do seu público."
-    else:
-        opening = f"Uma solução simples para quem enfrenta isto: {problem}. "
-        middle = "Anote o que mudou, compare a resposta do público e mantenha o que fizer sentido para seu objetivo."
+
+    # The selected topic is the source of truth: title, spoken lesson,
+    # description and validation all use the same subject/problem/tip.
+    openings = [
+        f"Hoje o assunto é {subject}. ",
+        f"Se você enfrenta esta situação: {problem} ",
+        f"Vamos ao passo a passo de {subject}. ",
+        f"Antes de testar qualquer dica, entenda isto sobre {subject}: {problem} ",
+        f"Guarde este plano prático sobre {subject}. ",
+    ]
+    opening = openings[angle % len(openings)]
+    lesson = (
+        opening
+        + f"O problema que precisamos resolver é: {problem} "
+        + f"A orientação prática é esta: {tip} "
+        + "Aplique exatamente essa orientação no contexto do seu perfil, sem copiar uma fórmula que não combine com o seu público. "
+        + "Depois, confira o resultado observando se a informação ficou mais clara para quem visita o perfil e ajuste somente o que ainda causar dúvida."
+    )
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
-    # Start with the viewer's real problem and explain the video's subject first.
-    # Mention the commercial keyword later in natural Portuguese, never as a
-    # detached phrase or an artificial opening.
+    # Keep the commercial invitation separate and secondary to the actual lesson.
     narration = (
-        opening + tip + " " + middle
-        + " Essa prática pode ajudar quem busca conquistar mais seguidores no Instagram, "
-        + "mas o resultado depende da qualidade do conteúdo e do interesse do público. "
-        + " Os pacotes de serviços são uma opção para ampliar a presença e a visibilidade do perfil, mas não garantem engajamento, vendas ou resultados. "
-        + offer_cta + " "
-        + "Se esta dica foi útil, curta o vídeo e inscreva-se no canal para receber mais conteúdos."
+        lesson
+        + " Se quiser conhecer serviços complementares para ampliar a presença do perfil, "
+        + "as opções estão no link da descrição. "
+        + "Se esta orientação foi útil, curta o vídeo e inscreva-se para acompanhar as próximas dicas."
     )
-    # Benefit-led title with the requested exact keyword suffix.
-    primary_keyword = "Seguidores Instagram"
-    benefit = subject.strip().rstrip(" .,:;!?")
+    validate_narration_relevance(topic, narration)
+
+    primary_keyword = search_keyword or keyword
     suffix = f" | {primary_keyword}"
+    benefit = subject.strip().rstrip(" .,:;!?")
     title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
-    title_format = "beneficio_primeiro"
-    source_note = (
-        f"\n\nFonte da atualização: {topic['trend_source']}"
-        if topic.get("trend_source") else ""
-    )
     description = (
         f"{offer_line}\n\n"
-        + f"APRENDA NESTE VÍDEO\n{subject}. O foco é {search_keyword.lower()}, com uma orientação prática para aplicar no seu perfil.\n\n"
+        + "APRENDA NESTE VÍDEO\n"
+        + f"{subject}\n\nProblema abordado: {problem}\n\nOrientação prática: {tip}\n\n"
+        + "Aplique a orientação ao contexto do seu perfil e avalie se a mensagem ficou clara para o público.\n\n"
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
             "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site."
         }[offer_category]
-        + "\n\n"
-        "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
-        "#Instagram #MarketingDigital #DicasInstagram #Reels"
-        + source_note
+        + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
+        + "#Instagram #MarketingDigital #DicasInstagram #Reels"
     )
     tags = list(dict.fromkeys([
-        "seguidores instagram", "como ganhar seguidores no Instagram",
-        search_keyword.lower(), keyword.lower(), "instagram", "como melhorar instagram",
+        primary_keyword.lower(), keyword.lower(), "instagram",
         "dicas instagram", "marketing digital", subject.lower(),
         *re.findall(r"[A-Za-zÀ-ÿ0-9]+", primary_keyword.lower()),
     ]))[:20]
@@ -811,8 +825,11 @@ def main():
         "channel": "instagram", "date": args.date, "slot": slot,
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
-        "search_keyword": "Seguidores Instagram",
-        "primary_keyword": "Seguidores Instagram", "spoken_keyword": "conquistar mais seguidores no Instagram",
+        "search_keyword": topic.get("search_keyword") or topic["keyword"],
+        "primary_keyword": topic.get("search_keyword") or topic["keyword"],
+        "spoken_keyword": topic["subject"], "script_topic": topic["subject"],
+        "script_problem": topic["problem"], "script_tip": topic["tip"],
+        "script_relevance_validated": True,
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
