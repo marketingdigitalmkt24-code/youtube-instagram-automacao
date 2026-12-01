@@ -69,7 +69,7 @@ def _normalize(text: str) -> str:
         "Kokoro": "Cocôro",
     }
     for source, spoken in replacements.items():
-        text = re.sub(rf"(?<!\\w){re.escape(source)}(?!\\w)", spoken, text, flags=re.I)
+        text = re.sub(rf"(?<!\w){re.escape(source)}(?!\w)", spoken, text, flags=re.I)
     # Expand percentages and simple standalone integers; leave IDs/URLs untouched.
     def number(match):
         value = int(match.group(1))
@@ -85,9 +85,9 @@ def _normalize(text: str) -> str:
             return num2words(value, lang="pt_BR")
         except Exception:
             return match.group(0)
-    text = re.sub(r"(?<![\\w/])([0-9]{1,3})\\s*%", lambda m: number(m) + " por cento", text)
-    text = re.sub(r"(?<![\\w/])([0-9]{1,3})(?![\\w/])", number, text)
-    return re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"(?<![\w/])([0-9]{1,3})\s*%", lambda m: number(m) + " por cento", text)
+    text = re.sub(r"(?<![\w/])([0-9]{1,3})(?![\w/])", number, text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def synthesize(text: str, output_mp3: Path) -> str:
@@ -97,7 +97,7 @@ def synthesize(text: str, output_mp3: Path) -> str:
     engine = Kokoro(str(model_path), str(voices_path))
     voice_style = engine.get_voice_style(VOICE)
     normalized = _normalize(text)
-    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\\s+", normalized) if part.strip()]
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", normalized) if part.strip()]
     if not sentences:
         raise RuntimeError("Texto vazio para narração Kokoro.")
     chunks = []
@@ -132,7 +132,7 @@ def synthesize(text: str, output_mp3: Path) -> str:
              "-f", "null", "-"], capture_output=True, text=True, check=True,
         ).stderr
         import json
-        blocks = re.findall(r"\\{[^{}]*\\}", measure)
+        blocks = re.findall(r"\{[^{}]*\}", measure)
         stats = json.loads(blocks[-1])
         filt = (
             "highpass=f=75,deesser=i=0.25:m=0.35:f=0.5,"
