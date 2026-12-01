@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODEL_DIR = Path(os.getenv("KOKORO_MODEL_DIR", Path.home() / ".cache" / "instagram-kokoro"))
+MODEL_DIR = Path(os.getenv("KOKORO_MODEL_DIR", str(Path.home() / ".cache" / "instagram-kokoro"))).expanduser()
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 FILES = {
     "kokoro-v1.0.onnx": (
