@@ -1,0 +1,136 @@
+{
+  "channel": "instagram",
+  "generated_at": "2026-12-01T07:43:55+00:00",
+  "videos_analyzed": 5,
+  "boost_terms": {
+    "dicas": 0.214,
+    "marketing": 0.214,
+    "digital": 0.214,
+    "instagram": 0.214,
+    "reels": 0.206,
+    "crescer": 0.206,
+    "crescimento": 0.206,
+    "engajamento": 0.206
+  },
+  "weak_terms": {},
+  "hook_scores": {},
+  "hour_scores": {},
+  "hour_stats": {},
+  "top_videos": [
+    {
+      "id": "1XiG-WdQbk4",
+      "title": "Erros comuns: sequência de Stories | Dicas para Instagram",
+      "views": 3,
+      "views_per_day": 2.201,
+      "engagement": 0.0
+    },
+    {
+      "id": "NIBd_ZIKgSo",
+      "title": "Como otimizar o perfil de um negócio local | perfil de negócio local",
+      "views": 1,
+      "views_per_day": 0.964,
+      "engagement": 0.0
+    },
+    {
+      "id": "BJm3tqS6hVY",
+      "title": "Como aplicar comparações responsáveis no Instagram | comparações responsáveis",
+      "views": 1,
+      "views_per_day": 0.941,
+      "engagement": 0.0
+    },
+    {
+      "id": "Ye4eese2UGk",
+      "title": "Como melhorar: bio do Instagram | Dicas para Instagram",
+      "views": 1,
+      "views_per_day": 0.837,
+      "engagement": 0.0
+    },
+    {
+      "id": "SpGmWDsWk1E",
+      "title": "RASMARKETING",
+      "views": 9,
+      "views_per_day": 0.005,
+      "engagement": 0.0
+    }
+  ],
+  "low_videos": [
+    {
+      "id": "SpGmWDsWk1E",
+      "title": "RASMARKETING",
+      "views": 9,
+      "views_per_day": 0.005,
+      "engagement": 0.0
+    },
+    {
+      "id": "Ye4eese2UGk",
+      "title": "Como melhorar: bio do Instagram | Dicas para Instagram",
+      "views": 1,
+      "views_per_day": 0.837,
+      "engagement": 0.0
+    },
+    {
+      "id": "BJm3tqS6hVY",
+      "title": "Como aplicar comparações responsáveis no Instagram | comparações responsáveis",
+      "views": 1,
+      "views_per_day": 0.941,
+      "engagement": 0.0
+    },
+    {
+      "id": "NIBd_ZIKgSo",
+      "title": "Como otimizar o perfil de um negócio local | perfil de negócio local",
+      "views": 1,
+      "views_per_day": 0.964,
+      "engagement": 0.0
+    },
+    {
+      "id": "1XiG-WdQbk4",
+      "title": "Erros comuns: sequência de Stories | Dicas para Instagram",
+      "views": 3,
+      "views_per_day": 2.201,
+      "engagement": 0.0
+    }
+  ],
+  "recommendations": [
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): dicas, marketing, digital, instagram, reels, crescer, crescimento, engajamento."
+  ],
+  "median_views_per_day": 0.941,
+  "mean_views_per_day": 0.99,
+  "schedule_plans": {
+    "2026-12-01": [
+      "08:00",
+      "09:15",
+      "10:45",
+      "12:00",
+      "13:30",
+      "15:45",
+      "18:00",
+      "20:00",
+      "21:15",
+      "22:30"
+    ],
+    "2026-12-02": [
+      "09:30",
+      "11:15",
+      "13:00",
+      "14:30",
+      "15:45",
+      "17:15",
+      "18:15",
+      "20:15",
+      "21:45",
+      "22:45"
+    ],
+    "2026-12-03": [
+      "07:30",
+      "09:15",
+      "10:15",
+      "11:45",
+      "13:30",
+      "14:30",
+      "15:45",
+      "17:15",
+      "21:45",
+      "22:45"
+    ]
+  }
+}
