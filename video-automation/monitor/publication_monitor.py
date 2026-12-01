@@ -56,6 +56,8 @@ class ChannelConfig:
     grace_minutes: int = 25
     max_late_minutes: int = 240
     max_attempts: int = 3
+    # Caminho (relativo a este arquivo) do planejador de horários dinâmicos; vazio = publish_times fixo.
+    dynamic_schedule: str = ""
 
     @classmethod
     def load(cls, path: Path) -> "ChannelConfig":
@@ -66,7 +68,14 @@ class ChannelConfig:
     def tz(self) -> ZoneInfo:
         return ZoneInfo(self.timezone)
 
-    def slot_times(self) -> list[tuple[int, int, int]]:
+    def slot_times(self, day: Date | None = None) -> list[tuple[int, int, int]]:
+        if self.dynamic_schedule and day is not None:
+            planner_dir = str((HERE / self.dynamic_schedule).resolve())
+            if planner_dir not in sys.path:
+                sys.path.insert(0, planner_dir)
+            from schedule_plan import times_for
+            return [(index, hour, minute) for index, (hour, minute)
+                    in enumerate(times_for(day.isoformat()), start=1)]
         result = []
         for index, value in enumerate(self.publish_times, start=1):
             hour, minute = (int(part) for part in value.split(":"))
@@ -81,7 +90,7 @@ def due_slots(config: ChannelConfig, now: datetime) -> list[dict]:
     now_local = now.astimezone(config.tz)
     result = []
     for day in (now_local.date() - timedelta(days=1), now_local.date()):
-        for slot, hour, minute in config.slot_times():
+        for slot, hour, minute in config.slot_times(day):
             scheduled = datetime(day.year, day.month, day.day, hour, minute, tzinfo=config.tz)
             late = (now_local - scheduled).total_seconds() / 60
             if late < 0:
@@ -103,7 +112,7 @@ def next_slots(config: ChannelConfig, now: datetime, count: int = 3) -> list[str
     upcoming = []
     for offset in (0, 1):
         day = now_local.date() + timedelta(days=offset)
-        for _slot, hour, minute in config.slot_times():
+        for _slot, hour, minute in config.slot_times(day):
             scheduled = datetime(day.year, day.month, day.day, hour, minute, tzinfo=config.tz)
             if scheduled > now_local:
                 upcoming.append(scheduled.strftime("%d/%m %H:%M"))
@@ -254,7 +263,7 @@ def test_dispatch(config: ChannelConfig, gh: GitHub, now: datetime) -> dict:
     if not config.test_dispatch_inputs:
         raise RuntimeError("test_dispatch_inputs não configurado para este canal.")
     today = [item for item in due_slots(config, now) if item["today"]]
-    target = today[-1] if today else {"date": now.astimezone(config.tz).date().isoformat(), "slot": 1, "time": config.publish_times[0]}
+    target = today[-1] if today else {"date": now.astimezone(config.tz).date().isoformat(), "slot": 1, "time": "%02d:%02d" % config.slot_times(now.astimezone(config.tz).date())[0][1:]}
     inputs = {key: str(value).format(date=target["date"], slot=target["slot"]) for key, value in config.test_dispatch_inputs.items()}
     gh.request("POST", f"/repos/{gh.repository}/actions/workflows/{config.publisher_workflow}/dispatches",
                {"ref": os.getenv("GITHUB_REF_NAME", "main") or "main", "inputs": inputs})

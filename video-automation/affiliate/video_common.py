@@ -223,6 +223,35 @@ def used_content_ids(channel: str, date: str, prefix: str, all_months: bool = Fa
     return result
 
 
+def content_history(channel: str, prefix: str) -> dict[str, list[str]]:
+    """Every published content id with the São Paulo dates it was used (all months).
+
+    Marker names are ``YYYY-MM-DD-slot-NN-<prefix>-<id>.json``; the date in the
+    name lets the selector rotate lesson families by how recently they aired.
+    """
+    repository, session = github_session()
+    month_prefix = f"youtube-affiliate-{channel}-"
+    releases, page = [], 1
+    while True:
+        response = session.get(f"{API}/repos/{repository}/releases",
+                               params={"per_page": 100, "page": page}, timeout=30)
+        response.raise_for_status()
+        batch = response.json()
+        releases.extend(item for item in batch
+                        if item.get("draft") and str(item.get("tag_name", "")).startswith(month_prefix))
+        if len(batch) < 100:
+            break
+        page += 1
+    history: dict[str, list[str]] = {}
+    pattern = re.compile(rf"^(\d{{4}}-\d{{2}}-\d{{2}})-slot-\d{{2}}-{re.escape(prefix)}-([A-Za-z0-9_-]+)\.json$")
+    for item in releases:
+        for asset in list_release_assets(session, repository, item):
+            match = pattern.match(asset.get("name", ""))
+            if match:
+                history.setdefault(match.group(2), []).append(match.group(1))
+    return {key: sorted(dates) for key, dates in history.items()}
+
+
 def upload_release_marker(channel: str, date: str, marker_name: str, payload: dict):
     repository, session, release = find_monthly_release(channel, date, create=True)
     assets = list_release_assets(session, repository, release)

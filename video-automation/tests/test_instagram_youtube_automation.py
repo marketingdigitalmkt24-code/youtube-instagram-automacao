@@ -66,17 +66,12 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
 
     def test_eleven_daily_slots_have_distinct_content_families(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        used_today = set()
-
-        def used_ids(channel, run_date, prefix, all_months=False):
-            return set() if all_months else set(used_today)
-
+        history = {}
         selected = []
-        with patch.object(instagram, "used_content_ids", side_effect=used_ids):
-            for slot in range(1, 12):
-                topic, _, content_id = instagram.select_topic("2026-11-29", slot, topics)
-                selected.append((topic, content_id))
-                used_today.add(content_id)
+        for slot in range(1, 12):
+            topic, _, content_id = instagram.select_topic("2026-11-29", slot, topics, history=history)
+            selected.append((topic, content_id))
+            history.setdefault(content_id, []).append("2026-11-29")
 
         ids = [content_id for _, content_id in selected]
         families = [instagram.topic_family_id(content_id) for content_id in ids]
@@ -214,8 +209,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             {**base, "id": "fresh-trend", "subject": "Como testar uma novidade do Instagram",
              "trend_source": "https://example.com/news", "editorial_status": "approved"},
         ]
-        with patch.object(instagram, "used_content_ids", return_value=set()):
-            selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics)
+        selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics, history={})
         self.assertEqual(selected["id"], "evergreen-first")
         self.assertEqual(content_id, "evergreen-first")
 
@@ -229,17 +223,59 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             "tip": "Abra a ferramenta, teste em um conteúdo simples e compare o resultado.",
             "trend_source": "https://example.com/news", "editorial_status": "approved",
         }
-        with patch.object(instagram, "used_content_ids", return_value=set()):
-            selected, _, content_id = instagram.select_topic("2026-11-30", 1, [trend])
+        selected, _, content_id = instagram.select_topic("2026-11-30", 1, [trend], history={})
         self.assertEqual(selected["id"], "fresh-trend")
         self.assertEqual(content_id, "fresh-trend")
 
     def test_topic_is_not_reused_after_it_was_published(self):
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
-        with patch.object(instagram, "used_content_ids", return_value={"seg-01-01", "seg-01-02"}):
-            selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics)
+        history = {"seg-01-01": ["2026-11-20"], "seg-01-02": ["2026-11-21"]}
+        selected, _, content_id = instagram.select_topic("2026-11-30", 1, topics, history=history)
         self.assertNotIn(content_id, {"seg-01-01", "seg-01-02"})
         self.assertEqual(content_id, selected["id"])
+
+    def test_lesson_family_rests_several_days_before_returning(self):
+        """Simula 5 dias x 10 horários: nenhuma lição (família) volta antes do descanso."""
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        history, last_day = {}, {}
+        for day in range(1, 6):
+            run_date = f"2026-12-{day:02d}"
+            for slot in range(1, 11):
+                _, _, content_id = instagram.select_topic(run_date, slot, topics, history=history)
+                self.assertNotIn(content_id, history, "tema repetido")
+                family = instagram.topic_family_id(content_id)
+                if family in last_day:
+                    self.assertGreaterEqual(day - last_day[family], instagram.FAMILY_COOLDOWN_DAYS, family)
+                last_day[family] = day
+                history[content_id] = [run_date]
+
+    def test_exhausted_catalog_recycles_oldest_topic_with_new_angle(self):
+        base = {"campaign": "followers_growth", "keyword": "Instagram", "search_keyword": "Instagram",
+                "problem": "o perfil não deixa claro o que oferece", "thumbnail_hook": "PERFIL",
+                "tip": "Explique o serviço na bio e fixe três publicações úteis."}
+        topics = [{**base, "id": "aula-a", "subject": "Bio clara"},
+                  {**base, "id": "aula-b", "subject": "Destaques"}]
+        history = {"aula-a": ["2026-10-01"], "aula-b": ["2026-10-20"]}
+        selected, angle, content_id = instagram.select_topic("2026-12-01", 1, topics, history=history)
+        self.assertEqual(content_id, "aula-a")
+        self.assertNotEqual(angle, instagram._stable_angle("aula-a", 0))
+        with self.assertRaises(RuntimeError):
+            instagram.select_topic("2026-10-25", 1, topics,
+                                   history={"aula-a": ["2026-10-10"], "aula-b": ["2026-10-20"]})
+
+    def test_daily_schedule_alternates_and_is_frozen(self):
+        import schedule_plan
+        plans = {d: schedule_plan.build_plan(f"2026-12-{d:02d}") for d in range(1, 8)}
+        self.assertGreater(len({tuple(p) for p in plans.values()}), 5)
+        for plan in plans.values():
+            self.assertEqual(len(plan), 10)
+            self.assertEqual(plan, sorted(plan))
+        self.assertEqual(schedule_plan.build_plan("2026-12-03"), plans[3])
+        boosted = schedule_plan.build_plan("2026-12-03", {"20": 1.0, "21": 1.0, "8": -1.0})
+        self.assertEqual(len(boosted), 10)
+        data = schedule_plan.freeze_plans({"plans": {"2026-12-03": ["09:00"] * 10}}, "2026-12-03", {"20": 1.0})
+        self.assertEqual(data["plans"]["2026-12-03"], ["09:00"] * 10, "plano de hoje não muda no meio do dia")
+        self.assertIn("2026-12-04", data["plans"])
 
     def test_incomplete_topic_is_rejected_before_video_generation(self):
         with self.assertRaisesRegex(ValueError, "Tema Instagram incompleto"):

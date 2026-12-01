@@ -5,7 +5,7 @@ Automação isolada do canal de marketing no Instagram. Este projeto fica isolad
 ## Canal e agenda
 
 - Canal: https://www.youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g
-- 10 publicações diárias no horário de São Paulo: 08:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00, 20:30 e 22:00.
+- 10 publicações diárias no horário de São Paulo, com horários que mudam a cada dia (07:30–22:45) e se concentram nas horas de melhor desempenho do canal (`affiliate/schedule_plan.py`; veja o plano do dia com `python video-automation/affiliate/schedule_plan.py`).
 - Conteúdo educativo original sobre perfil, Reels, conteúdo, métricas e marketing.
 - Descrição inclui https://www.agenciamkt.top/
 - Narração pt-BR, legendas SRT, vídeo 1920x1080, thumbnail 1280x720 e metadados SEO.

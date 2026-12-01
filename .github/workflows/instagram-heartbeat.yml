@@ -64,6 +64,16 @@ jobs:
         run: |
           for i in $(seq 1 "$CYCLES"); do
             echo "::group::Verificação $i/$CYCLES — $(TZ=America/Sao_Paulo date '+%d/%m %H:%M') Brasília"
+            # Horários do dia são dinâmicos (seo/schedule-instagram.json): usa sempre a versão da main.
+            git pull -q --ff-only origin main || echo "::warning::git pull falhou; usando horários já baixados."
+            today="$(TZ=America/Sao_Paulo date +%F)"
+            updated="$(python3 -c 'import json;print(json.load(open("video-automation/seo/schedule-instagram.json")).get("updated_on",""))' 2>/dev/null || true)"
+            if [ "$TEST_MODE" != "true" ] && [ "$updated" != "$today" ] && [ "$(TZ=America/Sao_Paulo date +%H)" -ge 5 ] \
+               && [ ! -f "$RUNNER_TEMP/seo-dispatched-$today" ]; then
+              gh workflow run seo-review.yml --ref main && touch "$RUNNER_TEMP/seo-dispatched-$today" \
+                && echo "SEO_REVIEW_DISPATCHED: horários de $today/amanhã serão recalculados"
+            fi
+            python3 video-automation/affiliate/schedule_plan.py "$today" || true
             args=(watchdog --status-json "$RUNNER_TEMP/monitor-status.json")
             if [ "$TEST_MODE" = "true" ]; then
               args+=(--dry-run)
