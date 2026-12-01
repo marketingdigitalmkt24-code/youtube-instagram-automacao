@@ -973,7 +973,18 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         + " ".join(hashtags)
     )
 
-    suggestions = [str(item).strip().lower() for item in (research or {}).get("suggestions", [])]
+    # Keep only autocomplete phrases about Instagram / this lesson, and never an
+    # outdated year (e.g. "... 2025") that would make the video look old.
+    year = str(datetime.now(ZoneInfo("America/Sao_Paulo")).year)
+    lesson_words = {w for w in re.findall(r"\w+", f"{search_keyword} {keyword}".lower()) if len(w) > 3}
+    suggestions = []
+    for item in (research or {}).get("suggestions", []):
+        item = str(item).strip().lower()
+        years = re.findall(r"\b20\d\d\b", item)
+        if years and any(y != year for y in years):
+            continue
+        if "instagram" in item or len(lesson_words & set(re.findall(r"\w+", item))) >= 2:
+            suggestions.append(item)
     base_tags = [
         MONEY_KEYWORD.lower(), search_keyword.lower(), keyword.lower(),
         "como ganhar seguidores no instagram", "seguidores no instagram",
