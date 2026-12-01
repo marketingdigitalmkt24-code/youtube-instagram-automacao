@@ -675,8 +675,21 @@ def make_instagram_thumbnail(
 
 
 
-async def make_audio(text: str, path: Path):
-    await edge_tts.Communicate(text, VOICE, rate="+2%").save(str(path))
+async def make_audio(text: str, path: Path) -> str:
+    """Prefer Kokoro's natural PT-BR voice; keep Edge TTS as a safe fallback."""
+    engine = os.getenv("AFFILIATE_TTS_ENGINE", "kokoro").strip().lower()
+    if engine == "edge":
+        await edge_tts.Communicate(text, VOICE, rate="+0%").save(str(path))
+        return f"edge-tts:{VOICE}"
+    try:
+        from instagram_kokoro_tts import synthesize
+        return synthesize(text, path)
+    except Exception as exc:
+        if os.getenv("AFFILIATE_TTS_FALLBACK", "edge").lower() != "edge":
+            raise
+        print(f"KOKORO_TTS_FAILED_FALLBACK_TO_EDGE: {type(exc).__name__}: {exc}")
+        await edge_tts.Communicate(text, VOICE, rate="+0%").save(str(path))
+        return f"edge-tts-fallback:{VOICE}"
 
 
 def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
@@ -844,7 +857,7 @@ def main():
     thumbnail = day / f"{slot:02d}-topic-{safe}.jpg"
 
     scene_attributions = fetch_free_instagram_scene_videos(topic, scenes)
-    asyncio.run(make_audio(narration, audio))
+    audio_engine = asyncio.run(make_audio(narration, audio))
     import subprocess
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -879,7 +892,7 @@ def main():
         "title_format": "assunto_primeiro",
         "thumbnail_hook": topic.get("thumbnail_hook", topic.get("subject", topic["keyword"])),
         "thumbnail_photo_attribution": photo_attribution,
-        "scene_video_attributions": scene_attributions,
+        "scene_video_attributions": scene_attributions,\n        "audio_engine": audio_engine,
         "title": title, "description": description, "tags": tags, "offer_category": offer_category,
         "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
