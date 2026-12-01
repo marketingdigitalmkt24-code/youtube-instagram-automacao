@@ -990,7 +990,7 @@ def main():
     photo_path, photo_attribution = fetch_free_instagram_photo()
     make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
     # CC BY photographs require attribution in the published description.
-    credit_items = [*scene_attributions]
+    credit_items = [item for item in scene_attributions if item.get('media_type') != 'original_motion_graphics']
     if photo_attribution:
         credit_items.append(photo_attribution)
     if credit_items:
