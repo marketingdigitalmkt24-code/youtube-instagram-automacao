@@ -15,7 +15,9 @@ from zoneinfo import ZoneInfo
 
 import edge_tts
 from PIL import Image, ImageDraw, ImageOps
-from youtube_agent_research import research_keyword
+from youtube_agent_research import (build_tags, hashtags_line, load_learnings,
+                                    log_seo, merge_search_phrase, relevant_suggestions,
+                                    research_keyword, seo_audit)
 
 from video_common import (
     W, H, gradient_background, get_font, draw_wrapped, wrap_text, build_srt,
@@ -874,6 +876,50 @@ def _hashtag(text: str) -> str:
 
 
 MONEY_KEYWORD = "Seguidores Instagram"
+# Um gancho por estrutura de narração (mesma ordem de `variants` em build_copy).
+INSTAGRAM_TITLE_HOOKS = ["(o que fazer)", "(erro comum)", "(passo a passo)", "(o que importa)", "(teste rápido)"]
+
+def seo_title_core(topic: dict) -> tuple[str, str]:
+    """(início do título, busca principal) com a frase que as pessoas digitam primeiro.
+
+    - Temas de nicho ("... no perfil de barbearia") viram "Instagram para Barbearia: ..."
+      (busca real de quem tem negócio local);
+    - temas com busca específica recebem o complemento que falta ("... nos Reels");
+    - temas genéricos ganham "no Instagram" quando a palavra não aparece.
+    """
+    subject = " ".join(str(topic.get("subject", "")).split()).rstrip(" .:;")
+    search_keyword = " ".join(str(topic.get("search_keyword") or topic.get("keyword", "")).split())
+    news = re.match(r"(?i)como usar a novidade do instagram:\s*(.+)$", subject)
+    if news:
+        # Manchete de notícia: o nome do recurso é o que as pessoas buscam.
+        headline = news.group(1).strip()
+        if len(subject) >= 85:  # manchete cortada no catálogo: descarta a palavra partida
+            headline = headline.rsplit(" ", 1)[0]
+        headline = re.split(r"\s+[-–|]\s+[^-–|]*$", headline)[0]
+        headline = re.sub(r"[\"“”]", "", headline)
+        headline = re.sub(r"[;:,.\s]+(veja|saiba)\b.*$", "", headline, flags=re.IGNORECASE)
+        headline = _trim_words(headline, 72).rstrip(" ;:,-")
+        weak = r"(?:de|da|do|no|na|nos|nas|em|para|com|e|o|a|os|as|um|uma|novo|nova)"
+        headline = re.sub(rf"(?:\s+{weak})+$", "", headline, flags=re.IGNORECASE)
+        core = headline if "instagram" in _norm_kw(headline) else f"Instagram: {headline}"
+        return core, core
+    niche = re.search(r"\s+no perfil de (.+)$", subject, flags=re.IGNORECASE)
+    if niche and len(niche.group(1)) <= 30:
+        name = niche.group(1).strip()
+        action = subject[:niche.start()].strip()
+        phrase = f"Instagram para {name}"
+        return f"Instagram para {name[:1].upper() + name[1:]}: {action[:1].lower() + action[1:]}", phrase
+    if _norm_kw(search_keyword) == _norm_kw(MONEY_KEYWORD):
+        if "instagram" in _norm_kw(subject):
+            return subject, subject
+        return f"{subject} no Instagram", f"{subject} no Instagram"
+    return merge_search_phrase(subject, search_keyword), search_keyword
+
+
+def _norm_kw(text: str) -> str:
+    plain = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", " ", plain.lower()).strip()
+
 
 
 def build_copy(topic: dict, angle: int, title_variant: int | None = None,
@@ -946,8 +992,17 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
     )
     validate_narration_relevance(topic, narration)
 
+    # Título: assunto + o termo que as pessoas digitam na busca (ex.: "nos Reels"),
+    # gancho coerente com a estrutura da narração e, no fim, a palavra-chave de venda.
     suffix = f" | {MONEY_KEYWORD}"
-    title = f"{_trim_words(subject, 100 - len(suffix))}{suffix}"
+    learnings = load_learnings("instagram")
+    core, seo_phrase = seo_title_core(topic)
+    if len(core) + len(suffix) > 100 and not core.startswith("Instagram para "):
+        core = subject
+    hook = INSTAGRAM_TITLE_HOOKS[angle % len(INSTAGRAM_TITLE_HOOKS)]
+    title = f"{_trim_words(core, 100 - len(suffix))}{suffix}"
+    if len(f"{core} {hook}{suffix}") <= 75:
+        title = f"{core} {hook}{suffix}"
 
     offer_url = re.search(r"https?://\S+", offer_line).group(0)
     offer_name = {
@@ -955,13 +1010,13 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         "engagement": "pacotes de curtidas e engajamento",
         "followers": "pacotes de seguidores para Instagram",
     }[offer_category]
-    hashtags = list(dict.fromkeys([
-        "#SeguidoresInstagram", _hashtag(search_keyword), "#Instagram",
-        "#DicasInstagram", "#MarketingDigital",
-    ]))
+    hashtags = hashtags_line([
+        _hashtag(seo_phrase), "#SeguidoresInstagram", "#DicasInstagram",
+        "#Instagram", "#MarketingDigital",
+    ], limit=5).split()
     description = (
         f"{offer_line}\n"
-        f"{subject}: o foco é {search_keyword}. Veja o passo a passo e, para acelerar o perfil, "
+        f"{core}: veja como resolver na prática e, para acelerar o perfil, "
         f"confira os {offer_name} no link acima.\n\n"
         "APRENDA NESTE VÍDEO\n"
         f"{subject}\n\n"
@@ -974,36 +1029,23 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link.",
             "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site.",
         }[offer_category]
+        + f"\n\nSOBRE ESTE VÍDEO\nDica prática sobre {seo_phrase} para quem quer crescer o perfil "
+        "e conquistar seguidores no Instagram que se interessam de verdade pelo seu conteúdo. "
+        "Inscreva-se no canal para receber novas dicas de Instagram toda semana."
         + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
         + " ".join(hashtags)
     )
 
-    # Keep only autocomplete phrases about Instagram / this lesson, and never an
-    # outdated year (e.g. "... 2025") that would make the video look old.
-    year = str(datetime.now(ZoneInfo("America/Sao_Paulo")).year)
-    lesson_words = {w for w in re.findall(r"\w+", f"{search_keyword} {keyword}".lower()) if len(w) > 3}
-    suggestions = []
-    for item in (research or {}).get("suggestions", []):
-        item = str(item).strip().lower()
-        years = re.findall(r"\b20\d\d\b", item)
-        if years and any(y != year for y in years):
-            continue
-        if "instagram" in item or len(lesson_words & set(re.findall(r"\w+", item))) >= 2:
-            suggestions.append(item)
-    base_tags = [
-        MONEY_KEYWORD.lower(), search_keyword.lower(), keyword.lower(),
+    # Buscas reais do autocomplete do YouTube, filtradas pelo assunto da aula e
+    # ordenadas pelo que já performa no canal (aprendizado semanal).
+    suggestions = relevant_suggestions(research, seo_phrase, "instagram", learnings)
+    tags = build_tags([
+        seo_phrase.lower(), search_keyword.lower(), core.lower(), keyword.lower(), MONEY_KEYWORD.lower(),
+        *suggestions[:10], subject.lower(),
         "como ganhar seguidores no instagram", "seguidores no instagram",
-        subject.lower(), *suggestions,
-        "instagram", "dicas instagram", "marketing digital", "crescer no instagram",
-    ]
-    tags, total = [], 0
-    for tag in dict.fromkeys(t for t in base_tags if t):
-        tag = tag[:100]
-        if total + len(tag) + 3 > 480:  # YouTube limit is 500 chars incl. separators
-            continue
-        tags.append(tag)
-        total += len(tag) + 3
+        "dicas instagram", "instagram", "crescer no instagram", "marketing digital",
+    ], channel="instagram")
     return narration, title, description, tags
 
 
@@ -1028,10 +1070,7 @@ def main():
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
-    research = research_keyword(topic.get("search_keyword") or topic["keyword"], "instagram")
-    print(f"YOUTUBE_AGENT_RESEARCH: source={research.get('source')} "
-          f"suggestions={len(research.get('suggestions', []))} "
-          f"error={research.get('autocomplete_error') or research.get('data_api_error') or 'none'}")
+    research = research_keyword(seo_title_core(topic)[1], "instagram")
     narration, title, description, tags = build_copy(topic, angle, research=research)
     offer_category = get_offer_for_topic(topic)[0]
 
@@ -1080,7 +1119,12 @@ def main():
             for item in credit_items
         )
 
+    offer_url = re.search(r"https?://\S+", get_offer_for_topic(topic)[1]).group(0)
+    audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
+                      link=offer_url, channel="instagram", suffix=f" | {MONEY_KEYWORD}")
+    log_seo(audit, research)
     metadata = {
+        "seo_audit": audit,
         "channel": "instagram", "date": args.date, "slot": slot,
         "content_id": content_id, "content_type": "instagram_education",
         "topic": topic["keyword"], "angle": ANGLES[angle],
