@@ -246,17 +246,36 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         "User-Agent": "AgenciaMKTYouTube/1.0 (https://www.agenciamkt.top/)",
         "Referer": "https://commons.wikimedia.org/",
     }
+    # Use only context-neutral close-ups that visibly support Instagram tutorials.
+    # Avoid arbitrary news footage, landscapes, public events and identifiable strangers.
     topic_terms = [
-        str(topic.get("subject") or ""),
-        str(topic.get("tip") or "")[:120],
-        str(topic.get("problem") or "")[:120],
-        str(topic.get("search_keyword") or ""),
-        str(topic.get("keyword") or ""),
-        "content creator recording video",
-        "social media mobile phone",
-        "smartphone using phone",
-        "computer typing office",
+        "hands using smartphone close up",
+        "smartphone screen close up",
+        "editing video on smartphone",
+        "mobile phone app close up",
+        "hands typing on mobile phone",
+        "laptop video editing timeline",
+        "content creator recording smartphone hands",
+        "ring light smartphone recording setup",
+        "smartphone social media app",
     ]
+    relevant_terms = (
+        "smartphone", "smart phone", "mobile phone", "cell phone", "iphone",
+        "android phone", "phone screen", "mobile screen", "touchscreen",
+        "video editing", "editing video", "editing on phone", "social media",
+        "instagram", "ring light", "selfie stick", "phone camera",
+        "recording setup", "content creator", "typing on phone",
+        "hand holding phone", "hands holding phone", "using smartphone",
+        "mobile application", "app interface", "computer screen",
+    )
+    reject_terms = (
+        "landscape", "mountain", "beach", "forest", "waterfall", "sunset",
+        "wildlife", "storm", "hurricane", "flood", "earthquake", "war",
+        "military", "politic", "election", "president", "biden", "trump",
+        "news report", "journalist", "protest", "riot", "disaster",
+        "hunger", "death", "catastrophic", "new yorker", "nigeria",
+        "southwest florida", "celtic knot", "football", "soccer",
+    )
     candidates = []
     seen_titles = set()
     for term in topic_terms:
@@ -285,6 +304,17 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
             if not mime.startswith("video/") or int(info.get("size") or 0) > 100_000_000:
                 continue
             meta = info.get("extmetadata") or {}
+            plain_title = title.removeprefix("File:").casefold()
+            plain_description = html.unescape(re.sub(
+                r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", "")
+            )).casefold()
+            searchable = f"{plain_title} {plain_description}"
+            if any(term in searchable for term in reject_terms):
+                print(f"COMMONS_VIDEO_REJECTED_IRRELEVANT: {title}")
+                continue
+            if not any(term in searchable for term in relevant_terms):
+                print(f"COMMONS_VIDEO_REJECTED_NO_TOPIC_MATCH: {title}")
+                continue
             license_name = html.unescape(re.sub(
                 r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")
             )).strip()
