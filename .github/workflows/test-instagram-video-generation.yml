@@ -34,12 +34,17 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Install FFmpeg and fonts
+      - name: Install FFmpeg, fonts and audio runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
+      - name: Cache Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/instagram-kokoro
+          key: instagram-kokoro-ptbr-v1
       - name: Install Python dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
       - name: Generate moving-footage video only
