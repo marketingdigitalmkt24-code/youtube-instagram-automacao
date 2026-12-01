@@ -15,10 +15,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: instagram-automation-tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   instagram-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -32,8 +36,43 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core tesseract-ocr
       - name: Install test dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
-      - name: Run Instagram automation regression tests (single authoritative suite)
-        timeout-minutes: 18
+      - name: Run regression tests with live per-test diagnostics
+        timeout-minutes: 13
         run: |
           set -euo pipefail
-          python -u -m unittest discover -s video-automation/tests -p "test_instagram_youtube_automation.py" -v
+          python -u - <<'PY'
+          import faulthandler
+          import sys
+          import unittest
+
+          faulthandler.enable()
+          faulthandler.dump_traceback_later(90, repeat=True)
+
+          class ProgressResult(unittest.TextTestResult):
+              def startTest(self, test):
+                  print(f"START TEST: {test}", flush=True)
+                  super().startTest(test)
+
+              def addSuccess(self, test):
+                  print(f"PASS TEST: {test}", flush=True)
+                  super().addSuccess(test)
+
+              def addFailure(self, test, err):
+                  print(f"FAIL TEST: {test}", flush=True)
+                  super().addFailure(test, err)
+
+              def addError(self, test, err):
+                  print(f"ERROR TEST: {test}", flush=True)
+                  super().addError(test, err)
+
+          class ProgressRunner(unittest.TextTestRunner):
+              resultclass = ProgressResult
+
+          suite = unittest.defaultTestLoader.discover(
+              "video-automation/tests",
+              pattern="test_instagram_youtube_automation.py",
+          )
+          result = ProgressRunner(verbosity=2).run(suite)
+          faulthandler.cancel_dump_traceback_later()
+          sys.exit(0 if result.wasSuccessful() else 1)
+          PY
