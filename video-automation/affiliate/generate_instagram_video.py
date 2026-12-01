@@ -989,7 +989,9 @@ def seo_title_core(topic: dict) -> tuple[str, str]:
         return core, core
     if topic.get("real_problem"):
         # Curated from real YouTube searches: the subject IS the title people search.
-        return subject, search_keyword
+        # The title phrase is also the primary keyword (the raw query, e.g.
+        # "hackearam meu instagram como recuperar", stays in tags via search_keyword).
+        return subject.rstrip("?"), subject.rstrip("?")
     niche = re.search(r"\s+no perfil de (.+)$", subject, flags=re.IGNORECASE)
     if niche and len(niche.group(1)) <= 30:
         name = niche.group(1).strip()
