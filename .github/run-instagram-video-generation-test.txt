@@ -1,1 +1,1 @@
-Trigger isolated Instagram video generation test after topic-relevance correction commit 19b01d59691649da36dc3ff2b254f5f936f0c54. Never publish to YouTube.
+Isolated generation test after strict visual relevance filter bd7bc5e6c3492c52103f84245ed53eca75e2ccd6 and close-up-only restriction 898fcc390af5b4c09ac8cf473d10f371c0b0b822. No YouTube publishing.
