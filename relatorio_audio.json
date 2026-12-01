@@ -1,0 +1,72 @@
+{
+  "title": "Instagram para Loja de roupas: como escrever uma bio que explique seu perfil | Seguidores Instagram",
+  "topic_id": "seg-01-01",
+  "samples": [
+    {
+      "voice": "pt-BR-ThalitaMultilingualNeural",
+      "engine": "edge-neural:pt-BR-ThalitaMultilingualNeural; rate=+4%; loudnorm=-16LUFS; de-esser; EQ; compressor",
+      "audio": "video-automation/output/audio-test/1-pt-BR-ThalitaMultilingualNeural.mp3",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "24000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "67.344000",
+          "size": "1348364"
+        }
+      }
+    },
+    {
+      "voice": "pt-BR-FranciscaNeural",
+      "engine": "edge-neural:pt-BR-FranciscaNeural; rate=+4%; loudnorm=-16LUFS; de-esser; EQ; compressor",
+      "audio": "video-automation/output/audio-test/2-pt-BR-FranciscaNeural.mp3",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "24000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "66.456000",
+          "size": "1330604"
+        }
+      }
+    },
+    {
+      "voice": "pt-BR-AntonioNeural",
+      "engine": "edge-neural:pt-BR-AntonioNeural; rate=+4%; loudnorm=-16LUFS; de-esser; EQ; compressor",
+      "audio": "video-automation/output/audio-test/3-pt-BR-AntonioNeural.mp3",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "24000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "74.760000",
+          "size": "1496684"
+        }
+      }
+    },
+    {
+      "voice": "kokoro pf_dora (antiga)",
+      "engine": "kokoro-onnx:pf_dora; loudnorm=-16LUFS; de-esser; EQ; frase-a-frase",
+      "audio": "video-automation/output/audio-test/9-kokoro-antiga.mp3"
+    }
+  ],
+  "publishing": false
+}
