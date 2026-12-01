@@ -3,3 +3,5 @@ Isolated generation retest after broader smartphone close-up metadata matching b
 Kokoro PT-BR narration integration retest; audio mastering and MP4 validation only; DO NOT PUBLISH.
 
 Kokoro PT-BR end-to-end retest after syntax fix. No YouTube publishing.
+
+Retest after original motion graphics fallback. Kokoro only, no publishing.
