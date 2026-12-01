@@ -59,8 +59,13 @@ jobs:
       - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1 espeak-ng libsndfile1
           ffmpeg -version | head -n 1
+      - name: Cache Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/instagram-kokoro
+          key: instagram-kokoro-ptbr-v1
       - name: Install Python dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
       - name: Resolve local date and slot
