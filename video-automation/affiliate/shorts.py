@@ -57,7 +57,13 @@ def build_short_copy(topic: dict, angle: int, long_title: str, long_tags: list[s
     core = long_title[: -len(suffix)] if long_title.endswith(suffix) else long_title
     # "#shorts" só quando cabe sem cortar o assunto; o formato vertical (<3 min)
     # já classifica como Short e a hashtag também vai na descrição.
-    title = f"{core} #shorts{suffix}" if len(f"{core} #shorts{suffix}") <= 100 else long_title
+    # Tenta versões completas do assunto (sem cortar no meio da frase) antes de desistir.
+    without_niche = re.sub(r"\s+no perfil de .+$", "", subject, flags=re.I)
+    title = long_title
+    for candidate in (core, subject, without_niche):
+        if len(f"{candidate} #shorts{suffix}") <= 100:
+            title = f"{candidate} #shorts{suffix}"
+            break
     offer_url = re.search(r"https?://\S+", offer_line).group(0)
     description = (
         f"{offer_line}\n"
