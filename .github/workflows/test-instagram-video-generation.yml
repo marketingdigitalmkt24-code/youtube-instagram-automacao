@@ -26,7 +26,6 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
-      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
       AFFILIATE_TTS_ENGINE: neural
       AFFILIATE_TTS_VOICE: pt-BR-ThalitaMultilingualNeural
       AFFILIATE_TTS_RATE: "+4%"
