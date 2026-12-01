@@ -227,6 +227,125 @@ def fetch_free_instagram_scene_photos(topic: dict, output_paths: list[Path]) -> 
 
 
 
+def generate_original_motion_graphics(topic: dict, output_paths: list[Path]) -> list[dict]:
+    """Create four original topic-led animated scenes when relevant free footage is scarce.
+
+    This is an intentional motion-graphics fallback, not a still-photo or stock-footage
+    substitute. Each scene has a different visual composition and animated camera/progress
+    elements. No external footage, watermark or brand logo is used.
+    """
+    import subprocess
+    from PIL import Image, ImageDraw
+
+    if len(output_paths) != 4:
+        raise RuntimeError("A produção exige quatro cenas animadas.")
+
+    subject = str(topic.get("subject") or topic.get("keyword") or "Instagram").strip()
+    keyword = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram").strip()
+    labels = [
+        ("01  •  ENTENDA O PERFIL", "perfil", "CLAREZA"),
+        ("02  •  ORGANIZE O CONTEÚDO", "calendario", "PLANEJAMENTO"),
+        ("03  •  PRODUZA MELHOR", "reels", "EXECUÇÃO"),
+        ("04  •  ACOMPANHE O RESULTADO", "metricas", "ANÁLISE"),
+    ]
+    attributions = []
+    with tempfile.TemporaryDirectory() as work:
+        for index, (heading, scene_type, tag) in enumerate(labels):
+            image = Image.new("RGB", (1280, 720), (10, 16, 30))
+            pixels = image.load()
+            for y in range(720):
+                shade = int(14 + 18 * (1 - y / 720))
+                for x in range(1280):
+                    pixels[x, y] = (shade, shade + 5, shade + 17)
+            draw = ImageDraw.Draw(image)
+            draw.ellipse((850, -250, 1450, 350), fill=(37, 29, 43))
+            draw.ellipse((-260, 450, 420, 1120), fill=(24, 35, 53))
+            draw.rounded_rectangle((54, 48, 1226, 132), radius=24, fill=(19, 28, 45), outline=(55, 70, 91), width=2)
+            draw.text((86, 73), heading, font=get_font(29, True), fill=(255, 133, 42))
+            draw.text((82, 170), subject[:62], font=get_font(46, True), fill=(250, 250, 252))
+            draw.text((84, 232), f"ESTRATÉGIA PRÁTICA  /  {keyword[:42]}", font=get_font(22, True), fill=(165, 180, 200))
+
+            if scene_type == "perfil":
+                # Smartphone/profile composition.
+                draw.rounded_rectangle((470, 280, 805, 660), radius=44, fill=(4, 8, 16), outline=(255, 130, 35), width=6)
+                draw.rounded_rectangle((492, 310, 783, 630), radius=28, fill=(241, 244, 248))
+                draw.ellipse((590, 342, 685, 437), fill=(255, 135, 43))
+                draw.rounded_rectangle((535, 458, 742, 478), radius=9, fill=(30, 43, 62))
+                draw.rounded_rectangle((555, 495, 720, 510), radius=7, fill=(130, 145, 165))
+                draw.rounded_rectangle((535, 540, 742, 592), radius=15, fill=(255, 118, 24))
+                draw.text((565, 552), "VISITE O PERFIL", font=get_font(18, True), fill=(255,255,255))
+                draw.rounded_rectangle((140, 355, 405, 430), radius=18, fill=(23, 37, 57), outline=(255,130,35), width=2)
+                draw.text((170, 379), "BIO OBJETIVA", font=get_font(25, True), fill=(255,255,255))
+                draw.rounded_rectangle((875, 355, 1140, 430), radius=18, fill=(23, 37, 57), outline=(255,130,35), width=2)
+                draw.text((915, 379), "AÇÃO CLARA", font=get_font(25, True), fill=(255,255,255))
+            elif scene_type == "calendario":
+                draw.rounded_rectangle((190, 295, 1090, 645), radius=28, fill=(19, 30, 49), outline=(70, 87, 111), width=3)
+                days = ["SEG", "TER", "QUA", "QUI", "SEX"]
+                for n, day_name in enumerate(days):
+                    x = 230 + n * 170
+                    draw.rounded_rectangle((x, 345, x + 145, 585), radius=16, fill=(29, 44, 66), outline=(68, 83, 105), width=2)
+                    draw.text((x + 22, 365), day_name, font=get_font(20, True), fill=(255, 145, 57))
+                    for row in range(3):
+                        col = (255, 119 + row * 25, 38) if (n + row) % 3 == 0 else (83, 103, 130)
+                        draw.rounded_rectangle((x + 18, 414 + row * 48, x + 125, 444 + row * 48), radius=8, fill=col)
+            elif scene_type == "reels":
+                draw.rounded_rectangle((145, 310, 1135, 630), radius=24, fill=(18, 28, 46), outline=(75, 90, 113), width=3)
+                draw.text((185, 335), "LINHA DO TEMPO", font=get_font(23, True), fill=(255, 145, 57))
+                for row in range(3):
+                    y = 395 + row * 65
+                    draw.rounded_rectangle((185, y, 1085, y + 42), radius=9, fill=(36, 52, 75))
+                    for part in range(4):
+                        x = 205 + part * 215 + (row % 2) * 35
+                        color = (255, 120 + part * 18, 36) if row == 0 else ((45, 133, 167) if row == 1 else (101, 116, 143))
+                        draw.rounded_rectangle((x, y + 6, x + 175, y + 36), radius=6, fill=color)
+                draw.line((600, 385, 600, 610), fill=(255,255,255), width=3)
+            else:
+                draw.rounded_rectangle((165, 295, 1115, 645), radius=26, fill=(18, 28, 46), outline=(75, 90, 113), width=3)
+                bars = [95, 150, 118, 210, 260, 300]
+                for n, height in enumerate(bars):
+                    x = 265 + n * 125
+                    draw.rounded_rectangle((x, 590-height, x+66, 590), radius=12, fill=(255, 116 + n * 15, 35))
+                draw.line((230, 590, 1040, 590), fill=(107, 124, 148), width=3)
+                draw.text((255, 320), "EVOLUÇÃO DO CONTEÚDO", font=get_font(25, True), fill=(240,244,250))
+                draw.ellipse((890, 345, 1035, 490), outline=(255, 133, 42), width=18)
+                draw.arc((890, 345, 1035, 490), 210, 330, fill=(70, 160, 190), width=18)
+
+            draw.rounded_rectangle((80, 655, 1200, 690), radius=14, fill=(23, 34, 52))
+            draw.text((105, 661), tag, font=get_font(17, True), fill=(255, 150, 65))
+            draw.text((920, 661), "DICA PRÁTICA", font=get_font(17, True), fill=(185, 198, 215))
+            still = Path(work) / f"scene-{index + 1}.png"
+            image.save(still, "PNG", optimize=True)
+            destination = output_paths[index]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            # The slow zoom and moving indicator ensure each MP4/WebM scene is animated.
+            vf = (
+                "zoompan=z='min(zoom+0.00022,1.055)':d=1:"
+                "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                "s=1920x1080:fps=30,"
+                "drawbox=x='mod(t*135,1920)':y=1040:w=230:h=10:"
+                "color=0xFF8128@0.95:t=fill,format=yuv420p"
+            )
+            subprocess.run(
+                ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                 "-loop", "1", "-framerate", "30", "-i", str(still),
+                 "-vf", vf, "-t", "12", "-an", "-c:v", "libvpx-vp9",
+                 "-deadline", "realtime", "-cpu-used", "5", "-b:v", "0",
+                 "-crf", "34", str(destination)],
+                check=True,
+            )
+            attributions.append({
+                "source": "Gráficos animados originais",
+                "title": heading,
+                "artist": "Agência MKT — gerado automaticamente",
+                "license": "Arte original gerada para este vídeo",
+                "license_url": "",
+                "source_url": "",
+                "media_type": "original_motion_graphics",
+            })
+    print("INSTAGRAM_ORIGINAL_MOTION_GRAPHICS_READY: 4 topic-led animated scenes")
+    return attributions
+
+
 def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> list[dict]:
     """Find and download four distinct openly licensed moving clips from Wikimedia Commons.
 
@@ -364,10 +483,11 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
             break
 
     if len(candidates) < 4:
-        raise RuntimeError(
-            f"Foram encontrados apenas {len(candidates)} clipes licenciados; "
-            "o vídeo foi bloqueado para não usar fotografias paradas."
+        print(
+            f"COMMONS_INSUFFICIENT_RELEVANT_CLIPS: {len(candidates)} found; "
+            "using four original animated scenes instead of unrelated footage or still photos."
         )
+        return generate_original_motion_graphics(topic, output_paths)
 
     attributions = []
     selected_titles = set()
@@ -530,7 +650,7 @@ def render_instagram_storyboard(clips: list[Path], audio: Path, subtitles: Path,
                 difference = ImageStat.Stat(ImageChops.difference(previous, current)).mean
                 if sum(difference) / 3 < 8:
                     raise RuntimeError("Render inválido: cenas repetidas ou sem movimento visual detectável.")
-    print("INSTAGRAM_REAL_MOVING_FOOTAGE_VALIDATED: 4 distinct video clips; audio and captions synchronized")
+    print("INSTAGRAM_ANIMATED_SCENES_VALIDATED: 4 distinct moving scenes; audio and captions synchronized")
     return duration
 
 
@@ -898,7 +1018,7 @@ def main():
         "youtube_agent_research": research,
         "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
         "visual_scenes": [str(path) for path in scenes],
-        "visual_source": "four_distinct_openly_licensed_moving_video_clips",
+        "visual_source": ("four_original_topic_led_animated_scenes" if scene_attributions and scene_attributions[0].get("media_type") == "original_motion_graphics" else "four_distinct_openly_licensed_moving_video_clips"),
         "video_format": "landscape_16_9", "video_width": 1920, "video_height": 1080,
     }
     video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
