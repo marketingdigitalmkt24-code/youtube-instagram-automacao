@@ -34,6 +34,8 @@ jobs:
       - name: Analisar desempenho do canal e atualizar aprendizados
         run: python video-automation/seo/seo_performance_review.py --channel instagram
       - name: Salvar aprendizados na main
+        # Salva mesmo se o YouTube falhar: os horários de amanhã não podem ficar sem plano.
+        if: ${{ always() }}
         run: |
           git config user.name "seo-review-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
