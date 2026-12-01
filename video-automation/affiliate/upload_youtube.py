@@ -212,7 +212,9 @@ def main():
                 "title": metadata["title"][:100],
                 "description": metadata["description"][:5000],
                 "categoryId": category_id,
-                "tags": metadata["tags"][:20],
+                "tags": metadata["tags"][:30],
+                "defaultLanguage": "pt-BR",
+                "defaultAudioLanguage": "pt-BR",
             },
             "status": {
                 "privacyStatus": "public",
@@ -220,7 +222,7 @@ def main():
             },
         },
         media_body=MediaFileUpload(str(video), mimetype="video/mp4", resumable=True),
-        notifySubscribers=False,
+        notifySubscribers=True,
     )
     response = request.execute()
     video_id = response.get("id")
