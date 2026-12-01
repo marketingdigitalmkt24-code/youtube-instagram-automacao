@@ -318,20 +318,43 @@ def scene_result(frame, d, t, dur, topic):
     sf, sl = fit_lines(d, subject, 820, 3, 52, 34)
     for i, l in enumerate(sl):
         d.text((110, 270 + i * int(sf.size * 1.2)), l, font=sf, fill=mix(BG_TOP, WHITE, ease_out(phase(t, 0.5, 0.8))))
-    # bar chart growing
     cx0, cy0 = 1060, 210
+    switch = dur * 0.5 if dur >= 12 else dur + 1  # long closings get a recap panel
+    sw = ease_out(phase(t, switch, 0.7))
     ck = ease_out(phase(t, 0.3, 0.7))
-    d.rounded_rectangle((cx0, cy0, cx0 + 760, cy0 + 520), radius=30, fill=CARD, outline=CARD_LINE, width=3)
-    bars = [0.22, 0.30, 0.28, 0.45, 0.58, 0.74, 0.92]
-    for i, b in enumerate(bars):
-        g = ease_back(phase(t, 0.8 + i * 0.25, 0.8)) * ck
-        h = int(380 * b * g)
-        x = cx0 + 60 + i * 95
-        d.rounded_rectangle((x, cy0 + 460 - h, x + 62, cy0 + 460), radius=10,
-                            fill=mix(TEAL, ORANGE, i / (len(bars) - 1)))
-    d.line((cx0 + 40, cy0 + 462, cx0 + 720, cy0 + 462), fill=MUTED, width=3)
-    d.text((cx0 + 50, cy0 + 30), "ACOMPANHE NOS INSIGHTS", font=get_font(34, True),
-           fill=mix(CARD, GREEN, ease_out(phase(t, 1.0, 0.8))))
+    shift = int(sw * 900)
+    if sw < 1:
+        # bar chart growing, then breathing gently so it never looks frozen
+        x0 = cx0 + shift
+        d.rounded_rectangle((x0, cy0, x0 + 760, cy0 + 520), radius=30, fill=CARD, outline=CARD_LINE, width=3)
+        bars = [0.22, 0.30, 0.28, 0.45, 0.58, 0.74, 0.92]
+        for i, b in enumerate(bars):
+            g = ease_back(phase(t, 0.8 + i * 0.25, 0.8)) * ck
+            h = int(380 * b * g * (1 + 0.035 * math.sin(t * 2.2 + i)))
+            x = x0 + 60 + i * 95
+            if h > 4:
+                d.rounded_rectangle((x, cy0 + 460 - h, x + 62, cy0 + 460), radius=10,
+                                    fill=mix(TEAL, ORANGE, i / (len(bars) - 1)))
+        d.line((x0 + 40, cy0 + 462, x0 + 720, cy0 + 462), fill=MUTED, width=3)
+        d.text((x0 + 50, cy0 + 30), "ACOMPANHE NOS INSIGHTS", font=get_font(34, True),
+               fill=mix(CARD, GREEN, ease_out(phase(t, 1.0, 0.8))))
+    if sw > 0:
+        # recap of the lesson's own actions
+        items = split_tip(str(topic.get("tip", "")), limit=3)
+        x0 = cx0 + 900 - shift
+        d.rounded_rectangle((x0, cy0, x0 + 760, cy0 + 560), radius=30, fill=CARD, outline=TEAL, width=3)
+        d.text((x0 + 50, cy0 + 30), "RESUMO DA DICA", font=get_font(34, True), fill=TEAL)
+        y = cy0 + 100
+        for i, item in enumerate(items):
+            k = ease_out(phase(t, switch + 0.6 + i * 0.7, 0.5))
+            if k <= 0:
+                continue
+            font, lines = fit_lines(d, item, 600, 3, 32, 22, bold=False)
+            d.ellipse((x0 + 40, y + 2, x0 + 84, y + 46), fill=ORANGE)
+            d.text((x0 + 54, y + 6), str(i + 1), font=get_font(28, True), fill=(14, 18, 30))
+            for li, line in enumerate(lines):
+                d.text((x0 + 104, y + li * int(font.size * 1.25)), line, font=font, fill=mix(CARD, WHITE, k))
+            y += max(80, len(lines) * int(font.size * 1.25) + 34)
     # publish -> measure -> adjust loop, revealed step by step
     steps = ["1  PUBLIQUE", "2  MEÇA", "3  AJUSTE"]
     yy = 300 + len(sl) * int(sf.size * 1.2)
@@ -341,6 +364,8 @@ def scene_result(frame, d, t, dur, topic):
             continue
         x = 110 + i * 300
         active = int(t / 1.4) % 3 == i and t > 1.2 + 3 * max(dur * 0.12, 0.6)
+        if 270 * k < 40:
+            continue
         d.rounded_rectangle((x, yy, x + int(270 * k), yy + 70), radius=18,
                             fill=(34, 56, 84) if active else CARD, outline=TEAL, width=3)
         if k > 0.8:
@@ -351,6 +376,8 @@ def scene_result(frame, d, t, dur, topic):
         p = 1 + 0.04 * math.sin(t * 5)
         w, h = int(620 * ak * p), int(92 * ak * p)
         x, y = 110, 610
+        if w < 60 or h < 30:
+            return
         d.rounded_rectangle((x, y, x + w, y + h), radius=46, fill=ORANGE)
         if ak > 0.8:
             d.text((x + 50, y + 22), "SALVE  ·  CURTA  ·  SIGA", font=get_font(40, True), fill=(14, 18, 30))
