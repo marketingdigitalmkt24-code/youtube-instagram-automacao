@@ -1,3 +1,5 @@
 Isolated generation retest after broader smartphone close-up metadata matching b20faea19418e3dc594e7a60e83ce5b512a7a18c. No YouTube publishing.
 
 Kokoro PT-BR narration integration retest; audio mastering and MP4 validation only; DO NOT PUBLISH.
+
+Kokoro PT-BR end-to-end retest after syntax fix. No YouTube publishing.
