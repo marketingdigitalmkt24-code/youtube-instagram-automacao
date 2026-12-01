@@ -258,7 +258,18 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         "content creator recording smartphone hands",
         "ring light smartphone recording setup",
         "smartphone social media app",
+        "smartphone video demonstration",
+        "mobile phone demonstration",
+        "mobile phone repair",
+        "smartphone repair close up",
+        "cell phone screen",
+        "mobile device close up",
+        "phone touchscreen demonstration",
     ]
+    # Commons metadata is inconsistent: some genuinely relevant close-ups are
+    # titled simply "phone repair" or "mobile phone". Accept those descriptions,
+    # while retaining a strict device-context requirement and the unrelated-scene
+    # denylist below.
     required_visual_patterns = (
         ("smartphone", "hand"), ("smart phone", "hand"),
         ("mobile phone", "hand"), ("cell phone", "hand"),
@@ -267,6 +278,9 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
         ("typing", "phone"), ("touchscreen",), ("app interface",),
         ("mobile application", "screen"), ("iphone", "screen"),
         ("android phone", "screen"), ("computer screen", "editing"),
+        ("phone repair",), ("mobile phone repair",), ("smartphone repair",),
+        ("ultrasonic cleaning", "mobile phone"), ("mobile phone",),
+        ("smartphone",), ("cell phone",), ("cellphone",), ("mobile device",),
     )
     reject_terms = (
         "landscape", "mountain", "beach", "forest", "waterfall", "sunset",
