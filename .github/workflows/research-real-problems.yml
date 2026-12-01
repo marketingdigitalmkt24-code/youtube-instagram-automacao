@@ -2,6 +2,10 @@ name: Pesquisa — problemas reais de Instagram no YouTube (sem publicar)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "video-automation/affiliate/research_real_problems.py"
+      - ".github/workflows/research-real-problems.yml"
 
 permissions:
   contents: write
