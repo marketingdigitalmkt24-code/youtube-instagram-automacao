@@ -88,8 +88,13 @@ def select_topic(run_date: str, slot: int, topics: list[dict],
 
     evergreen = [t for t in topics if t.get("campaign") == "followers_growth" and not t.get("trend_source")]
     trends = [t for t in reversed(topics) if t.get("campaign") == "followers_growth" and t.get("trend_source") and t.get("editorial_status") == "approved"]
+    # Tiers: real problems people search on YouTube > curated lessons > news
+    # trends > the 30 lessons repeated across 10 niches (seg-XX-NN).
+    real = [t for t in evergreen if t.get("real_problem")]
+    niche_copies = [t for t in evergreen if re.match(r"seg-\d{2}-\d{2}$", str(t.get("id", "")))]
+    curated = [t for t in evergreen if t not in real and t not in niche_copies]
     valid: list[tuple[int, dict]] = []
-    for rank, group in enumerate((evergreen, trends)):
+    for rank, group in enumerate((real, curated, trends, niche_copies)):
         for topic in group:
             try:
                 validate_topic(topic)
@@ -971,6 +976,9 @@ def seo_title_core(topic: dict) -> tuple[str, str]:
         headline = re.sub(rf"(?:\s+{weak})+$", "", headline, flags=re.IGNORECASE)
         core = headline if "instagram" in _norm_kw(headline) else f"Instagram: {headline}"
         return core, core
+    if topic.get("real_problem"):
+        # Curated from real YouTube searches: the subject IS the title people search.
+        return subject, search_keyword
     niche = re.search(r"\s+no perfil de (.+)$", subject, flags=re.IGNORECASE)
     if niche and len(niche.group(1)) <= 30:
         name = niche.group(1).strip()
@@ -1010,6 +1018,9 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
     # written-style text made any TTS sound robotic. Problem, tip and subject stay
     # verbatim for relevance validation and chapter timing.
     subj = subject[0].lower() + subject[1:]
+    # Real-problem topics explain the likely cause right after the symptom,
+    # so the viewer understands WHY before the step-by-step fix.
+    cause = str(topic.get("cause") or "").strip()
     prob = problem[0].upper() + problem[1:]
     variants = [
         (
@@ -1043,18 +1054,53 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
             "Esse teste simples mostra se a mudança ficou clara de verdade."
         ),
     ]
+    if topic.get("real_problem"):
+        symptom = problem.rstrip(" .")
+        Subj = subject[0].upper() + subject[1:]
+        variants = [
+            (
+                f"Hoje o assunto é: {Subj}. Sabe quando {symptom}? {cause} "
+                f"Calma, que tem solução. Faz assim: {tip}"
+            ),
+            (
+                f"{Subj}. Esse é um dos problemas que mais aparecem nas buscas. "
+                f"Acontece assim: {symptom}. {cause} O passo a passo é esse: {tip}"
+            ),
+            (
+                f"Se {symptom}, esse vídeo é pra você. {Subj}. "
+                f"Primeiro, entende o motivo. {cause} Agora, a solução: {tip}"
+            ),
+            (
+                f"Você já passou por isso? {prob} {cause} "
+                f"Então anota. {Subj}: o passo a passo é assim. {tip}"
+            ),
+            (
+                f"Vamos resolver de vez. {Subj}. O sintoma é este: {symptom}. "
+                f"A causa mais comum: {cause} E o que fazer: {tip}"
+            ),
+        ]
+        endings = [
+            "Se ainda não resolveu, conta nos comentários o que aparece na sua tela.",
+            "Salva esse vídeo pra ter o passo a passo na mão quando precisar.",
+            "Manda esse vídeo pra alguém que está com o mesmo problema.",
+            "Faz um passo de cada vez e testa antes de ir para o próximo.",
+            "Se funcionou pra você, comenta resolvido pra ajudar outras pessoas.",
+        ]
     lesson = variants[angle % len(variants)]
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
-    endings = [
+    endings = endings if topic.get("real_problem") else [
         "Testa a mudança em uma postagem e vê o resultado antes de repetir.",
         "Salva esse vídeo pra consultar quando for planejar o próximo conteúdo.",
         "O segredo é adaptar a ideia pro seu público e medir a resposta. Sem promessa milagrosa.",
         "Muda uma coisa por vez. Assim você descobre o que realmente ajudou.",
         "Se essa dica te ajudou, manda pra alguém que também cuida de um perfil.",
     ]
+    growth = (" Com o perfil funcionando direitinho, fica bem mais fácil conquistar mais seguidores no Instagram. "
+              if topic.get("real_problem") else
+              " Com constância, esse cuidado ajuda a conquistar mais seguidores no Instagram, gente que realmente se interessa pelo seu conteúdo. ")
     narration = (
         lesson
-        + " Com constância, esse cuidado ajuda a conquistar mais seguidores no Instagram, gente que realmente se interessa pelo seu conteúdo. "
+        + growth
         + endings[angle % len(endings)]
         + " " + offer_cta
         + " Só lembrando: os serviços não garantem engajamento, vendas ou resultados. Tudo também depende do seu conteúdo."
@@ -1071,7 +1117,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         core = subject
     hook = INSTAGRAM_TITLE_HOOKS[angle % len(INSTAGRAM_TITLE_HOOKS)]
     title = f"{_trim_words(core, 100 - len(suffix))}{suffix}"
-    if len(f"{core} {hook}{suffix}") <= 75:
+    if len(f"{core} {hook}{suffix}") <= 75 and not topic.get("real_problem"):
         title = f"{core} {hook}{suffix}"
 
     offer_url = re.search(r"https?://\S+", offer_line).group(0)

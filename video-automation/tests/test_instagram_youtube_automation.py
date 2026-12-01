@@ -179,7 +179,10 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 self.assertLessEqual(len(title), 100)
                 self.assertIn("conquistar mais seguidores no instagram", narration.casefold())
                 self.assertFalse(narration.casefold().startswith("seguidores instagram"))
-                self.assertIn(topic["problem"].casefold(), narration.casefold())
+                # Real-problem scripts turn the symptom into a question ("Sabe quando ...?").
+                self.assertIn(topic["problem"].casefold().rstrip(" ."), narration.casefold())
+                if topic.get("cause"):
+                    self.assertIn(topic["cause"].casefold(), narration.casefold())
                 self.assertIn(topic["tip"].casefold(), narration.casefold())
                 self.assertTrue(description)
                 self.assertTrue(tags)
@@ -194,6 +197,22 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             _, title, _, _ = instagram.build_copy(topic, 0)
             self.assertTrue(title.endswith(" | Seguidores Instagram"))
             self.assertLessEqual(len(title), 100)
+
+    def test_real_problem_topics_come_first_with_symptom_cause_and_steps(self):
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        real = [t for t in topics if t.get("real_problem")]
+        self.assertGreaterEqual(len(real), 50)
+        for topic in real:
+            self.assertTrue(topic["cause"].strip())
+            self.assertGreaterEqual(len([s for s in topic["tip"].split(". ") if s.strip()]), 3, topic["id"])
+            self.assertNotIn(topic["tip"][:40].casefold(), topic["problem"].casefold())
+            _, title, _, _ = instagram.build_copy(topic, 0)
+            self.assertTrue(title.startswith(topic["subject"]), title)
+        selected, _, _ = instagram.select_topic("2026-12-01", 1, topics, history={})
+        self.assertTrue(selected.get("real_problem"))
+        seg = next(t for t in topics if t["id"] == "seg-01-04")
+        self.assertNotIn("Para um perfil de", seg["tip"])
+        self.assertEqual(seg["problem"].count(". "), 0, "problema de nicho não pode trazer a solução junto")
 
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {

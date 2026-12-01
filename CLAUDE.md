@@ -12,7 +12,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 ## Pipeline (o que já funciona)
 | Etapa | Arquivo |
 |---|---|
-| Temas (catálogo + descoberta) | `video-automation/affiliate/instagram_topics.json`, `discover_instagram_topics.py`; `select_topic()` nunca repete tema, a mesma lição (família, ex.: bio em 10 nichos) descansa ≥4 dias, nichos alternam; catálogo esgotado → recicla o tema mais antigo (≥30 dias) com ângulo novo |
+| Temas (catálogo + descoberta) | `video-automation/affiliate/instagram_topics.json`, `discover_instagram_topics.py`; **prioridade: `real_problem` (problemas reais buscados no YouTube, `real_problem_topics.py`, com sintoma → causa → passos) > aulas curadas > tendências aprovadas > `seg-XX-NN` (30 aulas × 10 nichos)**; pesquisa de buscas reais: `research_real_problems.py` (workflow `research-real-problems.yml` → branch `preview-pesquisa`); `select_topic()` nunca repete tema, a mesma lição (família, ex.: bio em 10 nichos) descansa ≥4 dias, nichos alternam; catálogo esgotado → recicla o tema mais antigo (≥30 dias) com ângulo novo |
 | Roteiro, narração e SEO | `generate_instagram_video.py` → `build_copy()`, `chapter_durations()`, `youtube_chapters()` |
 | Pesquisa de busca (YouTube Agent Skill) | `youtube_agent_research.py` (autocomplete `client=firefox`, pt-BR; perfil do canal em `CHANNEL_PROFILES`) |
 | Voz | `human_voice.py`: voz neural Microsoft (edge-tts) `pt-BR-ThalitaMultilingualNeural`, +4%, masterização (`master_to_mp3` em `instagram_kokoro_tts.py`); reserva Francisca → Kokoro. Roteiro em tom de conversa (frases curtas, "faz assim", "pra") |

@@ -45,9 +45,10 @@ def build_short_copy(topic: dict, angle: int, long_title: str, long_tags: list[s
         f"Anota essa dica: {subj}.",
         f"Você sabe fazer isso? {subject}.",
     ]
+    cause = str(topic.get("cause") or "").strip()
     narration = (
-        f"{hooks[angle % len(hooks)]} {prob} "
-        f"Faz assim: {tip} "
+        f"{hooks[angle % len(hooks)]} {prob} " + (f"{cause} " if cause else "")
+        + f"Faz assim: {tip} "
         "Simples assim. Com constância, isso ajuda a conquistar mais seguidores no Instagram. "
         f"Quer mais dicas e conhecer os nossos pacotes? Visita o nosso canal, a {CHANNEL_NAME}. "
         "Lá você encontra o link do nosso site. E o link também tá aqui na descrição. "
