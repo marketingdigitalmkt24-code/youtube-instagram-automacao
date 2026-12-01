@@ -48,15 +48,22 @@ def research_keyword(keyword: str, channel: str, max_competitors: int = 8) -> di
         "policy": "metadata_only_no_competitor_media_or_transcripts",
     }
     try:
+        # client=firefox returns plain JSON: ["query", ["sugestão 1", ...]].
+        # (client=youtube returns JSONP, which made .json() fail every time.)
         response = requests.get(
-            SUGGEST_URL, params={"client": "youtube", "ds": "yt", "q": keyword},
+            SUGGEST_URL,
+            params={"client": "firefox", "ds": "yt", "hl": "pt-BR", "gl": "BR", "q": keyword},
             headers={"User-Agent": "Mozilla/5.0"}, timeout=10,
         )
         response.raise_for_status()
-        payload = response.json()
+        text = response.content.decode("utf-8", errors="replace").strip()
+        if not text.startswith("["):
+            text = text[text.find("["):text.rfind("]") + 1]  # tolerate JSONP wrappers
+        payload = json.loads(text)
+        rows = payload[1] if len(payload) > 1 else []
         result["suggestions"] = [
-            str(row[0]) for row in (payload[1] if len(payload) > 1 else [])
-            if isinstance(row, list) and row and row[0]
+            str(row[0] if isinstance(row, list) else row).strip() for row in rows
+            if (row[0] if isinstance(row, list) and row else row)
         ][:12]
     except (requests.RequestException, ValueError, TypeError, IndexError):
         result["autocomplete_error"] = "unavailable"

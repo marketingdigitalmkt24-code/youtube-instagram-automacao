@@ -850,7 +850,35 @@ def validate_narration_relevance(topic: dict, narration: str) -> None:
         raise RuntimeError("Roteiro reprovado: pouca variedade de conteúdo.")
 
 
-def build_copy(topic: dict, angle: int, title_variant: int | None = None):
+def _trim_words(text: str, limit: int) -> str:
+    """Cut at a word boundary (never "restaur")."""
+    text = " ".join(str(text).split()).rstrip(" .,:;!?")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1].rsplit(" ", 1)[0].rstrip(" ,.;:-–")
+    for weak in (" de", " da", " do", " no", " na", " para", " e", " com", " em", " o", " a"):
+        if cut.endswith(weak):
+            cut = cut[: -len(weak)]
+    return cut
+
+
+def _hashtag(text: str) -> str:
+    plain = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode("ascii")
+    return "#" + "".join(part.capitalize() for part in re.findall(r"[A-Za-z0-9]+", plain))[:40]
+
+
+MONEY_KEYWORD = "Seguidores Instagram"
+
+
+def build_copy(topic: dict, angle: int, title_variant: int | None = None,
+               research: dict | None = None):
+    """Narration + YouTube SEO package.
+
+    Strategy (searchable + converts): the lesson keyword brings the click,
+    the title always ends with the money keyword "Seguidores Instagram", the
+    offer link is the first line of the description (visible above "mais"),
+    repeated at the end, and YouTube autocomplete suggestions feed the tags.
+    """
     validate_topic(topic)
     keyword = topic["keyword"].strip()
     tip = topic["tip"].strip()
@@ -903,35 +931,76 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
         "Se esta dica resolveu uma dúvida, compartilhe com alguém que também administra um perfil.",
     ]
     narration = (
-        lesson + " " + endings[angle % len(endings)]
+        lesson
+        + " Com constância, esse cuidado ajuda a conquistar mais seguidores no Instagram que realmente se interessam pelo seu conteúdo. "
+        + endings[angle % len(endings)]
         + " " + offer_cta
-        + " Se esta orientação foi útil, curta o vídeo e inscreva-se para acompanhar outras dicas práticas."
+        + " Os serviços não garantem engajamento, vendas ou resultados; tudo também depende do seu conteúdo."
+        + " Se esta orientação foi útil, curta o vídeo e inscreva-se no canal para acompanhar outras dicas práticas."
     )
     validate_narration_relevance(topic, narration)
 
-    primary_keyword = search_keyword or keyword
-    suffix = f" | {primary_keyword}"
-    benefit = subject.strip().rstrip(" .,:;!?")
-    title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
+    suffix = f" | {MONEY_KEYWORD}"
+    title = f"{_trim_words(subject, 100 - len(suffix))}{suffix}"
+
+    offer_url = re.search(r"https?://\S+", offer_line).group(0)
+    offer_name = {
+        "views": "pacotes de visualizações para Reels",
+        "engagement": "pacotes de curtidas e engajamento",
+        "followers": "pacotes de seguidores para Instagram",
+    }[offer_category]
+    hashtags = list(dict.fromkeys([
+        "#SeguidoresInstagram", _hashtag(search_keyword), "#Instagram",
+        "#DicasInstagram", "#MarketingDigital",
+    ]))
     description = (
-        f"{offer_line}\n\nAPRENDA NESTE VÍDEO\n"
-        + f"{subject}\n\nProblema abordado: {problem}\n\nOrientação prática: {tip}\n\n"
+        f"{offer_line}\n"
+        f"{subject}: o foco é {search_keyword}. Veja o passo a passo e, para acelerar o perfil, "
+        f"confira os {offer_name} no link acima.\n\n"
+        "APRENDA NESTE VÍDEO\n"
+        f"{subject}\n\n"
+        f"Problema abordado: {problem}\n\n"
+        f"Orientação prática: {tip}\n\n"
         + endings[angle % len(endings)] + "\n\n"
+        f"🔗 {offer_name.upper()}: {offer_url}\n"
         + {
-            "views": "Confira os pacotes de visualizações e as condições no link acima.",
-            "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
-            "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site."
+            "views": "Confira os pacotes de visualizações e as condições no link.",
+            "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link.",
+            "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site.",
         }[offer_category]
         + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
-        + "#Instagram #MarketingDigital #DicasInstagram #Reels"
+        + " ".join(hashtags)
     )
-    tags = list(dict.fromkeys([
-        primary_keyword.lower(), keyword.lower(), "instagram",
-        "dicas instagram", "marketing digital", subject.lower(),
-        *re.findall(r"[A-Za-zÀ-ÿ0-9]+", primary_keyword.lower()),
-    ]))[:20]
+
+    suggestions = [str(item).strip().lower() for item in (research or {}).get("suggestions", [])]
+    base_tags = [
+        MONEY_KEYWORD.lower(), search_keyword.lower(), keyword.lower(),
+        "como ganhar seguidores no instagram", "seguidores no instagram",
+        subject.lower(), *suggestions,
+        "instagram", "dicas instagram", "marketing digital", "crescer no instagram",
+    ]
+    tags, total = [], 0
+    for tag in dict.fromkeys(t for t in base_tags if t):
+        tag = tag[:100]
+        if total + len(tag) + 3 > 480:  # YouTube limit is 500 chars incl. separators
+            continue
+        tags.append(tag)
+        total += len(tag) + 3
     return narration, title, description, tags
+
+
+def youtube_chapters(segments: list[float]) -> str:
+    """YouTube chapters (0:00 first, >= 3 chapters, each >= 10 s) or ""."""
+    names = ["O problema", "Como resolver", "Resumo e próximos passos"]
+    merged = [segments[0] + segments[1], segments[2], segments[3]]
+    if len(merged) < 3 or min(merged) < 10:
+        return ""
+    lines, start = [], 0.0
+    for name, length in zip(names, merged):
+        lines.append(f"{int(start // 60)}:{int(start % 60):02d} {name}")
+        start += length
+    return "CAPÍTULOS\n" + "\n".join(lines)
 
 
 def main():
@@ -942,8 +1011,11 @@ def main():
     slot = args.slot or current_slot()
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     topic, angle, content_id = select_topic(args.date, slot, topics)
-    narration, title, description, tags = build_copy(topic, angle)
     research = research_keyword(topic.get("search_keyword") or topic["keyword"], "instagram")
+    print(f"YOUTUBE_AGENT_RESEARCH: source={research.get('source')} "
+          f"suggestions={len(research.get('suggestions', []))} "
+          f"error={research.get('autocomplete_error') or research.get('data_api_error') or 'none'}")
+    narration, title, description, tags = build_copy(topic, angle, research=research)
     offer_category = get_offer_for_topic(topic)[0]
 
     day = OUT / args.date
@@ -967,14 +1039,19 @@ def main():
     # animation never loops or gets cut in the middle.
     segments = chapter_durations(narration, topic, duration)
     durations = [value + 0.1 for value in segments]
+    chapters = youtube_chapters(segments)
+    if chapters:
+        description = description.replace("\n\nAPRENDA NESTE VÍDEO", f"\n\n{chapters}\n\nAPRENDA NESTE VÍDEO", 1)
     if os.getenv("INSTAGRAM_VISUAL_MODE", "animated").strip().lower() == "footage":
         scene_attributions = fetch_free_instagram_scene_videos(topic, scenes, durations)
     else:
         scene_attributions = generate_original_motion_graphics(topic, scenes, durations)
     build_dynamic_captions(narration, duration, subtitles)
     render_instagram_storyboard(scenes, audio, subtitles, video, segments)
-    photo_path, photo_attribution = fetch_free_instagram_photo()
-    make_instagram_thumbnail(topic, angle, thumbnail, title=title, photo_path=photo_path)
+    # Click-oriented illustrated thumbnail (own art; no stock photo needed).
+    from thumbnails import make_click_thumbnail
+    photo_attribution = {}
+    make_click_thumbnail(topic, offer_category, thumbnail)
     # CC BY photographs require attribution in the published description.
     credit_items = [item for item in scene_attributions if item.get('media_type') != 'original_motion_graphics']
     if photo_attribution:
