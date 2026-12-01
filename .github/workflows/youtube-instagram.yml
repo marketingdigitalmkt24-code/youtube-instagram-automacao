@@ -2,20 +2,10 @@ name: YouTube — Marketing e crescimento no Instagram
 
 on:
   schedule:
-    - cron: "33 11 * * *"
-    - cron: "3 13 * * *"
-    - cron: "33 14 * * *"
-    - cron: "3 16 * * *"
-    - cron: "33 17 * * *"
-    - cron: "3 19 * * *"
-    - cron: "33 20 * * *"
-    - cron: "3 22 * * *"
-    - cron: "33 23 * * *"
-    - cron: "3 1 * * *"
-    - cron: "45 22 30 11 *" # one-time test: 2026-11-30 19:45 America/Sao_Paulo; guarded by date below
-  push:
-    paths:
-      - ".github/test-publish-20261130-1945.txt"
+    # GitHub atrasa/descarta crons com frequência. Rodamos a cada 30 min e o
+    # next_due_slot.py publica o horário mais antigo do dia ainda pendente
+    # (janela de 3 h), um por execução, sem duplicar horários já publicados.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -38,7 +28,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ vars.ENABLE_YOUTUBE_INSTAGRAM == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ONE_TIME_1945_TEST')) }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -46,7 +36,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
       YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
-      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ONE_TIME_1945_TEST')) }}
+      YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
       AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
       AFFILIATE_TTS_ENGINE: kokoro
       AFFILIATE_KOKORO_VOICE: pf_dora
@@ -55,64 +45,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Resolve local date and slot
+        id: schedule
+        env:
+          REQUESTED_SLOT: ${{ inputs.slot }}
+        run: |
+          set -euo pipefail
+          run_date="$(TZ=America/Sao_Paulo date +%F)"
+          if [ -n "$REQUESTED_SLOT" ]; then
+            slot="$REQUESTED_SLOT"
+          else
+            slot="$(python3 video-automation/affiliate/next_due_slot.py)"
+          fi
+          echo "date=$run_date" >> "$GITHUB_OUTPUT"
+          echo "slot=$slot" >> "$GITHUB_OUTPUT"
+          if [ "$slot" = "0" ]; then echo "Nenhum horário pendente agora; nada a publicar."; fi
+          echo "Instagram schedule: $run_date slot $slot"
       - name: Install Python and free video tools
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install FFmpeg and fonts
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1 espeak-ng libsndfile1 espeak-ng libsndfile1
           ffmpeg -version | head -n 1
       - name: Cache Kokoro voice model
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/instagram-kokoro
           key: instagram-kokoro-ptbr-v1
       - name: Install Python dependencies
+        if: ${{ steps.schedule.outputs.slot != '0' }}
         run: python -m pip install -r video-automation/affiliate/requirements.txt
-      - name: Resolve local date and slot
-        id: schedule
-        env:
-          REQUESTED_SLOT: ${{ inputs.slot }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
-          EVENT_NAME: ${{ github.event_name }}
-          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          set -euo pipefail
-          run_date="$(TZ=America/Sao_Paulo date +%F)"
-          if { [ "$SCHEDULE_CRON" = "45 22 30 11 *" ] || { [ "$EVENT_NAME" = "push" ] && [[ "$HEAD_COMMIT_MESSAGE" == *"ONE_TIME_1945_TEST"* ]]; }; } && [ "$run_date" = "2026-11-30" ]; then
-            slot="$(python - <<'PY'
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
-          minute = now.hour * 60 + now.minute
-          print(9 if 19 * 60 + 45 <= minute <= 20 * 60 + 45 else 0)
-          PY
-          )"
-            echo "One-time Instagram test gate: date=$run_date slot=$slot"
-          elif [ -n "$REQUESTED_SLOT" ]; then
-            slot="$REQUESTED_SLOT"
-          else
-            slot="$(python - <<'PY'
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          times = [(8,30),(10,0),(11,30),(13,0),(14,30),(16,0),(17,30),(19,0),(20,30),(22,0)]
-          now = datetime.now(ZoneInfo("America/Sao_Paulo"))
-          current = now.hour * 60 + now.minute
-          due = [(i + 1, hour * 60 + minute) for i, (hour, minute) in enumerate(times)
-                 if 0 <= current - (hour * 60 + minute) <= 60]
-          due.sort(key=lambda item: item[1], reverse=True)
-          print(due[0][0] if due else 0)
-          PY
-          )"
-            if [ "$slot" = "0" ]; then
-              echo "No Instagram slot due in the 60-minute recovery window; skipping this check."
-            fi
-          fi
-          echo "date=$run_date" >> "$GITHUB_OUTPUT"
-          echo "slot=$slot" >> "$GITHUB_OUTPUT"
-          echo "Instagram schedule: $run_date slot $slot"
       - name: Validate YouTube channel credentials
         if: ${{ steps.schedule.outputs.slot != '0' && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
         run: |

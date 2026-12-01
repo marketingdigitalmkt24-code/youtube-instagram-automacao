@@ -246,3 +246,19 @@ def release_marker_exists(channel: str, date: str, marker_name: str) -> bool:
     return marker_name in {
         item.get("name") for item in list_release_assets(session, repository, release)
     }
+
+
+def release_slot_published(channel: str, date: str, slot: int, prefix: str) -> str | None:
+    """Return the marker of ANY video already published for this date+slot.
+
+    Idempotency is per slot, not per topic: a retried run picks another topic,
+    and checking only the exact topic marker let one slot be posted 3-5 times.
+    """
+    repository, session, release = find_monthly_release(channel, date, create=False)
+    if release is None:
+        return None
+    start = f"{date}-slot-{slot:02d}-{prefix}-"
+    for item in list_release_assets(session, repository, release):
+        if str(item.get("name", "")).startswith(start):
+            return item["name"]
+    return None

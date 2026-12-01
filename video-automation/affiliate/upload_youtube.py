@@ -16,7 +16,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-from video_common import release_marker_exists, upload_release_marker
+from video_common import release_marker_exists, release_slot_published, upload_release_marker
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -196,6 +196,10 @@ def main():
 
     if release_marker_exists(args.channel, args.date, marker_name):
         print(f"YOUTUBE_SKIP_DUPLICATE: {marker_name}", flush=True)
+        return 0
+    already = release_slot_published(args.channel, args.date, args.slot, prefix)
+    if already and not os.getenv("ALLOW_REPUBLISH_SLOT"):
+        print(f"YOUTUBE_SKIP_SLOT_ALREADY_PUBLISHED: {already}", flush=True)
         return 0
 
     youtube = youtube_client(args.channel)
