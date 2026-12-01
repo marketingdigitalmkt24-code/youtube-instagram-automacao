@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "Slot de conteúdo para gerar (11 é reservado para testes)"
+        description: "Slots a gerar, separados por espaço (11 = vídeo de teste, 29 = Short de teste)"
         required: false
         type: string
-        default: "11"
+        default: "11 29"
   push:
     paths:
       - ".github/run-instagram-video-generation-test.txt"
@@ -26,8 +26,9 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
-      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
-      AFFILIATE_TTS_ENGINE: kokoro
+      AFFILIATE_TTS_ENGINE: neural
+      AFFILIATE_TTS_VOICE: pt-BR-ThalitaMultilingualNeural
+      AFFILIATE_TTS_RATE: "+4%"
       AFFILIATE_TTS_FALLBACK: none
       AFFILIATE_KOKORO_VOICE: pf_dora
       KOKORO_MODEL_DIR: /home/runner/.cache/instagram-kokoro
@@ -51,35 +52,43 @@ jobs:
           key: instagram-kokoro-ptbr-v1
       - name: Install Python dependencies
         run: python -m pip install -r video-automation/affiliate/requirements.txt
-      - name: Generate moving-footage video only
+      - name: Generate test video(s) only
         id: generate
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
-          slot="${{ inputs.slot || '11' }}"
+          slots="${{ inputs.slot || '11 29' }}"
           echo "date=$run_date" >> "$GITHUB_OUTPUT"
-          echo "slot=$slot" >> "$GITHUB_OUTPUT"
-          python video-automation/affiliate/generate_instagram_video.py --date "$run_date" --slot "$slot"
-      - name: Validate MP4, dimensions, duration and motion footage
+          echo "slots=$slots" >> "$GITHUB_OUTPUT"
+          for slot in $slots; do
+            python video-automation/affiliate/generate_instagram_video.py --date "$run_date" --slot "$slot"
+          done
+      - name: Validate MP4, dimensions, duration, voice and scenes
         env:
           RUN_DATE: ${{ steps.generate.outputs.date }}
-          RUN_SLOT: ${{ steps.generate.outputs.slot }}
+          RUN_SLOTS: ${{ steps.generate.outputs.slots }}
         run: |
           set -euo pipefail
           dir="video-automation/output/affiliate/instagram/$RUN_DATE"
           shopt -s nullglob
-          videos=("$dir/$RUN_SLOT"-topic-*.mp4)
-          test "${#videos[@]}" -eq 1
-          video="${videos[0]}"
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$video" | tee /tmp/video-stream.txt
-          grep -q '1920,1080' /tmp/video-stream.txt
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video" | awk '{ if ($1 < 8) exit 1 }'
-          grep -Eq '"visual_source": "(four_distinct_openly_licensed_moving_video_clips|four_original_topic_led_animated_scenes)"' "${video%.mp4}.json"
-          grep -q '"audio_engine": "kokoro-onnx:pf_dora' "${video%.mp4}.json"
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate -of csv=p=0 "$video" | grep -q 'aac,24000'
-          test -s "${video%.mp4}.jpg"
-          test -s "${video%.mp4}.srt"
-          echo "INSTAGRAM_TEST_VIDEO_VALIDATED: $video"
+          for slot in $RUN_SLOTS; do
+            slot2="$(printf '%02d' "$slot")"
+            videos=("$dir/$slot2"-*.mp4)
+            test "${#videos[@]}" -eq 1
+            video="${videos[0]}"
+            meta="${video%.mp4}.json"
+            if grep -q '"video_format": "vertical_9_16"' "$meta"; then size='1080,1920'; else size='1920,1080'; fi
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$video" | tee /tmp/video-stream.txt
+            grep -q "$size" /tmp/video-stream.txt
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video" | awk '{ if ($1 < 8 || $1 > 179) exit 1 }'
+            grep -Eq '"visual_source": "(four_distinct_openly_licensed_moving_video_clips|four_original_topic_led_animated_scenes)"' "$meta"
+            grep -q '"audio_engine": "edge-neural:pt-BR-' "$meta"
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate -of csv=p=0 "$video" | grep -q 'aac,24000'
+            test -s "${video%.mp4}.jpg"
+            test -s "${video%.mp4}.srt"
+            python video-automation/affiliate/upload_youtube.py --channel instagram --date "$RUN_DATE" --slot "$slot" --dry-run
+            echo "INSTAGRAM_TEST_VIDEO_VALIDATED: $video ($size)"
+          done
       - name: Upload test MP4 and production assets for download
         if: ${{ always() && steps.generate.outputs.date != '' }}
         uses: actions/upload-artifact@v4
@@ -94,12 +103,15 @@ jobs:
         if: ${{ success() }}
         env:
           RUN_DATE: ${{ steps.generate.outputs.date }}
-          RUN_SLOT: ${{ steps.generate.outputs.slot }}
+          RUN_SLOTS: ${{ steps.generate.outputs.slots }}
         run: |
           set -euo pipefail
           dir="video-automation/output/affiliate/instagram/$RUN_DATE"
           preview="$(mktemp -d)"
-          cp "$dir/$RUN_SLOT"-topic-*.mp4 "$dir/$RUN_SLOT"-topic-*.jpg "$dir/$RUN_SLOT"-topic-*.json "$preview/"
+          for slot in $RUN_SLOTS; do
+            slot2="$(printf '%02d' "$slot")"
+            cp "$dir/$slot2"-*.mp4 "$dir/$slot2"-*.jpg "$dir/$slot2"-*.json "$dir/$slot2"-*.mp3 "$preview/"
+          done
           cd "$preview"
           git init -q -b preview-video-teste
           git config user.name "github-actions[bot]"

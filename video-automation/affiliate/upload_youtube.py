@@ -86,8 +86,13 @@ def validate_video(video: Path, metadata: dict):
     image = next((s for s in streams if s.get("codec_type") == "video"), None)
     audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
     duration = float(data.get("format", {}).get("duration", 0))
-    if not image or image.get("codec_name") != "h264" or image.get("width") != 1920 or image.get("height") != 1080:
-        raise RuntimeError("Vídeo precisa estar em H.264, 1920x1080 e horizontal 16:9.")
+    vertical = metadata.get("video_format") == "vertical_9_16"
+    size = (1080, 1920) if vertical else (1920, 1080)
+    if not image or image.get("codec_name") != "h264" or (image.get("width"), image.get("height")) != size:
+        raise RuntimeError("Vídeo precisa estar em H.264, " + ("1080x1920 vertical (Short)." if vertical
+                           else "1920x1080 e horizontal 16:9."))
+    if vertical and duration > 179:
+        raise RuntimeError(f"Short acima de 3 minutos não é classificado como Short: {duration:.1f}s.")
     if not audio or audio.get("codec_name") != "aac":
         raise RuntimeError("Trilha de narração AAC ausente.")
     if duration < 8 or duration > 180:
@@ -157,7 +162,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--channel", choices=("shopee", "instagram"), required=True)
     parser.add_argument("--date", required=True)
-    parser.add_argument("--slot", type=int, choices=range(1, 12), required=True)
+    # 1-10 vídeos longos, 11 teste; 21-23 Shorts, 29 teste de Short.
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), 21, 22, 23, 29], required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-channel", action="store_true", help="Validate OAuth and expected YouTube channel without uploading")
     args = parser.parse_args()
@@ -184,7 +190,8 @@ def main():
     content_id = str(metadata.get("content_id", "")).strip()
     if not content_id:
         raise RuntimeError("Identificador editorial ausente.")
-    prefix = "product" if args.channel == "shopee" else "topic"
+    prefix = ("product" if args.channel == "shopee"
+              else "short" if metadata.get("content_type") == "instagram_short" else "topic")
     marker_name = f"{args.date}-slot-{args.slot:02d}-{prefix}-{content_id}.json"
     print(f"READY: {video.name} | {metadata['title']} | duration={duration:.1f}s", flush=True)
 

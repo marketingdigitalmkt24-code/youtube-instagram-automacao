@@ -110,8 +110,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertLessEqual(len(next_title), 100)
         self.assertIn("seguidores instagram", [tag.lower() for tag in tags])
         self.assertIn("não garantem engajamento, vendas ou resultados", narration)
-        self.assertIn("curta o vídeo", narration)
-        self.assertIn("inscreva-se no canal", narration)
+        self.assertIn("deixa o like", narration)
+        self.assertIn("se inscreve no canal", narration)
         self.assertNotIn("desconfie de promessas de crescimento garantido", narration)
         self.assertNotIn("Dicas para Instagram", title)
         self.assertIn("conquistar mais seguidores no Instagram", narration)
@@ -262,6 +262,38 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             instagram.select_topic("2026-10-25", 1, topics,
                                    history={"aula-a": ["2026-10-10"], "aula-b": ["2026-10-20"]})
+
+    def test_short_copy_invites_to_channel_and_keeps_link_in_description(self):
+        import shorts
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        for topic in topics[:40]:
+            if topic.get("campaign") != "followers_growth" or topic.get("trend_source"):
+                continue
+            title, tags = instagram.build_copy(topic, 1)[1], instagram.build_copy(topic, 1)[3]
+            _, line, _ = instagram.get_offer_for_topic(topic)
+            narration, s_title, desc, s_tags = shorts.build_short_copy(topic, 1, title, tags, line, "pacotes")
+            self.assertIn("Visita o nosso canal", narration)
+            self.assertIn("link também tá aqui na descrição", narration)
+            self.assertIn("não garantem resultados", narration)
+            self.assertIn("conquistar mais seguidores no Instagram", narration)
+            self.assertLess(len(narration.split()), 170, "Short precisa caber em ~1 minuto")
+            self.assertTrue(desc.splitlines()[0].startswith("👉") and "https://www.agenciamkt.top/" in desc.splitlines()[0])
+            self.assertIn("#shorts", desc)
+            self.assertIn("youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g", desc)
+            self.assertLessEqual(len(s_title), 100)
+            self.assertTrue(s_title.endswith(" | Seguidores Instagram"))
+            self.assertNotIn(" seu #shorts", s_title)
+            self.assertLessEqual(sum(len(t) + 1 for t in s_tags), 500)
+
+    def test_three_daily_shorts_sit_between_long_videos(self):
+        import schedule_plan
+        for day in range(1, 15):
+            date = f"2026-12-{day:02d}"
+            longs = [h * 60 + m for h, m in schedule_plan.times_for(date)]
+            shorts = schedule_plan.short_times_for(date)
+            self.assertEqual([s for s, _, _ in shorts], [21, 22, 23])
+            for _, h, m in shorts:
+                self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 20)
 
     def test_daily_schedule_alternates_and_is_frozen(self):
         import schedule_plan

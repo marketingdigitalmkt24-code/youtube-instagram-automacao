@@ -21,6 +21,7 @@ Uso: python schedule_plan.py [AAAA-MM-DD]   (mostra o plano do dia)
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 from datetime import date as Date, timedelta
@@ -81,6 +82,23 @@ def times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int]]:
     return build_plan(day, data.get("hour_scores", {}))
 
 
+SHORT_SLOTS = (21, 22, 23)
+SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "3"))))
+
+
+def short_times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int, int]]:
+    """Shorts no meio das maiores pausas entre os vídeos longos do dia: (slot, hora, minuto).
+
+    Derivado do plano congelado do dia, então é estável; slots 21.. em ordem cronológica.
+    """
+    if SHORTS_PER_DAY == 0:
+        return []
+    minutes = [h * 60 + m for h, m in times_for(day, path)]
+    gaps = sorted(((b - a, a, b) for a, b in zip(minutes, minutes[1:]) if b - a >= 50), reverse=True)
+    picks = sorted(5 * round(((a + b) / 2) / 5) for _gap, a, b in gaps[:SHORTS_PER_DAY])
+    return [(SHORT_SLOTS[i], m // 60, m % 60) for i, m in enumerate(picks)]
+
+
 def freeze_plans(data: dict, today: str, new_scores: dict) -> dict:
     """Congela ontem/hoje com os dados antigos e calcula amanhã com os novos."""
     old_scores = data.get("hour_scores", {})
@@ -103,4 +121,5 @@ if __name__ == "__main__":
     from datetime import datetime
     from zoneinfo import ZoneInfo
     day = sys.argv[1] if len(sys.argv) > 1 else datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-    print(day, " ".join(f"{h:02d}:{m:02d}" for h, m in times_for(day)))
+    print(day, "vídeos:", " ".join(f"{h:02d}:{m:02d}" for h, m in times_for(day)),
+          "| shorts:", " ".join(f"{h:02d}:{m:02d}" for _s, h, m in short_times_for(day)))

@@ -90,6 +90,37 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+MASTER_CHAIN = (
+    "highpass=f=75,deesser=i=0.25:m=0.35:f=0.5,"
+    "equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=2800:t=q:w=1:g=1.5,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2"
+)
+
+
+def master_to_mp3(source: Path, output_mp3: Path, sample_rate: int = 24000) -> None:
+    """Voice mastering shared by every TTS engine: EQ, de-esser, gentle compression
+    and two-pass loudness normalization to -16 LUFS (spoken-word YouTube level)."""
+    import json
+    measure = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(source), "-af",
+         MASTER_CHAIN + ",loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json",
+         "-f", "null", "-"], capture_output=True, text=True, check=True,
+    ).stderr
+    stats = json.loads(re.findall(r"\{[^{}]*\}", measure)[-1])
+    filt = (
+        MASTER_CHAIN + ",loudnorm=I=-16:TP=-1.5:LRA=9:linear=true:"
+        f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+        f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}"
+    )
+    output_mp3.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(source),
+         "-af", filt, "-ar", str(sample_rate), "-ac", "1", "-c:a", "libmp3lame",
+         "-b:a", "192k", str(output_mp3)], check=True,
+    )
+
+
 def synthesize(text: str, output_mp3: Path) -> str:
     from kokoro_onnx import Kokoro
 
@@ -120,33 +151,9 @@ def synthesize(text: str, output_mp3: Path) -> str:
     output_mp3.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp_dir:
         raw = Path(temp_dir) / "kokoro-raw.wav"
-        mastered = Path(temp_dir) / "kokoro-mastered.wav"
         import soundfile as sf
         sf.write(raw, np.clip(waveform, -1.0, 1.0), sample_rate)
-        # Two-pass loudness normalization targets consistent spoken-word volume.
-        measure = subprocess.run(
-            ["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
-             "highpass=f=75,deesser=i=0.25:m=0.35:f=0.5,"
-             "equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=2800:t=q:w=1:g=1.5,"
-             "loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json",
-             "-f", "null", "-"], capture_output=True, text=True, check=True,
-        ).stderr
-        import json
-        blocks = re.findall(r"\{[^{}]*\}", measure)
-        stats = json.loads(blocks[-1])
-        filt = (
-            "highpass=f=75,deesser=i=0.25:m=0.35:f=0.5,"
-            "equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=2800:t=q:w=1:g=1.5,"
-            "loudnorm=I=-16:TP=-1.5:LRA=9:linear=true:"
-            f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
-            f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
-            f"offset={stats['target_offset']}"
-        )
-        subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-             "-af", filt, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame",
-             "-b:a", "192k", str(output_mp3)], check=True,
-        )
+        master_to_mp3(raw, output_mp3)
     return f"kokoro-onnx:{VOICE}; loudnorm=-16LUFS; de-esser; EQ; frase-a-frase"
 
 
