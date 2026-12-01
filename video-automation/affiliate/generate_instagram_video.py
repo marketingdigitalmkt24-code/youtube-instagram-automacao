@@ -367,24 +367,18 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
     }
     # Use only context-neutral close-ups that visibly support Instagram tutorials.
     # Avoid arbitrary news footage, landscapes, public events and identifiable strangers.
-    topic_terms = [
-        "hands using smartphone close up",
-        "smartphone screen close up",
-        "editing video on smartphone",
-        "mobile phone app close up",
-        "hands typing on mobile phone",
-        "laptop video editing timeline",
-        "content creator recording smartphone hands",
-        "ring light smartphone recording setup",
-        "smartphone social media app",
-        "smartphone video demonstration",
-        "mobile phone demonstration",
-        "mobile phone repair",
-        "smartphone repair close up",
-        "cell phone screen",
-        "mobile device close up",
-        "phone touchscreen demonstration",
-    ]
+    # Search the actual lesson first. Generic phone footage is not evidence that
+    # the scene illustrates a topic such as bio, hashtags, analytics or Reels editing.
+    topic_terms = []
+    for field in ("search_keyword", "subject", "keyword", "problem", "tip"):
+        value = str(topic.get(field) or "").strip()
+        if value:
+            topic_terms.append(value[:100])
+    topic_terms.extend([
+        f"{topic.get('search_keyword', '')} tutorial demonstration",
+        f"{topic.get('subject', '')} example",
+    ])
+    topic_terms = list(dict.fromkeys(" ".join(term.split()) for term in topic_terms if term.strip()))
     # Commons metadata is inconsistent: some genuinely relevant close-ups are
     # titled simply "phone repair" or "mobile phone". Accept those descriptions,
     # while retaining a strict device-context requirement and the unrelated-scene
@@ -444,6 +438,21 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
                 r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", "")
             )).casefold()
             searchable = f"{plain_title} {plain_description}"
+            # Require meaningful overlap with this particular lesson, not just
+            # a generic smartphone/device mention.
+            topic_text = " ".join(str(topic.get(key, "")) for key in
+                                  ("search_keyword", "subject", "keyword", "problem", "tip")).casefold()
+            stop = {"para", "como", "sobre", "mais", "menos", "uma", "com", "sem", "seu",
+                    "sua", "isso", "este", "esta", "voce", "pelo", "pela", "quando", "porque",
+                    "instagram", "perfil", "conteudo", "publico"}
+            topic_words = {word for word in re.findall(r"[a-z0-9]+", unicodedata.normalize(
+                "NFKD", topic_text).encode("ascii", "ignore").decode("ascii"))
+                if len(word) >= 4 and word not in stop}
+            visual_words = {word for word in re.findall(r"[a-z0-9]+", unicodedata.normalize(
+                "NFKD", searchable).encode("ascii", "ignore").decode("ascii")) if len(word) >= 4}
+            if topic_words and len(topic_words & visual_words) < 1:
+                print(f"COMMONS_VIDEO_REJECTED_TOPIC_MISMATCH: {title}")
+                continue
             if any(term in searchable for term in reject_terms):
                 print(f"COMMONS_VIDEO_REJECTED_IRRELEVANT: {title}")
                 continue
