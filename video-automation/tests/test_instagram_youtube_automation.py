@@ -207,12 +207,33 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertGreaterEqual(len([s for s in topic["tip"].split(". ") if s.strip()]), 3, topic["id"])
             self.assertNotIn(topic["tip"][:40].casefold(), topic["problem"].casefold())
             _, title, _, _ = instagram.build_copy(topic, 0)
-            self.assertTrue(title.startswith(topic["subject"]), title)
+            self.assertTrue(title.startswith(topic["subject"].rstrip("?")), title)
         selected, _, _ = instagram.select_topic("2026-12-01", 1, topics, history={})
         self.assertTrue(selected.get("real_problem"))
         seg = next(t for t in topics if t["id"] == "seg-01-04")
         self.assertNotIn("Para um perfil de", seg["tip"])
         self.assertEqual(seg["problem"].count(". "), 0, "problema de nicho não pode trazer a solução junto")
+
+    def test_topics_against_follower_services_are_rejected_and_cta_offers_boost(self):
+        base = {"id": "x", "campaign": "followers_growth", "keyword": "seguidores", "search_keyword": "seguidores",
+                "thumbnail_hook": "X", "subject": "Como remover seguidores falsos do Instagram",
+                "problem": "seu perfil tem seguidores falsos", "tip": "Remova os seguidores falsos aos poucos."}
+        with self.assertRaisesRegex(ValueError, "contrário aos serviços"):
+            instagram.validate_topic(base)
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        ids = {t["id"] for t in topics}
+        self.assertNotIn("real-remover-seguidores-falsos", ids)
+        self.assertNotIn("real-seguidores-sumindo", ids)
+        topic = next(t for t in topics if t["id"] == "real-acao-bloqueada")
+        narration = instagram.build_copy(topic, 0)[0]
+        self.assertIn("quer um impulso pro seu perfil", narration)
+        self.assertIn("seguidores, curtidas e visualizações", narration)
+        self.assertIn("não garantem", narration)
+        import shorts
+        title, tags = instagram.build_copy(topic, 0)[1], instagram.build_copy(topic, 0)[3]
+        short = shorts.build_short_copy(topic, 0, title, tags, instagram.get_offer_for_topic(topic)[1], "pacotes")[0]
+        self.assertIn("Quer um impulso pro seu perfil?", short)
+        self.assertIn("Visita o nosso canal", short)
 
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {

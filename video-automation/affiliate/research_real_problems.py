@@ -12,7 +12,10 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import sys
+import unicodedata
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,12 +33,49 @@ SEEDS = [
     "música instagram", "link na bio", "link no story", "conta profissional instagram",
     "agendar post instagram", "colab instagram", "hackearam meu instagram",
     "instagram shadowban", "instagram engajamento caiu", "instagram não entrega",
+    "novidade instagram", "nova função instagram", "atualização instagram", "instagram mudou",
+    "como aumentar seguidores", "como ganhar curtidas", "como ganhar visualizações", "como viralizar no instagram",
+    "instagram para empresa", "como vender no instagram", "reels como fazer", "stories como fazer",
 ]
+
+
+OFF_TOPIC = re.compile(r"tiktok|kwai|roblox|free fire|efootball|google|facebook|youtube|whatsapp(?! no)|"
+                       r"malayalam|tamil|hindi|kaise|solution|prompt|zoio|baltar|nerdcast|semi classical|sembaruthi")
+# A agência vende seguidores/curtidas/visualizações: nada de temas contra isso.
+AGAINST_SERVICE = re.compile(r"falso|fake|\\bbots?\\b|rob[oô]|comprad|remover seguidores|sumindo|perdi seguidores|"
+                             r"seguidores caindo|inativ|ganhar seguidores no (?:tiktok|kwai)")
+BACKLOG = Path(__file__).resolve().parents[1] / "seo" / "real-problem-backlog.json"
+
+
+def _norm(text: str) -> set[str]:
+    plain = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode("ascii")
+    stop = {"o", "a", "os", "as", "de", "do", "da", "no", "na", "em", "e", "que", "como", "meu", "minha",
+            "para", "pra", "por", "um", "uma", "nao", "instagram", "insta", "2025", "2026"}
+    # Radical de 5 letras: "abre", "abrindo" e "abrir" contam como a mesma palavra.
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", plain) if w not in stop and len(w) > 2}
+
+
+def uncovered(suggestions: list[str], topics: list[dict]) -> list[str]:
+    """Buscas reais que nenhum tema real_problem cobre ainda (sobreposição de radicais < 50%)."""
+    covered = [_norm(f"{t.get('search_keyword', '')} {t.get('subject', '')}") for t in topics if t.get("real_problem")]
+    out = []
+    for query in suggestions:
+        q = query.lower()
+        if OFF_TOPIC.search(q) or AGAINST_SERVICE.search(q) or "instagram" not in q and not re.search(r"reels|stories|story|seguidores|bio|collab", q):
+            continue
+        words = _norm(query)
+        if not words:
+            continue
+        best = max((len(words & c) / len(words) for c in covered), default=0)
+        if best < 0.5:
+            out.append(query)
+    return list(dict.fromkeys(out))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="video-automation/output/pesquisa")
+    parser.add_argument("--save-backlog", action="store_true", help="grava seo/real-problem-backlog.json")
     args = parser.parse_args()
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
@@ -51,7 +91,20 @@ def main() -> None:
     (out / "problemas-reais.json").write_text(json.dumps(by_seed, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## {seed}\n" + "\n".join(f"- {s}" for s in items) for seed, items in by_seed.items()]
     (out / "problemas-reais.md").write_text("\n\n".join(lines) + "\n", encoding="utf-8")
-    print(f"REAL_PROBLEM_RESEARCH_OK: {sum(len(v) for v in by_seed.values())} sugestões")
+    topics = json.loads((Path(__file__).resolve().parent / "instagram_topics.json").read_text(encoding="utf-8"))
+    todo = uncovered([s for items in by_seed.values() for s in items if not s.startswith("ERRO")], topics)
+    real_ids = [t["id"] for t in topics if t.get("real_problem")]
+    backlog = {"updated_on": date.today().isoformat(), "real_problem_topics": len(real_ids),
+               "uncovered_searches": todo,
+               "rule": "Escrever tema real_problem (sintoma, causa, passos oficiais) para cada busca; "
+                       "nunca temas contra seguidores comprados/falsos."}
+    (out / "fila-de-temas.json").write_text(json.dumps(backlog, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.save_backlog:
+        BACKLOG.write_text(json.dumps(backlog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"REAL_PROBLEM_RESEARCH_OK: {sum(len(v) for v in by_seed.values())} sugestões; "
+          f"{len(todo)} buscas ainda sem tema")
+    for query in todo[:40]:
+        print(f"BACKLOG: {query}")
 
 
 if __name__ == "__main__":
