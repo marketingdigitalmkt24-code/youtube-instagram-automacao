@@ -25,6 +25,11 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "affiliate"))
 from youtube_agent_research import TITLE_VISIBLE, profile, terms  # noqa: E402
+import schedule_plan  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
+
+SAO_PAULO = ZoneInfo("America/Sao_Paulo")
+HOUR_MAX_AGE_DAYS = 30  # só vídeos recentes: o efeito do horário some com o tempo
 
 API = "https://www.googleapis.com/youtube/v3"
 MIN_AGE_DAYS = 1.0
@@ -96,10 +101,12 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
             "views_per_day": round(views / max(age, 1.0), 3),
             "engagement": round((likes + comments) / max(views, 1), 4),
             "age_days": round(age, 1),
+            "hour": published.astimezone(SAO_PAULO).hour,
         })
     result = {"channel": channel, "generated_at": now.isoformat(timespec="seconds"),
               "videos_analyzed": len(rows), "boost_terms": {}, "weak_terms": {},
-              "hook_scores": {}, "top_videos": [], "low_videos": [], "recommendations": []}
+              "hook_scores": {}, "hour_scores": {}, "hour_stats": {},
+              "top_videos": [], "low_videos": [], "recommendations": []}
     if not rows:
         result["recommendations"].append("Ainda não há vídeos públicos com mais de 1 dia para analisar.")
         return result
@@ -132,6 +139,8 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
             result["hook_scores"][hook] = {"videos": len(hits),
                                            "views_per_day": round(statistics.mean(hits), 3)}
 
+    result["hour_scores"], result["hour_stats"] = hour_scores(rows)
+
     ordered = sorted(rows, key=lambda r: -r["views_per_day"])
     keep = ("id", "title", "views", "views_per_day", "engagement")
     result["top_videos"] = [{k: r[k] for k in keep} for r in ordered[:10]]
@@ -153,11 +162,33 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
     if scored_hooks:
         best = max(scored_hooks, key=lambda h: scored_hooks[h]["views_per_day"])
         recs.append(f"Gancho de título com melhor resultado: “{best}”.")
+    best_hours = sorted(result["hour_scores"].items(), key=lambda kv: -kv[1])
+    best_hours = [h for h, lift in best_hours if lift > 0.1][:3]
+    if best_hours:
+        recs.append("Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): "
+                    + ", ".join(f"{int(h):02d}h" for h in best_hours) + ".")
     zero = sum(1 for r in rows if r["views"] == 0)
     if zero >= max(3, len(rows) // 3):
         recs.append(f"{zero} vídeos estão sem visualizações: revise se as palavras-chave têm busca "
                     "real e se as thumbnails estão chamativas.")
     return result
+
+
+def hour_scores(rows: list[dict]) -> tuple[dict, dict]:
+    """Lift (log2, encolhido para amostras pequenas) das visualizações/dia por hora de publicação."""
+    recent = [r for r in rows if r.get("hour") is not None and r["age_days"] <= HOUR_MAX_AGE_DAYS]
+    if len(recent) < 6:
+        return {}, {}
+    baseline = max(statistics.mean(r["views_per_day"] for r in recent), 0.01)
+    by_hour: dict[int, list[float]] = {}
+    for r in recent:
+        by_hour.setdefault(r["hour"], []).append(r["views_per_day"])
+    scores, stats = {}, {}
+    for hour, values in sorted(by_hour.items()):
+        lift = math.log2(max(statistics.mean(values), 0.01) / baseline)
+        scores[str(hour)] = round(max(-1.0, min(1.0, lift)) * min(1.0, len(values) / 5), 3)
+        stats[str(hour)] = {"videos": len(values), "views_per_day": round(statistics.mean(values), 3)}
+    return scores, stats
 
 
 def report_markdown(data: dict) -> str:
@@ -172,6 +203,14 @@ def report_markdown(data: dict) -> str:
         lines += ["", f"## {label}", "", "| Vídeo | Views | Views/dia |", "|---|---|---|"]
         lines += [f"| [{v['title']}](https://youtu.be/{v['id']}) | {v['views']} | {v['views_per_day']} |"
                   for v in data[key]]
+    plans = data.get("schedule_plans") or {}
+    if plans:
+        lines += ["", "## Horários de publicação (Brasília)", ""]
+        lines += [f"- {day}: {' '.join(times)}" for day, times in sorted(plans.items())[-3:]]
+    if data.get("hour_stats"):
+        lines += ["", "| Hora | Vídeos | Views/dia | Peso |", "|---|---|---|---|"]
+        lines += [f"| {int(h):02d}h | {v['videos']} | {v['views_per_day']} | {data['hour_scores'].get(h, 0)} |"
+                  for h, v in sorted(data["hour_stats"].items(), key=lambda kv: int(kv[0]))]
     return "\n".join(lines) + "\n"
 
 
@@ -185,6 +224,15 @@ def main(argv=None) -> int:
     data = summarize(fetch_videos(token, config["channel_id"]), args.channel)
     out = ROOT / "seo"
     out.mkdir(exist_ok=True)
+    plan_path = out / f"schedule-{args.channel}.json"
+    today = datetime.now(SAO_PAULO).date().isoformat()
+    schedule = schedule_plan.freeze_plans(schedule_plan.load(plan_path), today, data["hour_scores"])
+    schedule["updated_on"] = today
+    schedule["videos_analyzed"] = data["videos_analyzed"]
+    plan_path.write_text(json.dumps(schedule, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    data["schedule_plans"] = {d: t for d, t in schedule["plans"].items() if d >= today}
+    for day, times in sorted(data["schedule_plans"].items()):
+        print(f"SCHEDULE_PLAN: {day} {' '.join(times)}")
     (out / f"learnings-{args.channel}.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / f"RELATORIO-SEO-{args.channel}.md").write_text(report_markdown(data), encoding="utf-8")

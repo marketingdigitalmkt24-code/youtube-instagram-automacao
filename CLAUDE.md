@@ -6,13 +6,13 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 ## O canal
 - YouTube: "Agência MKT Instagram" (`UCvSLu2M778ex3WsBlGtGv3g`). Vídeos de dicas de Instagram, 16:9, ~45–60 s.
 - Objetivo: ser encontrado na busca e levar o espectador ao **link em destaque na 1ª linha da descrição** (pacotes de seguidores/visualizações/curtidas da Agência MKT).
-- Horários (Brasília): 08:30 10:00 11:30 13:00 14:30 16:00 17:30 19:00 20:30 22:00 — slots 1–10. **Slot 11 = só testes.**
+- Horários (Brasília): **10 por dia, dinâmicos** — `affiliate/schedule_plan.py` sorteia horários diferentes a cada dia (07:30–22:45, ≥70 min entre vídeos) puxados para as horas com mais views/dia (`seo/schedule-instagram.json`, recalculado diariamente pelo `seo-review.yml`; planos de ontem/hoje ficam congelados). Slots 1–10 = ordem cronológica do dia. **Slot 11 = só testes.**
 - Não mexer nos repositórios dos outros canais a partir daqui.
 
 ## Pipeline (o que já funciona)
 | Etapa | Arquivo |
 |---|---|
-| Temas (catálogo + descoberta) | `video-automation/affiliate/instagram_topics.json`, `discover_instagram_topics.py` |
+| Temas (catálogo + descoberta) | `video-automation/affiliate/instagram_topics.json`, `discover_instagram_topics.py`; `select_topic()` nunca repete tema, a mesma lição (família, ex.: bio em 10 nichos) descansa ≥4 dias, nichos alternam; catálogo esgotado → recicla o tema mais antigo (≥30 dias) com ângulo novo |
 | Roteiro, narração e SEO | `generate_instagram_video.py` → `build_copy()`, `chapter_durations()`, `youtube_chapters()` |
 | Pesquisa de busca (YouTube Agent Skill) | `youtube_agent_research.py` (autocomplete `client=firefox`, pt-BR; perfil do canal em `CHANNEL_PROFILES`) |
 | Voz | `instagram_kokoro_tts.py` (Kokoro PT-BR; fallback edge-tts) |
@@ -21,7 +21,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 | Upload | `upload_youtube.py` (pt-BR, notifica inscritos, thumbnail, marcador no release) |
 | Agenda | `.github/workflows/youtube-instagram.yml` (cron a cada 30 min) + `next_due_slot.py` (publica o horário mais antigo pendente, janela 3 h) |
 | Monitor | `instagram-publication-watchdog.yml` + `video-automation/monitor/` (`channel.json`), redispara sem duplicar |
-| SEO contínuo | `seo-review.yml` + `video-automation/seo_performance_review.py` → `video-automation/seo/` |
+| SEO contínuo + horários | `seo-review.yml` (diário; o heartbeat também dispara) + `video-automation/seo/seo_performance_review.py` → `video-automation/seo/` (inclui `hour_scores` e planos de horário) |
 
 ### Regras que não podem quebrar
 1. **Um vídeo por data+horário.** Idempotência em `release_slot_published()` (`video_common.py`) e `YOUTUBE_SKIP_SLOT_ALREADY_PUBLISHED`. Nunca trocar para checagem por tema (já gerou o horário 1 publicado 5×).

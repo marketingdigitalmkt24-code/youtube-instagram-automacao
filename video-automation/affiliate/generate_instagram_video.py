@@ -21,22 +21,31 @@ from youtube_agent_research import (build_tags, hashtags_line, load_learnings,
 
 from video_common import (
     W, H, gradient_background, get_font, draw_wrapped, wrap_text, build_srt,
-    render_video, make_thumbnail, used_content_ids,
+    render_video, make_thumbnail, used_content_ids, content_history,
 )
 
 OUT = Path("video-automation/output/affiliate/instagram")
 TOPICS = Path("video-automation/affiliate/instagram_topics.json")
 VOICE = os.getenv("AFFILIATE_TTS_VOICE", "pt-BR-FranciscaNeural")
-SCHEDULE = [(8, 30), (10, 0), (11, 30), (13, 0), (14, 30), (16, 0), (17, 30), (19, 0), (20, 30), (22, 0), (16, 30)]
 ANGLES = ["checklist", "erros comuns", "passo a passo", "mito ou verdade", "plano de ação"]
 
 
 def current_slot() -> int:
+    from schedule_plan import times_for
     now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    schedule = times_for(now.date().isoformat())
     return min(
-        range(len(SCHEDULE)),
-        key=lambda index: abs((now.hour * 60 + now.minute) - (SCHEDULE[index][0] * 60 + SCHEDULE[index][1])),
+        range(len(schedule)),
+        key=lambda index: abs((now.hour * 60 + now.minute) - (schedule[index][0] * 60 + schedule[index][1])),
     ) + 1
+
+
+# A lesson family (e.g. "bio" in 10 niches) only returns after this many days,
+# so the audience does not see the same lesson with a different niche every day.
+FAMILY_COOLDOWN_DAYS = int(os.getenv("INSTAGRAM_FAMILY_COOLDOWN_DAYS", "4"))
+# When every topic has aired, the oldest one returns with a NEW angle, never
+# sooner than this (the catalog holds 40+ days of material, so this always fits).
+RECYCLE_MIN_DAYS = int(os.getenv("INSTAGRAM_RECYCLE_MIN_DAYS", "30"))
 
 
 def topic_family_id(content_id: str) -> str:
@@ -45,31 +54,89 @@ def topic_family_id(content_id: str) -> str:
     return re.sub(r"-\d{2}$", "", clean_id)
 
 
-def select_topic(run_date: str, slot: int, topics: list[dict]) -> tuple[dict, int, str]:
-    # Safe educational lessons take priority over automated news discovery.
+def _stable_angle(content_id: str, uses: int) -> int:
+    import hashlib
+    base = int(hashlib.sha256(content_id.encode("utf-8")).hexdigest()[:8], 16)
+    return (base + uses) % len(ANGLES)
+
+
+def select_topic(run_date: str, slot: int, topics: list[dict],
+                 history: dict[str, list[str]] | None = None) -> tuple[dict, int, str]:
+    """Pick a topic that is new to the channel and from a lesson family not aired recently.
+
+    Order of preference:
+      1. never-published topic whose family rested FAMILY_COOLDOWN_DAYS (least recently aired first);
+      2. never-published topic from any family not aired today;
+      3. recycle: the topic aired longest ago (>= RECYCLE_MIN_DAYS), with a new angle.
+    Evergreen lessons come before approved trends at every level.
+    """
+    if history is None:
+        history = content_history("instagram", "topic")
+    by_id: dict[str, list[str]] = {}
+    for key, dates in history.items():
+        by_id.setdefault(re.sub(r"-angle[1-5]$", "", key), []).extend(
+            d for d in dates if d <= run_date)
+    family_last: dict[str, str] = {}
+    for key, dates in by_id.items():
+        if dates:
+            fam = topic_family_id(key)
+            family_last[fam] = max(family_last.get(fam, ""), max(dates))
+    today = date.fromisoformat(run_date)
+
+    def days_since(day: str | None) -> int:
+        return 10_000 if not day else (today - date.fromisoformat(day)).days
+
     evergreen = [t for t in topics if t.get("campaign") == "followers_growth" and not t.get("trend_source")]
     trends = [t for t in reversed(topics) if t.get("campaign") == "followers_growth" and t.get("trend_source") and t.get("editorial_status") == "approved"]
-    used = used_content_ids("instagram", run_date, "topic", all_months=True)
-    used_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used}
-    # Exact topic IDs are blocked forever; sibling niche variants are blocked
-    # only for this publishing date, so daily videos cover distinct ideas.
-    used_today = used_content_ids("instagram", run_date, "topic", all_months=False)
-    used_today_ids = {re.sub(r"-angle[1-5]$", "", item) for item in used_today}
-    used_today_families = {topic_family_id(item) for item in used_today_ids}
-    sequence = (date.fromisoformat(run_date).toordinal() - date(2026, 1, 1).toordinal()) * 11 + slot - 1
-    for group in (evergreen, trends):
-        for offset in range(len(group)):
-            topic = group[(sequence + offset) % len(group)]
+    valid: list[tuple[int, dict]] = []
+    for rank, group in enumerate((evergreen, trends)):
+        for topic in group:
             try:
                 validate_topic(topic)
             except ValueError as exc:
                 print(f"TOPIC_REJECTED_EDITORIAL: {topic.get('id')}: {exc}")
                 continue
-            if (
-                topic["id"] not in used_ids
-                and topic_family_id(topic["id"]) not in used_today_families
-            ):
-                return topic, (sequence + offset) % len(ANGLES), topic["id"]
+            valid.append((rank, topic))
+    if not valid:
+        raise RuntimeError("Nenhum tema aprovado no catálogo do Instagram.")
+
+    import hashlib
+
+    def rotation(topic: dict) -> str:
+        # Deterministic shuffle per date+slot: lessons AND niches (loja, salão,
+        # barbearia...) alternate instead of following the catalog order.
+        return hashlib.sha256(f"{run_date}|{slot}|{topic['id']}".encode("utf-8")).hexdigest()
+
+    def pick(candidates, key):
+        if not candidates:
+            return None
+        rank, topic = min(candidates, key=key)
+        uses = len(by_id.get(topic["id"], []))
+        angle = _stable_angle(topic["id"], uses)
+        if uses:
+            print(f"TOPIC_RECYCLED: {topic['id']} (última vez {max(by_id[topic['id']])}, ângulo {ANGLES[angle]})")
+        family = topic_family_id(topic["id"])
+        print(f"TOPIC_SELECTED: {topic['id']} família={family} "
+              f"família_ultima={family_last.get(family, 'nunca')}")
+        return topic, angle, topic["id"]
+
+    fresh = [(r, t) for r, t in valid if not by_id.get(t["id"])]
+    rested = [(r, t) for r, t in fresh
+              if days_since(family_last.get(topic_family_id(t["id"]))) >= FAMILY_COOLDOWN_DAYS]
+    chosen = pick(rested, lambda rt: (rt[0], family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
+    if chosen:
+        return chosen
+    not_today = [(r, t) for r, t in fresh
+                 if days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
+    chosen = pick(not_today, lambda rt: (family_last.get(topic_family_id(rt[1]["id"]), ""), rt[0], rotation(rt[1])))
+    if chosen:
+        return chosen
+    recyclable = [(r, t) for r, t in valid
+                  if days_since(max(by_id.get(t["id"], [""]) or [""]) or None) >= RECYCLE_MIN_DAYS
+                  and days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
+    chosen = pick(recyclable, lambda rt: (max(by_id.get(rt[1]["id"], [""]) or [""]), rt[0], rotation(rt[1])))
+    if chosen:
+        return chosen
     raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")
 
 def make_scene(topic: dict, angle: int, output: Path, scene_index: int = 0,

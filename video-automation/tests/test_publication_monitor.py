@@ -78,8 +78,9 @@ def run_watchdog(fake, now, token=("token", "ok"), dry_run=False, test_dispatch=
         return json.loads(Path(args.status_json).read_text())
 
 
-def first_slot():
-    hour, minute = (int(x) for x in CONFIG.publish_times[0].split(":"))
+def first_slot(day=1):
+    from datetime import date
+    _slot, hour, minute = CONFIG.slot_times(date(2026, 12, day))[0]
     return hour, minute
 
 
@@ -90,6 +91,14 @@ class PublicationMonitorTests(unittest.TestCase):
         self.assertGreaterEqual(CONFIG.max_attempts, 1)
         self.assertIn("{slot}", json.dumps(CONFIG.dispatch_inputs))
         self.assertIn("{date}", json.dumps(CONFIG.dispatch_inputs))
+
+    def test_dynamic_schedule_has_ten_ordered_slots_that_change_by_day(self):
+        from datetime import date
+        day1 = CONFIG.slot_times(date(2026, 12, 1))
+        day2 = CONFIG.slot_times(date(2026, 12, 2))
+        self.assertEqual([s for s, _, _ in day1], list(range(1, 11)))
+        self.assertEqual([(h, m) for _, h, m in day1], sorted((h, m) for _, h, m in day1))
+        self.assertNotEqual(day1, day2)
 
     def test_due_slots_respect_grace_and_window(self):
         hour, minute = first_slot()

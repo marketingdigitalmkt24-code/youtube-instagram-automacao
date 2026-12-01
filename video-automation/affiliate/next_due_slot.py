@@ -16,7 +16,8 @@ import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-TIMES = [(8, 30), (10, 0), (11, 30), (13, 0), (14, 30), (16, 0), (17, 30), (19, 0), (20, 30), (22, 0)]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schedule_plan import times_for  # noqa: E402  (horários do dia: dinâmicos, 10 por dia)
 CATCHUP_MINUTES = int(os.getenv("INSTAGRAM_CATCHUP_MINUTES", "180"))
 
 
@@ -60,12 +61,14 @@ def main() -> int:
     now = datetime.now(ZoneInfo("America/Sao_Paulo"))
     date = now.date().isoformat()
     current = now.hour * 60 + now.minute
-    due = [index + 1 for index, (hour, minute) in enumerate(TIMES)
+    times = times_for(date)
+    due = [index + 1 for index, (hour, minute) in enumerate(times)
            if 0 <= current - (hour * 60 + minute) <= CATCHUP_MINUTES]
     done = published_slots(date) if due else set()
     pending = [slot for slot in due if slot not in done]
     slot = pending[0] if pending else 0
-    print(f"SCHEDULE_CHECK {now:%Y-%m-%d %H:%M} due={due} published={sorted(done)} -> slot={slot}",
+    plan = " ".join(f"{h:02d}:{m:02d}" for h, m in times)
+    print(f"SCHEDULE_CHECK {now:%Y-%m-%d %H:%M} plano=[{plan}] due={due} published={sorted(done)} -> slot={slot}",
           file=sys.stderr)
     print(slot)
     return 0

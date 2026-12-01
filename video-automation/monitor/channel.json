@@ -34,5 +34,6 @@
   },
   "grace_minutes": 3,
   "max_late_minutes": 240,
-  "max_attempts": 3
+  "max_attempts": 3,
+  "dynamic_schedule": "../affiliate"
 }

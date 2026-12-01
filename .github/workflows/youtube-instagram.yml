@@ -117,7 +117,13 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add video-automation/affiliate/instagram_topics.json
             git commit -m "Update Instagram topics from current trends"
-            git push
+            # Outro workflow (SEO diário, outra publicação) pode ter avançado o branch:
+            # rebase e tenta de novo; se ainda falhar, segue publicando com os temas locais.
+            ref="${GITHUB_REF_NAME:-main}"
+            for attempt in 1 2 3; do
+              git pull -q --rebase origin "$ref" && git push -q origin "HEAD:$ref" && break
+              echo "::warning::push dos temas falhou (tentativa $attempt)"; sleep 5
+            done || true
           fi
       - name: Generate original Instagram marketing video, narration, subtitles and SEO
         if: ${{ steps.schedule.outputs.slot != '0' }}
