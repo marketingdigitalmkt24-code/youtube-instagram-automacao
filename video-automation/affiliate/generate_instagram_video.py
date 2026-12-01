@@ -125,21 +125,26 @@ def select_topic(run_date: str, slot: int, topics: list[dict],
               f"família_ultima={family_last.get(family, 'nunca')}")
         return topic, angle, topic["id"]
 
-    fresh = [(r, t) for r, t in valid if not by_id.get(t["id"])]
-    rested = [(r, t) for r, t in fresh
-              if days_since(family_last.get(topic_family_id(t["id"]))) >= FAMILY_COOLDOWN_DAYS]
-    chosen = pick(rested, lambda rt: (rt[0], family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
-    if chosen:
-        return chosen
-    not_today = [(r, t) for r, t in fresh
-                 if days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
-    chosen = pick(not_today, lambda rt: (family_last.get(topic_family_id(rt[1]["id"]), ""), rt[0], rotation(rt[1])))
-    if chosen:
-        return chosen
-    recyclable = [(r, t) for r, t in valid
-                  if days_since(max(by_id.get(t["id"], [""]) or [""]) or None) >= RECYCLE_MIN_DAYS
-                  and days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
-    chosen = pick(recyclable, lambda rt: (max(by_id.get(rt[1]["id"], [""]) or [""]), rt[0], rotation(rt[1])))
+    def choose(pool):
+        fresh = [(r, t) for r, t in pool if not by_id.get(t["id"])]
+        rested = [(r, t) for r, t in fresh
+                  if days_since(family_last.get(topic_family_id(t["id"]))) >= FAMILY_COOLDOWN_DAYS]
+        chosen = pick(rested, lambda rt: (rt[0], family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
+        if chosen:
+            return chosen
+        not_today = [(r, t) for r, t in fresh
+                     if days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
+        chosen = pick(not_today, lambda rt: (family_last.get(topic_family_id(rt[1]["id"]), ""), rt[0], rotation(rt[1])))
+        if chosen:
+            return chosen
+        recyclable = [(r, t) for r, t in pool
+                      if days_since(max(by_id.get(t["id"], [""]) or [""]) or None) >= RECYCLE_MIN_DAYS
+                      and days_since(family_last.get(topic_family_id(t["id"]))) >= 1]
+        return pick(recyclable, lambda rt: (max(by_id.get(rt[1]["id"], [""]) or [""]), rt[0], rotation(rt[1])))
+
+    # Only real problems: a new one, or a real one aired 30+ days ago with a new
+    # angle. Generic lessons/trends are an emergency reserve, never the default.
+    chosen = choose([(r, t) for r, t in valid if r == 0]) or choose(valid)
     if chosen:
         return chosen
     raise RuntimeError("Não há temas inéditos e aprovados de famílias diferentes para este dia. Publicação bloqueada para evitar vídeos repetitivos.")

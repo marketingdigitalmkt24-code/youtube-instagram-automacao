@@ -14,6 +14,7 @@ import collections
 import json
 import re
 import sys
+import time
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -37,6 +38,12 @@ SEEDS = [
     "como aumentar seguidores", "como ganhar curtidas", "como ganhar visualizações", "como viralizar no instagram",
     "instagram para empresa", "como vender no instagram", "reels como fazer", "stories como fazer",
 ]
+# Expansão por letra ("instagram não a", "instagram não b"...): o autocomplete devolve
+# buscas diferentes para cada letra, o que mantém a fila cheia para o lote diário.
+LETTERS = "abcdefglmnoprstv"
+EXPAND = ["instagram não ", "reels ", "stories ", "como colocar no instagram ", "como fazer no instagram ",
+          "por que o instagram ", "instagram como "]
+SEEDS += [f"{base}{letter}" for base in EXPAND for letter in LETTERS]
 
 
 OFF_TOPIC = re.compile(r"tiktok|kwai|roblox|free fire|efootball|google|facebook|youtube|whatsapp(?! no)|"
@@ -88,6 +95,7 @@ def main() -> None:
         by_seed[seed] = suggestions
         counter.update(s for s in suggestions if not s.startswith("ERRO"))
         print(f"{seed}: {len(suggestions)}")
+        time.sleep(0.3)
     (out / "problemas-reais.json").write_text(json.dumps(by_seed, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"## {seed}\n" + "\n".join(f"- {s}" for s in items) for seed, items in by_seed.items()]
     (out / "problemas-reais.md").write_text("\n\n".join(lines) + "\n", encoding="utf-8")

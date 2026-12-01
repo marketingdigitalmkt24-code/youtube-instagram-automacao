@@ -3,7 +3,7 @@ name: Pesquisa — problemas reais de Instagram no YouTube (sem publicar)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "29 9 * * 1,4"   # segunda e quinta 06:29 (Brasília): fila de temas atualizada
+    - cron: "29 9 * * *"   # todo dia 06:29 (Brasília): fila de temas atualizada para o lote diário
   push:
     paths:
       - "video-automation/affiliate/research_real_problems.py"
