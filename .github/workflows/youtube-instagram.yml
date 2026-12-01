@@ -47,7 +47,10 @@ jobs:
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
       YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
       YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) || (github.event_name == 'push' && contains(github.event.head_commit.message, 'ONE_TIME_1945_TEST')) }}
-      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural\n      AFFILIATE_TTS_ENGINE: kokoro\n      AFFILIATE_KOKORO_VOICE: pf_dora\n      KOKORO_MODEL_DIR: ~/.cache/instagram-kokoro
+      AFFILIATE_TTS_VOICE: pt-BR-FranciscaNeural
+      AFFILIATE_TTS_ENGINE: kokoro
+      AFFILIATE_KOKORO_VOICE: pf_dora
+      KOKORO_MODEL_DIR: /home/runner/.cache/instagram-kokoro
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
@@ -59,7 +62,7 @@ jobs:
       - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1 espeak-ng libsndfile1
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1 espeak-ng libsndfile1 espeak-ng libsndfile1
           ffmpeg -version | head -n 1
       - name: Cache Kokoro voice model
         uses: actions/cache@v4
