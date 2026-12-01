@@ -1,0 +1,59 @@
+name: Teste — áudio Kokoro PT-BR (sem publicar)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/run-instagram-audio-test.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-kokoro-audio-test
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AFFILIATE_TTS_ENGINE: kokoro
+      AFFILIATE_TTS_FALLBACK: none
+      AFFILIATE_KOKORO_VOICE: pf_dora
+      KOKORO_MODEL_DIR: /home/runner/.cache/instagram-kokoro
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and audio runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng libsndfile1
+      - name: Cache Kokoro model and voice
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/instagram-kokoro
+          key: instagram-kokoro-ptbr-v1
+      - name: Install dependencies
+        run: python -m pip install -r video-automation/affiliate/requirements.txt
+      - name: Generate standalone narration sample
+        run: python video-automation/affiliate/test_instagram_audio.py
+      - name: Validate Kokoro audio output
+        run: |
+          set -euo pipefail
+          audio="video-automation/output/audio-test/kokoro-ptbr-dora.mp3"
+          test -s "$audio"
+          grep -q '"engine": "kokoro-onnx:pf_dora' video-automation/output/audio-test/relatorio_audio.json
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$audio"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$audio" | awk '{ if ($1 < 10) exit 1 }'
+      - name: Upload audio sample for listening
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-kokoro-ptbr-audio-${{ github.run_id }}
+          path: video-automation/output/audio-test/
+          if-no-files-found: error
+          retention-days: 7
