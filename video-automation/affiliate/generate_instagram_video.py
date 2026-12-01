@@ -861,7 +861,7 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
         return (
             "views",
             "👉 CONHEÇA OS PACOTES DE VISUALIZAÇÕES: https://www.agenciamkt.top/visualizacoes-automaticas?ig=Youtube",
-            "E se o seu objetivo é ter mais visualizações, dá uma olhada nos pacotes no link da descrição."
+            "E se você quer um impulso pro seu perfil, a gente tem serviços de visualizações, curtidas e seguidores. O link tá aí na descrição."
         )
     if explicit in {"engagement", "engajamento", "curtidas"} or re.search(
         r"\b(curtidas|likes|engajamento|engagement|interacoes)\b",
@@ -870,12 +870,12 @@ def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
         return (
             "engagement",
             "👉 CONHEÇA OS PACOTES DE CURTIDAS E ENGAJAMENTO: https://www.agenciamkt.top/curtidas?ig=Youtube",
-            "E se você quer mais curtidas e engajamento, confere os pacotes no link da descrição."
+            "E se você quer um impulso pro seu perfil, a gente tem serviços de curtidas, visualizações e seguidores. O link tá aí na descrição."
         )
     return (
         "followers",
         "👉 CONHEÇA OS PACOTES DE SEGUIDORES INSTAGRAM: https://www.agenciamkt.top/?ig=Youtube",
-        "E se você está pensando em comprar seguidores no Instagram, confere os pacotes no link da descrição."
+        "E se você quer um impulso pro seu perfil, a gente tem serviços de seguidores, curtidas e visualizações. O link tá aí na descrição."
     )
 
 
@@ -897,6 +897,12 @@ def validate_topic(topic: dict) -> None:
         raise ValueError("Novidade sem aprovação editorial")
     if re.search(r"zendaya|tom holland|mc livinho|fofoca|futebol|flamengo|pol[ií]tic[ao]|guerra", body):
         raise ValueError("Assunto de celebridade, notícia geral ou tema fora do foco")
+    # Commercial rule: the agency sells followers, likes and views. Topics that
+    # attack bought/"fake" followers or teach how to remove them are off-limits.
+    if re.search(r"seguidores falsos|contas? falsas|perfis? falsos|seguidores (?:inativos|fantasmas?)|"
+                 r"remov\w* seguidores|seguidores comprados|n[aã]o compre seguidores|trocas? de seguidores|"
+                 r"comprar seguidores (?:[ée] |n[aã]o )", body):
+        raise ValueError("Tema contrário aos serviços da agência (seguidores comprados/falsos)")
     # Keep a basic completeness floor here. Topic-bank quality is checked
     # separately; short legitimate objects are also used for copy routing.
     if len(str(topic["tip"]).strip()) < 10 or len(str(topic["problem"]).strip()) < 8:

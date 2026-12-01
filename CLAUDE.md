@@ -31,6 +31,11 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 4. Narração (vídeo e Short) cita "conquistar mais seguidores no Instagram" e o aviso de que os serviços **não garantem** resultados. Shorts convidam a visitar o canal e mantêm o link na descrição.
 5. Thumbnail 1280×720, <2 MB, arte própria (sem foto de banco/logo de terceiros), canto inferior direito livre (duração do YouTube).
 6. Fontes em `affiliate/fonts/` são OFL — manter os arquivos de licença.
+7. **Regra comercial**: a agência vende seguidores (mundiais), curtidas e visualizações. Nenhum tema pode falar mal de seguidores comprados/"falsos", ensinar a removê-los ou tratar perda/limpeza de seguidores como problema (`validate_topic()` rejeita). Fechamento padrão: "quer um impulso pro seu perfil? a gente tem serviços de seguidores, curtidas e visualizações" + link na descrição + aviso de que não garantem resultados.
+
+## Atualização contínua de temas
+- `research-real-problems.yml` (seg e qui, 06:29) pesquisa o autocomplete do YouTube e grava `video-automation/seo/real-problem-backlog.json` com as buscas reais **ainda sem tema**.
+- Uma tarefa agendada do Claude (seg e qui à noite) lê essa fila e acrescenta um lote novo em `affiliate/real_problem_topics.py` (`REAL_PROBLEMS += [...]`): tema = problema real com sintoma (`problem`, lido após "Sabe quando"), causa (`cause`) e 3–4 passos oficiais e seguros (`tip`), título = busca real. Sem duplicar temas existentes (mesmo sentido), sem apps de terceiros com senha, sem temas contra a regra comercial. Depois roda `python video-automation/affiliate/real_problem_topics.py`, os testes, o teste de vídeo, PR e merge.
 
 ## Como testar (nunca publicar em teste)
 - Rápido: `cd video-automation/tests && python -m unittest test_instagram_youtube_automation test_youtube_seo_skill`

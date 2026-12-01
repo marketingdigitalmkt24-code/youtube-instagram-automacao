@@ -2,6 +2,8 @@ name: Pesquisa — problemas reais de Instagram no YouTube (sem publicar)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "29 9 * * 1,4"   # segunda e quinta 06:29 (Brasília): fila de temas atualizada
   push:
     paths:
       - "video-automation/affiliate/research_real_problems.py"
@@ -23,7 +25,7 @@ jobs:
           python-version: "3.11"
       - run: pip install "requests>=2.31"
       - name: Autocomplete do YouTube com sementes de problema
-        run: python video-automation/affiliate/research_real_problems.py --output video-automation/output/pesquisa
+        run: python video-automation/affiliate/research_real_problems.py --output video-automation/output/pesquisa --save-backlog
       - name: Publicar resultado no branch de prévia (sobrescrito)
         run: |
           set -euo pipefail
@@ -33,3 +35,16 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Pesquisa ${GITHUB_RUN_ID}"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-pesquisa
+      - name: Salvar fila de temas na main
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          git config user.name "seo-review-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add video-automation/seo/real-problem-backlog.json
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git commit -m "Pesquisa: fila de temas de problemas reais [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
