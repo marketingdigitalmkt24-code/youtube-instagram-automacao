@@ -483,11 +483,11 @@ def fetch_free_instagram_scene_videos(topic: dict, output_paths: list[Path]) -> 
             break
 
     if len(candidates) < 4:
-        print(
-            f"COMMONS_INSUFFICIENT_RELEVANT_CLIPS: {len(candidates)} found; "
-            "using four original animated scenes instead of unrelated footage or still photos."
+        raise RuntimeError(
+            f"PUBLICACAO_BLOQUEADA_VISUAL_SEM_RELACAO: apenas {len(candidates)} clipes "
+            "licenciados e relacionados ao tema foram encontrados. Não usar cenas genéricas, "
+            "biblioteca fixa, imagens repetidas ou gráficos de outro assunto."
         )
-        return generate_original_motion_graphics(topic, output_paths)
 
     attributions = []
     selected_titles = set()
@@ -879,20 +879,22 @@ def validate_topic(topic: dict) -> None:
 
 
 def validate_narration_relevance(topic: dict, narration: str) -> None:
-    """Block scripts that omit the actual lesson selected for this video."""
-    required = {
-        "assunto": str(topic.get("subject", "")).strip(),
-        "problema": str(topic.get("problem", "")).strip(),
-        "orientação prática": str(topic.get("tip", "")).strip(),
-    }
-    missing = [label for label, phrase in required.items() if not phrase or phrase.casefold() not in narration.casefold()]
-    if missing:
-        raise RuntimeError(
-            "Roteiro reprovado: não explica integralmente o tema selecionado. "
-            f"Trechos ausentes: {', '.join(missing)}"
-        )
-    if len(narration.split()) < 55:
+    """Ensure a useful, topic-specific script without forcing a repeated template."""
+    normalized = unicodedata.normalize("NFKD", narration.lower()).encode("ascii", "ignore").decode("ascii")
+    subject = unicodedata.normalize("NFKD", str(topic.get("subject", "")).lower()).encode("ascii", "ignore").decode("ascii")
+    problem = unicodedata.normalize("NFKD", str(topic.get("problem", "")).lower()).encode("ascii", "ignore").decode("ascii")
+    tip = unicodedata.normalize("NFKD", str(topic.get("tip", "")).lower()).encode("ascii", "ignore").decode("ascii")
+    def meaningful_terms(value):
+        return {word for word in re.findall(r"[a-z0-9]+", value) if len(word) > 3}
+    script_terms = meaningful_terms(normalized)
+    for label, phrase in (("assunto", subject), ("problema", problem), ("orientação", tip)):
+        terms = meaningful_terms(phrase)
+        if terms and len(terms & script_terms) / len(terms) < 0.55:
+            raise RuntimeError(f"Roteiro reprovado: baixa aderência ao {label} selecionado.")
+    if len(narration.split()) < 65:
         raise RuntimeError("Roteiro reprovado: conteúdo educativo curto demais.")
+    if len(set(re.findall(r"[^.!?]+", narration.lower()))) < 5:
+        raise RuntimeError("Roteiro reprovado: pouca variedade de conteúdo.")
 
 
 def build_copy(topic: dict, angle: int, title_variant: int | None = None):
@@ -903,30 +905,54 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     search_keyword = topic["search_keyword"].strip()
     problem = topic["problem"].strip()
 
-    # The selected topic is the source of truth: title, spoken lesson,
-    # description and validation all use the same subject/problem/tip.
-    openings = [
-        f"Hoje o assunto é {subject}. ",
-        f"Se você enfrenta esta situação: {problem} ",
-        f"Vamos ao passo a passo de {subject}. ",
-        f"Antes de testar qualquer dica, entenda isto sobre {subject}: {problem} ",
-        f"Guarde este plano prático sobre {subject}. ",
+    # Distinct editorial structures: do not repeat the same opening/explanation/CTA
+    # template in every upload. Every version is built around the selected lesson.
+    variants = [
+        (
+            f"Você está tentando resolver isto: {problem} "
+            f"O ponto principal de {subject.lower()} é entender onde a pessoa encontra dificuldade. "
+            f"Faça este ajuste: {tip} "
+            "Antes de publicar, confira o resultado como se fosse alguém que nunca visitou seu perfil. "
+            "Se a informação não estiver evidente em poucos segundos, simplifique e teste novamente."
+        ),
+        (
+            f"Vamos direto ao erro que atrapalha {subject.lower()}. {problem} "
+            f"Em vez de improvisar, aplique esta ação: {tip} "
+            "Observe se a mudança facilita a próxima etapa para quem acompanha seu conteúdo. "
+            "Compare a resposta do público em mais de uma publicação antes de concluir que funcionou."
+        ),
+        (
+            f"Passo a passo para melhorar {subject.lower()}. Primeiro, identifique: {problem} "
+            f"Depois, coloque em prática: {tip} "
+            "Por último, revise o que ficou confuso e retire etapas desnecessárias. "
+            "O objetivo é tornar a experiência do visitante mais simples, não adicionar tarefas sem propósito."
+        ),
+        (
+            f"Muita gente confunde o que realmente importa em {subject.lower()}. "
+            f"O cenário que merece atenção é este: {problem} "
+            f"A recomendação prática é: {tip} "
+            "Use essa orientação como teste, acompanhe os sinais do próprio perfil e mantenha apenas o que fizer sentido para seu público."
+        ),
+        (
+            f"Faça este pequeno diagnóstico sobre {subject.lower()}. Pergunte primeiro: {problem} "
+            f"Se isso acontece no seu perfil, experimente o seguinte: {tip} "
+            "Depois, peça a alguém que não conhece sua página para localizar a informação principal. "
+            "Essa verificação simples ajuda a descobrir se a mudança ficou realmente clara."
+        ),
     ]
-    opening = openings[angle % len(openings)]
-    lesson = (
-        opening
-        + f"O problema que precisamos resolver é: {problem} "
-        + f"A orientação prática é esta: {tip} "
-        + "Aplique exatamente essa orientação no contexto do seu perfil, sem copiar uma fórmula que não combine com o seu público. "
-        + "Depois, confira o resultado observando se a informação ficou mais clara para quem visita o perfil e ajuste somente o que ainda causar dúvida."
-    )
+    lesson = variants[angle % len(variants)]
     offer_category, offer_line, offer_cta = get_offer_for_topic(topic)
-    # Keep the commercial invitation separate and secondary to the actual lesson.
+    endings = [
+        "Teste a mudança em uma publicação e avalie o resultado antes de repetir a estratégia.",
+        "Salve esta orientação para consultar quando for organizar seu próximo conteúdo.",
+        "O mais importante é adaptar a ideia ao seu público e medir a resposta, sem promessas milagrosas.",
+        "Aplique uma mudança por vez para saber qual ajuste realmente ajudou.",
+        "Se esta dica resolveu uma dúvida, compartilhe com alguém que também administra um perfil.",
+    ]
     narration = (
-        lesson
-        + " Se quiser conhecer serviços complementares para ampliar a presença do perfil, "
-        + "as opções estão no link da descrição. "
-        + "Se esta orientação foi útil, curta o vídeo e inscreva-se para acompanhar as próximas dicas."
+        lesson + " " + endings[angle % len(endings)]
+        + " " + offer_cta
+        + " Se esta orientação foi útil, curta o vídeo e inscreva-se para acompanhar outras dicas práticas."
     )
     validate_narration_relevance(topic, narration)
 
@@ -935,16 +961,16 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None):
     benefit = subject.strip().rstrip(" .,:;!?")
     title = f"{benefit[:100-len(suffix)].rstrip()}{suffix}"
     description = (
-        f"{offer_line}\n\n"
-        + "APRENDA NESTE VÍDEO\n"
+        f"{offer_line}\n\nAPRENDA NESTE VÍDEO\n"
         + f"{subject}\n\nProblema abordado: {problem}\n\nOrientação prática: {tip}\n\n"
-        + "Aplique a orientação ao contexto do seu perfil e avalie se a mensagem ficou clara para o público.\n\n"
+        + endings[angle % len(endings)] + "\n\n"
         + {
             "views": "Confira os pacotes de visualizações e as condições no link acima.",
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link acima.",
             "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site."
         }[offer_category]
-        + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
+        + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
+        "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
         + "#Instagram #MarketingDigital #DicasInstagram #Reels"
     )
     tags = list(dict.fromkeys([
