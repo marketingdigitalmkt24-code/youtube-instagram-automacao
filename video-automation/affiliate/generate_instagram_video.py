@@ -1194,7 +1194,7 @@ def youtube_chapters(segments: list[float]) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat())
-    parser.add_argument("--slot", type=int, choices=[*range(1, 12), 21, 22, 23, 29], default=None)
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 31), 39], default=None)
     args = parser.parse_args()
     from shorts import build_short_copy, is_short_slot, render_short
     slot = args.slot or current_slot()

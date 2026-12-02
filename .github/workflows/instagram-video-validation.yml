@@ -66,14 +66,15 @@ jobs:
           import schedule_plan
           assert "times_for" in next_due, "next_due_slot.py must use the daily dynamic schedule"
           assert '"dynamic_schedule"' in monitor_config, "Monitor must follow the daily dynamic schedule"
-          plans = [schedule_plan.build_plan(f"2026-12-{d:02d}") for d in range(1, 15)]
-          for plan in plans:
-              assert len(plan) == 10 and len(set(plan)) == 10, plan
-              assert plan == sorted(plan), "Slots 1..10 must be in chronological order"
-              minutes = [h * 60 + m for h, m in plan]
-              assert minutes[0] >= 7 * 60 and minutes[-1] <= 23 * 60, plan
-              assert min(b - a for a, b in zip(minutes, minutes[1:])) >= 30, plan
+          plans = [schedule_plan.build_day(f"2026-12-{d:02d}") for d in range(1, 15)]
+          for videos, shorts in plans:
+              assert len(videos) == 5 and len(shorts) == 10, (videos, shorts)
+              assert videos == sorted(videos) and shorts == sorted(shorts), "Slots in chronological order"
+              minutes = sorted(h * 60 + m for h, m in videos + shorts)
+              assert len(set(minutes)) == 15, minutes
+              assert minutes[0] >= 7 * 60 and minutes[-1] <= 23 * 60, minutes
+              assert min(b - a for a, b in zip(minutes, minutes[1:])) >= 30, minutes
           assert len({tuple(p) for p in plans}) > 10, "Daily times must alternate between days"
           assert "  schedule:" not in dispatcher, "Legacy dispatcher must not own cron triggers"
-          print("10 horários de produção, canal, link e confirmação de upload público validados.")
+          print("5 vídeos + 10 Shorts por dia, canal, link e confirmação de upload público validados.")
           PY

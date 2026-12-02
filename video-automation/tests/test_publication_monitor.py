@@ -15,6 +15,10 @@ sys.path.insert(0, str(ROOT / "video-automation" / "monitor"))
 import publication_monitor as monitor  # noqa: E402
 
 CONFIG = monitor.ChannelConfig.load(ROOT / "video-automation" / "monitor" / "channel.json")
+# Lógica do monitor (carência, tentativas, alertas) testada com horários fixos e espaçados;
+# a agenda dinâmica (5 vídeos + 10 Shorts) tem teste próprio com CONFIG.
+import dataclasses  # noqa: E402
+FIXED = dataclasses.replace(CONFIG, dynamic_schedule="")
 
 
 class FakeGitHub:
@@ -74,13 +78,13 @@ def run_watchdog(fake, now, token=("token", "ok"), dry_run=False, test_dispatch=
             patch.object(monitor, "youtube_access_token", lambda config: token), \
             patch.object(monitor, "youtube_video_status", lambda tok, ids: statuses):
         args = Args(now, dry_run, test_dispatch)
-        monitor.command_watchdog(CONFIG, args)
+        monitor.command_watchdog(FIXED, args)
         return json.loads(Path(args.status_json).read_text())
 
 
 def first_slot(day=1):
     from datetime import date
-    _slot, hour, minute = CONFIG.slot_times(date(2026, 12, day))[0]
+    _slot, hour, minute = FIXED.slot_times(date(2026, 12, day))[0]
     return hour, minute
 
 
@@ -92,28 +96,28 @@ class PublicationMonitorTests(unittest.TestCase):
         self.assertIn("{slot}", json.dumps(CONFIG.dispatch_inputs))
         self.assertIn("{date}", json.dumps(CONFIG.dispatch_inputs))
 
-    def test_dynamic_schedule_has_ten_ordered_slots_that_change_by_day(self):
+    def test_dynamic_schedule_has_five_videos_and_ten_shorts_that_change_by_day(self):
         from datetime import date
         day1 = CONFIG.slot_times(date(2026, 12, 1))
         day2 = CONFIG.slot_times(date(2026, 12, 2))
         longs = [s for s, _, _ in day1 if s <= 10]
         shorts = [s for s, _, _ in day1 if s >= 21]
-        self.assertEqual(longs, list(range(1, 11)))
-        self.assertEqual(shorts, [21, 22, 23])
+        self.assertEqual(longs, list(range(1, 6)))
+        self.assertEqual(shorts, list(range(21, 31)))
         self.assertEqual([(h, m) for _, h, m in day1], sorted((h, m) for _, h, m in day1))
         times = [h * 60 + m for _, h, m in day1]
-        self.assertGreaterEqual(min(b - a for a, b in zip(times, times[1:])), 20,
+        self.assertGreaterEqual(min(b - a for a, b in zip(times, times[1:])), 30,
                                 "Short e vídeo longo não podem sair quase juntos")
         self.assertNotEqual(day1, day2)
 
     def test_due_slots_respect_grace_and_window(self):
         hour, minute = first_slot()
         now = at_local(hour, minute + 1)
-        today = [item for item in monitor.due_slots(CONFIG, now) if item["today"]]
+        today = [item for item in monitor.due_slots(FIXED, now) if item["today"]]
         self.assertEqual([item["slot"] for item in today], [1])
         self.assertFalse(today[0]["recoverable"], "ainda dentro da carência")
         later = at_local(hour + 1, minute)
-        today = [item for item in monitor.due_slots(CONFIG, later) if item["today"] and item["slot"] == 1]
+        today = [item for item in monitor.due_slots(FIXED, later) if item["today"] and item["slot"] == 1]
         self.assertTrue(today[0]["recoverable"])
 
     def test_slot_pattern_ignores_private_test_markers(self):

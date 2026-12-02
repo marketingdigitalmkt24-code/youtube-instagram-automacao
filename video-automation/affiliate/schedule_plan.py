@@ -28,17 +28,21 @@ from datetime import date as Date, timedelta
 from pathlib import Path
 
 PLAN_FILE = Path(__file__).resolve().parents[1] / "seo" / "schedule-instagram.json"
-SLOTS = 10
+# 5 vídeos horizontais + 10 Shorts por dia (configurável). Shorts rendem mais
+# alcance no feed; os vídeos longos ficam nos melhores horários, espalhados no dia.
+SLOTS = max(1, int(os.getenv("INSTAGRAM_LONGS_PER_DAY", "5")))
+SHORT_SLOTS = tuple(range(21, 31))
+SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "10"))))
 FIRST_MINUTE = 7 * 60 + 30   # 07:30
 LAST_MINUTE = 22 * 60 + 45   # 22:45
 STEP = 15
-MIN_GAP = 70                 # minutos entre dois vídeos do mesmo dia
-EXPLORE = 2                  # horários de exploração por dia
+MIN_GAP = 45                 # minutos entre duas publicações quaisquer do dia
+EXPLORE = 3                  # horários de exploração por dia (faixas pouco testadas)
 # Prior para o público brasileiro antes de haver dados do canal
 # (almoço e noite rendem mais; madrugada/início da manhã menos).
 PRIOR = {7: 0.55, 8: 0.7, 9: 0.8, 10: 0.9, 11: 1.0, 12: 1.2, 13: 1.15, 14: 0.95,
          15: 0.95, 16: 1.0, 17: 1.1, 18: 1.3, 19: 1.45, 20: 1.5, 21: 1.4, 22: 1.15}
-FALLBACK = [(8, 30), (10, 0), (11, 30), (13, 0), (14, 30), (16, 0), (17, 30), (19, 0), (20, 30), (22, 0)]
+FALLBACK = [(8, 30), (12, 0), (15, 0), (19, 0), (21, 0)]
 
 
 def load(path: Path = PLAN_FILE) -> dict:
@@ -53,50 +57,78 @@ def hour_weight(hour: int, hour_scores: dict) -> float:
     return PRIOR.get(hour, 0.5) * (2 ** max(-1.5, min(1.5, lift)))
 
 
-def build_plan(day: str, hour_scores: dict | None = None) -> list[tuple[int, int]]:
-    """10 horários crescentes para o dia; determinístico por (dia, hour_scores)."""
+def build_day(day: str, hour_scores: dict | None = None) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    """(vídeos, shorts) do dia, em ordem; determinístico por (dia, hour_scores).
+
+    Sorteia SLOTS + SHORTS_PER_DAY horários puxados para as melhores horas (com
+    exploração) e entrega aos vídeos longos os horários de melhor peso, um em cada
+    trecho do dia; os demais são Shorts.
+    """
     hour_scores = hour_scores or {}
+    total = SLOTS + SHORTS_PER_DAY
     rng = random.Random(f"agencia-mkt-instagram-{day}")
     candidates = list(range(FIRST_MINUTE, LAST_MINUTE + 1, STEP))
-    for gap in (MIN_GAP, 60, 45, 30):
-        chosen: list[int] = []
-        for index in range(SLOTS):
+    chosen: list[int] = []
+    for gap in (MIN_GAP, 40, 30, 15):
+        chosen = []
+        for index in range(total):
             free = [m for m in candidates if all(abs(m - c) >= gap for c in chosen)]
             if not free:
                 break
-            if index < SLOTS - EXPLORE:
-                weights = [hour_weight(m // 60, hour_scores) ** 2 for m in free]
-            else:
-                weights = [1.0] * len(free)   # exploração: qualquer faixa livre
+            weights = ([hour_weight(m // 60, hour_scores) ** 2 for m in free]
+                       if index < total - EXPLORE else [1.0] * len(free))
             chosen.append(rng.choices(free, weights=weights, k=1)[0])
-        if len(chosen) == SLOTS:
-            return [(m // 60, m % 60) for m in sorted(chosen)]
-    return list(FALLBACK)
+        if len(chosen) == total:
+            break
+    if len(chosen) != total:
+        return list(FALLBACK)[:SLOTS], []
+    chosen.sort()
+    # Um vídeo longo por trecho do dia: o horário de maior peso de cada trecho.
+    longs = []
+    for part in range(SLOTS):
+        block = chosen[part * total // SLOTS:(part + 1) * total // SLOTS]
+        longs.append(max(block, key=lambda m: (hour_weight(m // 60, hour_scores), -m)))
+    shorts = [m for m in chosen if m not in longs]
+    return [(m // 60, m % 60) for m in longs], [(m // 60, m % 60) for m in shorts]
+
+
+def build_plan(day: str, hour_scores: dict | None = None) -> list[tuple[int, int]]:
+    return build_day(day, hour_scores)[0]
+
+
+def _frozen(data: dict, day: str) -> dict | None:
+    plan = data.get("plans", {}).get(day)
+    # Formato atual: {"videos": [...], "shorts": [...]}; listas antigas (10 vídeos) são ignoradas.
+    if isinstance(plan, dict) and len(plan.get("videos", [])) == SLOTS \
+            and len(plan.get("shorts", [])) == SHORTS_PER_DAY:
+        return plan
+    return None
+
+
+def _parse(values: list[str]) -> list[tuple[int, int]]:
+    return [tuple(int(x) for x in hhmm.split(":")) for hhmm in values]
 
 
 def times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int]]:
     data = load(path)
-    frozen = data.get("plans", {}).get(day)
-    if frozen and len(frozen) == SLOTS:
-        return [tuple(int(x) for x in hhmm.split(":")) for hhmm in frozen]
-    return build_plan(day, data.get("hour_scores", {}))
-
-
-SHORT_SLOTS = (21, 22, 23)
-SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "3"))))
+    frozen = _frozen(data, day)
+    return _parse(frozen["videos"]) if frozen else build_day(day, data.get("hour_scores", {}))[0]
 
 
 def short_times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int, int]]:
-    """Shorts no meio das maiores pausas entre os vídeos longos do dia: (slot, hora, minuto).
-
-    Derivado do plano congelado do dia, então é estável; slots 21.. em ordem cronológica.
-    """
+    """Shorts do dia: (slot, hora, minuto), slots 21.. em ordem cronológica."""
     if SHORTS_PER_DAY == 0:
         return []
-    minutes = [h * 60 + m for h, m in times_for(day, path)]
-    gaps = sorted(((b - a, a, b) for a, b in zip(minutes, minutes[1:]) if b - a >= 50), reverse=True)
-    picks = sorted(5 * round(((a + b) / 2) / 5) for _gap, a, b in gaps[:SHORTS_PER_DAY])
-    return [(SHORT_SLOTS[i], m // 60, m % 60) for i, m in enumerate(picks)]
+    data = load(path)
+    frozen = _frozen(data, day)
+    shorts = _parse(frozen["shorts"]) if frozen else build_day(day, data.get("hour_scores", {}))[1]
+    return [(SHORT_SLOTS[i], h, m) for i, (h, m) in enumerate(shorts)]
+
+
+def _as_json(plan: tuple[list, list]) -> dict:
+    videos, shorts = plan
+    return {"videos": [f"{h:02d}:{m:02d}" for h, m in videos],
+            "shorts": [f"{h:02d}:{m:02d}" for h, m in shorts]}
 
 
 def freeze_plans(data: dict, today: str, new_scores: dict) -> dict:
@@ -106,10 +138,11 @@ def freeze_plans(data: dict, today: str, new_scores: dict) -> dict:
     base = Date.fromisoformat(today)
     for offset in (-1, 0):
         day = (base + timedelta(days=offset)).isoformat()
-        plans.setdefault(day, [f"{h:02d}:{m:02d}" for h, m in build_plan(day, old_scores)])
+        if not _frozen({"plans": plans}, day):  # só congela; nunca muda um dia já planejado
+            plans[day] = _as_json(build_day(day, old_scores))
     for offset in (1, 2):
         day = (base + timedelta(days=offset)).isoformat()
-        plans[day] = [f"{h:02d}:{m:02d}" for h, m in build_plan(day, new_scores)]
+        plans[day] = _as_json(build_day(day, new_scores))
     keep_from = (base - timedelta(days=14)).isoformat()
     data = dict(data)
     data["plans"] = {d: plans[d] for d in sorted(plans) if d >= keep_from}
