@@ -16,7 +16,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 | Roteiro, narração e SEO | `generate_instagram_video.py` → `build_copy()`, `chapter_durations()`, `youtube_chapters()` |
 | Pesquisa de busca (YouTube Agent Skill) | `youtube_agent_research.py` (autocomplete `client=firefox`, pt-BR; perfil do canal em `CHANNEL_PROFILES`) |
 | Voz | `human_voice.py`: voz neural Microsoft (edge-tts) `pt-BR-ThalitaMultilingualNeural`, +4%, masterização (`master_to_mp3` em `instagram_kokoro_tts.py`); reserva Francisca → Kokoro. Roteiro em tom de conversa (frases curtas, "faz assim", "pra") |
-| Shorts | `shorts.py`: copy curta com convite "visita o nosso canal" + link na 1ª linha da descrição; render vertical com as cenas do tema, legendas grandes e selo "VISITE NOSSO CANAL" no final; marcador `…-slot-2X-short-<id>.json` |
+| Shorts | **Formato nativo** (`shorts_native.py`, padrão `INSTAGRAM_SHORT_FORMAT=native`): tela cheia 1080×1920, ~15–25 s, gancho em pergunta + 3 passos curtos (texto grande sincronizado, cada trecho narrado separado) + impulso/canal/aviso; roteiros curtos em `short_scripts.py` (todo tema real precisa ter); título curto de gancho com emoji `… #instagram #shorts` (sem o sufixo de venda), link na 1ª linha da descrição (`shorts.native_short_copy`). Formato antigo (`legacy`) em `shorts.py`. Marcador `…-slot-2X-short-<id>.json` |
 | Cenas animadas originais | `motion_scenes.py` — 4 capítulos: gancho, problema, solução (checklist), resultado/CTA; sincronizados com a narração |
 | Thumbnail | `thumbnails.py` → `make_click_thumbnail()` (gancho curto por família de tema, celular + "+ SEGUIDORES", nicho) |
 | Upload | `upload_youtube.py` (pt-BR, notifica inscritos, thumbnail, marcador no release) |
@@ -27,7 +27,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 ### Regras que não podem quebrar
 1. **Um vídeo por data+horário.** Idempotência em `release_slot_published()` (`video_common.py`) e `YOUTUBE_SKIP_SLOT_ALREADY_PUBLISHED`. Nunca trocar para checagem por tema (já gerou o horário 1 publicado 5×).
 2. **Visual sempre relacionado ao tema**: padrão `INSTAGRAM_VISUAL_MODE=animated`. `footage` (Wikimedia Commons) só como opção; se faltar clipe, cai nas animações — nunca bloqueia nem usa vídeo de outro assunto.
-3. **SEO**: título `<assunto> | Seguidores Instagram` (corte em palavra inteira, ≤100); descrição com link na 1ª linha, palavra-chave na 2ª, capítulos quando todos ≥10 s, link repetido no fim, hashtags; tags do autocomplete filtradas (sem anos antigos), ≤500 caracteres.
+3. **SEO** (vídeos horizontais; Shorts usam título de gancho, ver tabela): título `<assunto> | Seguidores Instagram` (corte em palavra inteira, ≤100); descrição com link na 1ª linha, palavra-chave na 2ª, capítulos quando todos ≥10 s, link repetido no fim, hashtags; tags do autocomplete filtradas (sem anos antigos), ≤500 caracteres.
 4. Narração (vídeo e Short) cita "conquistar mais seguidores no Instagram" e o aviso de que os serviços **não garantem** resultados. Shorts convidam a visitar o canal e mantêm o link na descrição.
 5. Thumbnail 1280×720, <2 MB, arte própria (sem foto de banco/logo de terceiros), canto inferior direito livre (duração do YouTube).
 6. Fontes em `affiliate/fonts/` são OFL — manter os arquivos de licença.
@@ -35,7 +35,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 
 ## Atualização contínua de temas
 - `research-real-problems.yml` (todo dia, 06:29) pesquisa o autocomplete do YouTube e grava `video-automation/seo/real-problem-backlog.json` com as buscas reais **ainda sem tema**.
-- Uma tarefa agendada do Claude (todo dia, 19:47) lê essa fila e acrescenta um lote de 12–15 temas em `affiliate/real_problem_topics.py` (`REAL_PROBLEMS += [...]`): tema = problema real com sintoma (`problem`, lido após "Sabe quando"), causa (`cause`) e 3–4 passos oficiais e seguros (`tip`), título = busca real. Sem duplicar temas existentes (mesmo sentido), sem apps de terceiros com senha, sem temas contra a regra comercial. Depois roda `python video-automation/affiliate/real_problem_topics.py`, os testes, o teste de vídeo, PR e merge.
+- Uma tarefa agendada do Claude (todo dia, 19:47) lê essa fila e acrescenta um lote de 12–15 temas em `affiliate/real_problem_topics.py` (`REAL_PROBLEMS += [...]`): tema = problema real com sintoma (`problem`, lido após "Sabe quando"), causa (`cause`) e 3–4 passos oficiais e seguros (`tip`), título = busca real. Sem duplicar temas existentes (mesmo sentido), sem apps de terceiros com senha, sem temas contra a regra comercial. Para cada tema novo, acrescentar também o roteiro curto em `affiliate/short_scripts.py` (gancho em pergunta + 3 passos de até ~7 palavras). Depois roda `python video-automation/affiliate/real_problem_topics.py`, os testes, o teste de vídeo, PR e merge.
 - **Só temas reais**: `select_topic()` usa um tema real inédito ou um tema real publicado há 30+ dias (ângulo novo). Aulas genéricas, tendências e `seg-XX-NN` são só reserva de emergência. O canal usa ~35 temas por semana nos vídeos longos e ~70 nos Shorts (histórico separado); o lote diário (84–105/semana) mantém sobra.
 
 ## Como testar (nunca publicar em teste)

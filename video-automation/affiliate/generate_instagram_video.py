@@ -1207,12 +1207,20 @@ def main():
     research = research_keyword(seo_title_core(topic)[1], "instagram")
     narration, title, description, tags = build_copy(topic, angle, research=research)
     offer_category, offer_line, _ = get_offer_for_topic(topic)
+    native = short and os.getenv("INSTAGRAM_SHORT_FORMAT", "native").strip().lower() == "native"
     if short:
         offer_name = {"views": "pacotes de visualizações para Reels",
                       "engagement": "pacotes de curtidas e engajamento",
                       "followers": "pacotes de seguidores para Instagram"}[offer_category]
-        narration, title, description, tags = build_short_copy(
-            topic, angle, title, tags, offer_line, offer_name)
+        if native:
+            from shorts import native_short_copy
+            from shorts_native import narration_text, script_for, segments_for
+            hook, steps = script_for(topic)
+            narration = narration_text(segments_for(topic))
+            title, description, tags = native_short_copy(topic, hook, steps, title, tags, offer_line, offer_name)
+        else:
+            narration, title, description, tags = build_short_copy(
+                topic, angle, title, tags, offer_line, offer_name)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
@@ -1222,6 +1230,40 @@ def main():
     subtitles = day / f"{slot:02d}-{kind}-{safe}.srt"
     video = day / f"{slot:02d}-{kind}-{safe}.mp4"
     thumbnail = day / f"{slot:02d}-{kind}-{safe}.jpg"
+
+    if native:
+        # Formato nativo de Short: tela cheia, gancho + 3 passos + impulso, ~15-25 s.
+        from shorts_native import make_native_short
+        from thumbnails import make_click_thumbnail
+        info = make_native_short(topic, make_audio, audio, subtitles, video)
+        make_click_thumbnail(topic, offer_category, thumbnail)
+        offer_url = re.search(r"https?://\S+", offer_line).group(0)
+        audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
+                          link=offer_url, channel="instagram")
+        log_seo(audit, research)
+        metadata = {
+            "seo_audit": audit, "channel": "instagram", "date": args.date, "slot": slot,
+            "content_id": content_id, "content_type": "instagram_short",
+            "topic": topic["keyword"], "angle": ANGLES[angle],
+            "search_keyword": topic.get("search_keyword") or topic["keyword"],
+            "primary_keyword": topic.get("search_keyword") or topic["keyword"],
+            "spoken_keyword": info["hook"], "script_topic": topic["subject"],
+            "script_problem": topic["problem"], "script_tip": topic["tip"],
+            "script_relevance_validated": True, "title_format": "gancho_short",
+            "thumbnail_hook": topic.get("thumbnail_hook", topic["subject"]),
+            "scene_video_attributions": [], "audio_engine": info["audio_engine"],
+            "narration": info["narration"],
+            "title": title, "description": description, "tags": tags, "offer_category": offer_category,
+            "youtube_agent_research": research,
+            "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),
+            "visual_scenes": [], "visual_source": "native_vertical_short_original_animation",
+            "video_format": "vertical_9_16", "video_width": 1080, "video_height": 1920,
+        }
+        video.with_suffix(".json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"INSTAGRAM_VIDEO_READY: {video}")
+        print(f"SEO_TITLE: {title}")
+        print(f"CONTENT_ID: {content_id} | slot={slot} | short nativo {info['duration']:.1f}s")
+        return
 
     audio_engine = asyncio.run(make_audio(narration, audio))
     import subprocess

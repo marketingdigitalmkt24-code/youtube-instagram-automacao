@@ -245,6 +245,35 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         selected, _, _ = instagram.select_topic("2026-12-01", 1, topics, history=recent)
         self.assertFalse(selected.get("real_problem"))
 
+    def test_native_short_is_short_hook_first_and_keeps_rules(self):
+        import shorts
+        import shorts_native
+        from short_scripts import SHORT_SCRIPTS
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        real = [t for t in topics if t.get("real_problem")]
+        for topic in real:
+            self.assertIn(topic["id"].removeprefix("real-"), SHORT_SCRIPTS, "todo tema real precisa de roteiro curto")
+            segs = shorts_native.segments_for(topic)
+            self.assertEqual([s["kind"] for s in segs], ["hook", "step", "step", "step", "cta"])
+            self.assertTrue(segs[0]["say"].endswith("?"), "gancho em forma de pergunta")
+            narration = shorts_native.narration_text(segs)
+            self.assertLessEqual(len(narration.split()), 65, "Short nativo precisa ter ~15-25 s")
+            for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados",
+                           "visita o nosso canal", "link da descrição", "seguidores, curtidas e visualizações"):
+                self.assertIn(phrase.casefold(), narration.casefold())
+            for step in segs[1:4]:
+                self.assertLessEqual(len(step["show"].split()), 8, step["show"])
+            hook, steps = shorts_native.script_for(topic)
+            _, title, _, tags = instagram.build_copy(topic, 0)
+            line = instagram.get_offer_for_topic(topic)[1]
+            s_title, desc, s_tags = shorts.native_short_copy(topic, hook, steps, title, tags, line, "pacotes")
+            self.assertLessEqual(len(s_title), 100)
+            self.assertTrue(s_title.startswith(hook))
+            self.assertNotIn("| Seguidores Instagram", s_title)
+            self.assertTrue(desc.splitlines()[0].startswith("👉"))
+            self.assertIn("https://www.agenciamkt.top/", desc.splitlines()[0])
+            self.assertIn("não garantem", desc)
+
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {
             "campaign": "followers_growth",
