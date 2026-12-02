@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "Slots a gerar, separados por espaço (11 = vídeo de teste, 29 = Short de teste)"
+        description: "Slots a gerar, separados por espaço (11 = vídeo de teste, 39 = Short de teste)"
         required: false
         type: string
-        default: "11 29"
+        default: "11 39"
   push:
     paths:
       - ".github/run-instagram-video-generation-test.txt"
@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           run_date="$(TZ=America/Sao_Paulo date +%F)"
-          slots="${{ inputs.slot || '11 29' }}"
+          slots="${{ inputs.slot || '11 39' }}"
           echo "date=$run_date" >> "$GITHUB_OUTPUT"
           echo "slots=$slots" >> "$GITHUB_OUTPUT"
           for slot in $slots; do

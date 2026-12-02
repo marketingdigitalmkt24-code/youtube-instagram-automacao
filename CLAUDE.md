@@ -4,9 +4,9 @@ Instruções para o Claude Code neste repositório. **Este é o canal de referê
 o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outros dois.
 
 ## O canal
-- YouTube: "Agência MKT Instagram" (`UCvSLu2M778ex3WsBlGtGv3g`). Vídeos de dicas de Instagram, 16:9, ~60–75 s, **mais 3 Shorts por dia** (vertical 1080×1920, ~50 s).
+- YouTube: "Agência MKT Instagram" (`UCvSLu2M778ex3WsBlGtGv3g`). **5 vídeos horizontais** (16:9, ~60–75 s) **+ 10 Shorts por dia** (vertical 1080×1920, ~50 s). Shorts são o que traz alcance (feed); vídeos longos dependem de busca.
 - Objetivo: ser encontrado na busca e levar o espectador ao **link em destaque na 1ª linha da descrição** (pacotes de seguidores/visualizações/curtidas da Agência MKT).
-- Horários (Brasília): **10 por dia, dinâmicos** — `affiliate/schedule_plan.py` sorteia horários diferentes a cada dia (07:30–22:45, ≥70 min entre vídeos) puxados para as horas com mais views/dia (`seo/schedule-instagram.json`, recalculado diariamente pelo `seo-review.yml`; planos de ontem/hoje ficam congelados). Slots 1–10 = ordem cronológica do dia. **Shorts = slots 21–23** (`short_times_for()`: meio das 3 maiores pausas entre os vídeos longos; `INSTAGRAM_SHORTS_PER_DAY`). **Slot 11 = teste de vídeo, slot 29 = teste de Short.**
+- Horários (Brasília): **15 publicações por dia, dinâmicas** — `affiliate/schedule_plan.py` (`build_day()`) sorteia 15 horários diferentes a cada dia (07:30–22:45, ≥45 min entre publicações) puxados para as horas com mais views/dia; os **5 vídeos** ficam com o melhor horário de cada trecho do dia (slots 1–5) e os **10 Shorts** com os demais (slots 21–30). Quantidades: `INSTAGRAM_LONGS_PER_DAY` / `INSTAGRAM_SHORTS_PER_DAY`. Planos em `seo/schedule-instagram.json` (`{"videos": [...], "shorts": [...]}` por dia; ontem/hoje congelados, recalculado diariamente pelo `seo-review.yml`). **Slot 11 = teste de vídeo, slot 39 = teste de Short.**
 - Não mexer nos repositórios dos outros canais a partir daqui.
 
 ## Pipeline (o que já funciona)
@@ -36,11 +36,11 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 ## Atualização contínua de temas
 - `research-real-problems.yml` (todo dia, 06:29) pesquisa o autocomplete do YouTube e grava `video-automation/seo/real-problem-backlog.json` com as buscas reais **ainda sem tema**.
 - Uma tarefa agendada do Claude (todo dia, 19:47) lê essa fila e acrescenta um lote de 12–15 temas em `affiliate/real_problem_topics.py` (`REAL_PROBLEMS += [...]`): tema = problema real com sintoma (`problem`, lido após "Sabe quando"), causa (`cause`) e 3–4 passos oficiais e seguros (`tip`), título = busca real. Sem duplicar temas existentes (mesmo sentido), sem apps de terceiros com senha, sem temas contra a regra comercial. Depois roda `python video-automation/affiliate/real_problem_topics.py`, os testes, o teste de vídeo, PR e merge.
-- **Só temas reais**: `select_topic()` usa um tema real inédito ou um tema real publicado há 30+ dias (ângulo novo). Aulas genéricas, tendências e `seg-XX-NN` são só reserva de emergência. O canal usa ~70 temas por semana nos vídeos longos; o lote diário (84–105/semana) mantém sobra.
+- **Só temas reais**: `select_topic()` usa um tema real inédito ou um tema real publicado há 30+ dias (ângulo novo). Aulas genéricas, tendências e `seg-XX-NN` são só reserva de emergência. O canal usa ~35 temas por semana nos vídeos longos e ~70 nos Shorts (histórico separado); o lote diário (84–105/semana) mantém sobra.
 
 ## Como testar (nunca publicar em teste)
 - Rápido: `cd video-automation/tests && python -m unittest test_instagram_youtube_automation test_youtube_seo_skill`
-- Vídeo real sem publicar: `test-instagram-video-generation.yml --ref <branch>` (padrão gera slot 11 + Short 29) → MP4/JPG/JSON/MP3 no branch `preview-video-teste` (`git clone -b preview-video-teste --depth 1`).
+- Vídeo real sem publicar: `test-instagram-video-generation.yml --ref <branch>` (padrão gera slot 11 + Short 39) → MP4/JPG/JSON/MP3 no branch `preview-video-teste` (`git clone -b preview-video-teste --depth 1`).
 - Comparar vozes: `test-instagram-audio.yml` → amostras no branch `preview-audio-teste`.
 - Disparar workflows daqui: `gh api -X POST repos/<repo>/actions/workflows/<arquivo>/dispatches -f ref=<branch> -f "inputs[slot]=11"` (`gh workflow run` é bloqueado nesta sessão).
 - Pipeline de produção sem publicar: `gh workflow run youtube-instagram.yml -f slot=11 -f publish_public=false`.
@@ -51,5 +51,5 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 - Secrets usados: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN_INSTAGRAM` (escopo só de upload — legendas .srt exigiriam reautorizar com `youtube.force-ssl`).
 
 ## Pendências conhecidas
-- Cota da API do YouTube: cada upload custa ~1.600 unidades (cota padrão 10.000/dia). 10 vídeos + 3 Shorts por dia passam disso se a cota do projeto não tiver sido ampliada. Se aparecer `quotaExceeded`, reduzir `INSTAGRAM_SHORTS_PER_DAY` ou pedir aumento de cota no Google Cloud.
+- Cota da API do YouTube: cada upload custa ~1.600 unidades (cota padrão 10.000/dia). 5 vídeos + 10 Shorts (15 uploads) por dia passam disso se a cota do projeto não tiver sido ampliada. Se aparecer `quotaExceeded`, reduzir `INSTAGRAM_SHORTS_PER_DAY` ou pedir aumento de cota no Google Cloud.
 - Bateria `test_instagram_youtube_automation` inteira é lenta (teste de storyboard) e estoura tempo no CI.

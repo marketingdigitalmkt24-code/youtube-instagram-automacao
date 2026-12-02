@@ -335,29 +335,35 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertNotIn(" seu #shorts", s_title)
             self.assertLessEqual(sum(len(t) + 1 for t in s_tags), 500)
 
-    def test_three_daily_shorts_sit_between_long_videos(self):
+    def test_ten_daily_shorts_sit_between_five_long_videos(self):
         import schedule_plan
         for day in range(1, 15):
             date = f"2026-12-{day:02d}"
             longs = [h * 60 + m for h, m in schedule_plan.times_for(date)]
             shorts = schedule_plan.short_times_for(date)
-            self.assertEqual([s for s, _, _ in shorts], [21, 22, 23])
+            self.assertEqual(len(longs), 5)
+            self.assertEqual([s for s, _, _ in shorts], list(range(21, 31)))
             for _, h, m in shorts:
-                self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 20)
+                self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 30)
+            # Vídeos longos espalhados: um em cada trecho do dia.
+            self.assertGreaterEqual(longs[-1] - longs[0], 8 * 60)
 
     def test_daily_schedule_alternates_and_is_frozen(self):
         import schedule_plan
         plans = {d: schedule_plan.build_plan(f"2026-12-{d:02d}") for d in range(1, 8)}
         self.assertGreater(len({tuple(p) for p in plans.values()}), 5)
         for plan in plans.values():
-            self.assertEqual(len(plan), 10)
+            self.assertEqual(len(plan), 5)
             self.assertEqual(plan, sorted(plan))
         self.assertEqual(schedule_plan.build_plan("2026-12-03"), plans[3])
         boosted = schedule_plan.build_plan("2026-12-03", {"20": 1.0, "21": 1.0, "8": -1.0})
-        self.assertEqual(len(boosted), 10)
-        data = schedule_plan.freeze_plans({"plans": {"2026-12-03": ["09:00"] * 10}}, "2026-12-03", {"20": 1.0})
-        self.assertEqual(data["plans"]["2026-12-03"], ["09:00"] * 10, "plano de hoje não muda no meio do dia")
+        self.assertEqual(len(boosted), 5)
+        today = {"videos": ["09:00", "11:00", "14:00", "18:00", "21:00"],
+                 "shorts": [f"{h:02d}:30" for h in range(8, 18)]}
+        data = schedule_plan.freeze_plans({"plans": {"2026-12-03": today}}, "2026-12-03", {"20": 1.0})
+        self.assertEqual(data["plans"]["2026-12-03"], today, "plano de hoje não muda no meio do dia")
         self.assertIn("2026-12-04", data["plans"])
+        self.assertEqual(schedule_plan.times_for("2026-12-03"), schedule_plan.times_for("2026-12-03"))
 
     def test_incomplete_topic_is_rejected_before_video_generation(self):
         with self.assertRaisesRegex(ValueError, "Tema Instagram incompleto"):
