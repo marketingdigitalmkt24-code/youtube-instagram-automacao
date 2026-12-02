@@ -1,0 +1,35 @@
+name: Análise — comparar vídeos do canal com referência (só leitura)
+
+on:
+  workflow_dispatch:
+    inputs:
+      refs:
+        description: "IDs de vídeos de referência, separados por espaço"
+        required: false
+        default: "6St5-UPN6C4"
+  push:
+    paths:
+      - "video-automation/seo/compare_videos.py"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install "requests>=2.31"
+      - name: Comparar
+        run: |
+          args=""
+          for id in ${{ inputs.refs || '6St5-UPN6C4' }}; do args="$args --ref $id"; done
+          python video-automation/seo/compare_videos.py $args
