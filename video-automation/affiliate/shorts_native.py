@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Short no formato nativo do YouTube (tela cheia 1080x1920, ~15-25 s).
+
+Estrutura (igual aos Shorts que viralizam): gancho em pergunta no primeiro
+segundo, 3 passos curtos com texto grande sincronizado com a voz, fechamento
+rápido com o impulso (seguidores, curtidas, visualizações), convite ao canal e o
+aviso de que os serviços não garantem resultados. Arte 100% própria (sem logo
+ou interface oficial do Instagram).
+
+Cada trecho é narrado separadamente, então o texto aparece exatamente quando é
+falado. Os quadros são desenhados com PIL/numpy e enviados ao FFmpeg.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+FONT = Path(__file__).resolve().parent / "fonts" / "Poppins-Bold.ttf"
+YELLOW, WHITE, DARK = (255, 221, 0), (255, 255, 255), (18, 12, 30)
+PINK, ORANGE, GREEN = (232, 25, 90), (255, 120, 40), (40, 210, 120)
+PALETTES = [((88, 24, 140), (232, 25, 90)), ((20, 40, 120), (130, 30, 160)),
+            ((150, 20, 70), (255, 110, 40)), ((15, 70, 110), (110, 30, 150))]
+GAP = 0.18  # pausa entre trechos (s)
+
+
+def _font(size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT), size=size)
+
+
+def _wrap(draw: ImageDraw.ImageDraw, text: str, fnt, width: int) -> list[str]:
+    lines, line = [], ""
+    for word in text.split():
+        cand = (line + " " + word).strip()
+        if draw.textbbox((0, 0), cand, font=fnt)[2] <= width:
+            line = cand
+        else:
+            if line:
+                lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    return lines
+
+
+def _text_block(text: str, size: int, color, width: int = W - 140, stroke: int = 8,
+                max_lines: int = 4) -> Image.Image:
+    """Bloco de texto centralizado (RGBA), reduzindo a fonte até caber."""
+    probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    while True:
+        fnt = _font(size)
+        lines = _wrap(probe, text, fnt, width)
+        if len(lines) <= max_lines or size <= 40:
+            break
+        size -= 6
+    line_h = int(size * 1.18)
+    img = Image.new("RGBA", (width + 40, line_h * len(lines) + 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, line in enumerate(lines):
+        w = d.textbbox((0, 0), line, font=fnt)[2]
+        d.text(((img.width - w) / 2, 20 + i * line_h), line, font=fnt, fill=color,
+               stroke_width=stroke, stroke_fill=DARK)
+    return img
+
+
+# ----------------------------------------------------------------------------- roteiro
+
+def script_for(topic: dict) -> tuple[str, list[str]]:
+    """(gancho, [passo1, passo2, passo3]) do roteiro curto do tema."""
+    from short_scripts import SHORT_SCRIPTS
+    key = str(topic.get("id", "")).removeprefix("real-")
+    if key in SHORT_SCRIPTS:
+        hook, *steps = SHORT_SCRIPTS[key]
+        return hook, steps
+    # Sem roteiro curto: usa o assunto como gancho e as frases da solução.
+    subject = str(topic.get("subject", "")).strip().rstrip("?.")
+    hook = re.split(r":\s*", subject)[0] + "?"
+    steps = [s.strip().rstrip(".") for s in re.split(r"(?<=[.!?])\s+", str(topic.get("tip", ""))) if s.strip()]
+    return hook, steps[:3]
+
+
+def segments_for(topic: dict) -> list[dict]:
+    """Trechos falados + o que aparece na tela em cada um."""
+    hook, steps = script_for(topic)
+    ordinals = ["Primeiro", "Depois", "E por último"]
+    segs = [{"kind": "hook", "say": hook, "show": hook}]
+    for i, step in enumerate(steps):
+        segs.append({"kind": "step", "n": i + 1, "say": f"{ordinals[i]}: {step}.", "show": step})
+    segs.append({
+        "kind": "cta",
+        "say": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
+                "Tem seguidores, curtidas e visualizações no link da descrição. "
+                "E visita o nosso canal pra mais dicas. Os serviços não garantem resultados."),
+        "show": "QUER UM IMPULSO?",
+    })
+    return segs
+
+
+def narration_text(segs: list[dict]) -> str:
+    return " ".join(s["say"] for s in segs)
+
+
+# ----------------------------------------------------------------------------- áudio
+
+def _duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def make_audio(segs: list[dict], output: Path, tts) -> tuple[str, list[float]]:
+    """Narra cada trecho (``tts`` = make_audio do gerador) e junta com pausas curtas."""
+    engines, durations = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        parts = []
+        silence = Path(tmp) / "gap.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                        "anullsrc=r=24000:cl=mono", "-t", f"{GAP}", str(silence)], check=True)
+        for i, seg in enumerate(segs):
+            part = Path(tmp) / f"seg-{i}.mp3"
+            engines.append(asyncio.run(tts(seg["say"], part)))
+            wav = Path(tmp) / f"seg-{i}.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(part), "-ar", "24000", "-ac", "1", str(wav)], check=True)
+            durations.append(_duration(wav) + (GAP if i < len(segs) - 1 else 0.35))
+            parts += [wav] + ([silence] if i < len(segs) - 1 else [])
+        listing = Path(tmp) / "list.txt"
+        listing.write_text("".join(f"file '{p}'\n" for p in parts), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
+                        "-af", "apad=pad_dur=0.35", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame",
+                        "-b:a", "192k", str(output)], check=True)
+    return engines[0], durations
+
+
+def write_srt(segs: list[dict], durations: list[float], path: Path) -> None:
+    def stamp(t: float) -> str:
+        ms = int(round(t * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    t, cues = 0.0, []
+    for i, (seg, dur) in enumerate(zip(segs, durations), start=1):
+        cues.append(f"{i}\n{stamp(t)} --> {stamp(t + dur - 0.05)}\n{seg['say']}\n")
+        t += dur
+    path.write_text("\n".join(cues), encoding="utf-8")
+
+
+# ----------------------------------------------------------------------------- arte
+
+def _background(t: float, palette) -> np.ndarray:
+    top, bottom = np.array(palette[0], float), np.array(palette[1], float)
+    y = np.linspace(0, 1, H)[:, None]
+    shift = 0.12 * math.sin(t * 0.9)
+    mix = np.clip(y + shift, 0, 1)
+    col = top[None, :] * (1 - mix) + bottom[None, :] * mix          # (H, 3)
+    img = np.repeat(col[:, None, :], W, axis=1)
+    # Faixa de luz diagonal se movendo (dá vida ao fundo sem distrair).
+    xs = np.arange(W)[None, :]
+    ys = np.arange(H)[:, None]
+    band = np.exp(-(((xs + ys * 0.5) - (t * 260 % (W + H)) ) / 140.0) ** 2) * 38
+    img = np.clip(img + band[:, :, None], 0, 255)
+    return img.astype(np.uint8)
+
+
+def _phone(highlight: float, step: int, accent) -> Image.Image:
+    """Celular ilustrado genérico (sem interface oficial) com o passo em destaque."""
+    pw, ph = 520, 900
+    img = Image.new("RGBA", (pw + 40, ph + 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((20, 20, pw + 20, ph + 20), radius=70, fill=(20, 18, 32), outline=WHITE, width=10)
+    d.rounded_rectangle((50, 60, pw - 10, ph - 10), radius=46, fill=(246, 244, 250))
+    d.rounded_rectangle((pw // 2 - 50, 34, pw // 2 + 90, 50), radius=8, fill=(60, 60, 70))
+    d.ellipse((90, 110, 190, 210), fill=accent)
+    for i, w in enumerate((230, 170, 200)):
+        d.rounded_rectangle((215, 120 + i * 32, 215 + w, 138 + i * 32), radius=9, fill=(200, 200, 210))
+    for row in range(3):
+        y = 280 + row * 175
+        active = row == (step - 1) % 3
+        fill = accent if active else (225, 225, 232)
+        grow = int(10 * highlight) if active else 0
+        d.rounded_rectangle((80 - grow, y - grow, pw - 40 + grow, y + 135 + grow), radius=26, fill=fill)
+        d.ellipse((105, y + 35, 170, y + 100), fill=WHITE if active else (200, 200, 210))
+        d.rounded_rectangle((195, y + 45, pw - 80, y + 65), radius=10, fill=WHITE if active else (200, 200, 210))
+        d.rounded_rectangle((195, y + 80, pw - 160, y + 96), radius=8, fill=WHITE if active else (210, 210, 218))
+    return img
+
+
+def _check(d: ImageDraw.ImageDraw, x: int, y: int, size: int, color) -> None:
+    d.ellipse((x, y, x + size, y + size), fill=color)
+    d.line([(x + size * .25, y + size * .52), (x + size * .44, y + size * .7), (x + size * .76, y + size * .3)],
+           fill=WHITE, width=max(4, size // 9))
+
+
+def _pop(t_local: float, dur: float = 0.28) -> float:
+    """Escala de entrada com leve 'salto' (0.8 -> 1.06 -> 1)."""
+    if t_local >= dur:
+        return 1.0
+    x = t_local / dur
+    return 0.8 + 0.26 * math.sin(x * math.pi * 0.75) / math.sin(math.pi * 0.75) * (1 - 0.2 * x)
+
+
+def render(segs: list[dict], durations: list[float], audio: Path, output: Path, topic: dict) -> float:
+    total = sum(durations)
+    palette = PALETTES[sum(map(ord, str(topic.get("id", "")))) % len(PALETTES)]
+    accent = PINK if palette[1] != PINK else ORANGE
+    starts = [sum(durations[:i]) for i in range(len(durations))]
+    blocks = []
+    for seg in segs:
+        if seg["kind"] == "hook":
+            blocks.append(_text_block(seg["show"].upper(), 112, YELLOW, max_lines=5))
+        elif seg["kind"] == "step":
+            blocks.append(_text_block(seg["show"], 88, WHITE, max_lines=4, stroke=7))
+        else:
+            blocks.append(_text_block(seg["show"], 104, YELLOW, max_lines=2))
+    tag = _text_block("AGÊNCIA MKT INSTAGRAM", 34, WHITE, stroke=0, max_lines=1)
+    pills = [_text_block(x, 50, DARK, width=560, stroke=0, max_lines=1) for x in ("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")]
+    link = _text_block("LINK NA DESCRIÇÃO", 70, WHITE, max_lines=1, stroke=7)
+    channel = _text_block("VISITE O CANAL PARA MAIS DICAS", 40, WHITE, stroke=5, max_lines=2)
+
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(output)]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    frames = int(math.ceil(total * FPS))
+    for f in range(frames):
+        t = f / FPS
+        idx = max(i for i, s in enumerate(starts) if s <= t + 1e-6)
+        seg, tl = segs[idx], t - starts[idx]
+        frame = Image.fromarray(_background(t, palette)).convert("RGBA")
+        d = ImageDraw.Draw(frame)
+        # Barra de progresso + selo do canal (topo).
+        d.rounded_rectangle((60, 70, W - 60, 86), radius=8, fill=(255, 255, 255, 70))
+        d.rounded_rectangle((60, 70, 60 + int((W - 120) * min(1, t / total)), 86), radius=8, fill=YELLOW)
+        frame.alpha_composite(tag, ((W - tag.width) // 2, 105))
+        block = blocks[idx]
+        scale = _pop(tl)
+        shown = block.resize((max(1, int(block.width * scale)), max(1, int(block.height * scale))))
+        if seg["kind"] == "hook":
+            wobble = int(10 * math.sin(t * 7)) if tl > 0.3 else 0
+            frame.alpha_composite(shown, ((W - shown.width) // 2, 330 - (shown.height - block.height) // 2))
+            ph = _phone(0.0, 1, accent).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
+            ph = ph.resize((int(ph.width * 0.82), int(ph.height * 0.82)))
+            frame.alpha_composite(ph, ((W - ph.width) // 2, 330 + block.height + 40))
+        elif seg["kind"] == "step":
+            n = seg["n"]
+            # Número grande do passo.
+            r = int(95 * scale)
+            cx, cy = W // 2, 300
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=accent, outline=WHITE, width=8)
+            num = _font(int(120 * scale))
+            nw = d.textbbox((0, 0), str(n), font=num)
+            d.text((cx - (nw[2] - nw[0]) / 2 - nw[0], cy - (nw[3] - nw[1]) / 2 - nw[1]), str(n), font=num, fill=WHITE)
+            frame.alpha_composite(shown, ((W - shown.width) // 2, 430))
+            pulse = 0.5 + 0.5 * math.sin(t * 6)
+            ph = _phone(pulse, n, accent)
+            ph = ph.resize((int(ph.width * 0.86), int(ph.height * 0.86)))
+            slide = int(max(0.0, 1 - tl / 0.35) * 500)
+            frame.alpha_composite(ph, ((W - ph.width) // 2, 470 + block.height + slide))
+            # Passos concluídos.
+            for k in range(1, 4):
+                x = W // 2 - 150 + (k - 1) * 110
+                if k < n or (k == n and tl > 0.6):
+                    _check(d, x, H - 210, 80, GREEN)
+                else:
+                    d.ellipse((x, H - 210, x + 80, H - 130), outline=WHITE, width=6)
+        else:
+            frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
+            for k, pill in enumerate(pills):
+                appear = tl - 0.25 - k * 0.18
+                if appear <= 0:
+                    continue
+                s = _pop(appear)
+                bw, bh = int(640 * s), int(120 * s)
+                x0, y0 = (W - bw) // 2, 300 + block.height + 60 + k * 165
+                d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=60, fill=(255, 255, 255), outline=YELLOW, width=6)
+                d.text((x0 + 40, y0 + bh // 2 - 34), "+", font=_font(int(64 * s)), fill=accent)
+                p = pill.resize((max(1, int(pill.width * s)), max(1, int(pill.height * s))))
+                frame.alpha_composite(p, (x0 + (bw - p.width) // 2 + 20, y0 + (bh - p.height) // 2))
+            if tl > 1.0:
+                bounce = int(18 * abs(math.sin(t * 5)))
+                frame.alpha_composite(link, ((W - link.width) // 2, 1110))
+                ax, ay = W // 2, 1260 + bounce
+                d.polygon([(ax - 70, ay), (ax + 70, ay), (ax, ay + 90)], fill=YELLOW)
+            if tl > 1.6:
+                frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
+                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=(232, 25, 60))
+                sub = _font(52)
+                sw = d.textbbox((0, 0), "INSCREVA-SE", font=sub)[2]
+                d.text(((W - sw) / 2, 1638), "INSCREVA-SE", font=sub, fill=WHITE)
+        proc.stdin.write(frame.convert("RGB").tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("FFmpeg falhou ao montar o Short nativo.")
+    if not output.is_file() or output.stat().st_size < 150_000:
+        raise RuntimeError("MP4 do Short nativo ausente ou pequeno demais.")
+    print(f"INSTAGRAM_NATIVE_SHORT_RENDERED: {output.name} {W}x{H} {total:.1f}s {len(segs)} trechos")
+    return total
+
+
+def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path) -> dict:
+    """Gera áudio, legenda e MP4 do Short nativo. Retorna metadados úteis."""
+    segs = segments_for(topic)
+    engine, durations = make_audio(segs, audio, tts)
+    write_srt(segs, durations, subtitles)
+    total = render(segs, durations, audio, video, topic)
+    return {"audio_engine": engine, "duration": total, "segments": segs,
+            "narration": narration_text(segs), "hook": segs[0]["say"]}
+
+
+if __name__ == "__main__":  # prévia local: python shorts_native.py <id-do-tema>
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    topics = json.loads((Path(__file__).resolve().parent / "instagram_topics.json").read_text(encoding="utf-8"))
+    topic = next(t for t in topics if t["id"] == sys.argv[1])
+    print(json.dumps(segments_for(topic), ensure_ascii=False, indent=1))

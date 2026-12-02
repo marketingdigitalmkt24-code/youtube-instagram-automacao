@@ -84,6 +84,38 @@ def build_short_copy(topic: dict, angle: int, long_title: str, long_tags: list[s
     return narration, title, description, tags
 
 
+ICON_EMOJI = {"reels": "🎬", "chat": "💬", "chart": "📈", "grid": "🧩", "profile": "📱"}
+
+
+def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str, long_tags: list[str],
+                      offer_line: str, offer_name: str) -> tuple[str, str, list[str]]:
+    """Título curto de gancho (formato que viraliza em Shorts), descrição com link na 1ª linha e tags."""
+    from thumbnails import hook_for
+    emoji = ICON_EMOJI.get(hook_for(topic)[1], "📱")
+    title = f"{hook.rstrip()} {emoji} #instagram #shorts"
+    if len(title) > 100:
+        title = title[:100].rsplit(" ", 1)[0]
+    suffix = " | Seguidores Instagram"
+    core = long_title[: -len(suffix)] if long_title.endswith(suffix) else long_title
+    offer_url = re.search(r"https?://\S+", offer_line).group(0)
+    passos = "\n".join(f"{i}. {step}" for i, step in enumerate(steps, start=1))
+    description = (
+        f"{offer_line}\n"
+        f"{core}: resolva em 3 passos. Quer um impulso? Conheça os {offer_name} no link acima "
+        f"e veja mais dicas no canal {CHANNEL_NAME}.\n\n"
+        f"PASSO A PASSO\n{passos}\n\n"
+        f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n\n"
+        f"🔗 SEGUIDORES, CURTIDAS E VISUALIZAÇÕES: {offer_url}\n\n"
+        "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
+        "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
+        "#shorts #Instagram #DicasInstagram #SeguidoresInstagram"
+    )
+    tags = list(dict.fromkeys(["shorts", *long_tags]))
+    while sum(len(t) + 1 for t in tags) > 500:
+        tags.pop()
+    return title, description, tags
+
+
 def _font(size: int):
     from PIL import ImageFont
     return ImageFont.truetype(str(FONT), size=size)
