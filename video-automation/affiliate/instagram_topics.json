@@ -7898,5 +7898,20 @@
     "trend_published": "Thu, 10 Sep 2026 07:00:00 GMT",
     "trend_headline": "Instagram libera recurso para adicionar posts marcados ao perfil - Portal ABC do ABC",
     "editorial_status": "pending_review"
+  },
+  {
+    "id": "trend-d63ca9d97053",
+    "keyword": "Seguidores Instagram",
+    "subject": "Como usar a novidade do Instagram: Novo recurso do Instagram cria enquete interativa no St",
+    "search_keyword": "Seguidores Instagram",
+    "thumbnail_hook": "NOVIDADE DO INSTAGRAM",
+    "problem": "Você viu uma novidade do Instagram, mas ainda não sabe onde encontrar a função e como testar na sua conta.",
+    "tip": "A notícia informa: Novo recurso do Instagram cria enquete interativa no Stories &nbsp;&nbsp; VEJA. Para conferir, abra o Instagram, entre na área indicada pela notícia e veja se a função aparece na sua conta. Se estiver disponível, teste primeiro em um conteúdo simples. Compare o resultado com uma publicação anterior e só mantenha a mudança se ela ajudar seu público a entender, encontrar ou acompanhar seu perfil. A liberação pode variar entre contas.",
+    "campaign": "followers_growth",
+    "trend_kind": "news_update",
+    "trend_source": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNG91QVp5Ui00ZmxaS3RROGRTS2l2TlpFSGVmRWpjb1BKeUI5cVowT05WV2lXWU5EbHZ0TkRzcUZmQ2RsWS1aWFNQRTBxOXNyanl1dTVfZHlleDcyOWdCdlZKSmxEelBiNlRndGNSV05aNjhpZGp2dWl3cENqWjRaUEljTnNVSXpvYmFKQjBzRFR1UldpYlQyU1MtU2Q?oc=5",
+    "trend_published": "Wed, 04 Oct 2017 07:00:00 GMT",
+    "trend_headline": "Novo recurso do Instagram cria enquete interativa no Stories - VEJA",
+    "editorial_status": "pending_review"
   }
 ]
