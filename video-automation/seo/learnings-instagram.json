@@ -1,53 +1,319 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-02T06:05:52+00:00",
-  "videos_analyzed": 0,
-  "boost_terms": {},
-  "weak_terms": {},
+  "generated_at": "2026-12-03T08:02:50+00:00",
+  "videos_analyzed": 13,
+  "boost_terms": {
+    "shorts": 0.75,
+    "ver": 0.503,
+    "meus": 0.481,
+    "comentarios": 0.446,
+    "tiktok": 0.372,
+    "site": 0.306,
+    "postar": 0.306,
+    "graca": 0.306,
+    "dicas": 0.281,
+    "nada": 0.26
+  },
+  "weak_terms": {
+    "crescer": -0.667,
+    "stories": -0.5,
+    "nao": -0.5,
+    "fazer": -0.5,
+    "meu": -0.5,
+    "ganhar": -0.442,
+    "recuperar": -0.333,
+    "porque": -0.333,
+    "reels": -0.333,
+    "usar": -0.333,
+    "aparecem": -0.333,
+    "aparece": -0.333,
+    "youtube": -0.333
+  },
   "hook_scores": {},
-  "hour_scores": {},
-  "hour_stats": {},
-  "top_videos": [],
-  "low_videos": [],
-  "recommendations": [
-    "Ainda não há vídeos públicos com mais de 1 dia para analisar."
+  "hour_scores": {
+    "5": -0.2,
+    "6": 0.2,
+    "9": -0.2,
+    "10": -0.2,
+    "12": -0.2,
+    "13": -0.2,
+    "15": -0.2,
+    "17": 0.2,
+    "18": -0.19,
+    "19": 0.109,
+    "20": -0.2,
+    "21": -0.2,
+    "22": -0.153
+  },
+  "hour_stats": {
+    "5": {
+      "videos": 1,
+      "views_per_day": 1.524
+    },
+    "6": {
+      "videos": 1,
+      "views_per_day": 28.079
+    },
+    "9": {
+      "videos": 1,
+      "views_per_day": 1.099
+    },
+    "10": {
+      "videos": 1,
+      "views_per_day": 0.0
+    },
+    "12": {
+      "videos": 1,
+      "views_per_day": 1.759
+    },
+    "13": {
+      "videos": 1,
+      "views_per_day": 1.218
+    },
+    "15": {
+      "videos": 1,
+      "views_per_day": 1.291
+    },
+    "17": {
+      "videos": 1,
+      "views_per_day": 18.03
+    },
+    "18": {
+      "videos": 1,
+      "views_per_day": 2.782
+    },
+    "19": {
+      "videos": 1,
+      "views_per_day": 7.847
+    },
+    "20": {
+      "videos": 1,
+      "views_per_day": 0.729
+    },
+    "21": {
+      "videos": 1,
+      "views_per_day": 2.279
+    },
+    "22": {
+      "videos": 1,
+      "views_per_day": 3.16
+    }
+  },
+  "top_videos": [
+    {
+      "id": "jZipghOFSME",
+      "title": "Como limitar notificações e tempo no Instagram #shorts | Seguidores Instagram",
+      "views": 55,
+      "views_per_day": 28.079,
+      "engagement": 0.0
+    },
+    {
+      "id": "pxaz1hB27-Y",
+      "title": "Como ganhar mais curtidas no Instagram #shorts | Seguidores Instagram",
+      "views": 27,
+      "views_per_day": 18.03,
+      "engagement": 0.037
+    },
+    {
+      "id": "R5tvD5_mNu4",
+      "title": "Conta criador de conteúdo ou empresa: qual escolher no Instagram #shorts | Seguidores Instagram",
+      "views": 11,
+      "views_per_day": 7.847,
+      "engagement": 0.0
+    },
+    {
+      "id": "ykQL8J_GHkg",
+      "title": "Visualizações dos Stories caindo: como recuperar | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 3.16,
+      "engagement": 0.0
+    },
+    {
+      "id": "VJUhKU12rrY",
+      "title": "Instagram caiu: o que fazer e o que não fazer | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 2.782,
+      "engagement": 0.0
+    },
+    {
+      "id": "fYInM0eRDG0",
+      "title": "Como usar os Reels de teste no Instagram | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 2.279,
+      "engagement": 0.0
+    },
+    {
+      "id": "mXpBwIzKweQ",
+      "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 1.759,
+      "engagement": 0.0
+    },
+    {
+      "id": "HahUczdMzyw",
+      "title": "Como recuperar o Instagram hackeado | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 1.524,
+      "engagement": 0.0
+    },
+    {
+      "id": "g5smliLZ_1w",
+      "title": "Hashtags ainda funcionam no Instagram? Como usar certo | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 1.291,
+      "engagement": 0.0
+    },
+    {
+      "id": "rApqb3G2law",
+      "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 1.218,
+      "engagement": 0.0
+    }
   ],
+  "low_videos": [
+    {
+      "id": "Corl2ye3cEI",
+      "title": "Instagram diz senha incorreta mesmo com a senha certa | Seguidores Instagram",
+      "views": 0,
+      "views_per_day": 0.0,
+      "engagement": 0.0
+    },
+    {
+      "id": "mFpxV8mJ1y0",
+      "title": "Como responder comentários com um Reels | Seguidores Instagram",
+      "views": 1,
+      "views_per_day": 0.729,
+      "engagement": 0.0
+    },
+    {
+      "id": "C8RLTX6Fo4o",
+      "title": "Comentários não aparecem no Instagram: o que fazer | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 1.099,
+      "engagement": 0.0
+    },
+    {
+      "id": "rApqb3G2law",
+      "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 1.218,
+      "engagement": 0.0
+    },
+    {
+      "id": "g5smliLZ_1w",
+      "title": "Hashtags ainda funcionam no Instagram? Como usar certo | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 1.291,
+      "engagement": 0.0
+    },
+    {
+      "id": "HahUczdMzyw",
+      "title": "Como recuperar o Instagram hackeado | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 1.524,
+      "engagement": 0.0
+    },
+    {
+      "id": "mXpBwIzKweQ",
+      "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 1.759,
+      "engagement": 0.0
+    },
+    {
+      "id": "fYInM0eRDG0",
+      "title": "Como usar os Reels de teste no Instagram | Seguidores Instagram",
+      "views": 3,
+      "views_per_day": 2.279,
+      "engagement": 0.0
+    },
+    {
+      "id": "VJUhKU12rrY",
+      "title": "Instagram caiu: o que fazer e o que não fazer | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 2.782,
+      "engagement": 0.0
+    },
+    {
+      "id": "ykQL8J_GHkg",
+      "title": "Visualizações dos Stories caindo: como recuperar | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 3.16,
+      "engagement": 0.0
+    }
+  ],
+  "recommendations": [
+    "Títulos longos (>70) estão trazendo mais visualizações por dia.",
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): shorts, ver, meus, comentarios, tiktok, site, postar, graca, dicas, nada.",
+    "Termos abaixo da média (perdem prioridade): crescer, stories, nao, fazer, meu, ganhar, recuperar, porque.",
+    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 06h, 17h, 19h."
+  ],
+  "median_views_per_day": 1.759,
+  "mean_views_per_day": 5.369,
   "schedule_plans": {
-    "2026-12-02": [
-      "09:30",
-      "11:15",
-      "13:00",
-      "14:30",
-      "15:45",
-      "17:15",
-      "18:15",
-      "20:15",
-      "21:45",
-      "22:45"
-    ],
-    "2026-12-03": [
-      "07:30",
-      "09:15",
-      "10:15",
-      "11:45",
-      "13:30",
-      "14:30",
-      "15:45",
-      "17:15",
-      "21:45",
-      "22:45"
-    ],
-    "2026-12-04": [
-      "07:45",
-      "09:30",
-      "11:00",
-      "13:00",
-      "15:00",
-      "16:30",
-      "17:45",
-      "19:00",
-      "20:15",
-      "21:45"
-    ]
+    "2026-12-03": {
+      "videos": [
+        "09:45",
+        "12:00",
+        "16:15",
+        "19:00",
+        "20:30"
+      ],
+      "shorts": [
+        "07:30",
+        "08:15",
+        "11:00",
+        "13:00",
+        "14:15",
+        "15:30",
+        "17:00",
+        "18:00",
+        "21:30",
+        "22:30"
+      ]
+    },
+    "2026-12-04": {
+      "videos": [
+        "10:30",
+        "12:30",
+        "16:45",
+        "19:00",
+        "20:45"
+      ],
+      "shorts": [
+        "08:30",
+        "09:30",
+        "11:30",
+        "13:15",
+        "14:15",
+        "15:15",
+        "17:45",
+        "19:45",
+        "21:30",
+        "22:45"
+      ]
+    },
+    "2026-12-05": {
+      "videos": [
+        "10:15",
+        "12:15",
+        "16:30",
+        "19:00",
+        "20:45"
+      ],
+      "shorts": [
+        "07:30",
+        "08:30",
+        "13:15",
+        "14:00",
+        "14:45",
+        "15:45",
+        "17:15",
+        "20:00",
+        "22:00",
+        "22:45"
+      ]
+    }
   }
 }
