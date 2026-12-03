@@ -1,26 +1,26 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-03T08:02:50+00:00",
+  "generated_at": "2026-12-03T10:37:02+00:00",
   "videos_analyzed": 13,
   "boost_terms": {
     "shorts": 0.75,
-    "ver": 0.503,
-    "meus": 0.481,
-    "comentarios": 0.446,
-    "tiktok": 0.372,
-    "site": 0.306,
-    "postar": 0.306,
-    "graca": 0.306,
-    "dicas": 0.281,
-    "nada": 0.26
+    "ver": 0.514,
+    "meus": 0.491,
+    "comentarios": 0.461,
+    "tiktok": 0.395,
+    "postar": 0.307,
+    "graca": 0.307,
+    "site": 0.307,
+    "dicas": 0.26,
+    "nada": 0.257
   },
   "weak_terms": {
     "crescer": -0.667,
     "stories": -0.5,
     "nao": -0.5,
-    "fazer": -0.5,
     "meu": -0.5,
-    "ganhar": -0.442,
+    "fazer": -0.5,
+    "ganhar": -0.451,
     "recuperar": -0.333,
     "porque": -0.333,
     "reels": -0.333,
@@ -39,24 +39,24 @@
     "13": -0.2,
     "15": -0.2,
     "17": 0.2,
-    "18": -0.19,
-    "19": 0.109,
+    "18": -0.199,
+    "19": 0.099,
     "20": -0.2,
     "21": -0.2,
-    "22": -0.153
+    "22": -0.165
   },
   "hour_stats": {
     "5": {
       "videos": 1,
-      "views_per_day": 1.524
+      "views_per_day": 1.446
     },
     "6": {
       "videos": 1,
-      "views_per_day": 28.079
+      "views_per_day": 26.624
     },
     "9": {
       "videos": 1,
-      "views_per_day": 1.099
+      "views_per_day": 2.076
     },
     "10": {
       "videos": 1,
@@ -64,39 +64,39 @@
     },
     "12": {
       "videos": 1,
-      "views_per_day": 1.759
+      "views_per_day": 1.655
     },
     "13": {
       "videos": 1,
-      "views_per_day": 1.218
+      "views_per_day": 1.144
     },
     "15": {
       "videos": 1,
-      "views_per_day": 1.291
+      "views_per_day": 1.208
     },
     "17": {
       "videos": 1,
-      "views_per_day": 18.03
+      "views_per_day": 17.45
     },
     "18": {
       "videos": 1,
-      "views_per_day": 2.782
+      "views_per_day": 2.589
     },
     "19": {
       "videos": 1,
-      "views_per_day": 7.847
+      "views_per_day": 7.29
     },
     "20": {
       "videos": 1,
-      "views_per_day": 0.729
+      "views_per_day": 0.676
     },
     "21": {
       "videos": 1,
-      "views_per_day": 2.279
+      "views_per_day": 2.107
     },
     "22": {
       "videos": 1,
-      "views_per_day": 3.16
+      "views_per_day": 2.913
     }
   },
   "top_videos": [
@@ -104,70 +104,70 @@
       "id": "jZipghOFSME",
       "title": "Como limitar notificações e tempo no Instagram #shorts | Seguidores Instagram",
       "views": 55,
-      "views_per_day": 28.079,
+      "views_per_day": 26.624,
       "engagement": 0.0
     },
     {
       "id": "pxaz1hB27-Y",
       "title": "Como ganhar mais curtidas no Instagram #shorts | Seguidores Instagram",
-      "views": 27,
-      "views_per_day": 18.03,
-      "engagement": 0.037
+      "views": 28,
+      "views_per_day": 17.45,
+      "engagement": 0.0357
     },
     {
       "id": "R5tvD5_mNu4",
       "title": "Conta criador de conteúdo ou empresa: qual escolher no Instagram #shorts | Seguidores Instagram",
       "views": 11,
-      "views_per_day": 7.847,
+      "views_per_day": 7.29,
       "engagement": 0.0
     },
     {
       "id": "ykQL8J_GHkg",
       "title": "Visualizações dos Stories caindo: como recuperar | Seguidores Instagram",
       "views": 4,
-      "views_per_day": 3.16,
+      "views_per_day": 2.913,
       "engagement": 0.0
     },
     {
       "id": "VJUhKU12rrY",
       "title": "Instagram caiu: o que fazer e o que não fazer | Seguidores Instagram",
       "views": 4,
-      "views_per_day": 2.782,
+      "views_per_day": 2.589,
       "engagement": 0.0
     },
     {
       "id": "fYInM0eRDG0",
       "title": "Como usar os Reels de teste no Instagram | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 2.279,
+      "views_per_day": 2.107,
+      "engagement": 0.0
+    },
+    {
+      "id": "C8RLTX6Fo4o",
+      "title": "Comentários não aparecem no Instagram: o que fazer | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 2.076,
       "engagement": 0.0
     },
     {
       "id": "mXpBwIzKweQ",
       "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 1.759,
+      "views_per_day": 1.655,
       "engagement": 0.0
     },
     {
       "id": "HahUczdMzyw",
       "title": "Como recuperar o Instagram hackeado | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 1.524,
+      "views_per_day": 1.446,
       "engagement": 0.0
     },
     {
       "id": "g5smliLZ_1w",
       "title": "Hashtags ainda funcionam no Instagram? Como usar certo | Seguidores Instagram",
       "views": 2,
-      "views_per_day": 1.291,
-      "engagement": 0.0
-    },
-    {
-      "id": "rApqb3G2law",
-      "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
-      "views": 2,
-      "views_per_day": 1.218,
+      "views_per_day": 1.208,
       "engagement": 0.0
     }
   ],
@@ -183,74 +183,74 @@
       "id": "mFpxV8mJ1y0",
       "title": "Como responder comentários com um Reels | Seguidores Instagram",
       "views": 1,
-      "views_per_day": 0.729,
-      "engagement": 0.0
-    },
-    {
-      "id": "C8RLTX6Fo4o",
-      "title": "Comentários não aparecem no Instagram: o que fazer | Seguidores Instagram",
-      "views": 2,
-      "views_per_day": 1.099,
+      "views_per_day": 0.676,
       "engagement": 0.0
     },
     {
       "id": "rApqb3G2law",
       "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
       "views": 2,
-      "views_per_day": 1.218,
+      "views_per_day": 1.144,
       "engagement": 0.0
     },
     {
       "id": "g5smliLZ_1w",
       "title": "Hashtags ainda funcionam no Instagram? Como usar certo | Seguidores Instagram",
       "views": 2,
-      "views_per_day": 1.291,
+      "views_per_day": 1.208,
       "engagement": 0.0
     },
     {
       "id": "HahUczdMzyw",
       "title": "Como recuperar o Instagram hackeado | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 1.524,
+      "views_per_day": 1.446,
       "engagement": 0.0
     },
     {
       "id": "mXpBwIzKweQ",
       "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 1.759,
+      "views_per_day": 1.655,
+      "engagement": 0.0
+    },
+    {
+      "id": "C8RLTX6Fo4o",
+      "title": "Comentários não aparecem no Instagram: o que fazer | Seguidores Instagram",
+      "views": 4,
+      "views_per_day": 2.076,
       "engagement": 0.0
     },
     {
       "id": "fYInM0eRDG0",
       "title": "Como usar os Reels de teste no Instagram | Seguidores Instagram",
       "views": 3,
-      "views_per_day": 2.279,
+      "views_per_day": 2.107,
       "engagement": 0.0
     },
     {
       "id": "VJUhKU12rrY",
       "title": "Instagram caiu: o que fazer e o que não fazer | Seguidores Instagram",
       "views": 4,
-      "views_per_day": 2.782,
+      "views_per_day": 2.589,
       "engagement": 0.0
     },
     {
       "id": "ykQL8J_GHkg",
       "title": "Visualizações dos Stories caindo: como recuperar | Seguidores Instagram",
       "views": 4,
-      "views_per_day": 3.16,
+      "views_per_day": 2.913,
       "engagement": 0.0
     }
   ],
   "recommendations": [
     "Títulos longos (>70) estão trazendo mais visualizações por dia.",
-    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): shorts, ver, meus, comentarios, tiktok, site, postar, graca, dicas, nada.",
-    "Termos abaixo da média (perdem prioridade): crescer, stories, nao, fazer, meu, ganhar, recuperar, porque.",
-    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 06h, 17h, 19h."
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): shorts, ver, meus, comentarios, tiktok, postar, graca, site, dicas, nada.",
+    "Termos abaixo da média (perdem prioridade): crescer, stories, nao, meu, fazer, ganhar, recuperar, porque.",
+    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 06h, 17h."
   ],
-  "median_views_per_day": 1.759,
-  "mean_views_per_day": 5.369,
+  "median_views_per_day": 2.076,
+  "mean_views_per_day": 5.168,
   "schedule_plans": {
     "2026-12-03": {
       "videos": [
