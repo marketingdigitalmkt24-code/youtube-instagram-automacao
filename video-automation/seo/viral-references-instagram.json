@@ -15,28 +15,27 @@
  ],
  "patterns": {
   "videos": 40,
-  "median_seconds": 42.0,
+  "median_seconds": 41.5,
   "share_under_30s": 0.3,
   "share_question_title": 0.05,
-  "share_emoji_title": 0.23,
-  "median_title_chars": 75.0,
+  "share_emoji_title": 0.15,
+  "median_title_chars": 72.0,
   "common_openings": [
    "sucesso no",
    "siga-me no",
-   "como ganhar",
+   "crescer no",
    "segui nosso",
+   "como ganhar",
    "você não",
+   "te mostro",
    "😱⚠️🔴 o",
    "dicas da",
-   "3 coisas",
-   "conmebol libertadores",
-   "dica sobre"
+   "3 coisas"
   ],
   "common_words": [
    "crescer",
-   "seguidores",
    "dica",
-   "ganhar",
+   "segue",
    "sucesso",
    "youtube",
    "quer",
@@ -47,20 +46,33 @@
    "canal",
    "siga",
    "academia",
+   "muse",
    "nova",
    "mais",
    "engajamento",
+   "viralizar",
    "diárias",
    "treino",
    "teamfit",
    "foryou",
    "personaltrainer",
-   "rápido",
-   "muse",
-   "avine"
+   "ganhar",
+   "meta"
   ]
  },
  "top": [
+  {
+   "id": "fg85attiYfw",
+   "url": "https://youtube.com/shorts/fg85attiYfw",
+   "title": "Te mostro como usar o Muse, a IA da Meta, para descobrir quem não te segue de volta no Instagram!",
+   "channel": "Joás Benoit ",
+   "published": "2026-12-04T00:20:39Z",
+   "seconds": 84,
+   "views": 8402,
+   "views_per_hour": 200.2,
+   "likes": 191,
+   "comments": 10
+  },
   {
    "id": "r2DbEjnzOKw",
    "url": "https://youtube.com/shorts/r2DbEjnzOKw",
@@ -68,22 +80,10 @@
    "channel": "Tony Tutoriais",
    "published": "2026-12-03T23:49:02Z",
    "seconds": 83,
-   "views": 4397,
-   "views_per_hour": 142.3,
-   "likes": 42,
-   "comments": 5
-  },
-  {
-   "id": "qGdHEDbd5eM",
-   "url": "https://youtube.com/shorts/qGdHEDbd5eM",
-   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
-   "channel": "Prof.Fernandao Personal Diferenciado ",
-   "published": "2026-12-04T17:26:59Z",
-   "seconds": 42,
-   "views": 1123,
-   "views_per_hour": 84.6,
-   "likes": 11,
-   "comments": 0
+   "views": 5859,
+   "views_per_hour": 137.9,
+   "likes": 51,
+   "comments": 6
   },
   {
    "id": "p2n5q3xEdXQ",
@@ -92,9 +92,21 @@
    "channel": "   Avine - De Tudo - Alto Tietê",
    "published": "2026-11-29T01:45:16Z",
    "seconds": 12,
-   "views": 12489,
-   "views_per_hour": 83.8,
+   "views": 12501,
+   "views_per_hour": 77.9,
    "likes": 30,
+   "comments": 0
+  },
+  {
+   "id": "a2q3OMJ7jUQ",
+   "url": "https://youtube.com/shorts/a2q3OMJ7jUQ",
+   "title": "Crescer no Instagram || Me chama na rede vizinha @mariliamede",
+   "channel": "Marília Medeiros",
+   "published": "2026-12-04T21:11:56Z",
+   "seconds": 8,
+   "views": 1242,
+   "views_per_hour": 58.8,
+   "likes": 9,
    "comments": 0
   },
   {
@@ -104,10 +116,22 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-03T09:44:23Z",
    "seconds": 43,
-   "views": 2930,
-   "views_per_hour": 65.1,
+   "views": 2932,
+   "views_per_hour": 51.8,
    "likes": 30,
    "comments": 4
+  },
+  {
+   "id": "qGdHEDbd5eM",
+   "url": "https://youtube.com/shorts/qGdHEDbd5eM",
+   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
+   "channel": "Prof.Fernandao Personal Diferenciado ",
+   "published": "2026-12-04T17:26:59Z",
+   "seconds": 42,
+   "views": 1124,
+   "views_per_hour": 45.2,
+   "likes": 11,
+   "comments": 0
   },
   {
    "id": "iCbHB5HW-v8",
@@ -116,9 +140,9 @@
    "channel": "Luca Amann",
    "published": "2026-12-03T21:00:39Z",
    "seconds": 57,
-   "views": 1330,
-   "views_per_hour": 39.5,
-   "likes": 40,
+   "views": 1361,
+   "views_per_hour": 30.0,
+   "likes": 41,
    "comments": 4
   },
   {
@@ -128,9 +152,9 @@
    "channel": "TL-HIGIENIZAÇÃO ",
    "published": "2026-12-03T17:47:42Z",
    "seconds": 8,
-   "views": 1066,
-   "views_per_hour": 28.9,
-   "likes": 8,
+   "views": 1206,
+   "views_per_hour": 24.9,
+   "likes": 10,
    "comments": 1
   },
   {
@@ -140,8 +164,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-03T09:46:03Z",
    "seconds": 34,
-   "views": 1218,
-   "views_per_hour": 27.1,
+   "views": 1219,
+   "views_per_hour": 21.6,
    "likes": 17,
    "comments": 0
   },
@@ -152,8 +176,8 @@
    "channel": "TL-HIGIENIZAÇÃO ",
    "published": "2026-12-02T16:14:41Z",
    "seconds": 10,
-   "views": 1239,
-   "views_per_hour": 19.8,
+   "views": 1238,
+   "views_per_hour": 16.7,
    "likes": 8,
    "comments": 0
   },
@@ -165,7 +189,7 @@
    "published": "2026-11-24T21:00:30Z",
    "seconds": 43,
    "views": 2860,
-   "views_per_hour": 11.5,
+   "views_per_hour": 10.9,
    "likes": 18,
    "comments": 2
   },
@@ -177,8 +201,20 @@
    "published": "2026-11-29T23:37:34Z",
    "seconds": 39,
    "views": 1333,
-   "views_per_hour": 10.5,
+   "views_per_hour": 9.6,
    "likes": 17,
+   "comments": 0
+  },
+  {
+   "id": "t9uB7rGjxP4",
+   "url": "https://youtube.com/shorts/t9uB7rGjxP4",
+   "title": "Instalação de coifa #dica #construção #eletricista #instagram @Ferdinandoconstruções",
+   "channel": "Ferdinando construções ",
+   "published": "2026-11-30T01:23:17Z",
+   "seconds": 65,
+   "views": 1284,
+   "views_per_hour": 9.4,
+   "likes": 15,
    "comments": 0
   },
   {
@@ -189,21 +225,9 @@
    "published": "2026-12-02T15:20:56Z",
    "seconds": 30,
    "views": 651,
-   "views_per_hour": 10.3,
+   "views_per_hour": 8.7,
    "likes": 7,
    "comments": 4
-  },
-  {
-   "id": "t9uB7rGjxP4",
-   "url": "https://youtube.com/shorts/t9uB7rGjxP4",
-   "title": "Instalação de coifa #dica #construção #eletricista #instagram @Ferdinandoconstruções",
-   "channel": "Ferdinando construções ",
-   "published": "2026-11-30T01:23:17Z",
-   "seconds": 65,
-   "views": 1284,
-   "views_per_hour": 10.2,
-   "likes": 15,
-   "comments": 0
   },
   {
    "id": "_DxDvTO0PGI",
@@ -212,34 +236,34 @@
    "channel": "Kevinhooriginal",
    "published": "2026-11-30T14:00:42Z",
    "seconds": 19,
-   "views": 966,
-   "views_per_hour": 8.6,
+   "views": 968,
+   "views_per_hour": 7.8,
    "likes": 7,
    "comments": 0
   },
   {
-   "id": "6uH3xPY9oZY",
-   "url": "https://youtube.com/shorts/6uH3xPY9oZY",
-   "title": "Invadiram sua conta do Instagram e estão pedindo pix? Faça isso. #bloqueiodeconta #direitodigital",
-   "channel": "Alex Barboza",
-   "published": "2026-11-26T12:48:16Z",
-   "seconds": 42,
-   "views": 1705,
-   "views_per_hour": 8.1,
-   "likes": 59,
-   "comments": 3
+   "id": "foCTvz1vd5o",
+   "url": "https://youtube.com/shorts/foCTvz1vd5o",
+   "title": "Shorts): O verdadeiro segredo para viralizar #shorts #viral #ia",
+   "channel": "Doug Tudo dicas",
+   "published": "2026-11-28T20:40:45Z",
+   "seconds": 82,
+   "views": 1297,
+   "views_per_hour": 7.8,
+   "likes": 54,
+   "comments": 1
   },
   {
-   "id": "8FKlAeWowJ4",
-   "url": "https://youtube.com/shorts/8FKlAeWowJ4",
-   "title": "Uma Dica Ridiculamente Simples Para Aumentar Seu Alcance no Instagram -196/365",
-   "channel": "Erico Rocha",
-   "published": "2026-12-01T13:33:01Z",
-   "seconds": 112,
-   "views": 548,
-   "views_per_hour": 6.1,
-   "likes": 44,
-   "comments": 2
+   "id": "sLMI--lzoB4",
+   "url": "https://youtube.com/shorts/sLMI--lzoB4",
+   "title": "Nós segue no Instagram @pipocasgourmetdatay_  #pipocas #bahia #viralizar #pipocanopote",
+   "channel": "Pipocas Gourmet da Tay ",
+   "published": "2026-11-28T03:57:22Z",
+   "seconds": 41,
+   "views": 1223,
+   "views_per_hour": 6.7,
+   "likes": 17,
+   "comments": 1
   },
   {
    "id": "BwWabZBmuqA",
@@ -249,20 +273,32 @@
    "published": "2026-11-24T16:53:07Z",
    "seconds": 9,
    "views": 1511,
-   "views_per_hour": 6.0,
+   "views_per_hour": 5.7,
    "likes": 7,
    "comments": 0
   },
   {
-   "id": "S-TL1S8sK5Q",
-   "url": "https://youtube.com/shorts/S-TL1S8sK5Q",
-   "title": "Nathalia Valente rebate acusação de que engravidou para ganhar engajamento",
-   "channel": "ND Mais",
-   "published": "2026-12-02T18:25:36Z",
-   "seconds": 58,
-   "views": 329,
+   "id": "8FKlAeWowJ4",
+   "url": "https://youtube.com/shorts/8FKlAeWowJ4",
+   "title": "Uma Dica Ridiculamente Simples Para Aumentar Seu Alcance no Instagram -196/365",
+   "channel": "Erico Rocha",
+   "published": "2026-12-01T13:33:01Z",
+   "seconds": 112,
+   "views": 556,
    "views_per_hour": 5.5,
-   "likes": 10,
+   "likes": 44,
+   "comments": 2
+  },
+  {
+   "id": "szT9Z54KX8w",
+   "url": "https://youtube.com/shorts/szT9Z54KX8w",
+   "title": "Aprenda nesse vídeo, como baixar reels no Instagram da maneira certa!",
+   "channel": "GaHH UP!",
+   "published": "2026-11-25T23:21:53Z",
+   "seconds": 62,
+   "views": 1245,
+   "views_per_hour": 5.3,
+   "likes": 23,
    "comments": 0
   },
   {
@@ -272,10 +308,22 @@
    "channel": "Amanda Cichineli ",
    "published": "2026-11-24T09:00:38Z",
    "seconds": 66,
-   "views": 1368,
-   "views_per_hour": 5.2,
-   "likes": 31,
+   "views": 1392,
+   "views_per_hour": 5.1,
+   "likes": 33,
    "comments": 2
+  },
+  {
+   "id": "iyHPNI2cUSg",
+   "url": "https://youtube.com/shorts/iyHPNI2cUSg",
+   "title": "Ideias de vídeos para viralizar no Instagram e vender sem vender",
+   "channel": "Colabora Cast ",
+   "published": "2026-11-26T23:16:46Z",
+   "seconds": 34,
+   "views": 1086,
+   "views_per_hour": 5.1,
+   "likes": 28,
+   "comments": 0
   },
   {
    "id": "vSWb8fcoAzw",
@@ -285,7 +333,7 @@
    "published": "2026-11-24T16:56:14Z",
    "seconds": 6,
    "views": 1311,
-   "views_per_hour": 5.2,
+   "views_per_hour": 4.9,
    "likes": 5,
    "comments": 0
   },
@@ -297,7 +345,7 @@
    "published": "2026-11-27T10:00:24Z",
    "seconds": 73,
    "views": 945,
-   "views_per_hour": 5.0,
+   "views_per_hour": 4.7,
    "likes": 12,
    "comments": 0
   },
@@ -309,8 +357,20 @@
    "published": "2026-11-24T16:53:47Z",
    "seconds": 7,
    "views": 1233,
-   "views_per_hour": 4.9,
+   "views_per_hour": 4.6,
    "likes": 6,
+   "comments": 0
+  },
+  {
+   "id": "S-TL1S8sK5Q",
+   "url": "https://youtube.com/shorts/S-TL1S8sK5Q",
+   "title": "Nathalia Valente rebate acusação de que engravidou para ganhar engajamento",
+   "channel": "ND Mais",
+   "published": "2026-12-02T18:25:36Z",
+   "seconds": 58,
+   "views": 329,
+   "views_per_hour": 4.6,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -320,10 +380,22 @@
    "channel": "Pablo Santos",
    "published": "2026-11-22T15:00:19Z",
    "seconds": 89,
-   "views": 1428,
-   "views_per_hour": 4.7,
+   "views": 1434,
+   "views_per_hour": 4.5,
    "likes": 20,
    "comments": 0
+  },
+  {
+   "id": "U6jjp4Q4efE",
+   "url": "https://youtube.com/shorts/U6jjp4Q4efE",
+   "title": "COMO CRIAR SÉRIES NO INSTAGRAM? NOVO RECURSO!",
+   "channel": "Renan Costa",
+   "published": "2026-11-23T21:00:07Z",
+   "seconds": 63,
+   "views": 1255,
+   "views_per_hour": 4.4,
+   "likes": 39,
+   "comments": 9
   },
   {
    "id": "uzdHfWcweuo",
@@ -333,7 +405,7 @@
    "published": "2026-11-29T00:26:44Z",
    "seconds": 11,
    "views": 567,
-   "views_per_hour": 3.8,
+   "views_per_hour": 3.5,
    "likes": 14,
    "comments": 1
   },
@@ -345,7 +417,7 @@
    "published": "2026-11-24T14:32:07Z",
    "seconds": 19,
    "views": 923,
-   "views_per_hour": 3.6,
+   "views_per_hour": 3.4,
    "likes": 26,
    "comments": 0
   },
@@ -357,7 +429,7 @@
    "published": "2026-11-22T16:33:17Z",
    "seconds": 43,
    "views": 1056,
-   "views_per_hour": 3.5,
+   "views_per_hour": 3.4,
    "likes": 13,
    "comments": 0
   },
@@ -368,8 +440,8 @@
    "channel": "Sua Luz Mulher",
    "published": "2026-11-27T19:00:38Z",
    "seconds": 37,
-   "views": 622,
-   "views_per_hour": 3.5,
+   "views": 627,
+   "views_per_hour": 3.3,
    "likes": 11,
    "comments": 0
   },
@@ -381,7 +453,7 @@
    "published": "2026-11-24T15:00:19Z",
    "seconds": 41,
    "views": 844,
-   "views_per_hour": 3.3,
+   "views_per_hour": 3.2,
    "likes": 11,
    "comments": 0
   },
@@ -392,22 +464,10 @@
    "channel": "Vitoria Arduin",
    "published": "2026-11-26T22:22:38Z",
    "seconds": 37,
-   "views": 618,
-   "views_per_hour": 3.1,
-   "likes": 15,
-   "comments": 2
-  },
-  {
-   "id": "voTlXybd1Mg",
-   "url": "https://youtube.com/shorts/voTlXybd1Mg",
-   "title": "Você não precisa postar cinco Reels por dia para crescer no Instagram!",
-   "channel": "Sadir Venturin Junior",
-   "published": "2026-12-02T15:00:14Z",
-   "seconds": 25,
-   "views": 189,
+   "views": 642,
    "views_per_hour": 3.0,
-   "likes": 1,
-   "comments": 0
+   "likes": 16,
+   "comments": 2
   },
   {
    "id": "_UEnlIvkzF8",
@@ -416,8 +476,8 @@
    "channel": "Js tutoriais ",
    "published": "2026-11-27T11:40:22Z",
    "seconds": 110,
-   "views": 513,
-   "views_per_hour": 2.7,
+   "views": 514,
+   "views_per_hour": 2.6,
    "likes": 9,
    "comments": 0
   },
@@ -428,10 +488,22 @@
    "channel": "Vik Barboss",
    "published": "2026-11-26T17:51:53Z",
    "seconds": 120,
-   "views": 554,
-   "views_per_hour": 2.7,
+   "views": 567,
+   "views_per_hour": 2.6,
    "likes": 20,
    "comments": 2
+  },
+  {
+   "id": "voTlXybd1Mg",
+   "url": "https://youtube.com/shorts/voTlXybd1Mg",
+   "title": "Você não precisa postar cinco Reels por dia para crescer no Instagram!",
+   "channel": "Sadir Venturin Junior",
+   "published": "2026-12-02T15:00:14Z",
+   "seconds": 25,
+   "views": 191,
+   "views_per_hour": 2.5,
+   "likes": 1,
+   "comments": 0
   },
   {
    "id": "v68PMBTYWlQ",
@@ -441,7 +513,7 @@
    "published": "2026-11-29T18:23:55Z",
    "seconds": 37,
    "views": 308,
-   "views_per_hour": 2.3,
+   "views_per_hour": 2.1,
    "likes": 3,
    "comments": 0
   },
@@ -465,81 +537,9 @@
    "published": "2026-11-27T17:30:35Z",
    "seconds": 66,
    "views": 303,
-   "views_per_hour": 1.7,
+   "views_per_hour": 1.6,
    "likes": 3,
    "comments": 0
-  },
-  {
-   "id": "VhMTJlMor9U",
-   "url": "https://youtube.com/shorts/VhMTJlMor9U",
-   "title": "O que é ruim, bom e excelente para crescer no instagram e ganhar seguidores",
-   "channel": "Daniel Medeiros",
-   "published": "2026-12-02T20:00:12Z",
-   "seconds": 24,
-   "views": 96,
-   "views_per_hour": 1.6,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "6KPqessRriI",
-   "url": "https://youtube.com/shorts/6KPqessRriI",
-   "title": "📈 Como Comprar Seguidores Reais no Instagram | Guia Atualizado e Completo 2026",
-   "channel": "Potencializei",
-   "published": "2026-11-22T15:08:29Z",
-   "seconds": 169,
-   "views": 450,
-   "views_per_hour": 1.5,
-   "likes": 8,
-   "comments": 1
-  },
-  {
-   "id": "Pad-BDtfgPM",
-   "url": "https://youtube.com/shorts/Pad-BDtfgPM",
-   "title": "Como Ganhar Seguidores no Instagram Grátis Sem Senha | APP NOVO (2026)",
-   "channel": "Lara Mídias",
-   "published": "2026-12-02T00:17:41Z",
-   "seconds": 169,
-   "views": 107,
-   "views_per_hour": 1.4,
-   "likes": 5,
-   "comments": 2
-  },
-  {
-   "id": "lvrcX9UQ6cw",
-   "url": "https://youtube.com/shorts/lvrcX9UQ6cw",
-   "title": "Instagram e Facebook baniram minha conta. #obra #pedreiro #dica #monetisasifacebook",
-   "channel": "Tandes Pontes",
-   "published": "2026-11-24T18:45:57Z",
-   "seconds": 65,
-   "views": 330,
-   "views_per_hour": 1.3,
-   "likes": 6,
-   "comments": 0
-  },
-  {
-   "id": "phXIFgmBZJE",
-   "url": "https://youtube.com/shorts/phXIFgmBZJE",
-   "title": "O Segredo Revelado para Ganhar Milhares de Seguidores Rápido! 🚀📈",
-   "channel": "PODVIMHOUSE [PODCAST, GAMEPLAY, VLOGS E NOTÍCIAS]",
-   "published": "2026-11-27T21:00:20Z",
-   "seconds": 37,
-   "views": 205,
-   "views_per_hour": 1.2,
-   "likes": 1,
-   "comments": 0
-  },
-  {
-   "id": "33QxZ-q26kQ",
-   "url": "https://youtube.com/shorts/33QxZ-q26kQ",
-   "title": "👑 COMO COMPRAR SEGUIDORES NO INSTAGRAM COM SEGURANÇA | GUIA DEFINITIVO 2026",
-   "channel": "Potencializei",
-   "published": "2026-11-27T22:45:44Z",
-   "seconds": 169,
-   "views": 195,
-   "views_per_hour": 1.1,
-   "likes": 1,
-   "comments": 1
   }
  ],
  "rule": "Referência de tema, gancho e duração; nunca copiar vídeo, roteiro ou arte de outro canal."

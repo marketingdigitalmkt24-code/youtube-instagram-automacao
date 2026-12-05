@@ -1,220 +1,226 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-05T08:02:06+00:00",
-  "videos_analyzed": 43,
+  "generated_at": "2026-12-05T17:28:29+00:00",
+  "videos_analyzed": 50,
   "boost_terms": {
     "ninguem": 1.0,
-    "quando": 0.986,
-    "comentar": 0.883,
-    "shorts": 0.871,
-    "trafego": 0.709,
-    "pago": 0.709,
-    "resolver": 0.708,
-    "entra": 0.708,
-    "fazer": 0.699,
-    "abre": 0.697,
-    "seguir": 0.686,
-    "app": 0.685,
-    "nao": 0.684,
-    "postar": 0.574,
-    "colocar": 0.558,
-    "abrindo": 0.492,
-    "musicas": 0.491,
-    "conta": 0.43,
-    "esta": 0.385,
-    "atualiza": 0.385,
-    "ver": 0.343,
-    "marketing": 0.339,
-    "digital": 0.339,
-    "celular": 0.264,
-    "aparece": 0.26,
-    "perfil": 0.219,
-    "pelo": 0.19,
-    "minha": 0.187,
-    "nada": 0.178,
-    "site": 0.17
+    "quando": 0.943,
+    "seguir": 0.851,
+    "comentar": 0.851,
+    "shorts": 0.808,
+    "pago": 0.728,
+    "trafego": 0.728,
+    "resolver": 0.676,
+    "entra": 0.669,
+    "app": 0.658,
+    "abre": 0.635,
+    "nao": 0.622,
+    "postar": 0.538,
+    "quer": 0.52,
+    "fazer": 0.5,
+    "colocar": 0.497,
+    "abrindo": 0.46,
+    "musicas": 0.428,
+    "pessoal": 0.378,
+    "conta": 0.362,
+    "atualiza": 0.343,
+    "esta": 0.343,
+    "perfil": 0.308,
+    "ver": 0.287,
+    "site": 0.257,
+    "marketing": 0.255,
+    "digital": 0.255,
+    "celular": 0.255,
+    "2026": 0.249,
+    "aparece": 0.241,
+    "nada": 0.221,
+    "aparecem": 0.157,
+    "galeria": 0.153,
+    "fotos": 0.153,
+    "graca": 0.15
   },
   "weak_terms": {
-    "stories": -0.999,
-    "recuperar": -0.683,
-    "whatsapp": -0.638,
-    "comentarios": -0.594,
-    "crescer": -0.588,
+    "stories": -1.0,
+    "mudar": -0.833,
+    "recuperar": -0.768,
+    "crescer": -0.717,
+    "story": -0.61,
+    "comentarios": -0.606,
+    "dicas": -0.528,
+    "video": -0.52,
+    "reels": -0.51,
+    "usar": -0.509,
+    "porque": -0.503,
     "tirar": -0.5,
     "empresa": -0.5,
-    "mudar": -0.5,
-    "usar": -0.5,
-    "porque": -0.492,
-    "tiktok": -0.444,
-    "facebook": -0.412,
-    "dicas": -0.39,
-    "story": -0.335
+    "posts": -0.499,
+    "tiktok": -0.49
   },
   "hook_scores": {},
   "hour_scores": {
     "5": -0.2,
-    "6": -0.097,
+    "6": -0.094,
     "7": 0.2,
-    "8": 0.267,
-    "9": -0.212,
-    "10": -0.4,
-    "11": 0.221,
-    "12": -0.6,
-    "13": 0.565,
-    "14": -0.086,
-    "15": 0.302,
+    "8": 0.495,
+    "9": 0.194,
+    "10": -0.6,
+    "11": 0.335,
+    "12": -0.8,
+    "13": 0.65,
+    "14": 0.064,
+    "15": 0.235,
     "16": -0.4,
-    "17": 0.068,
+    "17": -0.019,
     "18": 0.6,
     "19": -0.6,
     "20": -0.6,
-    "21": -0.469,
-    "22": -0.098
+    "21": -0.54,
+    "22": -0.134
   },
   "hour_stats": {
     "5": {
       "videos": 1,
-      "views_per_day": 0.756
+      "views_per_day": 0.688
     },
     "6": {
       "videos": 1,
-      "views_per_day": 14.148
+      "views_per_day": 12.869
     },
     "7": {
       "videos": 1,
-      "views_per_day": 48.076
+      "views_per_day": 39.805
     },
     "8": {
-      "videos": 2,
-      "views_per_day": 31.427
+      "videos": 3,
+      "views_per_day": 31.56
     },
     "9": {
-      "videos": 3,
-      "views_per_day": 15.467
+      "videos": 4,
+      "views_per_day": 21.065
     },
     "10": {
-      "videos": 2,
-      "views_per_day": 0.363
+      "videos": 3,
+      "views_per_day": 0.499
     },
     "11": {
-      "videos": 2,
-      "views_per_day": 28.992
+      "videos": 3,
+      "views_per_day": 26.223
     },
     "12": {
-      "videos": 3,
-      "views_per_day": 1.121
+      "videos": 4,
+      "views_per_day": 0.729
     },
     "13": {
-      "videos": 3,
-      "views_per_day": 37.952
+      "videos": 4,
+      "views_per_day": 31.284
     },
     "14": {
-      "videos": 2,
-      "views_per_day": 17.04
+      "videos": 3,
+      "views_per_day": 19.163
     },
     "15": {
       "videos": 3,
-      "views_per_day": 28.016
+      "views_per_day": 23.369
     },
     "16": {
       "videos": 2,
-      "views_per_day": 2.035
+      "views_per_day": 1.646
     },
     "17": {
       "videos": 3,
-      "views_per_day": 21.382
+      "views_per_day": 17.427
     },
     "18": {
       "videos": 3,
-      "views_per_day": 74.533
+      "views_per_day": 62.745
     },
     "19": {
       "videos": 3,
-      "views_per_day": 1.217
+      "views_per_day": 1.086
     },
     "20": {
       "videos": 3,
-      "views_per_day": 0.297
+      "views_per_day": 0.266
     },
     "21": {
       "videos": 3,
-      "views_per_day": 11.5
+      "views_per_day": 9.548
     },
     "22": {
       "videos": 3,
-      "views_per_day": 17.648
+      "views_per_day": 15.253
     }
   },
   "top_videos": [
     {
       "id": "d6ETE8X3f68",
       "title": "O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts",
-      "views": 367,
-      "views_per_day": 149.487,
-      "engagement": 0.0082
+      "views": 370,
+      "views_per_day": 129.898,
+      "engagement": 0.0081
     },
     {
-      "id": "uzjzPZeE02E",
-      "title": "Seu Reels ficou sem som? 🎬 #instagram #shorts",
-      "views": 105,
-      "views_per_day": 72.949,
+      "id": "_gjSBVjAupY",
+      "title": "O código do Instagram não chega? 📱 #instagram #shorts",
+      "views": 126,
+      "views_per_day": 61.288,
       "engagement": 0.0
     },
     {
       "id": "cvyZ1kV-fxw",
       "title": "Quer um perfil mais privado? 📱 #instagram #shorts",
-      "views": 110,
-      "views_per_day": 70.522,
-      "engagement": 0.0091
+      "views": 114,
+      "views_per_day": 58.369,
+      "engagement": 0.0088
     },
     {
-      "id": "_gjSBVjAupY",
-      "title": "O código do Instagram não chega? 📱 #instagram #shorts",
-      "views": 115,
-      "views_per_day": 69.17,
+      "id": "uzjzPZeE02E",
+      "title": "Seu Reels ficou sem som? 🎬 #instagram #shorts",
+      "views": 105,
+      "views_per_day": 57.293,
       "engagement": 0.0
     },
     {
-      "id": "FGdYms8-T9g",
-      "title": "O Instagram caiu? 📱 #instagram #shorts",
-      "views": 76,
-      "views_per_day": 50.789,
-      "engagement": 0.0
-    },
-    {
-      "id": "edH8o3FxcoY",
-      "title": "O Instagram não salva na galeria? 📱 #instagram #shorts",
-      "views": 91,
-      "views_per_day": 48.076,
+      "id": "IM8VMHhN1K8",
+      "title": "Suas fotos não aparecem pra postar? 📱 #instagram #shorts",
+      "views": 52,
+      "views_per_day": 43.222,
       "engagement": 0.0
     },
     {
       "id": "j7cSw61j1yc",
       "title": "Não entra no Instagram pelo PC? 📱 #instagram #shorts",
-      "views": 89,
-      "views_per_day": 47.812,
-      "engagement": 0.0225
+      "views": 94,
+      "views_per_day": 41.69,
+      "engagement": 0.0213
+    },
+    {
+      "id": "FGdYms8-T9g",
+      "title": "O Instagram caiu? 📱 #instagram #shorts",
+      "views": 76,
+      "views_per_day": 40.218,
+      "engagement": 0.0
     },
     {
       "id": "3pIGHMUzyhQ",
       "title": "Story não vai para os destaques? 🎬 #instagram #shorts",
-      "views": 105,
-      "views_per_day": 45.888,
-      "engagement": 0.019
+      "views": 107,
+      "views_per_day": 39.903,
+      "engagement": 0.0187
     },
     {
-      "id": "ZvoGQP1ZxRk",
-      "title": "A música sumiu do seu Instagram? 📱 #instagram #shorts",
-      "views": 117,
-      "views_per_day": 44.136,
+      "id": "edH8o3FxcoY",
+      "title": "O Instagram não salva na galeria? 📱 #instagram #shorts",
+      "views": 91,
+      "views_per_day": 39.805,
       "engagement": 0.0
     },
     {
-      "id": "6DesDdQduLY",
-      "title": "Comentaram e não aparece? 💬 #instagram #shorts",
-      "views": 123,
-      "views_per_day": 43.455,
-      "engagement": 0.0163
+      "id": "0wiXBoO-wY0",
+      "title": "Entram no perfil e não seguem? 📱 #instagram #shorts",
+      "views": 49,
+      "views_per_day": 39.459,
+      "engagement": 0.0
     }
   ],
   "low_videos": [
@@ -247,56 +253,56 @@
       "engagement": 0.0
     },
     {
+      "id": "t_V668UVSU4",
+      "title": "Como mudar o nome de usuário do Instagram | Seguidores Instagram",
+      "views": 0,
+      "views_per_day": 0.0,
+      "engagement": 0.0
+    },
+    {
       "id": "g5smliLZ_1w",
       "title": "Hashtags ainda funcionam no Instagram? Como usar certo | Seguidores Instagram",
       "views": 1,
-      "views_per_day": 0.282,
+      "views_per_day": 0.254,
       "engagement": 0.0
     },
     {
       "id": "g5pL-sS9gps",
       "title": "Como vender pelo Instagram sem parecer chato | Seguidores Instagram",
       "views": 1,
-      "views_per_day": 0.416,
-      "engagement": 0.0
-    },
-    {
-      "id": "mXpBwIzKweQ",
-      "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
-      "views": 2,
-      "views_per_day": 0.54,
-      "engagement": 0.0
-    },
-    {
-      "id": "rApqb3G2law",
-      "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
-      "views": 2,
-      "views_per_day": 0.549,
+      "views_per_day": 0.358,
       "engagement": 0.0
     },
     {
       "id": "SXOfUpyhlRA",
       "title": "Como mudar o idioma do Instagram para português | Seguidores Instagram",
       "views": 1,
-      "views_per_day": 0.587,
+      "views_per_day": 0.477,
       "engagement": 0.0
     },
     {
-      "id": "wd7cNJehSj4",
-      "title": "Como fazer uma bio do Instagram que faz a pessoa seguir | Seguidores Instagram",
+      "id": "mXpBwIzKweQ",
+      "title": "Como começar um perfil do Instagram do zero | Seguidores Instagram",
       "views": 2,
-      "views_per_day": 0.726,
+      "views_per_day": 0.488,
+      "engagement": 0.0
+    },
+    {
+      "id": "rApqb3G2law",
+      "title": "Fotos da galeria não aparecem no Instagram: como resolver | Seguidores Instagram",
+      "views": 2,
+      "views_per_day": 0.496,
       "engagement": 0.0
     }
   ],
   "recommendations": [
     "Títulos curtos (≤70) estão trazendo mais visualizações por dia.",
-    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): ninguem, quando, comentar, shorts, trafego, pago, resolver, entra, fazer, abre.",
-    "Termos abaixo da média (perdem prioridade): stories, recuperar, whatsapp, comentarios, crescer, tirar, empresa, mudar.",
-    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 18h, 13h, 15h."
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): ninguem, quando, seguir, comentar, shorts, pago, trafego, resolver, entra, app.",
+    "Termos abaixo da média (perdem prioridade): stories, mudar, recuperar, crescer, story, comentarios, dicas, video.",
+    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 13h, 18h, 08h."
   ],
-  "median_views_per_day": 5.524,
-  "mean_views_per_day": 19.77,
+  "median_views_per_day": 6.031,
+  "mean_views_per_day": 17.808,
   "schedule_plans": {
     "2026-12-05": {
       "videos": [
@@ -322,42 +328,42 @@
     "2026-12-06": {
       "videos": [
         "08:15",
-        "13:00",
-        "15:00",
+        "11:15",
+        "13:45",
         "18:15",
         "22:15"
       ],
       "shorts": [
         "09:00",
-        "10:15",
-        "11:00",
-        "11:45",
-        "14:00",
-        "15:45",
+        "09:45",
+        "10:30",
+        "12:00",
+        "12:45",
+        "15:15",
+        "16:00",
         "17:00",
-        "19:00",
-        "19:45",
+        "19:30",
         "20:45"
       ]
     },
     "2026-12-07": {
       "videos": [
         "08:00",
-        "11:30",
-        "13:45",
+        "13:00",
+        "15:15",
         "18:30",
         "22:15"
       ],
       "shorts": [
-        "08:45",
-        "09:45",
-        "10:30",
-        "12:30",
-        "15:00",
-        "15:45",
+        "09:15",
+        "10:15",
+        "11:45",
+        "13:45",
+        "14:30",
+        "16:00",
         "17:30",
-        "19:30",
-        "20:15",
+        "19:15",
+        "20:00",
         "21:15"
       ]
     }
