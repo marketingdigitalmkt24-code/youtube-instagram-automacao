@@ -34,8 +34,12 @@ QUERIES = [
     "truque instagram", "instagram atualização", "instagram não", "como viralizar no instagram",
 ]
 # Só vídeos do nicho (falam de Instagram/redes) e em português.
-NICHE = re.compile(r"instagram|insta\b|reels?\b|stories|seguidor|engajamento|curtida|perfil|"
-                   r"algoritmo|viraliz|alcance|bio\b|direct|hashtag", re.I)
+NICHE = re.compile(r"instagram|\binsta\b|\breels?\b|stories|\bstory\b|seguidor|engajamento|curtida|"
+                   r"algoritmo|viraliz|alcance|\bbio\b|\bdirect\b|hashtag", re.I)
+# Título com cara de dica/solução (o formato do canal), não entretenimento ou notícia política.
+HELP = re.compile(r"\bcomo\b|dica|truque|erro|problema|resolv|aprend|cresc|ganh|viraliz|segredo|"
+                  r"novidade|nova função|atualiza|não aparece|nao aparece|passo a passo|tutorial|faça|faca|evite|pare de", re.I)
+OFF = re.compile(r"bolsonaro|lula|política|politica|vaquejada|gta|minecraft|free fire|funk|remix|clipe", re.I)
 SPANISH = re.compile(r"[ñ¿¡]|\b(el|los|las|tu|cómo|como hacer que|seguidores en|para que|truco|consejos|mi|una)\b", re.I)
 PORTUGUESE = re.compile(r"ção|ções|ões|ã|õ|\b(você|voce|não|nao|seu|sua|pra|dica|dicas|truque|como ganhar|meu|minha)\b", re.I)
 OUT = ROOT / "seo" / "viral-references-instagram.json"
@@ -117,7 +121,8 @@ def main() -> int:
             continue
         text = f"{sn.get('title', '')} {sn.get('description', '')[:300]}"
         lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").lower()
-        if not NICHE.search(text):
+        title = sn.get("title", "")
+        if not NICHE.search(title) or not HELP.search(title) or OFF.search(text):
             continue
         if lang and not lang.startswith("pt"):
             continue
