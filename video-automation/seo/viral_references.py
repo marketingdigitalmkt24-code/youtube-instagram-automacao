@@ -55,10 +55,16 @@ def iso_seconds(value: str) -> int:
 
 
 def search(token: str, query: str, since: str, limit: int) -> list[str]:
-    r = requests.get(f"{API}/search", params={
-        "part": "id", "type": "video", "q": query, "order": "viewCount", "videoDuration": "short",
-        "publishedAfter": since, "regionCode": "BR", "relevanceLanguage": "pt", "maxResults": limit,
-    }, headers={"Authorization": f"Bearer {token}"}, timeout=20)
+    import time
+    for attempt in range(4):
+        r = requests.get(f"{API}/search", params={
+            "part": "id", "type": "video", "q": query, "order": "viewCount", "videoDuration": "short",
+            "publishedAfter": since, "regionCode": "BR", "relevanceLanguage": "pt", "maxResults": limit,
+        }, headers={"Authorization": f"Bearer {token}"}, timeout=20)
+        if r.status_code != 429:
+            break
+        time.sleep(5 * (attempt + 1))  # limite por minuto: espera e tenta de novo
+    time.sleep(2)  # espaça as buscas para não estourar o limite
     r.raise_for_status()
     return [i["id"]["videoId"] for i in r.json().get("items", []) if i.get("id", {}).get("videoId")]
 
