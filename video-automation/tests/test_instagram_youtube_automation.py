@@ -259,7 +259,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             narration = shorts_native.narration_text(segs)
             self.assertLessEqual(len(narration.split()), 65, "Short nativo precisa ter ~15-25 s")
             for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados",
-                           "visita o nosso canal", "toca no nome", "seguidores, curtidas e visualizações"):
+                           "visita o nosso canal", "acessa o link do site", "seguidores, curtidas e visualizações"):
                 self.assertIn(phrase.casefold(), narration.casefold())
             for step in segs[1:4]:
                 self.assertLessEqual(len(step["show"].split()), 8, step["show"])
