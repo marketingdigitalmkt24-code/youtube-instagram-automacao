@@ -29,10 +29,15 @@ sys.path.insert(0, str(ROOT / "seo"))
 from seo_performance_review import API, access_token  # noqa: E402
 
 QUERIES = [
-    "dica instagram", "instagram dicas", "como ganhar seguidores no instagram",
-    "seguidores instagram", "reels dicas", "instagram truque", "instagram problema resolver",
-    "instagram novidade",
+    "dica de instagram", "instagram dicas", "como ganhar seguidores no instagram",
+    "como crescer no instagram", "engajamento instagram", "reels dicas instagram",
+    "truque instagram", "instagram atualização", "instagram não", "como viralizar no instagram",
 ]
+# Só vídeos do nicho (falam de Instagram/redes) e em português.
+NICHE = re.compile(r"instagram|insta\b|reels?\b|stories|seguidor|engajamento|curtida|perfil|"
+                   r"algoritmo|viraliz|alcance|bio\b|direct|hashtag", re.I)
+SPANISH = re.compile(r"[ñ¿¡]|\b(el|los|las|tu|cómo|como hacer que|seguidores en|para que|truco|consejos|mi|una)\b", re.I)
+PORTUGUESE = re.compile(r"ção|ções|ões|ã|õ|\b(você|voce|não|nao|seu|sua|pra|dica|dicas|truque|como ganhar|meu|minha)\b", re.I)
 OUT = ROOT / "seo" / "viral-references-instagram.json"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 
@@ -71,7 +76,8 @@ def patterns(rows: list[dict]) -> dict:
     titles = [r["title"] for r in rows]
     first = Counter(" ".join(t.lower().split()[:2]) for t in titles)
     words = Counter(w for t in titles for w in re.findall(r"[a-zà-ú]{4,}", t.lower())
-                    if w not in {"instagram", "shorts", "para", "como", "você", "voce", "isso", "esse", "essa"})
+                    if w not in {"instagram", "shorts", "short", "para", "como", "você", "voce", "isso", "esse", "essa",
+                                 "reels", "viral", "shortvideo", "dicas"})
     return {
         "videos": len(rows),
         "median_seconds": statistics.median(r["seconds"] for r in rows),
@@ -108,6 +114,14 @@ def main() -> int:
     for v in details(token, ids):
         sn, st, cd = v["snippet"], v.get("statistics", {}), v.get("contentDetails", {})
         if sn.get("channelId") == config["channel_id"]:
+            continue
+        text = f"{sn.get('title', '')} {sn.get('description', '')[:300]}"
+        lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").lower()
+        if not NICHE.search(text):
+            continue
+        if lang and not lang.startswith("pt"):
+            continue
+        if not lang and (SPANISH.search(sn.get("title", "")) or not PORTUGUESE.search(text)):
             continue
         secs = iso_seconds(cd.get("duration", ""))
         if not secs or secs > 180:
