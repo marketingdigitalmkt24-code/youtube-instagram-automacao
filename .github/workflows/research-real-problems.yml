@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "video-automation/affiliate/research_real_problems.py"
+      - "video-automation/seo/viral_references.py"
       - ".github/workflows/research-real-problems.yml"
 
 permissions:
@@ -18,6 +19,9 @@ jobs:
     timeout-minutes: 10
     env:
       GITHUB_TOKEN: ${{ github.token }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -26,6 +30,9 @@ jobs:
       - run: pip install "requests>=2.31"
       - name: Autocomplete do YouTube com sementes de problema
         run: python video-automation/affiliate/research_real_problems.py --output video-automation/output/pesquisa --save-backlog
+      - name: Referências virais (Shorts mais vistos do nicho, só metadados)
+        continue-on-error: true
+        run: python video-automation/seo/viral_references.py --output video-automation/output/pesquisa --save
       - name: Publicar resultado no branch de prévia (sobrescrito)
         run: |
           set -euo pipefail
@@ -40,7 +47,7 @@ jobs:
         run: |
           git config user.name "seo-review-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add video-automation/seo/real-problem-backlog.json
+          git add video-automation/seo/real-problem-backlog.json video-automation/seo/viral-references-instagram.json 2>/dev/null || git add video-automation/seo/real-problem-backlog.json
           if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
           git commit -m "Pesquisa: fila de temas de problemas reais [skip ci]"
           for attempt in 1 2 3; do
