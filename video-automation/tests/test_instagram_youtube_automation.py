@@ -259,7 +259,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             narration = shorts_native.narration_text(segs)
             self.assertLessEqual(len(narration.split()), 65, "Short nativo precisa ter ~15-25 s")
             for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados",
-                           "visita o nosso canal", "link da descrição", "seguidores, curtidas e visualizações"):
+                           "visita o nosso canal", "toca no nome", "seguidores, curtidas e visualizações"):
                 self.assertIn(phrase.casefold(), narration.casefold())
             for step in segs[1:4]:
                 self.assertLessEqual(len(step["show"].split()), 8, step["show"])
@@ -273,6 +273,17 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertTrue(desc.splitlines()[0].startswith("👉"))
             self.assertIn("https://www.agenciamkt.top/", desc.splitlines()[0])
             self.assertIn("não garantem", desc)
+
+    def test_offer_links_get_utm_per_video_and_format(self):
+        text = ("👉 X: https://www.agenciamkt.top/?ig=Youtube\n"
+                "🔗 Y: https://www.agenciamkt.top/curtidas?ig=Youtube\n"
+                "Canal: https://www.youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g")
+        out = instagram.track_links(text, "shorts", "real-acao-bloqueada", "2026-12-06", 21)
+        self.assertIn("https://www.agenciamkt.top/?ig=Youtube&utm_source=youtube&utm_medium=shorts"
+                      "&utm_campaign=real-acao-bloqueada&utm_content=2026-12-06-s21", out)
+        self.assertIn("curtidas?ig=Youtube&utm_source=youtube", out)
+        self.assertNotIn("youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g&", out)
+        self.assertEqual(instagram.track_links(out, "video", "x", "2026-12-06", 1), out, "não duplica UTM")
 
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {
@@ -364,31 +375,31 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertNotIn(" seu #shorts", s_title)
             self.assertLessEqual(sum(len(t) + 1 for t in s_tags), 500)
 
-    def test_ten_daily_shorts_sit_between_five_long_videos(self):
+    def test_thirteen_daily_shorts_sit_between_two_long_videos(self):
         import schedule_plan
-        for day in range(1, 15):
+        for day in range(10, 24):
             date = f"2026-12-{day:02d}"
             longs = [h * 60 + m for h, m in schedule_plan.times_for(date)]
             shorts = schedule_plan.short_times_for(date)
-            self.assertEqual(len(longs), 5)
-            self.assertEqual([s for s, _, _ in shorts], list(range(21, 31)))
+            self.assertEqual(len(longs), 2)
+            self.assertEqual([s for s, _, _ in shorts], list(range(21, 34)))
             for _, h, m in shorts:
                 self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 30)
             # Vídeos longos espalhados: um em cada trecho do dia.
-            self.assertGreaterEqual(longs[-1] - longs[0], 8 * 60)
+            self.assertGreaterEqual(longs[-1] - longs[0], 3 * 60)
 
     def test_daily_schedule_alternates_and_is_frozen(self):
         import schedule_plan
         plans = {d: schedule_plan.build_plan(f"2026-12-{d:02d}") for d in range(1, 8)}
         self.assertGreater(len({tuple(p) for p in plans.values()}), 5)
         for plan in plans.values():
-            self.assertEqual(len(plan), 5)
+            self.assertEqual(len(plan), 2)
             self.assertEqual(plan, sorted(plan))
         self.assertEqual(schedule_plan.build_plan("2026-12-03"), plans[3])
         boosted = schedule_plan.build_plan("2026-12-03", {"20": 1.0, "21": 1.0, "8": -1.0})
-        self.assertEqual(len(boosted), 5)
-        today = {"videos": ["09:00", "11:00", "14:00", "18:00", "21:00"],
-                 "shorts": [f"{h:02d}:30" for h in range(8, 18)]}
+        self.assertEqual(len(boosted), 2)
+        today = {"videos": ["12:00", "19:00"],
+                 "shorts": [f"{h:02d}:30" for h in range(8, 21)]}
         data = schedule_plan.freeze_plans({"plans": {"2026-12-03": today}}, "2026-12-03", {"20": 1.0})
         self.assertEqual(data["plans"]["2026-12-03"], today, "plano de hoje não muda no meio do dia")
         self.assertIn("2026-12-04", data["plans"])

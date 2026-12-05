@@ -162,8 +162,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--channel", choices=("shopee", "instagram"), required=True)
     parser.add_argument("--date", required=True)
-    # 1-5 vídeos longos (até 10 se configurado), 11 teste; 21-30 Shorts, 39 teste de Short.
-    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 31), 39], required=True)
+    # 1-2 vídeos longos (até 10 se configurado), 11 teste; 21-35 Shorts, 39 teste de Short.
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 36), 39], required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-channel", action="store_true", help="Validate OAuth and expected YouTube channel without uploading")
     args = parser.parse_args()

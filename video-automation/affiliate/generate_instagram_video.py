@@ -851,6 +851,24 @@ async def make_audio(text: str, path: Path) -> str:
         return await asyncio.to_thread(kokoro, text, path)
 
 
+def track_links(text: str, medium: str, content_id: str, run_date: str, slot: int) -> str:
+    """UTM em cada link do site: mostra no painel do site qual vídeo/formato gerou a venda.
+
+    utm_source=youtube · utm_medium=shorts|video · utm_campaign=<tema> · utm_content=<data>-s<slot>.
+    O parâmetro ig=Youtube que o site já usa é mantido.
+    """
+    campaign = re.sub(r"[^A-Za-z0-9_-]", "-", content_id)[:80]
+
+    def add(match):
+        url = match.group(0)
+        if "utm_source=" in url:
+            return url
+        sep = "&" if "?" in url else "?"
+        return (f"{url}{sep}utm_source=youtube&utm_medium={medium}&utm_campaign={campaign}"
+                f"&utm_content={run_date}-s{slot:02d}")
+    return re.sub(r"https://www\.agenciamkt\.top/[^\s)\]]*", add, text)
+
+
 def get_offer_for_topic(topic: dict) -> tuple[str, str, str]:
     """Choose the matching agency landing page from the video's actual subject."""
     explicit = str(topic.get("offer_category", "")).strip().lower()
@@ -1194,7 +1212,7 @@ def youtube_chapters(segments: list[float]) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat())
-    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 31), 39], default=None)
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 36), 39], default=None)
     args = parser.parse_args()
     from shorts import build_short_copy, is_short_slot, render_short
     slot = args.slot or current_slot()
@@ -1237,7 +1255,8 @@ def main():
         from thumbnails import make_click_thumbnail
         info = make_native_short(topic, make_audio, audio, subtitles, video)
         make_click_thumbnail(topic, offer_category, thumbnail)
-        offer_url = re.search(r"https?://\S+", offer_line).group(0)
+        description = track_links(description, "shorts", content_id, args.date, slot)
+        offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
         audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
                           link=offer_url, channel="instagram")
         log_seo(audit, research)
@@ -1305,7 +1324,8 @@ def main():
             for item in credit_items
         )
 
-    offer_url = re.search(r"https?://\S+", get_offer_for_topic(topic)[1]).group(0)
+    description = track_links(description, "shorts" if short else "video", content_id, args.date, slot)
+    offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
     audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
                       link=offer_url, channel="instagram", suffix=f" | {MONEY_KEYWORD}")
     log_seo(audit, research)

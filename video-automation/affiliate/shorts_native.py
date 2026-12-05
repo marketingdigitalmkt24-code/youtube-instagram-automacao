@@ -96,9 +96,11 @@ def segments_for(topic: dict) -> list[dict]:
         segs.append({"kind": "step", "n": i + 1, "say": f"{ordinals[i]}: {step}.", "show": step})
     segs.append({
         "kind": "cta",
+        # Link em Short não é clicável: o caminho que funciona é tocar no nome do canal
+        # e usar o link do topo da página (a descrição continua com o link também).
         "say": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
-                "Tem seguidores, curtidas e visualizações no link da descrição. "
-                "E visita o nosso canal pra mais dicas. Os serviços não garantem resultados."),
+                "Visita o nosso canal: toca no nome aqui embaixo, e o link com seguidores, "
+                "curtidas e visualizações tá lá no topo. Os serviços não garantem resultados."),
         "show": "QUER UM IMPULSO?",
     })
     return segs
@@ -220,8 +222,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
             blocks.append(_text_block(seg["show"], 104, YELLOW, max_lines=2))
     tag = _text_block("AGÊNCIA MKT INSTAGRAM", 34, WHITE, stroke=0, max_lines=1)
     pills = [_text_block(x, 50, DARK, width=560, stroke=0, max_lines=1) for x in ("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")]
-    link = _text_block("LINK NA DESCRIÇÃO", 70, WHITE, max_lines=1, stroke=7)
-    channel = _text_block("VISITE O CANAL PARA MAIS DICAS", 40, WHITE, stroke=5, max_lines=2)
+    link = _text_block("TOQUE NO NOME DO CANAL", 66, WHITE, max_lines=1, stroke=7)
+    channel = _text_block("O LINK ESTÁ NO TOPO DO CANAL", 44, YELLOW, stroke=5, max_lines=2)
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",

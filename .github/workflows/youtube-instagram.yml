@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "1-5 vídeos, 21-30 Shorts, 11/39 testes; vazio = detectar pelo horário local"
+        description: "1-2 vídeos, 21-35 Shorts, 11/39 testes; vazio = detectar pelo horário local"
         required: false
         type: string
         default: ""

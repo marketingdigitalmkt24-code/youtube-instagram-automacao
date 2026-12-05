@@ -28,11 +28,12 @@ from datetime import date as Date, timedelta
 from pathlib import Path
 
 PLAN_FILE = Path(__file__).resolve().parents[1] / "seo" / "schedule-instagram.json"
-# 5 vídeos horizontais + 10 Shorts por dia (configurável). Shorts rendem mais
-# alcance no feed; os vídeos longos ficam nos melhores horários, espalhados no dia.
-SLOTS = max(1, int(os.getenv("INSTAGRAM_LONGS_PER_DAY", "5")))
-SHORT_SLOTS = tuple(range(21, 31))
-SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "10"))))
+# 2 vídeos horizontais + 13 Shorts por dia (configurável). Os Shorts trazem quase
+# todo o alcance; os 2 vídeos ficam nos melhores horários e servem de destino
+# clicável (link na descrição) para quem chega pelos Shorts.
+SLOTS = max(1, int(os.getenv("INSTAGRAM_LONGS_PER_DAY", "2")))
+SHORT_SLOTS = tuple(range(21, 36))
+SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "13"))))
 FIRST_MINUTE = 7 * 60 + 30   # 07:30
 LAST_MINUTE = 22 * 60 + 45   # 22:45
 STEP = 15
@@ -98,9 +99,10 @@ def build_plan(day: str, hour_scores: dict | None = None) -> list[tuple[int, int
 
 def _frozen(data: dict, day: str) -> dict | None:
     plan = data.get("plans", {}).get(day)
-    # Formato atual: {"videos": [...], "shorts": [...]}; listas antigas (10 vídeos) são ignoradas.
-    if isinstance(plan, dict) and len(plan.get("videos", [])) == SLOTS \
-            and len(plan.get("shorts", [])) == SHORTS_PER_DAY:
+    # Formato atual: {"videos": [...], "shorts": [...]}. Um dia já planejado é respeitado
+    # mesmo se as quantidades mudarem depois (a nova proporção vale do dia seguinte em
+    # diante); listas antigas (formato de 10 vídeos) são ignoradas.
+    if isinstance(plan, dict) and plan.get("videos") is not None and plan.get("shorts") is not None:
         return plan
     return None
 
