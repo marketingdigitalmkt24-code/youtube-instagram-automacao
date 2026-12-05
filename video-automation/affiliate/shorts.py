@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """YouTube Shorts de dicas (vertical 1080x1920) para o canal Agência MKT Instagram.
 
-* Slots 21..30 = Shorts de produção (horários em ``schedule_plan.short_times_for``);
+* Slots 21..35 = Shorts de produção (horários em ``schedule_plan.short_times_for``);
   slot 39 = Short de teste (nunca publicado pelos agendadores).
 * Narração curta e falada: gancho, problema, dica e convite para visitar o canal
   (onde está o link do site com os pacotes). O link continua na 1ª linha da descrição.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-SHORT_SLOTS = tuple(range(21, 31))
+SHORT_SLOTS = tuple(range(21, 36))
 SHORT_TEST_SLOT = 39
 SW, SH = 1080, 1920
 CHANNEL_NAME = "Agência MKT Instagram"

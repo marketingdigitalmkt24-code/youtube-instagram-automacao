@@ -3,11 +3,8 @@
   "channel_id": "UCvSLu2M778ex3WsBlGtGv3g",
   "timezone": "America/Sao_Paulo",
   "publish_times": [
-    "08:30",
     "12:00",
-    "15:00",
-    "19:00",
-    "21:00"
+    "19:30"
   ],
   "publisher_workflow": "youtube-instagram.yml",
   "ledger_repository": "",

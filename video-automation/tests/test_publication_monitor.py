@@ -96,14 +96,15 @@ class PublicationMonitorTests(unittest.TestCase):
         self.assertIn("{slot}", json.dumps(CONFIG.dispatch_inputs))
         self.assertIn("{date}", json.dumps(CONFIG.dispatch_inputs))
 
-    def test_dynamic_schedule_has_five_videos_and_ten_shorts_that_change_by_day(self):
+    def test_dynamic_schedule_has_two_videos_and_thirteen_shorts_that_change_by_day(self):
         from datetime import date
-        day1 = CONFIG.slot_times(date(2026, 12, 1))
-        day2 = CONFIG.slot_times(date(2026, 12, 2))
+        # Datas futuras: dias já planejados (até 05/12) ficam com a proporção antiga.
+        day1 = CONFIG.slot_times(date(2026, 12, 20))
+        day2 = CONFIG.slot_times(date(2026, 12, 21))
         longs = [s for s, _, _ in day1 if s <= 10]
         shorts = [s for s, _, _ in day1 if s >= 21]
-        self.assertEqual(longs, list(range(1, 6)))
-        self.assertEqual(shorts, list(range(21, 31)))
+        self.assertEqual(longs, list(range(1, 3)))
+        self.assertEqual(shorts, list(range(21, 34)))
         self.assertEqual([(h, m) for _, h, m in day1], sorted((h, m) for _, h, m in day1))
         times = [h * 60 + m for _, h, m in day1]
         self.assertGreaterEqual(min(b - a for a, b in zip(times, times[1:])), 30,
