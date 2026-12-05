@@ -132,4 +132,18 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "sair-outros-dispositivos": ("Esqueceu o Instagram aberto em outro aparelho?", "Abra Senha e segurança", "Onde você está conectado", "Toque em sair"),
     "desativar-ou-excluir": ("Desativar ou excluir o Instagram?", "Central de Contas, Detalhes pessoais", "Propriedade e controle da conta", "Desativar esconde, excluir apaga"),
     "audios-em-alta": ("Quais áudios estão em alta?", "Procure a seta de tendência", "Veja quantos vídeos usam", "Use logo enquanto sobe"),
+    # Lote 6 (05/12/2026)
+    "meta-ai-instagram": ("Já usou a IA dentro do Instagram?", "Toque na Meta AI na pesquisa", "Peça ideias de Reels e legendas", "Revise com o seu jeito"),
+    "erros-crescimento": ("Seu Instagram parou de crescer?", "Fale de um assunto principal", "Responda os comentários rápido", "Peça para seguir no final"),
+    "instagram-smartwatch": ("Dá pra usar Instagram no relógio?", "Não tem app completo", "Ative as notificações no relógio", "Responda pelo celular"),
+    "instagram-chromebook": ("Instagram no Chromebook ou tablet?", "Abra o site no navegador", "Instale o site como app", "Ou baixe pela loja liberada"),
+    "figurinha-direct": ("Quer criar figurinhas no Direct?", "Toque no ícone de figurinhas", "Crie a partir de uma foto", "Ajuste o recorte e envie"),
+    "boomerang-lento": ("Quer Boomerang em câmera lenta?", "Grave o Boomerang", "Toque no ícone do infinito", "Escolha câmera lenta"),
+    "divulgar-gratis": ("Dá pra divulgar sem pagar anúncio?", "Collab com perfis da cidade", "Reels respondendo dúvidas", "Clientes marcando seu perfil"),
+    "voltar-ao-normal": ("O Instagram mudou tudo de repente?", "Atualize e reinicie", "Saia e entre na conta", "Visual novo não tem volta"),
+    "onda-de-suspensoes": ("Medo de ter a conta suspensa?", "Ative os dois fatores", "Evite ações em massa", "Discorde dentro do prazo"),
+    "quem-viu-stories": ("Não aparece quem viu seu Story?", "Deslize o Story para cima", "Depois, veja pelo Arquivo", "Confira em até dois dias"),
+    "pagina-indisponivel": ("Página não está disponível?", "Confira o nome de usuário", "Procure pela pesquisa", "Peça pra alguém testar"),
+    "abas-direct": ("Seu Direct está uma bagunça?", "Use conta profissional", "Clientes na aba Principal", "O resto vai para Geral"),
+    "musica-brasileira": ("Não acha música brasileira no Instagram?", "Atualize o aplicativo", "País do celular como Brasil", "Busque pelo nome do artista"),
 }
