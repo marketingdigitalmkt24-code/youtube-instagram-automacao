@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Publica o Short do horário como Reel na Página do Facebook (Graph API).
+"""Publica o vídeo do horário na Página do Facebook (Graph API).
 
-Fluxo oficial de Reels da Página: upload_phase=start -> envio do arquivo para
-rupload.facebook.com -> upload_phase=finish com video_state=PUBLISHED.
+* Short (vertical) -> Reel da Página: upload_phase=start -> envio do arquivo para
+  rupload.facebook.com -> upload_phase=finish com video_state=PUBLISHED.
+* Vídeo horizontal -> vídeo da Página (POST /{page}/videos em graph-video).
+Depois de publicar, lê de volta a legenda gravada e confirma que o link com o
+código de rastreio chegou.
 
 Secrets: FACEBOOK_PAGE_ID e FACEBOOK_PAGE_TOKEN (token da Página que não expira,
 com pages_manage_posts, pages_read_engagement e publish_video).
@@ -26,20 +29,26 @@ import requests
 GRAPH = f"https://graph.facebook.com/{os.getenv('FACEBOOK_GRAPH_VERSION', 'v23.0')}"
 
 
-def find_short(date: str, slot: int) -> tuple[Path, dict]:
+def find_video(date: str, slot: int) -> tuple[Path, dict]:
     root = Path(f"video-automation/output/affiliate/instagram/{date}")
-    for sidecar in root.glob(f"{slot:02d}-short-*.json"):
+    for sidecar in sorted(root.glob(f"{slot:02d}-*.json")):
         meta = json.loads(sidecar.read_text(encoding="utf-8"))
-        if int(meta.get("slot", 0)) == slot and meta.get("content_type") == "instagram_short":
+        if int(meta.get("slot", 0)) == slot and meta.get("video"):
             return Path(meta["video"]), meta
-    raise RuntimeError(f"Nenhum Short gerado para {date} slot {slot}.")
+    raise RuntimeError(f"Nenhum vídeo gerado para {date} slot {slot}.")
+
+
+def is_short(meta: dict) -> bool:
+    return meta.get("content_type") == "instagram_short"
 
 
 def facebook_caption(meta: dict) -> str:
-    """Legenda do Reel: gancho + passo a passo + link (com UTM de Facebook) + aviso."""
+    """Legenda: gancho/título + texto + link (rastreio de Facebook) + aviso."""
     title = re.sub(r"\s*#shorts\b", "", meta["title"]).strip()
     desc = meta["description"].replace("utm_source=youtube", "utm_source=facebook")
     desc = desc.replace("utm_medium=shorts", "utm_medium=reels")
+    desc = desc.replace("?ig=Youtube", "?ig=Facebook")  # o site identifica a origem por ig=
+    desc = re.sub(r"\n*(?:CAPÍTULOS|CAPITULOS)\n(?:\d+:\d{2}.*\n?)+", "\n", desc)  # capítulos são do YouTube
     desc = re.sub(r"\n*📺 MAIS DICAS NO CANAL:.*?\n", "\n", desc)  # link do YouTube não serve no Facebook
     desc = desc.replace("#shorts ", "").replace(" #shorts", "")
     return f"{title}\n\n{desc}"[:2200]
@@ -63,6 +72,24 @@ def publish(video: Path, caption: str, page_id: str, token: str) -> str:
     if finish.status_code != 200 or not finish.json().get("success"):
         raise RuntimeError(f"Facebook recusou a publicação: {finish.status_code} {finish.text[:300]}")
     return video_id
+
+
+def publish_video(video: Path, title: str, caption: str, page_id: str, token: str) -> str:
+    """Vídeo horizontal como vídeo normal da Página."""
+    version = GRAPH.rsplit("/", 1)[1]
+    with video.open("rb") as handle:
+        r = requests.post(f"https://graph-video.facebook.com/{version}/{page_id}/videos",
+                          data={"title": title[:255], "description": caption, "published": "true",
+                                "access_token": token},
+                          files={"source": (video.name, handle, "video/mp4")}, timeout=600)
+    if r.status_code != 200 or not r.json().get("id"):
+        raise RuntimeError(f"Facebook recusou o vídeo: {r.status_code} {r.text[:300]}")
+    return r.json()["id"]
+
+
+def read_back(video_id: str, token: str) -> str:
+    r = requests.get(f"{GRAPH}/{video_id}", params={"fields": "description", "access_token": token}, timeout=30)
+    return r.json().get("description", "") if r.status_code == 200 else ""
 
 
 def wait_status(video_id: str, token: str, minutes: int = 8) -> dict:
@@ -90,8 +117,10 @@ def main() -> int:
     if not page_id or not token:
         print("FACEBOOK_SKIPPED: secrets FACEBOOK_PAGE_ID/FACEBOOK_PAGE_TOKEN não configurados.")
         return 0
-    video, meta = find_short(args.date, args.slot)
+    video, meta = find_video(args.date, args.slot)
     caption = facebook_caption(meta)
+    if "utm_source=facebook" not in caption:
+        raise RuntimeError("Legenda sem o link com rastreio do Facebook.")
     content_id = meta["content_id"]
     marker = f"{args.date}-slot-{args.slot:02d}-facebook-{content_id}.json"
     print(f"FACEBOOK_READY: {video.name} | {caption.splitlines()[0]}")
@@ -108,12 +137,23 @@ def main() -> int:
         if already:
             print(f"FACEBOOK_SKIP_SLOT_ALREADY_PUBLISHED: {already}")
             return 0
-    video_id = publish(video, caption, page_id, token)
+    short = is_short(meta)
+    if short:
+        video_id = publish(video, caption, page_id, token)
+    else:
+        title = meta["title"].replace(" | Seguidores Instagram", "")
+        video_id = publish_video(video, title, caption, page_id, token)
     status = wait_status(video_id, token)
-    link = status.get("permalink_url") or f"https://www.facebook.com/reel/{video_id}"
+    link = status.get("permalink_url") or (f"https://www.facebook.com/reel/{video_id}" if short
+                                           else f"https://www.facebook.com/{page_id}/videos/{video_id}")
     if link.startswith("/"):
         link = "https://www.facebook.com" + link
-    print(f"FACEBOOK_REEL_PUBLISHED: {link} | status={json.dumps(status.get('status', {}), ensure_ascii=False)}")
+    kind = "REEL" if short else "VIDEO"
+    print(f"FACEBOOK_{kind}_PUBLISHED: {link} | status={json.dumps(status.get('status', {}), ensure_ascii=False)}")
+    saved = read_back(video_id, token)
+    tracked = re.findall(r"https://www\.agenciamkt\.top/\S+", saved)
+    print(f"FACEBOOK_CAPTION_CHECK: link com rastreio gravado={bool(tracked and 'utm_source=facebook' in tracked[0])} | "
+          f"{tracked[0] if tracked else 'NENHUM LINK NA LEGENDA'}")
     if not args.test:
         from video_common import upload_release_marker
         upload_release_marker("instagram", args.date, marker, {
