@@ -1,13 +1,10 @@
 name: Teste — publicar na Página do Facebook (Reel + vídeo horizontal)
 
 # Gera um Short (slot 39) e um vídeo horizontal (slot 11) de teste e publica os dois na Página.
-# Não publica nada no YouTube. Roda manualmente ou ao alterar o publicador.
+# Não publica nada no YouTube. SÓ roda manualmente: posta de verdade na Página,
+# então nunca pode disparar sozinho em push/merge (antes isso gerou posts repetidos).
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "video-automation/affiliate/upload_facebook.py"
-      - ".github/workflows/facebook-reels-test.yml"
 
 permissions:
   contents: read
