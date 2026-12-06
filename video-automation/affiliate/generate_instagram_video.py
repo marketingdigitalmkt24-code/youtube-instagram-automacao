@@ -1253,7 +1253,9 @@ def main():
         # Formato nativo de Short: tela cheia, gancho + 3 passos + impulso, ~15-25 s.
         from shorts_native import make_native_short
         from thumbnails import make_click_thumbnail
-        info = make_native_short(topic, make_audio, audio, subtitles, video)
+        # Versão do Facebook: mesmo Short, final "clica no link da descrição".
+        fb_video = video.with_name(video.stem + "-facebook.mp4")
+        info = make_native_short(topic, make_audio, audio, subtitles, video, facebook_video=fb_video)
         make_click_thumbnail(topic, offer_category, thumbnail)
         description = track_links(description, "shorts", content_id, args.date, slot)
         offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
@@ -1272,6 +1274,8 @@ def main():
             "thumbnail_hook": topic.get("thumbnail_hook", topic["subject"]),
             "scene_video_attributions": [], "audio_engine": info["audio_engine"],
             "narration": info["narration"],
+            "facebook_video": info.get("facebook_video", ""),
+            "facebook_narration": info.get("facebook_narration", ""),
             "title": title, "description": description, "tags": tags, "offer_category": offer_category,
             "youtube_agent_research": research,
             "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),

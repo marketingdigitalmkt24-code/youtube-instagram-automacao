@@ -73,7 +73,7 @@ jobs:
           shopt -s nullglob
           for slot in $RUN_SLOTS; do
             slot2="$(printf '%02d' "$slot")"
-            videos=("$dir/$slot2"-*.mp4)
+            mapfile -t videos < <(ls "$dir/$slot2"-*.mp4 | grep -v -- '-facebook\.mp4$')
             test "${#videos[@]}" -eq 1
             video="${videos[0]}"
             meta="${video%.mp4}.json"

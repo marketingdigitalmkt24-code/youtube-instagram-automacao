@@ -285,6 +285,19 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertNotIn("youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g&", out)
         self.assertEqual(instagram.track_links(out, "video", "x", "2026-12-06", 1), out, "não duplica UTM")
 
+    def test_facebook_short_variant_points_to_description_link(self):
+        import shorts_native
+        topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
+        topic = next(t for t in topics if t.get("real_problem"))
+        yt = shorts_native.segments_for(topic)
+        fb = shorts_native.segments_for(topic, "facebook")
+        self.assertEqual([s["say"] for s in yt[:-1]], [s["say"] for s in fb[:-1]], "só o final muda")
+        self.assertIn("Visita o nosso canal", yt[-1]["say"])
+        self.assertNotIn("descrição", yt[-1]["say"])
+        self.assertIn("Clica no link da descrição", fb[-1]["say"])
+        for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados"):
+            self.assertIn(phrase, fb[-1]["say"])
+
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {
             "campaign": "followers_growth",

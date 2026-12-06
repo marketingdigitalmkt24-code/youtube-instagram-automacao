@@ -87,7 +87,19 @@ def script_for(topic: dict) -> tuple[str, list[str]]:
     return hook, steps[:3]
 
 
-def segments_for(topic: dict) -> list[dict]:
+CTA_SAY = {
+    # YouTube: link em Short não é clicável -> visitar o canal e acessar o link do site.
+    "youtube": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
+                "Visita o nosso canal e acessa o link do site: tem seguidores, curtidas "
+                "e visualizações. Os serviços não garantem resultados."),
+    # Facebook: o link da legenda é clicável -> clicar no link da descrição.
+    "facebook": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
+                 "Clica no link da descrição: tem seguidores, curtidas e visualizações. "
+                 "Os serviços não garantem resultados."),
+}
+
+
+def segments_for(topic: dict, platform: str = "youtube") -> list[dict]:
     """Trechos falados + o que aparece na tela em cada um."""
     hook, steps = script_for(topic)
     ordinals = ["Primeiro", "Depois", "E por último"]
@@ -98,9 +110,7 @@ def segments_for(topic: dict) -> list[dict]:
         "kind": "cta",
         # Link em Short não é clicável: o fechamento manda visitar o canal e acessar
         # o link do site que fica lá (a descrição continua com o link também).
-        "say": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
-                "Visita o nosso canal e acessa o link do site: tem seguidores, curtidas "
-                "e visualizações. Os serviços não garantem resultados."),
+        "say": CTA_SAY[platform],
         "show": "QUER UM IMPULSO?",
     })
     return segs
@@ -119,8 +129,14 @@ def _duration(path: Path) -> float:
     return float(out.strip())
 
 
-def make_audio(segs: list[dict], output: Path, tts) -> tuple[str, list[float]]:
-    """Narra cada trecho (``tts`` = make_audio do gerador) e junta com pausas curtas."""
+def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None) -> tuple[str, list[float]]:
+    """Narra cada trecho (``tts`` = make_audio do gerador) e junta com pausas curtas.
+
+    ``cache`` (texto -> (wav, motor)) reaproveita a narração de trechos iguais entre
+    a versão do YouTube e a do Facebook.
+    """
+    import shutil
+    cache = {} if cache is None else cache
     engines, durations = [], []
     with tempfile.TemporaryDirectory() as tmp:
         parts = []
@@ -128,10 +144,17 @@ def make_audio(segs: list[dict], output: Path, tts) -> tuple[str, list[float]]:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
                         "anullsrc=r=24000:cl=mono", "-t", f"{GAP}", str(silence)], check=True)
         for i, seg in enumerate(segs):
-            part = Path(tmp) / f"seg-{i}.mp3"
-            engines.append(asyncio.run(tts(seg["say"], part)))
             wav = Path(tmp) / f"seg-{i}.wav"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(part), "-ar", "24000", "-ac", "1", str(wav)], check=True)
+            if seg["say"] in cache and Path(cache[seg["say"]][0]).is_file():
+                shutil.copy(cache[seg["say"]][0], wav)
+                engines.append(cache[seg["say"]][1])
+            else:
+                part = Path(tmp) / f"seg-{i}.mp3"
+                engines.append(asyncio.run(tts(seg["say"], part)))
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(part), "-ar", "24000", "-ac", "1", str(wav)], check=True)
+                keep = Path(tempfile.gettempdir()) / f"short-seg-{abs(hash(seg['say']))}.wav"
+                shutil.copy(wav, keep)
+                cache[seg["say"]] = (str(keep), engines[-1])
             durations.append(_duration(wav) + (GAP if i < len(segs) - 1 else 0.35))
             parts += [wav] + ([silence] if i < len(segs) - 1 else [])
         listing = Path(tmp) / "list.txt"
@@ -207,7 +230,8 @@ def _pop(t_local: float, dur: float = 0.28) -> float:
     return 0.8 + 0.26 * math.sin(x * math.pi * 0.75) / math.sin(math.pi * 0.75) * (1 - 0.2 * x)
 
 
-def render(segs: list[dict], durations: list[float], audio: Path, output: Path, topic: dict) -> float:
+def render(segs: list[dict], durations: list[float], audio: Path, output: Path, topic: dict,
+           platform: str = "youtube") -> float:
     total = sum(durations)
     palette = PALETTES[sum(map(ord, str(topic.get("id", "")))) % len(PALETTES)]
     accent = PINK if palette[1] != PINK else ORANGE
@@ -222,8 +246,14 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
             blocks.append(_text_block(seg["show"], 104, YELLOW, max_lines=2))
     tag = _text_block("AGÊNCIA MKT INSTAGRAM", 34, WHITE, stroke=0, max_lines=1)
     pills = [_text_block(x, 50, DARK, width=560, stroke=0, max_lines=1) for x in ("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")]
-    link = _text_block("VISITE NOSSO CANAL", 72, WHITE, max_lines=1, stroke=7)
-    channel = _text_block("E ACESSE O LINK DO SITE", 52, YELLOW, stroke=5, max_lines=2)
+    if platform == "facebook":
+        link = _text_block("CLIQUE NO LINK", 80, WHITE, max_lines=1, stroke=7)
+        channel = _text_block("DA DESCRIÇÃO", 64, YELLOW, stroke=6, max_lines=1)
+        button = "SIGA A PÁGINA"
+    else:
+        link = _text_block("VISITE NOSSO CANAL", 72, WHITE, max_lines=1, stroke=7)
+        channel = _text_block("E ACESSE O LINK DO SITE", 52, YELLOW, stroke=5, max_lines=2)
+        button = "INSCREVA-SE"
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",
@@ -294,8 +324,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
                 d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=(232, 25, 60))
                 sub = _font(52)
-                sw = d.textbbox((0, 0), "INSCREVA-SE", font=sub)[2]
-                d.text(((W - sw) / 2, 1638), "INSCREVA-SE", font=sub, fill=WHITE)
+                sw = d.textbbox((0, 0), button, font=sub)[2]
+                d.text(((W - sw) / 2, 1638), button, font=sub, fill=WHITE)
         proc.stdin.write(frame.convert("RGB").tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
@@ -306,14 +336,25 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
     return total
 
 
-def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path) -> dict:
-    """Gera áudio, legenda e MP4 do Short nativo. Retorna metadados úteis."""
+def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path,
+                      facebook_video: Path | None = None) -> dict:
+    """Gera áudio, legenda e MP4 do Short nativo (YouTube) e, se pedido, a versão do
+    Facebook, igual mas com o final "clica no link da descrição"."""
+    cache: dict = {}
     segs = segments_for(topic)
-    engine, durations = make_audio(segs, audio, tts)
+    engine, durations = make_audio(segs, audio, tts, cache)
     write_srt(segs, durations, subtitles)
     total = render(segs, durations, audio, video, topic)
-    return {"audio_engine": engine, "duration": total, "segments": segs,
+    info = {"audio_engine": engine, "duration": total, "segments": segs,
             "narration": narration_text(segs), "hook": segs[0]["say"]}
+    if facebook_video is not None:
+        fb_segs = segments_for(topic, "facebook")
+        fb_audio = facebook_video.with_suffix(".mp3")
+        _, fb_durations = make_audio(fb_segs, fb_audio, tts, cache)
+        render(fb_segs, fb_durations, fb_audio, facebook_video, topic, platform="facebook")
+        info["facebook_video"] = str(facebook_video)
+        info["facebook_narration"] = narration_text(fb_segs)
+    return info
 
 
 if __name__ == "__main__":  # prévia local: python shorts_native.py <id-do-tema>
