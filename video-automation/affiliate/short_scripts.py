@@ -146,4 +146,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "pagina-indisponivel": ("Página não está disponível?", "Confira o nome de usuário", "Procure pela pesquisa", "Peça pra alguém testar"),
     "abas-direct": ("Seu Direct está uma bagunça?", "Use conta profissional", "Clientes na aba Principal", "O resto vai para Geral"),
     "musica-brasileira": ("Não acha música brasileira no Instagram?", "Atualize o aplicativo", "País do celular como Brasil", "Busque pelo nome do artista"),
+    # Lote 7 (06/12/2026)
+    "hackeado-email-trocado": ("Trocaram o e-mail do seu Instagram?", "Ache o e-mail oficial da troca", "Use Esqueceu a senha", "Confirme com vídeo selfie"),
+    "solicitacoes-enviadas": ("Quem não aceitou seu pedido?", "Central de Contas, suas informações", "Toque em acessar informações", "Veja as solicitações enviadas"),
+    "baixar-dados": ("Tem backup do seu Instagram?", "Central de Contas, suas informações", "Exporte suas informações", "Salve o arquivo na nuvem"),
+    "efeito-aniversario": ("Quer efeito de aniversário no Story?", "Deslize os efeitos até o fim", "Toque na lupa", "Pesquise aniversário"),
+    "fonte-bio": ("Quer letras diferentes na bio?", "Use um gerador sem login", "Copie e cole no Editar perfil", "Só numa palavra de destaque"),
+    "primeiro-post": ("Perdido na hora de postar?", "Toque no botão de mais", "Escolha post, Reels ou Stories", "Legenda com pergunta e compartilhe"),
+    "gif-direct": ("Como manda GIF no Direct?", "Abra a conversa", "Toque no ícone de figurinhas", "Pesquise na aba de GIFs"),
+    "categoria-perfil": ("Categoria errada no seu perfil?", "Editar perfil, Categoria", "Escolha a que te descreve", "Ative mostrar no perfil"),
+    "instagram-lite": ("Instagram travando no celular fraco?", "Baixe o Instagram Lite", "Use com menos internet", "Edite Reels no app normal"),
+    "reels-3-minutos": ("Reels pode ter 3 minutos?", "Atualize o Instagram", "Escolha o vídeo da galeria", "O melhor no começo"),
+    "grade-retangular": ("Suas fotos cortam na grade?", "Crie no formato três por quatro", "Texto e rosto no centro", "Confira a prévia ao postar"),
+    "app-edits": ("Já conhece o app Edits da Meta?", "Baixe e entre com o Instagram", "Corte e coloque legendas", "Exporte e poste direto"),
 }
