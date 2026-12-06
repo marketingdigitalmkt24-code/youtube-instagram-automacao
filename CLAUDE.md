@@ -20,6 +20,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 | Cenas animadas originais | `motion_scenes.py` — 4 capítulos: gancho, problema, solução (checklist), resultado/CTA; sincronizados com a narração |
 | Thumbnail | `thumbnails.py` → `make_click_thumbnail()` (gancho curto por família de tema, celular + "+ SEGUIDORES", nicho) |
 | Upload | `upload_youtube.py` (pt-BR, notifica inscritos, thumbnail, marcador no release) |
+| Facebook (Reels) | `upload_facebook.py`: depois do YouTube, cada **Short** também vai como **Reel na Página do Facebook** "Agencia MKT" (Graph API, fluxo start→upload→finish). Secrets `FACEBOOK_PAGE_ID` + `FACEBOOK_PAGE_TOKEN` (token de Página que não expira). Legenda com link `utm_source=facebook&utm_medium=reels`; marcador `…-slot-2X-facebook-<id>.json` (nunca repete); passo opcional (`continue-on-error`). Teste: `facebook-reels-test.yml` (posta um Reel de teste de verdade na Página) |
 | Rastreio de vendas | `track_links()` (`generate_instagram_video.py`): todo link do site recebe `utm_source=youtube&utm_medium=shorts|video&utm_campaign=<tema>&utm_content=<data>-s<slot>` (mantém `ig=Youtube`) |
 | Agenda | `.github/workflows/youtube-instagram.yml` (cron a cada 30 min) + `next_due_slot.py` (publica o horário mais antigo pendente, janela 3 h) |
 | Monitor | `instagram-publication-watchdog.yml` + `video-automation/monitor/` (`channel.json`), redispara sem duplicar |
