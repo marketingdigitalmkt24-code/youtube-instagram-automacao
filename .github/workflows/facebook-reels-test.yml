@@ -1,0 +1,64 @@
+name: Teste — publicar Short como Reel na Página do Facebook
+
+# Gera um Short de teste (slot 39) e publica como Reel na Página do Facebook.
+# Não publica nada no YouTube. Roda manualmente ou ao alterar o publicador.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "video-automation/affiliate/upload_facebook.py"
+      - ".github/workflows/facebook-reels-test.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facebook-reels-test
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      AFFILIATE_TTS_ENGINE: neural
+      AFFILIATE_TTS_VOICE: pt-BR-ThalitaMultilingualNeural
+      AFFILIATE_TTS_RATE: "+4%"
+      AFFILIATE_TTS_FALLBACK: none
+      AFFILIATE_KOKORO_VOICE: pf_dora
+      KOKORO_MODEL_DIR: /home/runner/.cache/instagram-kokoro
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg, fonts and audio runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng libsndfile1
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Cache Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/instagram-kokoro
+          key: instagram-kokoro-ptbr-v1
+      - name: Install Python dependencies
+        run: python -m pip install -r video-automation/affiliate/requirements.txt
+      - name: Generate test Short (slot 39)
+        id: gen
+        run: |
+          set -euo pipefail
+          run_date="$(TZ=America/Sao_Paulo date +%F)"
+          echo "date=$run_date" >> "$GITHUB_OUTPUT"
+          python video-automation/affiliate/generate_instagram_video.py --date "$run_date" --slot 39
+      - name: Check Facebook token and Page
+        run: python video-automation/affiliate/upload_facebook.py --date "${{ steps.gen.outputs.date }}" --slot 39 --dry-run
+      - name: Publish test Reel on the Facebook Page
+        run: python video-automation/affiliate/upload_facebook.py --date "${{ steps.gen.outputs.date }}" --slot 39 --test
