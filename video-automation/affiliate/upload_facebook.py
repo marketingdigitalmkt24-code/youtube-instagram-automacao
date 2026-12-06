@@ -138,6 +138,10 @@ def main() -> int:
             print(f"FACEBOOK_SKIP_SLOT_ALREADY_PUBLISHED: {already}")
             return 0
     short = is_short(meta)
+    fb_variant = Path(meta.get("facebook_video") or "")
+    if short and fb_variant.is_file():
+        video = fb_variant  # final "clica no link da descrição", feito para o Facebook
+        print(f"FACEBOOK_VARIANT: {video.name}")
     if short:
         video_id = publish(video, caption, page_id, token)
     else:
