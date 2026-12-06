@@ -42,16 +42,60 @@ def is_short(meta: dict) -> bool:
     return meta.get("content_type") == "instagram_short"
 
 
+OFFER_LABEL = {
+    "followers": "👥 MAIS SEGUIDORES",
+    "engagement": "❤️ MAIS CURTIDAS",
+    "views": "👀 MAIS VISUALIZAÇÕES",
+}
+
+
+def _facebook_url(meta: dict) -> str:
+    """Link do site com o rastreio do Facebook (primeira linha da descrição do YouTube)."""
+    first = meta["description"].splitlines()[0]
+    url = re.search(r"https://www\.agenciamkt\.top/\S+", first).group(0)
+    medium = "reels" if meta.get("content_type") == "instagram_short" else "video"
+    url = url.replace("?ig=Youtube", "?ig=Facebook").replace("utm_source=youtube", "utm_source=facebook")
+    return re.sub(r"utm_medium=\w+", f"utm_medium={medium}", url)
+
+
+def _steps(meta: dict) -> list[str]:
+    """Passos curtos do Short (PASSO A PASSO) ou as frases da solução do vídeo horizontal."""
+    found = re.findall(r"^\d\.\s+(.+)$", meta.get("description", ""), flags=re.M)
+    if found:
+        return found[:3]
+    tip = str(meta.get("script_tip", ""))
+    return [x.strip().rstrip(".") for x in re.split(r"(?<=[.!?])\s+", tip) if x.strip()][:4]
+
+
 def facebook_caption(meta: dict) -> str:
-    """Legenda: gancho/título + texto + link (rastreio de Facebook) + aviso."""
-    title = re.sub(r"\s*#shorts\b", "", meta["title"]).strip()
-    desc = meta["description"].replace("utm_source=youtube", "utm_source=facebook")
-    desc = desc.replace("utm_medium=shorts", "utm_medium=reels")
-    desc = desc.replace("?ig=Youtube", "?ig=Facebook")  # o site identifica a origem por ig=
-    desc = re.sub(r"\n*(?:CAPÍTULOS|CAPITULOS)\n(?:\d+:\d{2}.*\n?)+", "\n", desc)  # capítulos são do YouTube
-    desc = re.sub(r"\n*📺 MAIS DICAS NO CANAL:.*?\n", "\n", desc)  # link do YouTube não serve no Facebook
-    desc = desc.replace("#shorts ", "").replace(" #shorts", "")
-    return f"{title}\n\n{desc}"[:2200]
+    """Legenda do Facebook: blocos curtos com quebras de linha, emojis e o link em
+    destaque logo no começo (o Facebook mostra só as primeiras linhas antes do "Ver mais")."""
+    title = re.sub(r"\s*#\w+", "", meta["title"]).replace(" | Seguidores Instagram", "").strip()
+    url = _facebook_url(meta)
+    offer = OFFER_LABEL.get(meta.get("offer_category", ""), "🚀 MAIS ALCANCE")
+    steps = "\n".join(f"✅ {step}" for step in _steps(meta))
+    lines = [
+        f"🔥 {title}",
+        "",
+        "👇 CLIQUE NO LINK EM DESTAQUE E DÊ UM IMPULSO NO SEU PERFIL 👇",
+        f"🔗 {url}",
+        "",
+        "📌 PASSO A PASSO:",
+        steps,
+        "",
+        f"💥 Quer acelerar? {offer} com a Agência MKT:",
+        "👥 Seguidores  •  ❤️ Curtidas  •  👀 Visualizações",
+        f"👉 Clique aqui: {url}",
+        "",
+        "💬 Ficou com dúvida? Comenta aqui que a gente responde!",
+        "🔔 Siga a página para mais dicas de Instagram.",
+        "",
+        "⚠️ Os serviços não garantem engajamento, vendas ou crescimento orgânico. "
+        "Os resultados também dependem do conteúdo, público e estratégia do perfil.",
+        "",
+        "#Instagram #DicasDeInstagram #SeguidoresInstagram #MarketingDigital #Reels",
+    ]
+    return "\n".join(lines)[:2200]
 
 
 def publish(video: Path, caption: str, page_id: str, token: str) -> str:
