@@ -168,9 +168,9 @@ jobs:
         run: |
           python video-automation/affiliate/upload_youtube.py \
             --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT"
-      - name: Publish the Short as a Reel on the Facebook Page
-        # Só Shorts (slots 21-35), depois do YouTube; falha aqui não afeta o YouTube.
-        if: ${{ steps.schedule.outputs.slot >= 21 && steps.schedule.outputs.slot <= 35 && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+      - name: Publish on the Facebook Page (Short -> Reel, horizontal -> video)
+        # Depois do YouTube; falha aqui não afeta o YouTube. Slots de teste (11/39) ficam de fora.
+        if: ${{ steps.schedule.outputs.slot != '0' && steps.schedule.outputs.slot != '11' && steps.schedule.outputs.slot != '39' && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
         continue-on-error: true
         env:
           RUN_DATE: ${{ steps.schedule.outputs.date }}
