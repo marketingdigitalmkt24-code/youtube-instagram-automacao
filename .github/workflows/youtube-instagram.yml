@@ -47,6 +47,8 @@ jobs:
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
       YOUTUBE_CHANNEL_ID_INSTAGRAM: UCvSLu2M778ex3WsBlGtGv3g
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
       YOUTUBE_PUBLIC_PUBLISH_APPROVED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_public) }}
       # Voz neural natural (pessoa real); Kokoro fica só como reserva se o serviço falhar.
       AFFILIATE_TTS_ENGINE: neural
@@ -166,3 +168,12 @@ jobs:
         run: |
           python video-automation/affiliate/upload_youtube.py \
             --channel instagram --date "$RUN_DATE" --slot "$RUN_SLOT"
+      - name: Publish the Short as a Reel on the Facebook Page
+        # Só Shorts (slots 21-35), depois do YouTube; falha aqui não afeta o YouTube.
+        if: ${{ steps.schedule.outputs.slot >= 21 && steps.schedule.outputs.slot <= 35 && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        continue-on-error: true
+        env:
+          RUN_DATE: ${{ steps.schedule.outputs.date }}
+          RUN_SLOT: ${{ steps.schedule.outputs.slot }}
+        run: |
+          python video-automation/affiliate/upload_facebook.py --date "$RUN_DATE" --slot "$RUN_SLOT"
