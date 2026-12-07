@@ -172,7 +172,11 @@ def main() -> int:
         check = requests.get(f"{GRAPH}/{page_id}", params={"fields": "name", "access_token": token}, timeout=30)
         if check.status_code != 200:
             raise RuntimeError(f"Token/Página do Facebook inválidos: {check.status_code} {check.text[:300]}")
-        print(f"FACEBOOK_DRY_RUN_OK: Página '{check.json().get('name')}' acessível; nada publicado.")
+        # Ler os vídeos da Página exige as mesmas permissões da publicação (pages_read_engagement).
+        perms = requests.get(f"{GRAPH}/{page_id}/videos", params={"limit": 1, "access_token": token}, timeout=30)
+        if perms.status_code != 200:
+            raise RuntimeError(f"Token sem permissão para publicar na Página: {perms.status_code} {perms.text[:300]}")
+        print(f"FACEBOOK_DRY_RUN_OK: Página '{check.json().get('name')}' acessível e com permissão; nada publicado.")
         return 0
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     if not args.test:
