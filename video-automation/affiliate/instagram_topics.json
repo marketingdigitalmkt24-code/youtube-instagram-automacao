@@ -10,6 +10,7 @@
     "tip": "Mostre o resultado ou a pergunta principal logo no primeiro segundo. Coloque um texto curto na tela dizendo do que é o vídeo. Corte pausas e silêncios do começo. Poste um Reel por dia durante uma semana e compare qual início segurou mais gente.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -23,6 +24,7 @@
     "tip": "Abra Configurações e atividade e entre em Status da conta para ver se algo foi limitado. Apague ou conteste o que estiver marcado. Grave e edite sem marca d'água de outros aplicativos. Use áudios disponíveis no próprio Instagram.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -36,6 +38,7 @@
     "tip": "Vá em Configurações e atividade e toque em Status da conta. Confira o item sobre o que pode ser recomendado para quem não te segue. Se houver publicação marcada, apague ou peça revisão. Evite por alguns dias hashtags repetidas e ações em massa, como seguir e deixar de seguir.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -49,6 +52,7 @@
     "tip": "Pare de seguir e curtir por um ou dois dias. Em Central de Contas, remova acessos de aplicativos que você não reconhece e troque a senha. Confirme seu e-mail e telefone. Depois volte aos poucos, com ações normais ao longo do dia.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -62,6 +66,7 @@
     "tip": "Procure no seu e-mail a mensagem oficial do Instagram avisando a troca e use o link para desfazer a alteração. Se não tiver, na tela de entrada toque em Esqueceu a senha e siga a opção de ajuda para conta invadida. O Instagram pode pedir um vídeo selfie para confirmar que é você. Quando recuperar, ative a autenticação de dois fatores.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -75,6 +80,7 @@
     "tip": "Não crie outra conta para fugir da suspensão. Toque em discordar da decisão dentro do prazo mostrado, que costuma ser de cento e oitenta dias. Confirme seus dados e responda com calma, explicando o uso real do perfil. Acompanhe o resultado pelo e-mail oficial e pelo próprio aplicativo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -88,6 +94,7 @@
     "tip": "Abra o aplicativo e entre com o mesmo usuário e senha. A conta volta ao normal depois do login. Se o Instagram pedir, confirme o código enviado por e-mail ou SMS. Se você pediu exclusão, entre antes do prazo terminar para cancelar o pedido.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -101,6 +108,7 @@
     "tip": "Veja se outras pessoas estão com o mesmo problema antes de mexer no celular. Atualize o Instagram na loja de aplicativos. No Android, limpe o cache do aplicativo nas configurações do celular. Reinicie o aparelho e libere espaço se a memória estiver cheia.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -114,6 +122,7 @@
     "tip": "Espere algumas horas sem tentar de novo várias vezes. Troque do Wi-Fi para os dados móveis, ou o contrário. Atualize o aplicativo. Se continuar, use a opção Esqueceu a senha para entrar por código.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -127,6 +136,7 @@
     "tip": "Atualize o aplicativo primeiro. Se você não precisa das ferramentas de empresa, troque para conta de criador de conteúdo em Tipo de conta e ferramentas. Procure a música pela busca do áudio, não só pela figurinha. Se uma faixa sumir, escolha um áudio em alta da própria biblioteca.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -140,6 +150,7 @@
     "tip": "Teste com outra rede, de preferência Wi-Fi estável. Atualize o Instagram e reinicie o celular. Tente postar uma foto simples para ver se o problema é o arquivo. Se for vídeo, corte em partes menores antes de enviar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -153,6 +164,7 @@
     "tip": "Use figurinhas de enquete, pergunta e teste para gerar resposta. Responda todas as mensagens que chegarem pelo Story. Poste em sequência curta, de três a cinco Stories, em vez de um só. Confira se você não marcou Melhores Amigos sem querer.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -166,6 +178,7 @@
     "tip": "Abra o painel profissional e compare seus cinco melhores posts com os cinco piores. Repita o formato que funcionou com um tema novo. Termine cada post com uma pergunta simples. Responda os comentários na primeira hora.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -179,6 +192,7 @@
     "tip": "Toque em Editar perfil e depois em Links. Escolha adicionar link externo e cole o endereço. Dá para colocar mais de um link e dar um título para cada um. Na bio, escreva uma frase curta dizendo o que a pessoa encontra no link.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -192,6 +206,7 @@
     "tip": "Crie o Story e toque no ícone de figurinhas. Escolha a figurinha Link e cole o endereço. Troque o texto da figurinha por uma chamada clara, como peça pelo WhatsApp. Posicione a figurinha no meio da tela e diga no vídeo para tocar nela.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -205,6 +220,7 @@
     "tip": "Em Editar perfil, entre em Links e adicione o WhatsApp. Em conta profissional, configure também o botão de contato. Nos Stories, use a figurinha de link com o seu WhatsApp. Fixe um post explicando como pedir ou agendar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -218,6 +234,7 @@
     "tip": "Entre em Configurações e atividade e procure Tipo de conta e ferramentas. Toque em mudar para conta profissional. Escolha criador de conteúdo se você usa muita música, ou empresa se precisa de loja e integrações. Depois escolha a categoria que melhor descreve o seu perfil.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -231,6 +248,7 @@
     "tip": "Escolha criador de conteúdo se você grava Reels com músicas em alta. Escolha empresa se precisa de loja, catálogo ou integrações com outros sistemas. O tipo de conta não muda o alcance sozinho. Você pode trocar depois em Tipo de conta e ferramentas.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -244,6 +262,7 @@
     "tip": "Monte o post normalmente e, antes de compartilhar, abra as configurações avançadas. Ative a opção de programar e escolha dia e hora. Separe um dia da semana para preparar os posts da semana inteira. Confira os posts programados no seu painel profissional.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -257,6 +276,7 @@
     "tip": "Em Configurações e atividade, entre na parte de uso de dados e qualidade de mídia. Ative o envio na qualidade mais alta. Grave em boa luz e exporte o vídeo em vertical. Poste usando Wi-Fi e evite mandar o vídeo pelo WhatsApp antes de postar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -270,6 +290,7 @@
     "tip": "Na tela final do Reels, toque em salvar rascunho. Para baixar o vídeo no celular, use a opção de salvar no rolo da câmera antes de sair. Os rascunhos ficam na área de Reels do seu perfil. Revise o texto e a capa antes de publicar depois.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -283,6 +304,7 @@
     "tip": "Abra o Reels pela aba de Reels do seu perfil. Toque nos três pontinhos e procure gerenciar ou adicionar à grade do perfil. Nos próximos, confira essa opção antes de compartilhar. Se o Reels não aparece em lugar nenhum, veja se ele foi removido em Status da conta.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -296,6 +318,7 @@
     "tip": "Em Configurações e atividade, confira se o arquivamento de Stories está ativo. Depois, no perfil, toque em Novo nos destaques e escolha os Stories. Crie destaques por assunto, como preços, dúvidas e resultados. Coloque uma capa simples e um nome curto em cada um.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -309,6 +332,7 @@
     "tip": "Entre em Configurações e atividade e abra Sua atividade. Procure a pasta Excluídos recentemente. Escolha o post e toque em restaurar. Faça isso logo, porque o prazo é de cerca de trinta dias.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -322,6 +346,7 @@
     "tip": "Abra o post, toque nos três pontinhos e escolha arquivar. Para ver os arquivados, abra o menu do perfil e entre em Arquivo. Para voltar com o post, abra e toque em mostrar no perfil. Use isso para reorganizar a grade sem perder os números.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -335,6 +360,7 @@
     "tip": "Abra o post ou Reels, toque nos três pontinhos e escolha fixar no perfil. Você pode fixar alguns itens no topo. Fixe um post de apresentação, um com resultado e um com como contratar. Troque os fixados quando tiver algo melhor.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -348,6 +374,7 @@
     "tip": "Ao criar o post ou Reels, toque em marcar pessoas e escolha convidar colaborador. A outra pessoa precisa aceitar o convite. Combine antes o tema e a legenda. Escolha parceiros do mesmo público, não necessariamente do mesmo tamanho.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -361,6 +388,7 @@
     "tip": "Em Central de Contas, abra Senha e segurança. Veja em Onde você está conectado se há aparelhos estranhos e saia deles. Ative a autenticação de dois fatores, de preferência por aplicativo autenticador. Nunca clique em mensagens de suporte do Instagram que chegam pelo Direct.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -374,6 +402,7 @@
     "tip": "O Instagram não pede sua senha por mensagem. Confira os e-mails oficiais em Central de Contas, na área de segurança. Não clique em links de verificação recebidos no Direct. Denuncie a conta e bloqueie.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -387,6 +416,7 @@
     "tip": "Toque em Esqueceu a senha e peça o código por e-mail ou SMS. Confira a caixa de spam. Se você usa o mesmo login no Facebook, tente entrar pela Central de Contas. Evite tentar muitas vezes seguidas para não gerar bloqueio temporário.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -400,6 +430,7 @@
     "tip": "Abra Configurações e atividade, que pode estar como Settings and activity. Procure Idioma, ou Language. Escolha português do Brasil. No iPhone, a troca pode ficar nas configurações do próprio aparelho, dentro do aplicativo Instagram.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -413,6 +444,7 @@
     "tip": "Em Configurações e atividade, abra Privacidade da conta e ative a conta privada. Assim, só quem você aprovar vê seus posts e listas. Revise as solicitações e aprove só quem você quiser. Lembre que conta profissional não pode ser privada.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -426,6 +458,7 @@
     "tip": "Em Configurações e atividade, abra Notificações e pause as que não importam. Use o modo de silêncio nos horários de trabalho. Defina um lembrete de tempo diário. Reserve horários fixos para responder comentários e mensagens.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -439,6 +472,7 @@
     "tip": "Abra o painel profissional no seu perfil. Veja contas alcançadas e de onde vieram os novos seguidores. Abra cada post e confira compartilhamentos e salvamentos. Repita os temas que trouxeram mais seguidores.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -452,6 +486,7 @@
     "tip": "Use de três a cinco hashtags bem ligadas ao assunto do post. Escreva na legenda as palavras que a pessoa pesquisaria. Fale o assunto em voz alta no começo do Reels. Não repita a mesma lista de hashtags em todos os posts.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -465,6 +500,7 @@
     "tip": "Coloque no campo Nome a sua profissão e a cidade, por exemplo, confeitaria em Campinas. Use essas palavras na bio. Escreva legendas com a dúvida que o cliente pesquisaria. Coloque legendas em texto nos Reels.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -478,6 +514,7 @@
     "tip": "Abra o painel profissional e veja em seguidores os dias e horários mais ativos. Teste dois horários por uma semana cada. Compare o alcance das primeiras horas. Fique com o horário que funcionou e mantenha a constância.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -491,6 +528,7 @@
     "tip": "Comece com uma frequência que você consegue manter por três meses. Por exemplo, três Reels por semana e Stories todos os dias. Prepare os conteúdos com antecedência. Aumente a frequência só quando a qualidade continuar boa.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -504,6 +542,7 @@
     "tip": "Anote todas as perguntas que clientes fazem por mensagem. Transforme cada pergunta em um Reels curto respondendo. Mostre bastidores do seu trabalho uma vez por semana. Repita os temas que deram certo com um exemplo novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -517,6 +556,7 @@
     "tip": "Na primeira linha, diga o que você faz e para quem. Na segunda, diga o que a pessoa encontra nos seus posts. Na terceira, coloque uma chamada para o link. Tire frases vagas como apaixonada pelo que faz.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -530,6 +570,7 @@
     "tip": "Comece pelo resultado ou pela frase mais forte, sem bom dia e sem apresentação. Mostre movimento na tela logo no início. Escreva o gancho em texto grande. Assista o seu Reels sem som para ver se dá para entender.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -543,6 +584,7 @@
     "tip": "Na edição do Reels, abra as figurinhas e escolha a de legendas. Revise o texto gerado e corrija palavras erradas. Deixe a legenda no meio da tela, longe dos botões. Use letras grandes e com contraste.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -556,6 +598,7 @@
     "tip": "Use músicas da própria biblioteca do Instagram. Se o áudio foi removido, troque por outra faixa ou use sua própria narração. Grave a voz em lugar silencioso. Confira o volume da música para não cobrir a fala.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -569,6 +612,7 @@
     "tip": "Adicione a figurinha de enquete com duas opções simples. Use a caixinha de perguntas para tirar dúvidas do público. Responda as perguntas em novos Stories. Use as respostas como ideia para os próximos Reels.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -582,6 +626,7 @@
     "tip": "No seu perfil, abra o menu e entre em Melhores Amigos. Adicione clientes e seguidores mais próximos. Na hora de postar o Story, escolha Melhores Amigos. Use para ofertas, bastidores e avisos antecipados.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -595,6 +640,7 @@
     "tip": "Em conta profissional, procure respostas salvas nas ferramentas de mensagens. Crie atalhos para preço, horário e como comprar. Configure perguntas frequentes para aparecer quando a pessoa abre a conversa. Responda pelo menos uma vez por dia.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -608,6 +654,7 @@
     "tip": "Em Configurações e atividade, abra Comentários e ative o filtro de comentários ofensivos. Adicione palavras que você quer esconder. Use a opção Restringir para quem incomoda. Denuncie spam e golpes.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -621,6 +668,7 @@
     "tip": "Restringir esconde os comentários da pessoa sem ela saber. Silenciar só tira os posts dela do seu feed. Bloquear impede que ela veja seu perfil. Para tudo isso, abra o perfil da pessoa e toque nos três pontinhos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -634,6 +682,7 @@
     "tip": "Avise a live com dois dias de antecedência nos Stories e no feed. Na câmera, deslize até Ao vivo e dê um título claro. Para chamar convidado, toque no ícone de pessoas durante a live. Salve a live depois e transforme os melhores trechos em Reels.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -647,6 +696,7 @@
     "tip": "Na primeira imagem, escreva a promessa em poucas palavras. Coloque um passo em cada imagem. Misture fotos e vídeos curtos no mesmo carrossel. Termine com uma imagem pedindo para salvar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -660,6 +710,7 @@
     "tip": "Coloque a cidade no nome do perfil e na bio. Marque a localização em todos os posts e Stories. Poste depoimentos de clientes com autorização. Faça collab com outros negócios do bairro.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -673,6 +724,7 @@
     "tip": "Para cada post de venda, faça três de conteúdo útil ou bastidores. Mostre o produto em uso, com resultado real. Responda as dúvidas mais comuns em Reels. Deixe claro no fim como comprar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -686,6 +738,7 @@
     "tip": "Troque do Wi-Fi para os dados móveis, ou o contrário. Atualize o Instagram. Não mande o mesmo texto para várias pessoas seguidas. Se aparecer aviso de limite, espere um dia antes de tentar de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -699,6 +752,7 @@
     "tip": "Abra as configurações do celular e procure o aplicativo Instagram. Entre em Fotos e permita acesso a todas as fotos. Feche e abra o Instagram de novo. Se ainda faltar algum vídeo, confira se ele não está salvo só na nuvem.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -712,6 +766,7 @@
     "tip": "Puxe a tela para baixo para tentar de novo. Troque de rede e teste outro aplicativo para ver se a internet está boa. Atualize o Instagram na loja. No Android, limpe o cache do aplicativo; no iPhone, reinstale, com sua senha em mãos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -725,6 +780,7 @@
     "tip": "Abra Configurações e atividade e entre em Status da conta para ver o motivo e o prazo. Não repita a ação que causou a restrição. Espere o prazo terminar sem tentar burlar com outra conta. Se achar que foi engano, peça uma nova análise ali mesmo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -738,6 +794,7 @@
     "tip": "Atualize o Instagram. Abra o Reel ou post e procure o ícone de republicar perto do botão de compartilhar. O conteúdo republicado vai para uma aba própria no seu perfil, com o crédito do autor. Se o botão não aparecer, compartilhe nos seus Stories enquanto isso.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -751,6 +808,7 @@
     "tip": "Em Configurações e atividade, abra a parte de uso de dados e desligue a economia de dados. Teste outra rede. Atualize o aplicativo. Reinicie o celular se ele estiver com pouca memória livre.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -764,6 +822,7 @@
     "tip": "Abra o post e procure a opção de ver comentários ocultos. Em Configurações e atividade, revise o filtro de comentários. Confira se você não restringiu essa pessoa. Atualize o aplicativo e abra o post de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -777,6 +836,7 @@
     "tip": "Use conta profissional e escolha um post que já foi bem sem anúncio. Toque em Turbinar e escolha o objetivo, como visitas ao perfil. Defina um público com a cidade e os interesses certos. Comece com um valor baixo por poucos dias e compare o custo de cada resultado.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -790,6 +850,7 @@
     "tip": "Confira se a conta é profissional e se a forma de pagamento está ativa. Evite posts com música de artista; use áudio liberado ou sua voz. Tire promessas exageradas da legenda e da imagem. Veja o motivo da reprovação e peça revisão se estiver tudo certo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -803,6 +864,7 @@
     "tip": "Antes de trocar, salve os códigos de recuperação em Central de Contas, na área de senha e segurança. No celular novo, instale o Instagram e entre com usuário e senha. Confirme o código pedido. Depois, saia do aparelho antigo em Onde você está conectado.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -816,6 +878,7 @@
     "tip": "Abra Configurações e atividade e entre em Tipo de conta e ferramentas. Toque em mudar para conta pessoal. Saiba que as estatísticas do painel profissional deixam de aparecer. Se quiser, você pode voltar para profissional depois.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -829,6 +892,7 @@
     "tip": "Digite a senha devagar, com o olho para mostrar o que foi digitado. Tente entrar com o e-mail ou telefone em vez do nome de usuário. Se não der, toque em Esqueceu a senha e entre pelo link. Depois crie uma senha nova que você não usa em outros sites.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -842,6 +906,7 @@
     "tip": "Nas configurações do celular, permita as notificações do Instagram. No aplicativo, abra Notificações e confira se a opção de pausar tudo está desligada. Tire o Instagram da economia de bateria. Saia e entre de novo na conta se ainda não funcionar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -855,6 +920,7 @@
     "tip": "Toque em Editar perfil e depois em Nome de usuário. Escolha um nome curto, fácil de falar e ligado ao que você faz. Avise seus seguidores nos Stories sobre o novo @. Atualize o @ no WhatsApp, cartões e outras redes.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -868,6 +934,7 @@
     "tip": "Escolha um assunto principal e fale dele na maioria dos posts. Poste Reels curtos com uma dica por vídeo. Termine pedindo para seguir e dizendo o que a pessoa vai ganhar. Faça collab com perfis do mesmo público uma vez por mês.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -881,6 +948,7 @@
     "tip": "Comece a legenda com uma frase que gere identificação. Use fotos com pessoas e rostos, não só produtos. Faça perguntas simples no fim da legenda. Responda todos os comentários para puxar mais conversa.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -894,6 +962,7 @@
     "tip": "Comece a sequência com o Story mais interessante, não com bom dia. Use no máximo seis Stories por assunto. Coloque uma enquete ou pergunta no segundo Story. Mostre o seu rosto e fale com a câmera.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -907,6 +976,7 @@
     "tip": "Escreva a bio dizendo o que você faz e para quem. Publique pelo menos seis posts antes de divulgar o perfil. Fixe três posts que apresentam seu trabalho. Convide seus contatos e clientes para seguir já no primeiro dia.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -920,6 +990,7 @@
     "tip": "Use conta profissional e atualize o aplicativo. Na tela de compartilhar o Reel, ative a opção de teste. Compare as visualizações depois de um ou dois dias. Se for bem, deixe o Reel aparecer para seus seguidores também.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -933,6 +1004,7 @@
     "tip": "Confira em sites de status ou no X se outras pessoas estão com o mesmo problema. Não saia da conta e não desinstale o aplicativo durante a queda. Espere e tente de novo depois de alguns minutos. Se só você estiver com problema, aí sim atualize o aplicativo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -946,6 +1018,7 @@
     "tip": "Abra a Central de Contas e procure Meta Verified. Confira os requisitos, como documento com foto e perfil completo. Veja o valor da assinatura antes de confirmar. Nunca pague selo para terceiros por mensagem no Direct.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -959,6 +1032,7 @@
     "tip": "Não instale aplicativos que prometem mostrar visitas. Para saber quem te vê, olhe a lista de quem viu seus Stories. No painel profissional, veja quantas contas visitaram o perfil. Se você já colocou a senha num aplicativo desses, troque a senha agora.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -972,6 +1046,7 @@
     "tip": "Abra o site do Instagram no navegador e entre na sua conta. Clique em Criar e arraste a foto ou vídeo. Escreva a legenda e publique. Para agendar pelo computador, use o Meta Business Suite.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -985,6 +1060,7 @@
     "tip": "No seu perfil, toque no nome de usuário no topo. Escolha adicionar conta e entre na segunda conta. Depois, troque entre elas tocando no nome de usuário. Confira sempre em qual conta você está antes de postar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -998,6 +1074,7 @@
     "tip": "Abra o Reel no seu perfil e toque nos três pontinhos. Escolha editar e depois editar capa. Selecione um quadro do vídeo ou envie uma imagem da galeria. Deixe o texto da capa no centro, para não cortar na grade.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1011,6 +1088,7 @@
     "tip": "Abra os comentários do post. Segure o comentário, ou deslize para o lado no iPhone. Toque no ícone de fixar. Fixe uma pergunta frequente ou um depoimento de cliente.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1024,6 +1102,7 @@
     "tip": "Use uma foto quadrada com seu rosto ou logo no centro. Prefira fundo liso e boa luz. Evite textos na foto. Use a mesma foto nas outras redes para as pessoas te reconhecerem.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1037,6 +1116,7 @@
     "tip": "Escreva a bio em três linhas curtas. Comece cada linha com um emoji que combine com o assunto. Use a primeira linha para dizer o que você faz. Use a última para chamar para o link.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1050,6 +1130,7 @@
     "tip": "Abra o comentário e toque em responder. Escolha a opção de responder com Reel. O comentário aparece na tela enquanto você grava a resposta. Marque a pessoa na legenda para ela ver.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1063,6 +1144,7 @@
     "tip": "Comece mostrando o problema que o produto resolve. Depois mostre o produto em uso, de perto. Coloque prova, como um depoimento ou resultado. Termine com a figurinha de link ou pedindo para chamar no Direct.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1076,6 +1158,7 @@
     "tip": "Espere alguns minutos antes de pedir de novo. Procure o e-mail na caixa de spam e em promoções. Peça o código pelo outro canal, e-mail em vez de SMS ou o contrário. Se usa o mesmo login no Facebook, tente entrar pela Central de Contas.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1089,6 +1172,7 @@
     "tip": "Grave num lugar bem iluminado, de frente para a luz. Deixe o rosto inteiro dentro do círculo e vire a cabeça devagar, como o app pedir. Não use óculos escuros nem boné. Envie uma vez só e aguarde o e-mail com a resposta.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1102,6 +1186,7 @@
     "tip": "Abra Configurações e atividade e entre em Arquivamento e downloads. Ative salvar fotos e vídeos originais. Nas configurações do celular, permita que o Instagram adicione fotos. Para um post antigo, abra o Arquivo e baixe por lá.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1115,6 +1200,7 @@
     "tip": "Nas configurações do celular, abra o Instagram e permita o uso de dados móveis. Desligue a economia de dados do celular. No Instagram, desative a economia de dados em Configurações e atividade. Reinicie o celular e teste de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1128,6 +1214,7 @@
     "tip": "Feche os outros aplicativos que usam a câmera. Nas configurações do celular, confira se o Instagram tem permissão de câmera. Toque duas vezes na tela para virar a câmera. Atualize o Instagram e reinicie o celular.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1141,6 +1228,7 @@
     "tip": "Abra o Direct e toque no mapa no topo das conversas. Entre nas configurações do mapa. Escolha Ninguém em quem pode ver sua localização. Confira também se o Instagram tem acesso à localização nas configurações do celular.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1154,6 +1242,7 @@
     "tip": "Abra a câmera de Reels e toque em Layout. Escolha a divisão que você quer, como duas partes. Grave ou escolha um vídeo para cada parte. Use para mostrar antes e depois ou comparar duas opções.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1167,6 +1256,7 @@
     "tip": "Abra a câmera de Stories e toque em Layout. Escolha quantas fotos quer na tela. Toque em cada espaço e escolha a foto da galeria. Ajuste a posição e publique.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1180,6 +1270,7 @@
     "tip": "Mostre o produto resolvendo um problema real. Poste depoimentos e fotos de clientes com autorização. Responda todo comentário e mensagem rapidamente. Use os Stories todos os dias com uma chamada para o Direct.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1193,6 +1284,7 @@
     "tip": "Grave suas mãos fazendo o passo a passo. Use texto grande na tela com a dica principal. Narre com a sua voz ou use legendas. Comece pelo resultado nos primeiros segundos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1206,6 +1298,7 @@
     "tip": "Faça vídeos que as pessoas assistam até o fim. Crie conteúdo que dê vontade de mandar para um amigo. Poste material original, sem marca d'água de outro aplicativo. Compare no painel profissional o que mais gerou compartilhamentos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1219,6 +1312,7 @@
     "tip": "Libere espaço no iPhone apagando o que não usa. Use um Wi-Fi estável. Atualize o iOS em Ajustes, Geral, Atualização de software. Reinicie o iPhone e tente baixar de novo pela App Store.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1232,6 +1326,7 @@
     "tip": "Abra uma janela anônima e tente entrar por ela. Limpe os cookies do site do Instagram no navegador. Desative extensões de bloqueio por um momento. Se pedir código, confirme pelo celular.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1245,6 +1340,7 @@
     "tip": "No Android, abra Configurações e atividade e procure Tema. Escolha escuro. No iPhone, ative o modo escuro em Ajustes, Tela e Brilho. Feche e abra o Instagram para aplicar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1258,6 +1354,7 @@
     "tip": "Abra a mensagem da marcação no Direct. Toque em Adicionar ao seu Story. Se não aparecer, peça para a pessoa liberar o compartilhamento de Stories na privacidade dela. Atualize o seu aplicativo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1271,6 +1368,7 @@
     "tip": "Abra Configurações e atividade e entre em Mensagens e respostas aos stories. Toque em Mostrar status de atividade. Desligue a opção. Lembre que assim você também não vê quando os outros estão online.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1284,6 +1382,7 @@
     "tip": "Abra Configurações e atividade e entre em Mensagens e respostas aos stories. Desligue mostrar confirmações de leitura. Se preferir, desligue só numa conversa, nos detalhes dela. Responda quando puder, sem pressão.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1297,6 +1396,7 @@
     "tip": "No iPhone, segure o ícone do Instagram e escolha exigir Face ID. No Android, procure bloqueio de aplicativos ou pasta segura nas configurações do celular. Escolha o Instagram e defina a senha ou digital. Ative também a autenticação de dois fatores.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1310,6 +1410,7 @@
     "tip": "Escreva as regras no post: como participar, prazo e data do resultado. Informe que o sorteio não é patrocinado pelo Instagram. Sorteie os comentários de forma aleatória e mostre o resultado em vídeo. Se for empresa, confira a regra de autorização ou faça um concurso cultural.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1323,6 +1424,7 @@
     "tip": "Na conta profissional, configure perguntas frequentes que aparecem quando a pessoa abre a conversa. No Meta Business Suite, crie mensagens automáticas de boas-vindas e de ausência. Use respostas salvas para preço e horário. Só use ferramentas parceiras que entram pelo login oficial, sem pedir sua senha.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1336,6 +1438,7 @@
     "tip": "Conecte sua conta do Instagram ao portfólio empresarial da Meta. No Gerenciador de Anúncios, toque em criar e escolha o objetivo. Defina público, orçamento e deixe o Instagram nos posicionamentos. Use um vídeo curto que já foi bem no perfil.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1349,6 +1452,7 @@
     "tip": "Na câmera de Reels, toque em velocidade antes de gravar. Escolha mais rápido ou mais lento. Para um vídeo da galeria, abra o editor e toque no trecho. Ajuste a velocidade só da parte que você quer.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1362,6 +1466,7 @@
     "tip": "No editor do Reels, adicione a música pelo áudio. Depois toque em narração e grave sua voz. Abra o volume e abaixe a música. Assista com fone para conferir se a voz está clara.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1375,6 +1480,7 @@
     "tip": "Crie o Story e toque no ícone de figurinhas. Escolha contagem regressiva. Dê um nome e escolha a data e a hora. Peça para as pessoas tocarem na figurinha e ativarem o lembrete.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1388,6 +1494,7 @@
     "tip": "Avise que a caixinha não é anônima para não enganar ninguém. Para anonimato, use um formulário externo que não peça login e coloque o link no Story. Evite aplicativos que pedem sua senha do Instagram. Responda as perguntas em novos Stories.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1401,6 +1508,7 @@
     "tip": "Atualize o Instagram e o sistema do celular. No Android, limpe o cache do aplicativo nas configurações. Libere espaço apagando arquivos que não usa. Se continuar, desinstale e instale de novo, com sua senha em mãos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1414,6 +1522,7 @@
     "tip": "Use um e-mail que nunca foi usado no Instagram; dá para criar sem número de telefone. Coloque sua data de nascimento real. Troque do Wi-Fi para os dados móveis. Se ainda der erro, espere um dia antes de tentar de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1427,6 +1536,7 @@
     "tip": "Procure o nome da pessoa na pesquisa. Abra a conversa antiga no Direct e toque no perfil. Peça para alguém de confiança ver se o perfil ainda existe. Se o perfil aparece para os outros e não para você, provavelmente é bloqueio.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1440,6 +1550,7 @@
     "tip": "Use conta profissional e abra o painel profissional. Entre em monetização para ver o que está liberado para você. Teste presentes, assinaturas ou conteúdo de marca, conforme aparecer. Mantenha os posts dentro das regras de monetização.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1453,6 +1564,7 @@
     "tip": "Atualize o Instagram na loja de aplicativos. Feche e abra o aplicativo de novo. Confira se a função é só para conta profissional ou pessoal. Se ainda não apareceu, espere alguns dias, porque a liberação é gradual.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1466,6 +1578,7 @@
     "tip": "Deixe a conta pública em Privacidade da conta. Atualize o aplicativo. Confira se a conta tem os seguidores mínimos pedidos para a live. Enquanto isso, use Reels e Stories para crescer o perfil.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1479,6 +1592,7 @@
     "tip": "Abra a Central de Contas e entre em Senha e segurança. Toque em alterar senha e escolha a conta. Crie uma senha longa que você não usa em outro lugar. Depois confira em Onde você está conectado se há aparelhos estranhos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1492,6 +1606,7 @@
     "tip": "Mostre o produto em uso, com sua opinião sincera. Coloque o link na bio e na figurinha de link dos Stories. Avise que é link de afiliado. Responda as dúvidas nos comentários e no Direct.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1505,6 +1620,7 @@
     "tip": "Use conta profissional e toque em Editar perfil. Entre nas opções de contato e adicione o endereço comercial. Escolha mostrar o endereço no perfil. Escreva também o bairro ou a cidade na bio.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1518,6 +1634,7 @@
     "tip": "Abra o Direct. Segure a conversa que você quer guardar. Toque em marcar como não lida. Ela volta a aparecer em destaque até você responder.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1531,6 +1648,7 @@
     "tip": "Abra o Direct e toque em nova mensagem. Escolha criar grupo. Selecione as pessoas e dê um nome ao grupo. Use o grupo para avisos, clientes fiéis ou equipe.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1544,6 +1662,7 @@
     "tip": "Abra a Central de Contas e entre em Senha e segurança. Toque em Onde você está conectado. Escolha o aparelho que não é seu e toque em sair. Se não reconhecer algum, troque a senha na hora.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1557,6 +1676,7 @@
     "tip": "Abra a Central de Contas e entre em Detalhes pessoais. Toque em Propriedade e controle da conta. Escolha Desativação ou exclusão. Se excluir, você ainda pode cancelar entrando na conta dentro do prazo mostrado.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1570,6 +1690,7 @@
     "tip": "Na hora de escolher a música, procure os áudios com a seta de tendência. Nos Reels, toque no nome do áudio para ver quantos vídeos usam. Salve os áudios que combinam com seu conteúdo. Use o áudio logo, enquanto ele ainda está subindo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1583,6 +1704,7 @@
     "tip": "Atualize o Instagram. Abra a pesquisa ou o Direct e toque no ícone da Meta AI. Peça ideias de Reels, ganchos e legendas sobre o seu assunto. Revise e adapte com o seu jeito antes de postar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1596,6 +1718,7 @@
     "tip": "Escolha um assunto principal e fale dele na maioria dos posts. Responda os comentários logo que chegarem. Termine os Reels dizendo por que vale a pena seguir. Revise os números no painel profissional toda semana.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1609,6 +1732,7 @@
     "tip": "No aplicativo do relógio no celular, permita as notificações do Instagram. No Instagram, deixe ligadas só as notificações que importam. Veja os avisos no relógio e responda pelo celular. Desconfie de aplicativos que prometem o Instagram completo no relógio.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1622,6 +1746,7 @@
     "tip": "Abra o site do Instagram no navegador e entre na sua conta. No Chrome, use a opção de instalar o site como aplicativo. Se a loja de aplicativos estiver liberada, instale por ela. Em aparelho da escola, respeite as regras de uso.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1635,6 +1760,7 @@
     "tip": "Abra a conversa no Direct e toque no ícone de figurinhas. Escolha a opção de criar figurinha a partir de uma foto. Selecione a foto e ajuste o recorte. Envie e ela fica salva para usar de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1648,6 +1774,7 @@
     "tip": "Abra a câmera de Stories e escolha Boomerang. Grave o movimento. Toque no ícone do infinito no topo. Escolha câmera lenta e publique.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1661,6 +1788,7 @@
     "tip": "Faça collab com perfis do mesmo público na sua cidade. Poste Reels respondendo dúvidas de clientes. Peça para clientes marcarem seu perfil e repostar nos Stories. Marque a localização em todos os posts.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1674,6 +1802,7 @@
     "tip": "Atualize o aplicativo e reinicie o celular. Saia da conta e entre de novo. Se for um visual novo, ele não tem volta, mas costuma ficar igual para todos em poucas semanas. Mande sua opinião em Configurações e atividade, na parte de ajuda.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1687,6 +1816,7 @@
     "tip": "Ative a autenticação de dois fatores e confirme e-mail e telefone. Evite ações em massa, como seguir e deixar de seguir muita gente. Se for suspensa, discorde da decisão dentro do prazo. Guarde backup das suas fotos e contatos de clientes.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1700,6 +1830,7 @@
     "tip": "Abra o Story e deslize para cima para ver a lista. Depois que ele sumir, veja pelo Arquivo de Stories. Faça isso em até dois dias, porque depois a lista some. Atualize o aplicativo se a lista não abrir.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1713,6 +1844,7 @@
     "tip": "Confira se o nome de usuário está escrito certo. Procure o perfil pela pesquisa em vez do link. Pergunte a alguém se o perfil abre para essa pessoa. Se o post foi apagado ou arquivado, o link não volta a funcionar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1726,6 +1858,7 @@
     "tip": "Use conta de criador ou profissional. Deixe clientes e conversas importantes em Principal. Segure as conversas menos urgentes e mova para Geral. Ajuste as notificações para receber só os avisos da aba Principal.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1739,6 +1872,7 @@
     "tip": "Atualize o Instagram. Confira se o país e o idioma do celular estão como Brasil. Se não precisa das ferramentas de empresa, use conta de criador de conteúdo. Pesquise pelo nome do artista em vez do nome da música.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1752,6 +1886,7 @@
     "tip": "Procure no seu e-mail antigo a mensagem oficial do Instagram avisando a troca e use o link para desfazer. Na tela de entrada, toque em Esqueceu a senha e peça ajuda para conta invadida. Informe o e-mail ou telefone que você usava. Confirme sua identidade com o vídeo selfie se o Instagram pedir.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1765,6 +1900,7 @@
     "tip": "Abra a Central de Contas e entre em Suas informações e permissões. Toque em acessar suas informações. Procure as solicitações de seguir enviadas. Cancele as que você não quer mais.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1778,6 +1914,7 @@
     "tip": "Abra a Central de Contas e entre em Suas informações e permissões. Escolha exportar suas informações. Selecione a conta e o que quer baixar, como mensagens e mídia. Quando o arquivo ficar pronto, salve no computador ou na nuvem.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1791,6 +1928,7 @@
     "tip": "Abra a câmera de Stories e deslize os efeitos até o fim. Toque na lupa para procurar efeitos. Pesquise aniversário ou parabéns. Salve os que gostar para usar de novo.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1804,6 +1942,7 @@
     "tip": "Use um site gerador de fontes que não peça login nem senha. Copie o texto e cole na bio pelo Editar perfil. Use as letras diferentes só em uma palavra de destaque. Deixe o nome de usuário e as palavras de busca com letras normais.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1817,6 +1956,7 @@
     "tip": "Toque no botão de mais e escolha post, Reels ou Stories. Selecione a foto ou o vídeo e faça os ajustes. Escreva uma legenda com uma pergunta no final. Toque em compartilhar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1830,6 +1970,7 @@
     "tip": "Abra a conversa no Direct. Toque no ícone de figurinhas ao lado do campo de texto. Escolha a aba de GIFs e pesquise. Toque no GIF para enviar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1843,6 +1984,7 @@
     "tip": "Use conta profissional e toque em Editar perfil. Entre em Categoria. Escolha a que descreve seu perfil, como blog pessoal ou loja. Ative mostrar categoria no perfil.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1856,6 +1998,7 @@
     "tip": "Baixe o Instagram Lite na loja de aplicativos do Android. Use para ver o feed, Stories e mensagens com menos internet. Para editar Reels com todos os recursos, use o aplicativo normal. Entre com a mesma conta nos dois.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1869,6 +2012,7 @@
     "tip": "Atualize o Instagram. Crie o Reels e escolha o vídeo da galeria. Confira se ele tem até três minutos. Mesmo com mais tempo, coloque a parte mais forte nos primeiros segundos.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1882,6 +2026,7 @@
     "tip": "Crie posts e capas no formato vertical três por quatro. Deixe textos e rostos no centro da imagem. Ao postar, confira a prévia de como vai aparecer no perfil. Para posts antigos, ajuste a capa dos Reels pelo editar.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {
@@ -1895,6 +2040,63 @@
     "tip": "Baixe o Edits na loja de aplicativos e entre com sua conta do Instagram. Importe os vídeos e corte as partes paradas. Adicione legendas e textos pelo próprio app. Exporte e poste direto no Instagram.",
     "campaign": "followers_growth",
     "real_problem": true,
+    "trending": false,
+    "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
+  },
+  {
+    "id": "real-muse-o-que-e",
+    "keyword": "muse ia da meta instagram",
+    "subject": "Muse, a nova IA da Meta: o que é e como usar no Instagram",
+    "search_keyword": "muse ia da meta instagram",
+    "thumbnail_hook": "NOVA IA: MUSE",
+    "problem": "todo mundo está falando do Muse, a nova IA da Meta, e você não sabe o que ela faz nem como usar.",
+    "cause": "O Muse é um agente de IA que executa tarefas sozinho, e no Brasil ele chegou pelo aplicativo, pelo site e pelo WhatsApp.",
+    "tip": "Baixe o aplicativo Muse ou acesse pelo site ou pelo WhatsApp. Entre com sua conta da Meta. Se quiser usar com o Instagram, conecte a conta dentro do Muse. Peça uma tarefa simples, como ideias de posts para a semana.",
+    "campaign": "followers_growth",
+    "real_problem": true,
+    "trending": true,
+    "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
+  },
+  {
+    "id": "real-muse-quem-nao-segue",
+    "keyword": "como usar o muse para ver quem não te segue",
+    "subject": "Como usar o Muse para ver quem não te segue de volta",
+    "search_keyword": "como usar o muse para ver quem não te segue",
+    "thumbnail_hook": "QUEM NÃO TE SEGUE?",
+    "problem": "você quer saber quem não te segue de volta no Instagram e ouviu que o Muse faz isso.",
+    "cause": "Conectado ao Instagram, o Muse compara quem você segue com quem te segue e monta a lista.",
+    "tip": "Conecte sua conta do Instagram no Muse. Peça para ele mostrar quem não te segue de volta. Revise a lista com calma. Se for deixar de seguir alguém, faça aos poucos para o Instagram não bloquear suas ações.",
+    "campaign": "followers_growth",
+    "real_problem": true,
+    "trending": true,
+    "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
+  },
+  {
+    "id": "real-muse-calendario",
+    "keyword": "muse calendario de posts instagram",
+    "subject": "Como usar o Muse para planejar 30 dias de posts",
+    "search_keyword": "muse calendario de posts instagram",
+    "thumbnail_hook": "30 DIAS DE POSTS",
+    "problem": "você nunca sabe o que postar e acaba ficando dias sem publicar nada.",
+    "cause": "Sem planejamento, cada post depende da inspiração do dia e o perfil fica irregular.",
+    "tip": "Conecte o Instagram no Muse e peça uma análise das suas métricas. Depois peça um calendário de 30 dias com base no que mais funcionou. Ajuste os temas com o seu jeito. Separe um dia da semana para gravar tudo de uma vez.",
+    "campaign": "followers_growth",
+    "real_problem": true,
+    "trending": true,
+    "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
+  },
+  {
+    "id": "real-muse-privacidade",
+    "keyword": "muse instagram privacidade como desativar",
+    "subject": "Muse no Instagram: privacidade e como desconectar",
+    "search_keyword": "muse instagram privacidade como desativar",
+    "thumbnail_hook": "MUSE E PRIVACIDADE",
+    "problem": "você conectou o Instagram no Muse e ficou com medo do que a IA pode ver da sua conta.",
+    "cause": "Com a conta conectada, o agente consegue ler informações do seu Instagram para cumprir as tarefas.",
+    "tip": "Abra as configurações do Muse e veja quais contas estão conectadas. Desconecte o Instagram se não estiver usando. Não peça tarefas com senhas ou dados pessoais. Confira na Central de Contas os aplicativos com acesso à sua conta.",
+    "campaign": "followers_growth",
+    "real_problem": true,
+    "trending": true,
     "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual"
   },
   {

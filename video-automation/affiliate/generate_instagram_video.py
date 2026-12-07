@@ -129,7 +129,9 @@ def select_topic(run_date: str, slot: int, topics: list[dict],
         fresh = [(r, t) for r, t in pool if not by_id.get(t["id"])]
         rested = [(r, t) for r, t in fresh
                   if days_since(family_last.get(topic_family_id(t["id"]))) >= FAMILY_COOLDOWN_DAYS]
-        chosen = pick(rested, lambda rt: (rt[0], family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
+        # Temas em alta (trending) saem antes dos outros inéditos.
+        chosen = pick(rested, lambda rt: (rt[0], not rt[1].get("trending"),
+                                          family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
         if chosen:
             return chosen
         not_today = [(r, t) for r, t in fresh

@@ -781,6 +781,36 @@ REAL_PROBLEMS += [
 ]
 
 
+# Em alta (07/12/2026): Muse, o agente de IA da Meta, chegou ao Brasil em 03/12/2026
+# (app, muse.ai e WhatsApp) e pode ser conectado ao Instagram. Fontes: imprensa
+# brasileira de 06-07/12/2026. Passos genéricos de propósito (a interface é nova).
+REAL_PROBLEMS += [
+    ("muse-o-que-e", "muse ia da meta instagram", "Muse, a nova IA da Meta: o que é e como usar no Instagram",
+     "NOVA IA: MUSE",
+     "todo mundo está falando do Muse, a nova IA da Meta, e você não sabe o que ela faz nem como usar.",
+     "O Muse é um agente de IA que executa tarefas sozinho, e no Brasil ele chegou pelo aplicativo, pelo site e pelo WhatsApp.",
+     "Baixe o aplicativo Muse ou acesse pelo site ou pelo WhatsApp. Entre com sua conta da Meta. Se quiser usar com o Instagram, conecte a conta dentro do Muse. Peça uma tarefa simples, como ideias de posts para a semana."),
+    ("muse-quem-nao-segue", "como usar o muse para ver quem não te segue", "Como usar o Muse para ver quem não te segue de volta",
+     "QUEM NÃO TE SEGUE?",
+     "você quer saber quem não te segue de volta no Instagram e ouviu que o Muse faz isso.",
+     "Conectado ao Instagram, o Muse compara quem você segue com quem te segue e monta a lista.",
+     "Conecte sua conta do Instagram no Muse. Peça para ele mostrar quem não te segue de volta. Revise a lista com calma. Se for deixar de seguir alguém, faça aos poucos para o Instagram não bloquear suas ações."),
+    ("muse-calendario", "muse calendario de posts instagram", "Como usar o Muse para planejar 30 dias de posts",
+     "30 DIAS DE POSTS",
+     "você nunca sabe o que postar e acaba ficando dias sem publicar nada.",
+     "Sem planejamento, cada post depende da inspiração do dia e o perfil fica irregular.",
+     "Conecte o Instagram no Muse e peça uma análise das suas métricas. Depois peça um calendário de 30 dias com base no que mais funcionou. Ajuste os temas com o seu jeito. Separe um dia da semana para gravar tudo de uma vez."),
+    ("muse-privacidade", "muse instagram privacidade como desativar", "Muse no Instagram: privacidade e como desconectar",
+     "MUSE E PRIVACIDADE",
+     "você conectou o Instagram no Muse e ficou com medo do que a IA pode ver da sua conta.",
+     "Com a conta conectada, o agente consegue ler informações do seu Instagram para cumprir as tarefas.",
+     "Abra as configurações do Muse e veja quais contas estão conectadas. Desconecte o Instagram se não estiver usando. Não peça tarefas com senhas ou dados pessoais. Confira na Central de Contas os aplicativos com acesso à sua conta."),
+]
+
+# Temas em alta: saem antes dos outros inéditos (vídeos e Shorts).
+TRENDING_IDS = {"muse-o-que-e", "muse-quem-nao-segue", "muse-calendario", "muse-privacidade"}
+
+
 def build_topics() -> list[dict]:
     topics = []
     for tid, search, subject, hook, problem, cause, tip in REAL_PROBLEMS:
@@ -795,6 +825,7 @@ def build_topics() -> list[dict]:
             "tip": tip,
             "campaign": "followers_growth",
             "real_problem": True,
+            "trending": tid in TRENDING_IDS,
             "source": "autocomplete YouTube pt-BR (research_real_problems.py), curadoria manual",
         })
     return topics
