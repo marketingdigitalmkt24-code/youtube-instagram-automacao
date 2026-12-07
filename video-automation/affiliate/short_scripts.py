@@ -160,7 +160,7 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "grade-retangular": ("Suas fotos cortam na grade?", "Crie no formato três por quatro", "Texto e rosto no centro", "Confira a prévia ao postar"),
     "app-edits": ("Já conhece o app Edits da Meta?", "Baixe e entre com o Instagram", "Corte e coloque legendas", "Exporte e poste direto"),
     # Em alta (07/12/2026): Muse, IA da Meta
-    "muse-o-que-e": ("Já conhece o Muse, a nova IA da Meta?", "Baixe o app ou use pelo WhatsApp", "Entre com sua conta da Meta", "Conecte o Instagram e peça tarefas"),
+    "muse-o-que-e": ("Já conhece o Muse, a IA da Meta?", "Baixe o app ou use no WhatsApp", "Entre com a conta da Meta", "Conecte o Instagram"),
     "muse-quem-nao-segue": ("Quem não te segue de volta?", "Conecte o Instagram no Muse", "Peça a lista pra IA", "Deixe de seguir aos poucos"),
     "muse-calendario": ("Sem ideia do que postar?", "Peça ao Muse suas métricas", "Peça um calendário de 30 dias", "Grave tudo num dia só"),
     "muse-privacidade": ("Medo do Muse ver sua conta?", "Veja as contas conectadas", "Desconecte o que não usa", "Nada de senha na conversa"),
