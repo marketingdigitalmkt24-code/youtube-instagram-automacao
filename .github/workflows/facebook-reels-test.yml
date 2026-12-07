@@ -5,6 +5,12 @@ name: Teste — publicar na Página do Facebook (Reel + vídeo horizontal)
 # então nunca pode disparar sozinho em push/merge (antes isso gerou posts repetidos).
 on:
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar de verdade na Página? (falso = só confere o token, sem postar)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,6 +65,8 @@ jobs:
       - name: Check Facebook token and Page
         run: python video-automation/affiliate/upload_facebook.py --date "${{ steps.gen.outputs.date }}" --slot 39 --dry-run
       - name: Publish test Reel on the Facebook Page
+        if: ${{ inputs.publicar }}
         run: python video-automation/affiliate/upload_facebook.py --date "${{ steps.gen.outputs.date }}" --slot 39 --test
       - name: Publish test horizontal video on the Facebook Page
+        if: ${{ inputs.publicar }}
         run: python video-automation/affiliate/upload_facebook.py --date "${{ steps.gen.outputs.date }}" --slot 11 --test

@@ -217,4 +217,12 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except Exception as error:
         print(f"FACEBOOK_PUBLISH_ERROR: {error}", file=sys.stderr)
+        # Aviso visível no resumo da execução (o passo é continue-on-error para não travar o YouTube).
+        hint = (" Gere um novo token da Página (pages_show_list, pages_read_engagement, pages_manage_posts,"
+                " publish_video) e atualize o secret FACEBOOK_PAGE_TOKEN.") if "OAuthException" in str(error) else ""
+        print(f"::error title=Facebook não publicou::{str(error)[:300]}{hint}")
+        summary = os.getenv("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as handle:
+                handle.write(f"### ⚠️ Facebook não publicou\n\n{str(error)[:500]}\n\n{hint}\n")
         raise SystemExit(1)
