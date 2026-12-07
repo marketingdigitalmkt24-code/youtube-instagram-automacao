@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 import re
 import subprocess
 import tempfile
@@ -99,9 +100,31 @@ CTA_SAY = {
 }
 
 
-def segments_for(topic: dict, platform: str = "youtube") -> list[dict]:
+# Formato rápido (padrão, ~10 s): problema em pergunta + os 3 passos numa frase só
+# (aparecem um a um na tela) + fechamento curto. O aviso de que os serviços não
+# garantem resultados fica escrito na tela do fechamento e na descrição.
+FAST_CTA_SAY = {
+    "youtube": "Quer mais seguidores? Visita o canal: link no topo.",
+    "facebook": "Quer mais seguidores? Clica no link da descrição.",
+}
+DISCLAIMER = "*Os serviços não garantem resultados"
+
+
+def short_mode() -> str:
+    return os.getenv("INSTAGRAM_SHORT_LENGTH", "fast").strip().lower()
+
+
+def segments_for(topic: dict, platform: str = "youtube", mode: str | None = None) -> list[dict]:
     """Trechos falados + o que aparece na tela em cada um."""
     hook, steps = script_for(topic)
+    if (mode or short_mode()) == "fast":
+        joined = ", ".join(steps[:-1]) + (" e " if len(steps) > 1 else "") + steps[-1]
+        return [
+            {"kind": "hook", "say": hook, "show": hook},
+            {"kind": "steps", "say": f"{joined}.", "show": steps},  # "FAZ ASSIM" só na tela
+            {"kind": "cta", "say": FAST_CTA_SAY[platform], "show": "QUER MAIS SEGUIDORES?",
+             "note": DISCLAIMER},
+        ]
     ordinals = ["Primeiro", "Depois", "E por último"]
     segs = [{"kind": "hook", "say": hook, "show": hook}]
     for i, step in enumerate(steps):
@@ -129,7 +152,8 @@ def _duration(path: Path) -> float:
     return float(out.strip())
 
 
-def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None) -> tuple[str, list[float]]:
+def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None,
+               min_total: float = 0.0) -> tuple[str, list[float]]:
     """Narra cada trecho (``tts`` = make_audio do gerador) e junta com pausas curtas.
 
     ``cache`` (texto -> (wav, motor)) reaproveita a narração de trechos iguais entre
@@ -142,7 +166,8 @@ def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None) -
         parts = []
         silence = Path(tmp) / "gap.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                        "anullsrc=r=24000:cl=mono", "-t", f"{GAP}", str(silence)], check=True)
+                        "anullsrc=r=24000:cl=mono", "-t", f"{0.08 if short_mode() == 'fast' else GAP}",
+                        str(silence)], check=True)
         for i, seg in enumerate(segs):
             wav = Path(tmp) / f"seg-{i}.wav"
             if seg["say"] in cache and Path(cache[seg["say"]][0]).is_file():
@@ -155,12 +180,15 @@ def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None) -
                 keep = Path(tempfile.gettempdir()) / f"short-seg-{abs(hash(seg['say']))}.wav"
                 shutil.copy(wav, keep)
                 cache[seg["say"]] = (str(keep), engines[-1])
-            durations.append(_duration(wav) + (GAP if i < len(segs) - 1 else 0.35))
+            gap = 0.08 if short_mode() == "fast" else GAP
+            durations.append(_duration(wav) + (gap if i < len(segs) - 1 else 0.35))
             parts += [wav] + ([silence] if i < len(segs) - 1 else [])
+        extra = max(0.0, min_total - sum(durations))  # o YouTube aceita Short a partir de ~8 s
+        durations[-1] += extra
         listing = Path(tmp) / "list.txt"
         listing.write_text("".join(f"file '{p}'\n" for p in parts), encoding="utf-8")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
-                        "-af", "apad=pad_dur=0.35", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame",
+                        "-af", f"apad=pad_dur={0.35 + extra:.2f}", "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame",
                         "-b:a", "192k", str(output)], check=True)
     return engines[0], durations
 
@@ -242,9 +270,15 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
             blocks.append(_text_block(seg["show"].upper(), 112, YELLOW, max_lines=5))
         elif seg["kind"] == "step":
             blocks.append(_text_block(seg["show"], 88, WHITE, max_lines=4, stroke=7))
+        elif seg["kind"] == "steps":
+            blocks.append(_text_block("FAZ ASSIM:", 84, YELLOW, max_lines=1))
         else:
             blocks.append(_text_block(seg["show"], 104, YELLOW, max_lines=2))
     tag = _text_block("AGÊNCIA MKT INSTAGRAM", 34, WHITE, stroke=0, max_lines=1)
+    rows = {i: [_text_block(step, 82, WHITE, width=W - 300, stroke=7, max_lines=3) for step in seg["show"]]
+            for i, seg in enumerate(segs) if seg["kind"] == "steps"}
+    disclaimer = _text_block(DISCLAIMER, 34, WHITE, stroke=3, max_lines=1)
+    fast = any(seg["kind"] == "steps" for seg in segs)
     pills = [_text_block(x, 50, DARK, width=560, stroke=0, max_lines=1) for x in ("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")]
     if platform == "facebook":
         link = _text_block("CLIQUE NO LINK", 80, WHITE, max_lines=1, stroke=7)
@@ -302,10 +336,26 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                     _check(d, x, H - 210, 80, GREEN)
                 else:
                     d.ellipse((x, H - 210, x + 80, H - 130), outline=WHITE, width=6)
+        elif seg["kind"] == "steps":
+            frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
+            seg_dur = durations[idx]
+            stack = sum(r.height + 60 for r in rows[idx])
+            y = max(300 + block.height + 60, (H - stack) // 2 + 120)  # lista centralizada na tela
+            for k, row in enumerate(rows[idx]):
+                appear = tl - (seg_dur * 0.82) * k / len(rows[idx])  # entra quando é falado
+                if appear < 0:
+                    break
+                sc = _pop(appear)
+                rr = row.resize((max(1, int(row.width * sc)), max(1, int(row.height * sc))))
+                _check(d, 60, y + row.height // 2 - 50, 100, GREEN)
+                frame.alpha_composite(rr, (180, y))
+                y += row.height + 60
         else:
             frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
+            if fast:
+                frame.alpha_composite(disclaimer, ((W - disclaimer.width) // 2, 1800))
             for k, pill in enumerate(pills):
-                appear = tl - 0.25 - k * 0.18
+                appear = tl - (0.1 + k * 0.12 if fast else 0.25 + k * 0.18)
                 if appear <= 0:
                     continue
                 s = _pop(appear)
@@ -315,12 +365,12 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 d.text((x0 + 40, y0 + bh // 2 - 34), "+", font=_font(int(64 * s)), fill=accent)
                 p = pill.resize((max(1, int(pill.width * s)), max(1, int(pill.height * s))))
                 frame.alpha_composite(p, (x0 + (bw - p.width) // 2 + 20, y0 + (bh - p.height) // 2))
-            if tl > 1.0:
+            if tl > (0.5 if fast else 1.0):
                 bounce = int(18 * abs(math.sin(t * 5)))
                 frame.alpha_composite(link, ((W - link.width) // 2, 1110))
                 ax, ay = W // 2, 1260 + bounce
                 d.polygon([(ax - 70, ay), (ax + 70, ay), (ax, ay + 90)], fill=YELLOW)
-            if tl > 1.6:
+            if tl > (0.9 if fast else 1.6):
                 frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
                 d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=(232, 25, 60))
                 sub = _font(52)
@@ -341,8 +391,13 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
     """Gera áudio, legenda e MP4 do Short nativo (YouTube) e, se pedido, a versão do
     Facebook, igual mas com o final "clica no link da descrição"."""
     cache: dict = {}
+    fast = short_mode() == "fast"
+    min_total = 8.6 if fast else 0.0
+    previous_rate = os.environ.get("AFFILIATE_TTS_RATE")
+    if fast:  # ritmo um pouco mais rápido para caber em ~10 s
+        os.environ["AFFILIATE_TTS_RATE"] = os.getenv("SHORT_TTS_RATE", "+18%")
     segs = segments_for(topic)
-    engine, durations = make_audio(segs, audio, tts, cache)
+    engine, durations = make_audio(segs, audio, tts, cache, min_total)
     write_srt(segs, durations, subtitles)
     total = render(segs, durations, audio, video, topic)
     info = {"audio_engine": engine, "duration": total, "segments": segs,
@@ -350,10 +405,15 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
     if facebook_video is not None:
         fb_segs = segments_for(topic, "facebook")
         fb_audio = facebook_video.with_suffix(".mp3")
-        _, fb_durations = make_audio(fb_segs, fb_audio, tts, cache)
+        _, fb_durations = make_audio(fb_segs, fb_audio, tts, cache, min_total)
         render(fb_segs, fb_durations, fb_audio, facebook_video, topic, platform="facebook")
         info["facebook_video"] = str(facebook_video)
         info["facebook_narration"] = narration_text(fb_segs)
+    if fast:
+        if previous_rate is None:
+            os.environ.pop("AFFILIATE_TTS_RATE", None)
+        else:
+            os.environ["AFFILIATE_TTS_RATE"] = previous_rate
     return info
 
 

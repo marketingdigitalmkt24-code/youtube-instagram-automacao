@@ -253,16 +253,22 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         real = [t for t in topics if t.get("real_problem")]
         for topic in real:
             self.assertIn(topic["id"].removeprefix("real-"), SHORT_SCRIPTS, "todo tema real precisa de roteiro curto")
-            segs = shorts_native.segments_for(topic)
-            self.assertEqual([s["kind"] for s in segs], ["hook", "step", "step", "step", "cta"])
+            # Formato rápido (padrão, ~10 s): problema + 3 passos numa frase + fechamento curto.
+            segs = shorts_native.segments_for(topic, mode="fast")
+            self.assertEqual([s["kind"] for s in segs], ["hook", "steps", "cta"])
             self.assertTrue(segs[0]["say"].endswith("?"), "gancho em forma de pergunta")
             narration = shorts_native.narration_text(segs)
-            self.assertLessEqual(len(narration.split()), 65, "Short nativo precisa ter ~15-25 s")
-            for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados",
-                           "visita o nosso canal", "acessa o link do site", "seguidores, curtidas e visualizações"):
+            self.assertLessEqual(len(narration.split()), 36, "Short rápido precisa ter ~10 s")
+            for phrase in ("mais seguidores", "visita o canal", "link no topo"):
                 self.assertIn(phrase.casefold(), narration.casefold())
-            for step in segs[1:4]:
-                self.assertLessEqual(len(step["show"].split()), 8, step["show"])
+            self.assertIn("não garantem resultados", segs[-1]["note"], "aviso fica escrito na tela")
+            self.assertEqual(len(segs[1]["show"]), 3, "problema + solução completa (3 passos)")
+            for step in segs[1]["show"]:
+                self.assertLessEqual(len(step.split()), 8, step)
+            # Formato completo continua disponível (INSTAGRAM_SHORT_LENGTH=full).
+            full = shorts_native.narration_text(shorts_native.segments_for(topic, mode="full"))
+            for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados", "visita o nosso canal"):
+                self.assertIn(phrase.casefold(), full.casefold())
             hook, steps = shorts_native.script_for(topic)
             _, title, _, tags = instagram.build_copy(topic, 0)
             line = instagram.get_offer_for_topic(topic)[1]
@@ -289,14 +295,13 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         import shorts_native
         topics = json.loads((ROOT / "video-automation/affiliate/instagram_topics.json").read_text(encoding="utf-8"))
         topic = next(t for t in topics if t.get("real_problem"))
-        yt = shorts_native.segments_for(topic)
-        fb = shorts_native.segments_for(topic, "facebook")
-        self.assertEqual([s["say"] for s in yt[:-1]], [s["say"] for s in fb[:-1]], "só o final muda")
-        self.assertIn("Visita o nosso canal", yt[-1]["say"])
-        self.assertNotIn("descrição", yt[-1]["say"])
-        self.assertIn("Clica no link da descrição", fb[-1]["say"])
-        for phrase in ("conquistar mais seguidores no Instagram", "não garantem resultados"):
-            self.assertIn(phrase, fb[-1]["say"])
+        for mode in ("fast", "full"):
+            yt = shorts_native.segments_for(topic, mode=mode)
+            fb = shorts_native.segments_for(topic, "facebook", mode=mode)
+            self.assertEqual([s["say"] for s in yt[:-1]], [s["say"] for s in fb[:-1]], "só o final muda")
+            self.assertIn("isita o", yt[-1]["say"])
+            self.assertNotIn("descrição", yt[-1]["say"])
+            self.assertIn("Clica no link da descrição", fb[-1]["say"])
 
     def test_evergreen_topics_are_selected_before_fresh_trends(self):
         base = {
