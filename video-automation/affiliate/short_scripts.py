@@ -164,4 +164,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "muse-quem-nao-segue": ("Quem não te segue de volta?", "Conecte o Instagram no Muse", "Peça a lista pra IA", "Deixe de seguir aos poucos"),
     "muse-calendario": ("Sem ideia do que postar?", "Peça ao Muse suas métricas", "Peça um calendário de 30 dias", "Grave tudo num dia só"),
     "muse-privacidade": ("Medo do Muse ver sua conta?", "Veja as contas conectadas", "Desconecte o que não usa", "Nada de senha na conversa"),
+    # Lote 8 (07/12/2026)
+    "perfil-nao-aparece-busca": ("Ninguém acha seu perfil na busca?", "Confira o Status da conta", "Palavras de busca no Nome", "Peça para buscarem seu @"),
+    "instagram-no-site": ("Seu site não mostra seu Instagram?", "Abra as integrações da loja", "Cole o link do perfil", "Botão no topo ou rodapé"),
+    "perfil-bonito": ("Seu perfil parece bagunçado?", "Destaques no mesmo estilo", "Duas ou três cores na grade", "Fixe seus três melhores posts"),
+    "comentario-nao-publica": ("Seu comentário não publica?", "Espere alguns minutos", "Tire links do texto", "Reescreva com outras palavras"),
+    "instagram-ipad": ("Sabia que tem Instagram pro iPad?", "Abra a App Store", "Instale o app oficial", "Entre com a mesma conta"),
+    "notas-direct": ("Já usou as Notas do Instagram?", "Toque na sua foto no Direct", "Escreva uma frase ou música", "Avise novidades por ali"),
+    "canal-transmissao": ("Quer avisar todos de uma vez?", "Use conta profissional", "Crie um canal no Direct", "Convide pelos Stories"),
+    "threads": ("Vale a pena usar o Threads?", "Entre com seu Instagram", "Escreva textos curtos", "Link do site no perfil"),
+    "limitar-interacoes": ("Onda de comentários de estranhos?", "Abra Limitar interações", "Limite quem não te segue", "Escolha por quantos dias"),
+    "posts-curtidos": ("Quer achar um post que curtiu?", "Abra Sua atividade", "Interações, depois Curtidas", "Filtre pela data"),
+    "posts-salvos": ("Onde ficam seus posts salvos?", "Menu do perfil, Salvos", "Crie coleções por assunto", "Segure para escolher a coleção"),
+    "muse-whatsapp": ("Dá pra usar o Muse no WhatsApp?", "Use o link do site oficial", "Confira se o contato é da Meta", "Nunca mande senha"),
 }
