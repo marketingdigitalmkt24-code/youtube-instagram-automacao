@@ -166,7 +166,8 @@ def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None,
         parts = []
         silence = Path(tmp) / "gap.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                        "anullsrc=r=24000:cl=mono", "-t", f"{GAP}", str(silence)], check=True)
+                        "anullsrc=r=24000:cl=mono", "-t", f"{0.08 if short_mode() == 'fast' else GAP}",
+                        str(silence)], check=True)
         for i, seg in enumerate(segs):
             wav = Path(tmp) / f"seg-{i}.wav"
             if seg["say"] in cache and Path(cache[seg["say"]][0]).is_file():
@@ -179,7 +180,8 @@ def make_audio(segs: list[dict], output: Path, tts, cache: dict | None = None,
                 keep = Path(tempfile.gettempdir()) / f"short-seg-{abs(hash(seg['say']))}.wav"
                 shutil.copy(wav, keep)
                 cache[seg["say"]] = (str(keep), engines[-1])
-            durations.append(_duration(wav) + (GAP if i < len(segs) - 1 else 0.35))
+            gap = 0.08 if short_mode() == "fast" else GAP
+            durations.append(_duration(wav) + (gap if i < len(segs) - 1 else 0.35))
             parts += [wav] + ([silence] if i < len(segs) - 1 else [])
         extra = max(0.0, min_total - sum(durations))  # o YouTube aceita Short a partir de ~8 s
         durations[-1] += extra
@@ -393,7 +395,7 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
     min_total = 8.6 if fast else 0.0
     previous_rate = os.environ.get("AFFILIATE_TTS_RATE")
     if fast:  # ritmo um pouco mais rápido para caber em ~10 s
-        os.environ["AFFILIATE_TTS_RATE"] = os.getenv("SHORT_TTS_RATE", "+12%")
+        os.environ["AFFILIATE_TTS_RATE"] = os.getenv("SHORT_TTS_RATE", "+18%")
     segs = segments_for(topic)
     engine, durations = make_audio(segs, audio, tts, cache, min_total)
     write_srt(segs, durations, subtitles)
