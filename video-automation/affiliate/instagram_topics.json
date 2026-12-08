@@ -9310,5 +9310,20 @@
     "trend_published": "Wed, 04 Mar 2026 08:00:00 GMT",
     "trend_headline": "Instagram lançou um novo recurso chamado “Secret Friends” com Selena Gomez? Entenda como funciona - Folha PE",
     "editorial_status": "pending_review"
+  },
+  {
+    "id": "trend-e76c2d6045f9",
+    "keyword": "Seguidores Instagram",
+    "subject": "Como usar a novidade do Instagram: Instagram lança recurso que edita Reels automaticamente",
+    "search_keyword": "Seguidores Instagram",
+    "thumbnail_hook": "NOVIDADE DO INSTAGRAM",
+    "problem": "Você viu uma novidade do Instagram, mas ainda não sabe onde encontrar a função e como testar na sua conta.",
+    "tip": "A notícia informa: Instagram lança recurso que edita Reels automaticamente &nbsp;&nbsp; AJN1. Para conferir, abra o Instagram, entre na área indicada pela notícia e veja se a função aparece na sua conta. Se estiver disponível, teste primeiro em um conteúdo simples. Compare o resultado com uma publicação anterior e só mantenha a mudança se ela ajudar seu público a entender, encontrar ou acompanhar seu perfil. A liberação pode variar entre contas.",
+    "campaign": "followers_growth",
+    "trend_kind": "news_update",
+    "trend_source": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOejRsMnlzdWRwSVA1ckpMbWVvOV9fRE9QWXdyOFl6b3J4TTVVMVZpRVBMNUZsT2RobWNGQTFRTGlRcDVaTnEybHVWTG5zYWVaWmQxTDlaLUhKSWs1WlZlZDdyT1YySHJrSW0wZ2RXcEN6Rjdaa3ZkY2JFcGlDbE5fMUV3?oc=5",
+    "trend_published": "Thu, 27 Aug 2026 07:00:00 GMT",
+    "trend_headline": "Instagram lança recurso que edita Reels automaticamente - AJN1",
+    "editorial_status": "pending_review"
   }
 ]
