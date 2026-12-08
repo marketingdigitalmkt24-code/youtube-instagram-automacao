@@ -177,4 +177,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "posts-curtidos": ("Quer achar um post que curtiu?", "Abra Sua atividade", "Interações, depois Curtidas", "Filtre pela data"),
     "posts-salvos": ("Onde ficam seus posts salvos?", "Menu do perfil, Salvos", "Crie coleções por assunto", "Segure para escolher a coleção"),
     "muse-whatsapp": ("Dá pra usar o Muse no WhatsApp?", "Use o link do site oficial", "Confira se o contato é da Meta", "Nunca mande senha"),
+    # Lote 9 (08/12/2026)
+    "muse-crescer": ("O Muse ajuda a crescer no Instagram?", "Peça análise dos seus posts", "Peça ideias de Reels", "Compare depois de uma semana"),
+    "muse-bio": ("Sua bio não convence ninguém?", "Conte ao Muse o que você faz", "Peça três versões curtas", "Ajuste com o seu jeito"),
+    "muse-legendas": ("Trava na hora da legenda?", "Explique o post ao Muse", "Peça legenda com pergunta", "Revise com o seu jeito"),
+    "views-loja": ("Sua loja tem poucas views?", "Mostre o produto em uso", "Use áudio em alta", "Marque a localização"),
+    "verificado-gratis": ("Existe selo azul de graça?", "Não, fuja de quem promete", "Nunca passe sua senha", "Veja o Meta Verified"),
+    "trafego-loja-roupas": ("Vai anunciar sua loja de roupas?", "Use Reels de provador", "Objetivo: mensagens no Direct", "Comece com pouco"),
+    "conta-sem-telefone": ("Criar conta sem número?", "Escolha cadastro com e-mail", "Confirme o código", "Ative os dois fatores"),
+    "direct-vendas": ("Perguntam o preço e somem?", "Responda no mesmo dia", "Pergunte o que precisam", "Mande o link de compra"),
+    "adicione-a-sua": ("Ninguém interage nos Stories?", "Use a figurinha Adicione a sua", "Responda primeiro", "Reposte as melhores"),
+    "carrossel-musica": ("Dá pra pôr música no carrossel?", "Avance até a legenda", "Toque em adicionar música", "Escolha o trecho"),
+    "trends-reels": ("Nenhuma trend combina com você?", "Pegue o áudio em alta", "Adapte para o seu nicho", "Poste enquanto sobe"),
+    "destaque-depoimentos": ("Visitantes não confiam em comprar?", "Poste depoimentos nos Stories", "Junte num destaque", "Deixe em primeiro lugar"),
 }
