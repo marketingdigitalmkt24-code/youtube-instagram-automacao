@@ -1,30 +1,30 @@
 # Relatório de SEO — instagram
 
-Gerado em 2026-12-08T20:48:26+00:00 · 95 vídeos públicos analisados
+Gerado em 2026-12-09T08:05:16+00:00 · 100 vídeos públicos analisados
 
-- Média: 6.24 visualizações/dia por vídeo (mediana 2.105)
+- Média: 5.891 visualizações/dia por vídeo (mediana 2.549)
 
 ## Recomendações aplicadas automaticamente
 
 - Títulos curtos (≤70) estão trazendo mais visualizações por dia.
-- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): seguir, quando, ninguem, entra, abre, comentar, resolver, musica, colocar, voce.
-- Termos abaixo da média (perdem prioridade): posts, reels, post, video, tirar, mudar, recuperar, automatica.
+- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): seguir, quando, ninguem, entra, abre, comentar, resolver, voce, audio, deixa.
+- Termos abaixo da média (perdem prioridade): posts, post, video, reels, tirar, automatica, teste, postagem.
 - Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 18h, 13h, 08h.
 
 ## Melhores vídeos
 
 | Vídeo | Views | Views/dia |
 |---|---|---|
-| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 428 | 71.485 |
-| [O código do Instagram não chega? 📱 #instagram #shorts](https://youtu.be/_gjSBVjAupY) | 170 | 32.725 |
-| [Quer um perfil mais privado? 📱 #instagram #shorts](https://youtu.be/cvyZ1kV-fxw) | 128 | 25.138 |
-| [Seu Reels ficou sem som? 🎬 #instagram #shorts](https://youtu.be/uzjzPZeE02E) | 112 | 22.528 |
-| [Não entra no Instagram pelo PC? 📱 #instagram #shorts](https://youtu.be/j7cSw61j1yc) | 117 | 21.692 |
-| [Story não vai para os destaques? 🎬 #instagram #shorts](https://youtu.be/3pIGHMUzyhQ) | 126 | 21.648 |
-| [A música sumiu do seu Instagram? 📱 #instagram #shorts](https://youtu.be/ZvoGQP1ZxRk) | 132 | 21.349 |
-| [Já conhece o Muse, a IA da Meta? 📱 #instagram #shorts](https://youtu.be/B9c7AZwk-WQ) | 27 | 20.778 |
-| [Comentaram e não aparece? 💬 #instagram #shorts](https://youtu.be/6DesDdQduLY) | 131 | 20.589 |
-| [Suas fotos não aparecem pra postar? 📱 #instagram #shorts](https://youtu.be/IM8VMHhN1K8) | 86 | 19.807 |
+| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 438 | 67.831 |
+| [O código do Instagram não chega? 📱 #instagram #shorts](https://youtu.be/_gjSBVjAupY) | 182 | 32.128 |
+| [Quer um perfil mais privado? 📱 #instagram #shorts](https://youtu.be/cvyZ1kV-fxw) | 131 | 23.553 |
+| [Seu Reels ficou sem som? 🎬 #instagram #shorts](https://youtu.be/uzjzPZeE02E) | 112 | 20.582 |
+| [Não entra no Instagram pelo PC? 📱 #instagram #shorts](https://youtu.be/j7cSw61j1yc) | 118 | 20.124 |
+| [Story não vai para os destaques? 🎬 #instagram #shorts](https://youtu.be/3pIGHMUzyhQ) | 126 | 20.031 |
+| [A música sumiu do seu Instagram? 📱 #instagram #shorts](https://youtu.be/ZvoGQP1ZxRk) | 133 | 19.991 |
+| [Comentaram e não aparece? 💬 #instagram #shorts](https://youtu.be/6DesDdQduLY) | 130 | 19.026 |
+| [Suas fotos não aparecem pra postar? 📱 #instagram #shorts](https://youtu.be/IM8VMHhN1K8) | 89 | 18.496 |
+| [O Instagram não salva na galeria? 📱 #instagram #shorts](https://youtu.be/edH8o3FxcoY) | 98 | 16.624 |
 
 ## Vídeos com menor alcance
 
@@ -43,27 +43,27 @@ Gerado em 2026-12-08T20:48:26+00:00 · 95 vídeos públicos analisados
 
 ## Horários de publicação (Brasília)
 
-- 2026-12-08: videos shorts
 - 2026-12-09: videos shorts
 - 2026-12-10: videos shorts
+- 2026-12-11: videos shorts
 
 | Hora | Vídeos | Views/dia | Peso |
 |---|---|---|---|
-| 05h | 1 | 0.533 | -0.2 |
-| 06h | 1 | 7.877 | 0.067 |
-| 07h | 2 | 10.837 | 0.319 |
-| 08h | 5 | 8.846 | 0.503 |
-| 09h | 9 | 8.243 | 0.401 |
-| 10h | 6 | 5.521 | -0.177 |
-| 11h | 6 | 7.623 | 0.289 |
-| 12h | 8 | 2.919 | -1.0 |
-| 13h | 7 | 9.431 | 0.596 |
-| 14h | 5 | 6.425 | 0.042 |
-| 15h | 7 | 6.924 | 0.15 |
-| 16h | 5 | 0.861 | -1.0 |
-| 17h | 6 | 6.4 | 0.036 |
-| 18h | 5 | 18.917 | 1.0 |
-| 19h | 7 | 1.166 | -1.0 |
-| 20h | 4 | 0.151 | -0.8 |
-| 21h | 5 | 3.431 | -0.863 |
-| 22h | 6 | 5.383 | -0.213 |
+| 05h | 1 | 0.502 | -0.2 |
+| 06h | 1 | 7.412 | 0.066 |
+| 07h | 2 | 10.237 | 0.319 |
+| 08h | 5 | 8.098 | 0.459 |
+| 09h | 9 | 7.971 | 0.436 |
+| 10h | 6 | 4.339 | -0.441 |
+| 11h | 6 | 6.721 | 0.19 |
+| 12h | 8 | 2.546 | -1.0 |
+| 13h | 7 | 8.92 | 0.599 |
+| 14h | 5 | 6.71 | 0.188 |
+| 15h | 7 | 6.271 | 0.09 |
+| 16h | 5 | 0.907 | -1.0 |
+| 17h | 6 | 5.59 | -0.076 |
+| 18h | 6 | 16.442 | 1.0 |
+| 19h | 8 | 1.879 | -1.0 |
+| 20h | 5 | 2.153 | -1.0 |
+| 21h | 6 | 4.03 | -0.548 |
+| 22h | 7 | 5.021 | -0.23 |
