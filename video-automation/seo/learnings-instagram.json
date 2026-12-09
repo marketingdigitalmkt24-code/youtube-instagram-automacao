@@ -1,235 +1,235 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-09T08:05:16+00:00",
-  "videos_analyzed": 100,
+  "generated_at": "2026-12-09T23:41:05+00:00",
+  "videos_analyzed": 113,
   "boost_terms": {
-    "seguir": 1.5,
-    "quando": 1.288,
-    "ninguem": 1.24,
-    "entra": 1.185,
-    "abre": 1.116,
+    "seguir": 1.484,
+    "voce": 1.25,
+    "quando": 1.237,
+    "ninguem": 1.214,
+    "entra": 1.159,
+    "abre": 1.08,
     "comentar": 1.0,
-    "resolver": 0.845,
-    "voce": 0.75,
+    "quer": 0.906,
+    "celular": 0.861,
+    "esta": 0.785,
+    "atualiza": 0.756,
     "audio": 0.75,
     "deixa": 0.75,
-    "erro": 0.75,
-    "abrindo": 0.732,
-    "musica": 0.717,
-    "atualiza": 0.708,
-    "nao": 0.697,
-    "colocar": 0.653,
-    "celular": 0.646,
-    "consigo": 0.646,
-    "musicas": 0.6,
-    "aparece": 0.595,
-    "vai": 0.583,
-    "conta": 0.55,
-    "insta": 0.54,
-    "shorts": 0.539,
-    "fazer": 0.504,
-    "pessoal": 0.491,
-    "quer": 0.488,
-    "aparecem": 0.486,
-    "perder": 0.467,
-    "mensagem": 0.467,
-    "esta": 0.449,
-    "ver": 0.425,
-    "app": 0.407,
-    "baixar": 0.402,
-    "galeria": 0.395,
-    "consegue": 0.361,
-    "muse": 0.324,
-    "perfil": 0.287,
-    "minha": 0.286,
-    "entrar": 0.246
+    "resolver": 0.74,
+    "erro": 0.731,
+    "abrindo": 0.731,
+    "colocar": 0.729,
+    "musica": 0.702,
+    "nao": 0.656,
+    "minha": 0.641,
+    "estou": 0.601,
+    "consigo": 0.592,
+    "musicas": 0.579,
+    "quem": 0.552,
+    "vai": 0.538,
+    "aparece": 0.532,
+    "ver": 0.51,
+    "fazer": 0.508,
+    "online": 0.507,
+    "shorts": 0.497,
+    "aparecem": 0.481,
+    "conversas": 0.46,
+    "conta": 0.454,
+    "aparecer": 0.424,
+    "fotos": 0.414,
+    "pessoal": 0.414,
+    "perder": 0.411,
+    "faz": 0.395,
+    "insta": 0.394,
+    "galeria": 0.39
   },
   "weak_terms": {
-    "posts": -1.0,
     "post": -1.0,
     "video": -1.0,
-    "reels": -0.897,
     "tirar": -0.833,
+    "posts": -0.83,
+    "reels": -0.752,
+    "crescer": -0.727,
+    "comentarios": -0.717,
+    "responder": -0.667,
+    "dias": -0.667,
+    "feed": -0.667,
+    "nome": -0.667,
+    "postagem": -0.667,
     "automatica": -0.667,
     "teste": -0.667,
-    "postagem": -0.617,
-    "stories": -0.591,
-    "bio": -0.567,
-    "recuperar": -0.55,
-    "gov": -0.511,
-    "nome": -0.5,
-    "hackearam": -0.5,
-    "email": -0.5,
-    "responder": -0.5,
-    "feed": -0.5,
-    "organizar": -0.5,
-    "entregando": -0.5,
-    "programar": -0.5
+    "organizar": -0.656,
+    "recuperar": -0.625,
+    "bio": -0.625,
+    "certo": -0.577,
+    "gov": -0.577,
+    "link": -0.545
   },
   "hook_scores": {},
   "hour_scores": {
     "5": -0.2,
-    "6": 0.066,
-    "7": 0.319,
-    "8": 0.459,
-    "9": 0.436,
-    "10": -0.441,
-    "11": 0.19,
+    "6": 0.068,
+    "7": 0.296,
+    "8": 0.202,
+    "9": 0.272,
+    "10": -0.512,
+    "11": 0.676,
     "12": -1.0,
-    "13": 0.599,
-    "14": 0.188,
-    "15": 0.09,
+    "13": 0.421,
+    "14": -0.196,
+    "15": 0.008,
     "16": -1.0,
-    "17": -0.076,
+    "17": 0.277,
     "18": 1.0,
     "19": -1.0,
     "20": -1.0,
-    "21": -0.548,
-    "22": -0.23
+    "21": -0.618,
+    "22": -0.361
   },
   "hour_stats": {
     "5": {
       "videos": 1,
-      "views_per_day": 0.502
+      "views_per_day": 0.464
     },
     "6": {
       "videos": 1,
-      "views_per_day": 7.412
+      "views_per_day": 6.968
     },
     "7": {
       "videos": 2,
-      "views_per_day": 10.237
+      "views_per_day": 9.213
     },
     "8": {
-      "videos": 5,
-      "views_per_day": 8.098
+      "videos": 7,
+      "views_per_day": 6.342
     },
     "9": {
-      "videos": 9,
-      "views_per_day": 7.971
+      "videos": 10,
+      "views_per_day": 6.654
     },
     "10": {
       "videos": 6,
-      "views_per_day": 4.339
+      "views_per_day": 3.866
     },
     "11": {
-      "videos": 6,
-      "views_per_day": 6.721
+      "videos": 8,
+      "views_per_day": 8.807
     },
     "12": {
       "videos": 8,
-      "views_per_day": 2.546
+      "views_per_day": 2.13
     },
     "13": {
-      "videos": 7,
-      "views_per_day": 8.92
+      "videos": 8,
+      "views_per_day": 7.38
     },
     "14": {
-      "videos": 5,
-      "views_per_day": 6.71
+      "videos": 6,
+      "views_per_day": 4.811
     },
     "15": {
-      "videos": 7,
-      "views_per_day": 6.271
+      "videos": 8,
+      "views_per_day": 5.545
     },
     "16": {
-      "videos": 5,
-      "views_per_day": 0.907
+      "videos": 6,
+      "views_per_day": 2.505
     },
     "17": {
-      "videos": 6,
-      "views_per_day": 5.59
+      "videos": 7,
+      "views_per_day": 6.679
     },
     "18": {
-      "videos": 6,
-      "views_per_day": 16.442
+      "videos": 8,
+      "views_per_day": 13.054
     },
     "19": {
-      "videos": 8,
-      "views_per_day": 1.879
+      "videos": 9,
+      "views_per_day": 1.77
     },
     "20": {
       "videos": 5,
-      "views_per_day": 2.153
+      "views_per_day": 1.884
     },
     "21": {
       "videos": 6,
-      "views_per_day": 4.03
+      "views_per_day": 3.591
     },
     "22": {
       "videos": 7,
-      "views_per_day": 5.021
+      "views_per_day": 4.291
     }
   },
   "top_videos": [
     {
       "id": "d6ETE8X3f68",
       "title": "O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts",
-      "views": 438,
-      "views_per_day": 67.831,
-      "engagement": 0.0114
+      "views": 441,
+      "views_per_day": 62.05,
+      "engagement": 0.0113
     },
     {
       "id": "_gjSBVjAupY",
       "title": "O código do Instagram não chega? 📱 #instagram #shorts",
-      "views": 182,
-      "views_per_day": 32.128,
+      "views": 192,
+      "views_per_day": 30.406,
+      "engagement": 0.0
+    },
+    {
+      "id": "4kIsIS21kkw",
+      "title": "Não quer aparecer online no Instagram? 📱 #instagram #shorts",
+      "views": 33,
+      "views_per_day": 24.123,
       "engagement": 0.0
     },
     {
       "id": "cvyZ1kV-fxw",
       "title": "Quer um perfil mais privado? 📱 #instagram #shorts",
-      "views": 131,
-      "views_per_day": 23.553,
+      "views": 132,
+      "views_per_day": 21.25,
       "engagement": 0.0076
     },
     {
       "id": "uzjzPZeE02E",
       "title": "Seu Reels ficou sem som? 🎬 #instagram #shorts",
-      "views": 112,
-      "views_per_day": 20.582,
+      "views": 113,
+      "views_per_day": 18.551,
       "engagement": 0.0
     },
     {
       "id": "j7cSw61j1yc",
       "title": "Não entra no Instagram pelo PC? 📱 #instagram #shorts",
-      "views": 118,
-      "views_per_day": 20.124,
-      "engagement": 0.0169
+      "views": 120,
+      "views_per_day": 18.423,
+      "engagement": 0.0167
+    },
+    {
+      "id": "ZvoGQP1ZxRk",
+      "title": "A música sumiu do seu Instagram? 📱 #instagram #shorts",
+      "views": 134,
+      "views_per_day": 18.349,
+      "engagement": 0.0
+    },
+    {
+      "id": "14EuFFueZAY",
+      "title": "Quer contagem regressiva no Story? 🎬 #instagram #shorts",
+      "views": 21,
+      "views_per_day": 18.31,
+      "engagement": 0.0
     },
     {
       "id": "3pIGHMUzyhQ",
       "title": "Story não vai para os destaques? 🎬 #instagram #shorts",
       "views": 126,
-      "views_per_day": 20.031,
+      "views_per_day": 18.155,
       "engagement": 0.0159
-    },
-    {
-      "id": "ZvoGQP1ZxRk",
-      "title": "A música sumiu do seu Instagram? 📱 #instagram #shorts",
-      "views": 133,
-      "views_per_day": 19.991,
-      "engagement": 0.0
-    },
-    {
-      "id": "6DesDdQduLY",
-      "title": "Comentaram e não aparece? 💬 #instagram #shorts",
-      "views": 130,
-      "views_per_day": 19.026,
-      "engagement": 0.0154
     },
     {
       "id": "IM8VMHhN1K8",
       "title": "Suas fotos não aparecem pra postar? 📱 #instagram #shorts",
-      "views": 89,
-      "views_per_day": 18.496,
-      "engagement": 0.0
-    },
-    {
-      "id": "edH8o3FxcoY",
-      "title": "O Instagram não salva na galeria? 📱 #instagram #shorts",
-      "views": 98,
-      "views_per_day": 16.624,
+      "views": 96,
+      "views_per_day": 17.576,
       "engagement": 0.0
     }
   ],
@@ -307,12 +307,12 @@
   ],
   "recommendations": [
     "Títulos curtos (≤70) estão trazendo mais visualizações por dia.",
-    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): seguir, quando, ninguem, entra, abre, comentar, resolver, voce, audio, deixa.",
-    "Termos abaixo da média (perdem prioridade): posts, post, video, reels, tirar, automatica, teste, postagem.",
-    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 18h, 13h, 08h."
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): seguir, voce, quando, ninguem, entra, abre, comentar, quer, celular, esta.",
+    "Termos abaixo da média (perdem prioridade): post, video, tirar, posts, reels, crescer, comentarios, responder.",
+    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 18h, 11h, 13h."
   ],
-  "median_views_per_day": 2.549,
-  "mean_views_per_day": 5.891,
+  "median_views_per_day": 3.161,
+  "mean_views_per_day": 5.512,
   "schedule_plans": {
     "2026-12-09": {
       "videos": [
@@ -337,44 +337,44 @@
     },
     "2026-12-10": {
       "videos": [
-        "13:00",
-        "18:15"
+        "11:00",
+        "18:00"
       ],
       "shorts": [
         "08:00",
-        "09:15",
-        "10:15",
-        "11:15",
-        "13:45",
-        "14:45",
-        "15:45",
-        "16:45",
-        "17:30",
+        "09:00",
+        "09:45",
+        "11:45",
+        "13:30",
+        "14:30",
+        "15:15",
+        "16:30",
+        "18:45",
         "19:30",
         "20:30",
-        "21:30",
+        "21:15",
         "22:45"
       ]
     },
     "2026-12-11": {
       "videos": [
-        "13:15",
+        "11:30",
         "18:00"
       ],
       "shorts": [
         "07:30",
-        "09:00",
-        "10:00",
-        "11:30",
-        "14:00",
-        "15:15",
-        "16:00",
-        "16:45",
+        "09:30",
+        "10:30",
+        "13:00",
+        "13:45",
+        "14:45",
+        "15:30",
+        "17:00",
         "18:45",
         "19:30",
-        "20:30",
-        "21:15",
-        "22:15"
+        "21:00",
+        "22:00",
+        "22:45"
       ]
     }
   }
