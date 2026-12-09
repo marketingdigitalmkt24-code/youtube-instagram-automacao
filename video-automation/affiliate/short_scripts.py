@@ -190,4 +190,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "carrossel-musica": ("Dá pra pôr música no carrossel?", "Avance até a legenda", "Toque em adicionar música", "Escolha o trecho"),
     "trends-reels": ("Nenhuma trend combina com você?", "Pegue o áudio em alta", "Adapte para o seu nicho", "Poste enquanto sobe"),
     "destaque-depoimentos": ("Visitantes não confiam em comprar?", "Poste depoimentos nos Stories", "Junte num destaque", "Deixe em primeiro lugar"),
+    # Lote 10 (09/12/2026)
+    "configuracoes-alcance": ("Já mexeu nessas configurações?", "Ative a qualidade mais alta", "Permita compartilhar nos Stories", "Permita Remix nos Reels"),
+    "remix": ("Quer gravar junto com um Reels?", "Abra o Reels escolhido", "Toque em Remix", "Escolha o layout e grave"),
+    "mensagens-apagadas": ("Apagou uma conversa do Direct?", "Peça para reenviarem", "Arquive em vez de apagar", "Faça backup das informações"),
+    "ocultar-curtidas": ("Ansioso com as curtidas?", "Abra Curtidas e compartilhamentos", "Ative ocultar curtidas", "Veja os números no painel"),
+    "agendar-stories": ("Esquece de postar Stories?", "Use o Meta Business Suite", "Crie e escolha programar", "Agende a semana toda"),
+    "retencao-reels": ("Saem do seu Reels no meio?", "Abra as estatísticas do Reels", "Veja a retenção", "Corte o trecho fraco"),
+    "pular-linha-legenda": ("A legenda vira um bloco só?", "Escreva no bloco de notas", "Linha em branco entre parágrafos", "Copie e cole na legenda"),
+    "collab-depois": ("Esqueceu de chamar o collab?", "Três pontinhos, editar", "Marcar pessoas", "Convide como colaborador"),
+    "quem-compartilhou": ("Quem compartilhou seu post?", "Veja o número nas estatísticas", "Nomes não aparecem", "Peça para mandarem a um amigo"),
+    "tamanho-post": ("Sua foto fica cortada?", "Feed: 1080 por 1350", "Reels: 1080 por 1920", "Rosto e texto no centro"),
+    "gravar-sem-travar": ("Trava toda vez que grava?", "Escreva só três tópicos", "Grave uma parte por vez", "Junte e corte as pausas"),
+    "redefinir-explorar": ("Seu Explorar só mostra besteira?", "Abra Conteúdo sugerido", "Redefina as sugestões", "Siga o que você quer ver"),
 }
