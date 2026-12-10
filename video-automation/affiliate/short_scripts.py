@@ -203,4 +203,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "tamanho-post": ("Sua foto fica cortada?", "Feed: 1080 por 1350", "Reels: 1080 por 1920", "Rosto e texto no centro"),
     "gravar-sem-travar": ("Trava toda vez que grava?", "Escreva só três tópicos", "Grave uma parte por vez", "Junte e corte as pausas"),
     "redefinir-explorar": ("Seu Explorar só mostra besteira?", "Abra Conteúdo sugerido", "Redefina as sugestões", "Siga o que você quer ver"),
+    # Lote 11 (10/12/2026)
+    "nome-perfil": ("Não sabe que nome usar?", "Curto e sem números", "Coloque o assunto no Nome", "Teste na busca"),
+    "muse-ideias-reels": ("Sem ideia de Reels?", "Diga ao Muse seu nicho", "Peça dez ideias com gancho", "Peça um roteiro curto"),
+    "muse-outras-contas": ("Muse com duas contas?", "Adicione na Central de Contas", "Conecte pelo login da Meta", "Diga qual perfil usar"),
+    "quiz-sumiu": ("O quiz sumiu dos Stories?", "Atualize o Instagram", "Busque quiz nas figurinhas", "Reinicie o celular"),
+    "musicas-direitos-autorais": ("Reels ficou sem som?", "Use a biblioteca do Instagram", "Conta comercial: faixas liberadas", "Não edite música por fora"),
+    "instagram-shopping": ("Quer marcar produtos?", "Conta profissional de empresa", "Crie o catálogo da Meta", "Ligue ao Instagram"),
+    "conta-nao-encontrada": ("Conta não encontrada?", "Entre com e-mail ou telefone", "Ache o usuário no e-mail", "Use esqueceu a senha"),
+    "link-nao-abre": ("O link não abre?", "Toque nos três pontinhos", "Abra no navegador", "Limpe o cache do app"),
+    "editar-mensagem-direct": ("Mandou mensagem com erro?", "Segure a mensagem", "Toque em editar", "Corrija logo"),
+    "fixar-conversa": ("Clientes somem no Direct?", "Segure a conversa", "Toque em fixar", "Use etiquetas também"),
+    "programar-mensagem-direct": ("Esquece de mandar mensagem?", "Escreva a mensagem", "Segure o enviar", "Escolha dia e hora"),
+    "traduzir-direct": ("Mensagem em outra língua?", "Segure a mensagem", "Toque em traduzir", "Bio com uma linha em inglês"),
 }
