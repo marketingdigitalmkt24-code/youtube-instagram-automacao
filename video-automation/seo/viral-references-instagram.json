@@ -1,5 +1,5 @@
 {
- "updated_on": "2026-12-10",
+ "updated_on": "2026-12-11",
  "window_days": 14,
  "queries": [
   "dica de instagram",
@@ -15,26 +15,25 @@
  ],
  "patterns": {
   "videos": 40,
-  "median_seconds": 41.5,
-  "share_under_30s": 0.3,
-  "share_question_title": 0.05,
-  "share_emoji_title": 0.17,
+  "median_seconds": 42.5,
+  "share_under_30s": 0.33,
+  "share_question_title": 0.07,
+  "share_emoji_title": 0.15,
   "median_title_chars": 71.5,
   "common_openings": [
    "sucesso no",
-   "ideias de",
+   "dica de",
    "como adicionar",
    "crescer no",
-   "como ganhar",
+   "cuidado com",
+   "ideias de",
    "te mostro",
    "😱⚠️🔴 o",
    "muse te",
-   "dicas da",
-   "você crescer"
+   "dicas da"
   ],
   "common_words": [
    "quer",
-   "crescer",
    "sucesso",
    "youtube",
    "resultado",
@@ -42,25 +41,38 @@
    "memes",
    "inscrevam",
    "canal",
+   "crescer",
    "muse",
    "dica",
    "engajamento",
-   "viralizar",
-   "segue",
    "mais",
-   "seguidores",
-   "ideias",
-   "insta",
    "meta",
-   "avine",
+   "segue",
    "vídeo",
+   "viralizar",
+   "insta",
+   "avine",
+   "jardinagem",
+   "completo",
    "adicionar",
-   "ganharvisualizacoes",
+   "seguidores",
    "ganhar",
-   "vender"
+   "cuidado"
   ]
  },
  "top": [
+  {
+   "id": "9V2A59742qM",
+   "url": "https://youtube.com/shorts/9V2A59742qM",
+   "title": "Cuidado com o Muse no Instagram! Faça isso para se proteger e ter mais privacidade com a IA da meta￼",
+   "channel": "Jef Dicas Tech 📱Tecnologia ",
+   "published": "2026-12-08T01:15:35Z",
+   "seconds": 88,
+   "views": 58651,
+   "views_per_hour": 797.3,
+   "likes": 2559,
+   "comments": 156
+  },
   {
    "id": "E-tYu1o3ASQ",
    "url": "https://youtube.com/shorts/E-tYu1o3ASQ",
@@ -68,10 +80,22 @@
    "channel": "By Rhani - lv5ani",
    "published": "2026-12-09T19:32:58Z",
    "seconds": 45,
-   "views": 5714,
-   "views_per_hour": 1204.8,
-   "likes": 574,
-   "comments": 12
+   "views": 18359,
+   "views_per_hour": 587.0,
+   "likes": 1250,
+   "comments": 17
+  },
+  {
+   "id": "AoVASApMFr4",
+   "url": "https://youtube.com/shorts/AoVASApMFr4",
+   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
+   "channel": "Prof.Fernandao Personal Diferenciado ",
+   "published": "2026-12-09T12:30:44Z",
+   "seconds": 12,
+   "views": 14405,
+   "views_per_hour": 376.0,
+   "likes": 139,
+   "comments": 0
   },
   {
    "id": "fg85attiYfw",
@@ -80,9 +104,9 @@
    "channel": "Joás Benoit ",
    "published": "2026-12-04T00:20:39Z",
    "seconds": 84,
-   "views": 18791,
-   "views_per_hour": 130.5,
-   "likes": 347,
+   "views": 19704,
+   "views_per_hour": 115.6,
+   "likes": 354,
    "comments": 17
   },
   {
@@ -92,10 +116,10 @@
    "channel": "Tony Tutoriais",
    "published": "2026-12-03T23:49:02Z",
    "seconds": 83,
-   "views": 11654,
-   "views_per_hour": 80.7,
-   "likes": 87,
-   "comments": 16
+   "views": 12502,
+   "views_per_hour": 73.1,
+   "likes": 92,
+   "comments": 17
   },
   {
    "id": "BhnoWJkaix8",
@@ -104,9 +128,9 @@
    "channel": "Jornada Top",
    "published": "2026-12-07T13:00:26Z",
    "seconds": 104,
-   "views": 4432,
-   "views_per_hour": 74.8,
-   "likes": 361,
+   "views": 4763,
+   "views_per_hour": 55.5,
+   "likes": 388,
    "comments": 5
   },
   {
@@ -116,10 +140,22 @@
    "channel": "   Avine - De Tudo - Alto Tietê",
    "published": "2026-11-29T01:45:16Z",
    "seconds": 12,
-   "views": 12583,
-   "views_per_hour": 47.9,
-   "likes": 30,
+   "views": 12593,
+   "views_per_hour": 43.6,
+   "likes": 29,
    "comments": 0
+  },
+  {
+   "id": "VVImgeLja3A",
+   "url": "https://youtube.com/shorts/VVImgeLja3A",
+   "title": "Dica de Jardinagem, vídeo completo no Instagram",
+   "channel": "Mundo Jardinagem",
+   "published": "2026-12-09T09:15:46Z",
+   "seconds": 86,
+   "views": 1473,
+   "views_per_hour": 35.4,
+   "likes": 104,
+   "comments": 2
   },
   {
    "id": "KXftWi1KNvw",
@@ -128,8 +164,8 @@
    "channel": "Gocurioso",
    "published": "2026-12-08T11:00:29Z",
    "seconds": 75,
-   "views": 1392,
-   "views_per_hour": 37.3,
+   "views": 1407,
+   "views_per_hour": 22.0,
    "likes": 57,
    "comments": 4
   },
@@ -140,8 +176,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-07T12:57:33Z",
    "seconds": 13,
-   "views": 1844,
-   "views_per_hour": 31.1,
+   "views": 1853,
+   "views_per_hour": 21.6,
    "likes": 35,
    "comments": 0
   },
@@ -152,9 +188,9 @@
    "channel": "Mundo Jardinagem",
    "published": "2026-12-08T09:02:37Z",
    "seconds": 172,
-   "views": 1168,
-   "views_per_hour": 29.8,
-   "likes": 59,
+   "views": 1299,
+   "views_per_hour": 19.7,
+   "likes": 66,
    "comments": 0
   },
   {
@@ -164,8 +200,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-07T23:24:06Z",
    "seconds": 7,
-   "views": 1266,
-   "views_per_hour": 25.9,
+   "views": 1353,
+   "views_per_hour": 17.9,
    "likes": 12,
    "comments": 0
   },
@@ -176,8 +212,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-03T09:44:23Z",
    "seconds": 43,
-   "views": 2972,
-   "views_per_hour": 18.7,
+   "views": 2973,
+   "views_per_hour": 16.1,
    "likes": 30,
    "comments": 4
   },
@@ -188,8 +224,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-06T14:32:07Z",
    "seconds": 19,
-   "views": 1220,
-   "views_per_hour": 14.9,
+   "views": 1221,
+   "views_per_hour": 11.3,
    "likes": 23,
    "comments": 0
   },
@@ -200,21 +236,9 @@
    "channel": "Gabriel Estevão",
    "published": "2026-12-05T17:18:42Z",
    "seconds": 21,
-   "views": 1447,
-   "views_per_hour": 14.1,
+   "views": 1449,
+   "views_per_hour": 11.2,
    "likes": 13,
-   "comments": 0
-  },
-  {
-   "id": "Eju5y7cnfbI",
-   "url": "https://youtube.com/shorts/Eju5y7cnfbI",
-   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
-   "channel": "Prof.Fernandao Personal Diferenciado ",
-   "published": "2026-12-06T14:33:10Z",
-   "seconds": 20,
-   "views": 1091,
-   "views_per_hour": 13.3,
-   "likes": 11,
    "comments": 0
   },
   {
@@ -224,9 +248,21 @@
    "channel": "Js tutoriais ",
    "published": "2026-12-06T02:38:09Z",
    "seconds": 84,
-   "views": 1218,
-   "views_per_hour": 13.0,
+   "views": 1319,
+   "views_per_hour": 11.0,
    "likes": 8,
+   "comments": 0
+  },
+  {
+   "id": "Eju5y7cnfbI",
+   "url": "https://youtube.com/shorts/Eju5y7cnfbI",
+   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
+   "channel": "Prof.Fernandao Personal Diferenciado ",
+   "published": "2026-12-06T14:33:10Z",
+   "seconds": 20,
+   "views": 1092,
+   "views_per_hour": 10.1,
+   "likes": 11,
    "comments": 0
   },
   {
@@ -237,8 +273,20 @@
    "published": "2026-12-06T15:00:15Z",
    "seconds": 37,
    "views": 1047,
-   "views_per_hour": 12.9,
+   "views_per_hour": 9.7,
    "likes": 5,
+   "comments": 0
+  },
+  {
+   "id": "89epYMShQn8",
+   "url": "https://youtube.com/shorts/89epYMShQn8",
+   "title": "Problema sério 😂#shorts #instagram #humor #viral #estilourbano #streetwear #explorer #engajamento",
+   "channel": "Kassy & K-Wolf | Universo K STYLE",
+   "published": "2026-12-06T03:31:15Z",
+   "seconds": 11,
+   "views": 1099,
+   "views_per_hour": 9.2,
+   "likes": 36,
    "comments": 0
   },
   {
@@ -248,22 +296,22 @@
    "channel": "Vitoria Arduin",
    "published": "2026-12-07T21:08:48Z",
    "seconds": 55,
-   "views": 613,
-   "views_per_hour": 12.0,
-   "likes": 14,
+   "views": 685,
+   "views_per_hour": 8.8,
+   "likes": 16,
    "comments": 2
   },
   {
-   "id": "89epYMShQn8",
-   "url": "https://youtube.com/shorts/89epYMShQn8",
-   "title": "Problema sério 😂#shorts #instagram #humor #viral #estilourbano #streetwear #explorer #engajamento",
-   "channel": "Kassy & K-Wolf | Universo K STYLE",
-   "published": "2026-12-06T03:31:15Z",
-   "seconds": 11,
-   "views": 1098,
-   "views_per_hour": 11.8,
-   "likes": 36,
-   "comments": 0
+   "id": "iCbHB5HW-v8",
+   "url": "https://youtube.com/shorts/iCbHB5HW-v8",
+   "title": "3 coisas que eu faria diferente se precisasse crescer no Instagram hoje",
+   "channel": "Luca Amann",
+   "published": "2026-12-03T21:00:39Z",
+   "seconds": 57,
+   "views": 1434,
+   "views_per_hour": 8.3,
+   "likes": 44,
+   "comments": 4
   },
   {
    "id": "a2q3OMJ7jUQ",
@@ -273,21 +321,9 @@
    "published": "2026-12-04T21:11:56Z",
    "seconds": 8,
    "views": 1247,
-   "views_per_hour": 10.1,
+   "views_per_hour": 8.3,
    "likes": 9,
    "comments": 0
-  },
-  {
-   "id": "iCbHB5HW-v8",
-   "url": "https://youtube.com/shorts/iCbHB5HW-v8",
-   "title": "3 coisas que eu faria diferente se precisasse crescer no Instagram hoje",
-   "channel": "Luca Amann",
-   "published": "2026-12-03T21:00:39Z",
-   "seconds": 57,
-   "views": 1432,
-   "views_per_hour": 9.7,
-   "likes": 43,
-   "comments": 4
   },
   {
    "id": "qGdHEDbd5eM",
@@ -296,8 +332,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-04T17:26:59Z",
    "seconds": 42,
-   "views": 1207,
-   "views_per_hour": 9.5,
+   "views": 1209,
+   "views_per_hour": 7.9,
    "likes": 12,
    "comments": 0
   },
@@ -308,8 +344,8 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-04T17:29:29Z",
    "seconds": 43,
-   "views": 1146,
-   "views_per_hour": 9.0,
+   "views": 1147,
+   "views_per_hour": 7.5,
    "likes": 7,
    "comments": 0
   },
@@ -320,9 +356,9 @@
    "channel": "Erico Rocha",
    "published": "2026-12-04T14:38:55Z",
    "seconds": 74,
-   "views": 1115,
-   "views_per_hour": 8.6,
-   "likes": 44,
+   "views": 1139,
+   "views_per_hour": 7.3,
+   "likes": 45,
    "comments": 0
   },
   {
@@ -333,7 +369,7 @@
    "published": "2026-12-03T17:47:42Z",
    "seconds": 8,
    "views": 1210,
-   "views_per_hour": 8.0,
+   "views_per_hour": 6.8,
    "likes": 10,
    "comments": 1
   },
@@ -344,21 +380,9 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-03T09:46:03Z",
    "seconds": 34,
-   "views": 1224,
-   "views_per_hour": 7.7,
+   "views": 1226,
+   "views_per_hour": 6.6,
    "likes": 17,
-   "comments": 0
-  },
-  {
-   "id": "pnPAzxzWvTM",
-   "url": "https://youtube.com/shorts/pnPAzxzWvTM",
-   "title": "As novinhas jogando quer engajamento #engagement #novidades #shorts",
-   "channel": "Lz Silva ",
-   "published": "2026-12-08T15:00:39Z",
-   "seconds": 20,
-   "views": 207,
-   "views_per_hour": 6.2,
-   "likes": 1,
    "comments": 0
   },
   {
@@ -369,20 +393,8 @@
    "published": "2026-11-29T23:37:34Z",
    "seconds": 39,
    "views": 1333,
-   "views_per_hour": 5.5,
+   "views_per_hour": 5.0,
    "likes": 17,
-   "comments": 0
-  },
-  {
-   "id": "t9uB7rGjxP4",
-   "url": "https://youtube.com/shorts/t9uB7rGjxP4",
-   "title": "Instalação de coifa #dica #construção #eletricista #instagram @Ferdinandoconstruções",
-   "channel": "Ferdinando construções ",
-   "published": "2026-11-30T01:23:17Z",
-   "seconds": 65,
-   "views": 1302,
-   "views_per_hour": 5.4,
-   "likes": 15,
    "comments": 0
   },
   {
@@ -393,21 +405,9 @@
    "published": "2026-11-28T20:40:45Z",
    "seconds": 82,
    "views": 1298,
-   "views_per_hour": 4.9,
+   "views_per_hour": 4.4,
    "likes": 54,
    "comments": 1
-  },
-  {
-   "id": "FiK427bveHw",
-   "url": "https://youtube.com/shorts/FiK427bveHw",
-   "title": "Como ganhar seguidores no Instagram com cada comentário",
-   "channel": "Pablo Santos",
-   "published": "2026-12-07T21:00:05Z",
-   "seconds": 47,
-   "views": 218,
-   "views_per_hour": 4.3,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "sLMI--lzoB4",
@@ -417,9 +417,21 @@
    "published": "2026-11-28T03:57:22Z",
    "seconds": 41,
    "views": 1226,
-   "views_per_hour": 4.3,
+   "views_per_hour": 3.9,
    "likes": 17,
    "comments": 1
+  },
+  {
+   "id": "pnPAzxzWvTM",
+   "url": "https://youtube.com/shorts/pnPAzxzWvTM",
+   "title": "As novinhas jogando quer engajamento #engagement #novidades #shorts",
+   "channel": "Lz Silva ",
+   "published": "2026-12-08T15:00:39Z",
+   "seconds": 20,
+   "views": 209,
+   "views_per_hour": 3.5,
+   "likes": 1,
+   "comments": 0
   },
   {
    "id": "nQ9sfCVt9xE",
@@ -428,8 +440,8 @@
    "channel": "Henrique Pinheiro | Marketing & Conteúdo",
    "published": "2026-12-02T15:20:56Z",
    "seconds": 30,
-   "views": 673,
-   "views_per_hour": 3.8,
+   "views": 678,
+   "views_per_hour": 3.3,
    "likes": 7,
    "comments": 4
   },
@@ -440,21 +452,9 @@
    "channel": "Código do YouTube",
    "published": "2026-12-06T05:21:21Z",
    "seconds": 19,
-   "views": 314,
-   "views_per_hour": 3.5,
+   "views": 361,
+   "views_per_hour": 3.1,
    "likes": 2,
-   "comments": 0
-  },
-  {
-   "id": "iyHPNI2cUSg",
-   "url": "https://youtube.com/shorts/iyHPNI2cUSg",
-   "title": "Ideias de vídeos para viralizar no Instagram e vender sem vender",
-   "channel": "Colabora Cast ",
-   "published": "2026-11-26T23:16:46Z",
-   "seconds": 34,
-   "views": 1086,
-   "views_per_hour": 3.5,
-   "likes": 28,
    "comments": 0
   },
   {
@@ -465,32 +465,32 @@
    "published": "2026-11-27T10:00:24Z",
    "seconds": 73,
    "views": 945,
-   "views_per_hour": 3.1,
+   "views_per_hour": 2.9,
    "likes": 12,
    "comments": 0
   },
   {
-   "id": "_O0bTcTMtRY",
-   "url": "https://youtube.com/shorts/_O0bTcTMtRY",
-   "title": "Como ganhar seguidores rápido aqui no Tiktok! Essas 3 dicas vão te aj...",
-   "channel": "Vik Barboss",
-   "published": "2026-11-26T17:51:53Z",
-   "seconds": 120,
-   "views": 996,
-   "views_per_hour": 3.1,
-   "likes": 34,
-   "comments": 2
+   "id": "FiK427bveHw",
+   "url": "https://youtube.com/shorts/FiK427bveHw",
+   "title": "Como ganhar seguidores no Instagram com cada comentário",
+   "channel": "Pablo Santos",
+   "published": "2026-12-07T21:00:05Z",
+   "seconds": 47,
+   "views": 224,
+   "views_per_hour": 2.9,
+   "likes": 0,
+   "comments": 0
   },
   {
-   "id": "llo0z-GMT_A",
-   "url": "https://youtube.com/shorts/llo0z-GMT_A",
-   "title": "Como o Instagram decide até onde o seu Reels vai",
-   "channel": "Painel Smm Barato",
-   "published": "2026-12-07T15:00:33Z",
-   "seconds": 39,
-   "views": 168,
-   "views_per_hour": 2.9,
-   "likes": 2,
+   "id": "7Ews12yUm5c",
+   "url": "https://youtube.com/shorts/7Ews12yUm5c",
+   "title": "Crescer no Instagram",
+   "channel": "Sua Luz Mulher",
+   "published": "2026-11-27T19:00:38Z",
+   "seconds": 37,
+   "views": 642,
+   "views_per_hour": 2.0,
+   "likes": 12,
    "comments": 0
   },
   {
@@ -501,32 +501,20 @@
    "published": "2026-12-05T10:00:21Z",
    "seconds": 75,
    "views": 261,
-   "views_per_hour": 2.4,
+   "views_per_hour": 1.9,
    "likes": 1,
    "comments": 0
   },
   {
-   "id": "y1RFZe2pcfU",
-   "url": "https://youtube.com/shorts/y1RFZe2pcfU",
-   "title": "Como recuperar o engajamento no Instagram ✨ #marketingdigital #ganharvisualizacoes #instagram",
-   "channel": "Vitoria Arduin",
-   "published": "2026-11-26T22:22:38Z",
-   "seconds": 37,
-   "views": 719,
-   "views_per_hour": 2.3,
-   "likes": 19,
-   "comments": 2
-  },
-  {
-   "id": "7Ews12yUm5c",
-   "url": "https://youtube.com/shorts/7Ews12yUm5c",
-   "title": "Crescer no Instagram",
-   "channel": "Sua Luz Mulher",
-   "published": "2026-11-27T19:00:38Z",
-   "seconds": 37,
-   "views": 641,
-   "views_per_hour": 2.2,
-   "likes": 12,
+   "id": "S-TL1S8sK5Q",
+   "url": "https://youtube.com/shorts/S-TL1S8sK5Q",
+   "title": "Nathalia Valente rebate acusação de que engravidou para ganhar engajamento",
+   "channel": "ND Mais",
+   "published": "2026-12-02T18:25:36Z",
+   "seconds": 58,
+   "views": 337,
+   "views_per_hour": 1.7,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -537,9 +525,21 @@
    "published": "2026-12-05T19:32:06Z",
    "seconds": 47,
    "views": 205,
-   "views_per_hour": 2.0,
+   "views_per_hour": 1.6,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "id": "06MshyDTmO8",
+   "url": "https://youtube.com/shorts/06MshyDTmO8",
+   "title": "Reel de teste não aparece pra você?",
+   "channel": "Tales Couto",
+   "published": "2026-12-02T21:20:53Z",
+   "seconds": 39,
+   "views": 292,
+   "views_per_hour": 1.5,
+   "likes": 3,
+   "comments": 1
   }
  ],
  "rule": "Referência de tema, gancho e duração; nunca copiar vídeo, roteiro ou arte de outro canal."
