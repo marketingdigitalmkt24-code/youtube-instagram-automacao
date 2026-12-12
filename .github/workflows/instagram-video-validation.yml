@@ -74,7 +74,9 @@ jobs:
               assert len(set(minutes)) == 15, minutes  # 2 vídeos + 13 Shorts
               assert minutes[0] >= 7 * 60 and minutes[-1] <= 23 * 60, minutes
               assert min(b - a for a, b in zip(minutes, minutes[1:])) >= 30, minutes
-          assert len({tuple(p) for p in plans}) > 10, "Daily times must alternate between days"
+          assert len({(tuple(v), tuple(s)) for v, s in plans}) > 10, "Daily times must alternate between days"
+          counts = [schedule_plan.shorts_count_for(f"2026-12-{d:02d}", {"plans": {}}) for d in range(1, 15)]
+          assert all(9 <= c <= 15 for c in counts) and len(set(counts)) >= 4, counts
           assert "  schedule:" not in dispatcher, "Legacy dispatcher must not own cron triggers"
-          print("2 vídeos + 13 Shorts por dia, canal, link e confirmação de upload público validados.")
+          print("2 vídeos + 9 a 15 Shorts por dia (variável), canal, link e confirmação de upload público validados.")
           PY
