@@ -1,0 +1,37 @@
+name: Verificar permissões do token do YouTube
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/youtube-token-scopes.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  scopes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Listar permissões (nunca imprime o token)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_INSTAGRAM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          data = urllib.parse.urlencode({
+              "client_id": os.environ["YOUTUBE_CLIENT_ID"].strip(),
+              "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"].strip(),
+              "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN_INSTAGRAM"].strip(),
+              "grant_type": "refresh_token"}).encode()
+          token = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data, timeout=20))
+          info = json.load(urllib.request.urlopen(
+              "https://oauth2.googleapis.com/tokeninfo?access_token=" + token["access_token"], timeout=20))
+          scopes = info.get("scope", "").split()
+          for s in scopes:
+              print("TOKEN_SCOPE:", s)
+          ok = any(s.endswith(("/youtube.force-ssl", "/youtubepartner", "/auth/youtube")) for s in scopes)
+          print("CAPTIONS_ALLOWED:", ok)
+          PY
