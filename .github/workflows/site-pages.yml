@@ -84,3 +84,17 @@ jobs:
         id: pages
         continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Conferir o site no ar
+        continue-on-error: true
+        env:
+          BASE: ${{ steps.domain.outputs.url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: |
+          sleep 45
+          first=$(ls _site/dicas | head -1)
+          for path in "/" "/sitemap.xml" "/dicas/$first/"; do
+            code=$(curl -s -o /tmp/page -w "%{http_code}" -L "$BASE$path")
+            echo "SITE_CHECK: $BASE$path -> HTTP $code"
+          done
+          grep -q "Conhecer os pacotes" /tmp/page && echo "SITE_CHECK: botão de vendas presente" || true
+          http=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "${BASE/https:/http:}/")
+          echo "SITE_CHECK: http -> $http"
