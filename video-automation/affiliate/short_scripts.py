@@ -229,4 +229,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "apagar-comentarios": ("Post cheio de spam?", "Três pontinhos, gerenciar", "Marque vários e apague", "Ative palavras ocultas"),
     "agendar-live": ("Ninguém entra na sua live?", "Toque em agendar ao vivo", "Escolha dia e horário", "Avise nos Stories"),
     "instagram-no-google": ("Seu Instagram some do Google?", "Deixe o perfil público", "Permita mecanismos de pesquisa", "Nome e cidade na bio"),
+    # Lote 13 (12/12/2026)
+    "tirar-muse": ("Quer tirar o Muse?", "Abra as configurações do Muse", "Desconecte o Instagram", "Confira a Central de Contas"),
+    "recuperar-dois-fatores": ("Perdeu o código de login?", "Use um aparelho já logado", "Use o código de backup", "Tente SMS ou e-mail"),
+    "deixa-de-seguir-sozinho": ("Deixou de seguir sem querer?", "Veja onde está conectado", "Saia de aparelhos estranhos", "Troque a senha"),
+    "fica-saindo": ("O Instagram sai sozinho?", "Atualize o aplicativo", "Limpe o cache", "Salve o login"),
+    "live-tela-celular": ("Live mostrando a tela?", "Crie a live no computador", "Copie a chave da transmissão", "Escolha a tela"),
+    "apelido-direct": ("Se perde no Direct?", "Abra a conversa", "Toque no nome no topo", "Coloque um apelido"),
+    "reels-animado": ("Quer Reels animado?", "Abra o Edits", "Escolha um modelo", "Anime os textos"),
+    "esconder-story": ("Quer esconder seu Story?", "Abra Ocultar story e live", "Escolha as pessoas", "Ela não é avisada"),
+    "perfil-publico": ("Perfil privado não cresce?", "Abra Privacidade da conta", "Desative a conta privada", "Limite interações chatas"),
+    "compartilhar-post-story": ("Post novo sem views?", "Toque no avião de papel", "Adicione ao story", "Coloque uma enquete"),
+    "editar-reels": ("Errou a legenda do Reels?", "Três pontinhos, editar", "Corrija legenda e capa", "Não apague o Reels"),
+    "story-com-musica-letra": ("Quer a letra no Story?", "Figurinha de música", "Escolha o trecho", "Troque o estilo"),
 }
