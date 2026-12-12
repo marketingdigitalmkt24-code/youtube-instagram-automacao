@@ -1002,6 +1002,28 @@ def topic_hashtag(topic: dict, seo_phrase: str) -> str:
     return "#InstagramDicas"
 
 
+def add_transcript(description: str, narration: str, limit: int = 5000) -> str:
+    """Põe o texto falado na descrição (YouTube e Google indexam a descrição).
+
+    É a alternativa às legendas enviadas (captions.insert exige o escopo
+    youtube.force-ssl, que o token atual não tem). Entra antes do aviso
+    IMPORTANTE e é cortado em frase inteira para não passar de 5.000 caracteres.
+    """
+    text = " ".join(str(narration).split())
+    if not text:
+        return description
+    marker = "\n\nIMPORTANTE"
+    room = limit - len(description) - len("\n\nO QUE FALAMOS NO VÍDEO\n") - 50
+    if room < 120:
+        return description
+    if len(text) > room:
+        text = text[:room].rsplit(". ", 1)[0].rstrip(".") + "."
+    section = f"\n\nO QUE FALAMOS NO VÍDEO\n{text}"
+    if marker in description:
+        return description.replace(marker, section + marker, 1)
+    return description + section
+
+
 def tip_steps(tip: str) -> list[str]:
     """Orientação em passos numerados (Google e YouTube leem melhor listas)."""
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(tip).strip()) if p.strip()]
@@ -1299,6 +1321,7 @@ def main():
         fb_video = video.with_name(video.stem + "-facebook.mp4")
         info = make_native_short(topic, make_audio, audio, subtitles, video, facebook_video=fb_video)
         make_click_thumbnail(topic, offer_category, thumbnail)
+        description = add_transcript(description, info["narration"])
         description = track_links(description, "shorts", content_id, args.date, slot)
         offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
         audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
@@ -1370,6 +1393,7 @@ def main():
             for item in credit_items
         )
 
+    description = add_transcript(description, narration)
     description = track_links(description, "shorts" if short else "video", content_id, args.date, slot)
     offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
     audit = seo_audit(title, description, tags, seo_title_core(topic)[1],

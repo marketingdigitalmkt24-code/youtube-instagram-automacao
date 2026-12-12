@@ -51,7 +51,7 @@ o que funciona aqui (post automático, thumbnails, SEO) é o modelo para os outr
 ## Fluxo de trabalho
 - Criar branch → commit → testar com os workflows acima → PR → merge (squash) no `main`. Push direto no `main` é bloqueado nesta sessão; merge via PR funciona.
 - Outras sessões do Claude também commitam aqui: sempre `git fetch` + rebase antes do PR.
-- Secrets usados: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN_INSTAGRAM` (escopo só de upload — legendas .srt exigiriam reautorizar com `youtube.force-ssl`).
+- Secrets usados: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN_INSTAGRAM` (escopos `youtube.upload` + `youtube.readonly`, conferidos em 12/12/2026 pelo `youtube-token-scopes.yml`). **Texto falado na descrição** (`add_transcript()`, seção "O QUE FALAMOS NO VÍDEO") para SEO. Legenda .srt: `upload_captions()` (`upload_youtube.py`) tenta enviar depois de cada upload e só funciona se o token tiver `youtube.force-ssl` (hoje pula com `YOUTUBE_CAPTIONS_SKIPPED` e o YouTube usa a legenda automática); custa 400 unidades de cota por vídeo; desligar com `YOUTUBE_UPLOAD_CAPTIONS=false`.
 
 ## Pendências conhecidas
 - Cota da API do YouTube: cada upload custa ~1.600 unidades (cota padrão 10.000/dia). 2 vídeos + até 15 Shorts (até 17 uploads) por dia passam disso se a cota do projeto não tiver sido ampliada. Se aparecer `quotaExceeded`, reduzir `INSTAGRAM_SHORTS_MAX` ou pedir aumento de cota no Google Cloud.
