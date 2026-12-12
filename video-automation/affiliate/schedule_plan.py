@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Horários diários dinâmicos do canal (somente biblioteca padrão).
 
-Cada dia recebe 10 horários próprios, intercalados com os dos outros dias e
+Cada dia recebe horários próprios (2 vídeos + uma quantidade de Shorts que muda
+a cada dia, ver ``shorts_count_for``), intercalados com os dos outros dias e
 puxados para as faixas que mais rendem visualizações no canal:
 
 * a revisão de desempenho (``seo/seo_performance_review.py``) mede as
@@ -34,6 +35,17 @@ PLAN_FILE = Path(__file__).resolve().parents[1] / "seo" / "schedule-instagram.js
 SLOTS = max(1, int(os.getenv("INSTAGRAM_LONGS_PER_DAY", "2")))
 SHORT_SLOTS = tuple(range(21, 36))
 SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PER_DAY", "13"))))
+# Quantidade de Shorts variável por dia (padrão): cada dia publica um número diferente
+# entre SHORTS_MIN e SHORTS_MAX (nunca igual ao dia anterior) e a revisão diária mede
+# quantas visualizações os vídeos de cada dia somaram em ~2 dias (``volume_log``).
+# Com os dados, a quantidade que rende mais visualizações no dia ganha mais vezes,
+# mas as outras continuam sendo testadas. INSTAGRAM_VOLUME_MODE=fixed volta para
+# SHORTS_PER_DAY todos os dias.
+VOLUME_MODE = os.getenv("INSTAGRAM_VOLUME_MODE", "auto").strip().lower()
+SHORTS_MIN = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_MIN", "9"))))
+SHORTS_MAX = max(SHORTS_MIN, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_MAX", "15"))))
+VOLUME_EXPLORE = 0.3         # chance de testar outra quantidade mesmo com uma campeã
+VOLUME_AGE_DAYS = (2, 3)     # mede o dia D quando ele tem 2–3 dias (mesma idade para todos)
 FIRST_MINUTE = 7 * 60 + 30   # 07:30
 LAST_MINUTE = 22 * 60 + 45   # 22:45
 STEP = 15
@@ -58,7 +70,8 @@ def hour_weight(hour: int, hour_scores: dict) -> float:
     return PRIOR.get(hour, 0.5) * (2 ** max(-1.5, min(1.5, lift)))
 
 
-def build_day(day: str, hour_scores: dict | None = None) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+def build_day(day: str, hour_scores: dict | None = None,
+              shorts: int | None = None) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     """(vídeos, shorts) do dia, em ordem; determinístico por (dia, hour_scores).
 
     Sorteia SLOTS + SHORTS_PER_DAY horários puxados para as melhores horas (com
@@ -66,7 +79,8 @@ def build_day(day: str, hour_scores: dict | None = None) -> tuple[list[tuple[int
     trecho do dia; os demais são Shorts.
     """
     hour_scores = hour_scores or {}
-    total = SLOTS + SHORTS_PER_DAY
+    shorts_count = SHORTS_PER_DAY if shorts is None else max(0, min(len(SHORT_SLOTS), int(shorts)))
+    total = SLOTS + shorts_count
     rng = random.Random(f"agencia-mkt-instagram-{day}")
     candidates = list(range(FIRST_MINUTE, LAST_MINUTE + 1, STEP))
     chosen: list[int] = []
@@ -93,6 +107,61 @@ def build_day(day: str, hour_scores: dict | None = None) -> tuple[list[tuple[int
     return [(m // 60, m % 60) for m in longs], [(m // 60, m % 60) for m in shorts]
 
 
+def volume_stats(data: dict) -> dict[int, list[float]]:
+    """Visualizações (em ~2 dias) somadas pelos vídeos de cada dia, por quantidade de Shorts."""
+    stats: dict[int, list[float]] = {}
+    for entry in (data.get("volume_log") or {}).values():
+        try:
+            stats.setdefault(int(entry["shorts"]), []).append(float(entry["views"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return stats
+
+
+def _planned_shorts(data: dict, day: str) -> int | None:
+    plan = _frozen(data, day)
+    return len(plan["shorts"]) if plan else None
+
+
+def shorts_count_for(day: str, data: dict | None = None, _depth: int = 3) -> int:
+    """Quantos Shorts o dia publica (determinístico por dia + dados)."""
+    if VOLUME_MODE == "fixed" or SHORTS_MAX == 0:
+        return SHORTS_PER_DAY
+    data = data or {}
+    frozen = _planned_shorts(data, day)
+    if frozen is not None:
+        return frozen
+    options = list(range(SHORTS_MIN, SHORTS_MAX + 1))
+    yesterday = (Date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    previous = _planned_shorts(data, yesterday)
+    if previous is None and _depth > 0:
+        previous = shorts_count_for(yesterday, data, _depth - 1)
+    candidates = [o for o in options if o != previous] or options
+    stats = volume_stats(data)
+    rng = random.Random(f"agencia-mkt-volume-{day}")
+    untested = [o for o in candidates if o not in stats]
+    if untested and (rng.random() < 0.6 or len(stats) < 3):
+        return rng.choice(untested)
+    tested = [o for o in candidates if o in stats]
+    if not tested or rng.random() < VOLUME_EXPLORE:
+        return rng.choice(candidates)
+    every = [v for values in stats.values() for v in values]
+    prior = sum(every) / len(every)
+    # Média encolhida para a média geral: 1 dia de sorte não decide sozinho.
+    score = {o: (sum(stats[o]) + prior) / (len(stats[o]) + 1) for o in tested}
+    return max(tested, key=lambda o: (score[o], -abs(o - SHORTS_PER_DAY)))
+
+
+def best_volume(data: dict) -> tuple[int, float] | None:
+    stats = volume_stats(data)
+    if not stats:
+        return None
+    every = [v for values in stats.values() for v in values]
+    prior = sum(every) / len(every)
+    best = max(stats, key=lambda o: (sum(stats[o]) + prior) / (len(stats[o]) + 1))
+    return best, round(sum(stats[best]) / len(stats[best]), 1)
+
+
 def build_plan(day: str, hour_scores: dict | None = None) -> list[tuple[int, int]]:
     return build_day(day, hour_scores)[0]
 
@@ -114,16 +183,16 @@ def _parse(values: list[str]) -> list[tuple[int, int]]:
 def times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int]]:
     data = load(path)
     frozen = _frozen(data, day)
-    return _parse(frozen["videos"]) if frozen else build_day(day, data.get("hour_scores", {}))[0]
+    return _parse(frozen["videos"]) if frozen else build_day(
+        day, data.get("hour_scores", {}), shorts_count_for(day, data))[0]
 
 
 def short_times_for(day: str, path: Path = PLAN_FILE) -> list[tuple[int, int, int]]:
     """Shorts do dia: (slot, hora, minuto), slots 21.. em ordem cronológica."""
-    if SHORTS_PER_DAY == 0:
-        return []
     data = load(path)
     frozen = _frozen(data, day)
-    shorts = _parse(frozen["shorts"]) if frozen else build_day(day, data.get("hour_scores", {}))[1]
+    shorts = _parse(frozen["shorts"]) if frozen else build_day(
+        day, data.get("hour_scores", {}), shorts_count_for(day, data))[1]
     return [(SHORT_SLOTS[i], h, m) for i, (h, m) in enumerate(shorts)]
 
 
@@ -141,10 +210,13 @@ def freeze_plans(data: dict, today: str, new_scores: dict) -> dict:
     for offset in (-1, 0):
         day = (base + timedelta(days=offset)).isoformat()
         if not _frozen({"plans": plans}, day):  # só congela; nunca muda um dia já planejado
-            plans[day] = _as_json(build_day(day, old_scores))
+            count = shorts_count_for(day, {**data, "plans": plans})
+            plans[day] = _as_json(build_day(day, old_scores, count))
     for offset in (1, 2):
         day = (base + timedelta(days=offset)).isoformat()
-        plans[day] = _as_json(build_day(day, new_scores))
+        plans.pop(day, None)  # amanhã/depois são recalculados com os dados novos
+        count = shorts_count_for(day, {**data, "plans": plans})
+        plans[day] = _as_json(build_day(day, new_scores, count))
     keep_from = (base - timedelta(days=14)).isoformat()
     data = dict(data)
     data["plans"] = {d: plans[d] for d in sorted(plans) if d >= keep_from}

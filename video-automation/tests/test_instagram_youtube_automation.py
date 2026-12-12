@@ -274,7 +274,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             line = instagram.get_offer_for_topic(topic)[1]
             s_title, desc, s_tags = shorts.native_short_copy(topic, hook, steps, title, tags, line, "pacotes")
             self.assertLessEqual(len(s_title), 100)
-            self.assertTrue(s_title.startswith(hook))
+            self.assertTrue(s_title.startswith(topic["subject"].rstrip(" .")), s_title)
+            self.assertIn(hook.rstrip(), desc.splitlines()[1])
             self.assertNotIn("| Seguidores Instagram", s_title)
             self.assertTrue(desc.splitlines()[0].startswith("👉"))
             self.assertIn("https://www.agenciamkt.top/", desc.splitlines()[0])
@@ -400,11 +401,44 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             longs = [h * 60 + m for h, m in schedule_plan.times_for(date)]
             shorts = schedule_plan.short_times_for(date)
             self.assertEqual(len(longs), 2)
-            self.assertEqual([s for s, _, _ in shorts], list(range(21, 34)))
+            self.assertIn(len(shorts), range(schedule_plan.SHORTS_MIN, schedule_plan.SHORTS_MAX + 1))
+            self.assertEqual([s for s, _, _ in shorts], list(range(21, 21 + len(shorts))))
             for _, h, m in shorts:
                 self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 30)
             # Vídeos longos espalhados: um em cada trecho do dia.
             self.assertGreaterEqual(longs[-1] - longs[0], 3 * 60)
+
+    def test_daily_short_count_changes_and_learns_best_volume(self):
+        import schedule_plan
+        data, counts = {"plans": {}}, []
+        for day in range(1, 29):
+            data = schedule_plan.freeze_plans(data, f"2026-12-{day:02d}", {})
+            counts.append(len(data["plans"][f"2026-12-{day:02d}"]["shorts"]))
+        self.assertTrue(all(a != b for a, b in zip(counts, counts[1:])), counts)
+        self.assertGreaterEqual(len(set(counts)), 5, counts)
+        # Com dados: a quantidade que rendeu mais views no dia é a mais escolhida.
+        log = {f"2026-11-{d:02d}": {"shorts": n, "videos": 2, "views": 1000 if n == 12 else 300, "posts": n + 2}
+               for d, n in enumerate([9, 10, 11, 12, 13, 14, 15, 12, 10, 12, 14, 12], start=1)}
+        self.assertEqual(schedule_plan.best_volume({"volume_log": log})[0], 12)
+        picks = [schedule_plan.shorts_count_for(f"2027-01-{d:02d}", {"volume_log": log, "plans": {}}, 0)
+                 for d in range(1, 31)]
+        self.assertGreater(picks.count(12), max(picks.count(n) for n in set(picks) - {12}), picks)
+
+    def test_volume_log_measures_each_day_once_at_same_age(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "seo"))
+        import seo_performance_review as review
+        from datetime import datetime, timezone
+        def video(day, hour, title, views):
+            return {"status": {"privacyStatus": "public"}, "statistics": {"viewCount": str(views)},
+                    "snippet": {"publishedAt": f"2026-12-{day:02d}T{hour:02d}:00:00Z", "title": title}}
+        videos = [video(10, 15, "A #instagram #shorts", 100), video(10, 18, "B #shorts", 50),
+                  video(10, 20, "C | Seguidores Instagram", 30), video(12, 15, "D #shorts", 999)]
+        now = datetime(2026, 12, 12, 23, 0, tzinfo=timezone.utc)
+        log = review.update_volume_log(videos, {}, now)
+        self.assertEqual(log, {"2026-12-10": {"shorts": 2, "videos": 1, "views": 180, "posts": 3,
+                                             "age_days": 2, "measured_on": "2026-12-12"}})
+        videos[0]["statistics"]["viewCount"] = "5000"
+        self.assertEqual(review.update_volume_log(videos, log, now)["2026-12-10"]["views"], 180)
 
     def test_daily_schedule_alternates_and_is_frozen(self):
         import schedule_plan

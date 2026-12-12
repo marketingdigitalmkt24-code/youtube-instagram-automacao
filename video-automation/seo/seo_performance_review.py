@@ -175,6 +175,62 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
     return result
 
 
+def update_volume_log(videos: list[dict], log: dict, now: datetime | None = None) -> dict:
+    """Mede cada dia de publicação uma vez, quando ele tem 2–3 dias (função pura).
+
+    Para o dia D grava quantos Shorts e vídeos saíram de verdade e quantas
+    visualizações eles somaram até agora; todos os dias são medidos com a mesma
+    idade, então dá para comparar qual quantidade de posts rende mais por dia.
+    """
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(SAO_PAULO).date()
+    by_day: dict[str, dict] = {}
+    for video in videos:
+        if video.get("status", {}).get("privacyStatus") != "public":
+            continue
+        snippet = video.get("snippet", {})
+        try:
+            published = datetime.fromisoformat(snippet["publishedAt"].replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        day = published.astimezone(SAO_PAULO).date()
+        lo, hi = schedule_plan.VOLUME_AGE_DAYS
+        if not lo <= (today - day).days <= hi:
+            continue
+        entry = by_day.setdefault(day.isoformat(), {"shorts": 0, "videos": 0, "views": 0})
+        kind = "shorts" if "#shorts" in snippet.get("title", "").lower() else "videos"
+        entry[kind] += 1
+        entry["views"] += int(video.get("statistics", {}).get("viewCount", 0) or 0)
+    log = dict(log or {})
+    for day, entry in by_day.items():
+        if day not in log:
+            log[day] = {**entry, "posts": entry["shorts"] + entry["videos"],
+                        "age_days": (today - datetime.fromisoformat(day).date()).days,
+                        "measured_on": today.isoformat()}
+    keep_from = (today.toordinal() - 120)
+    return {d: log[d] for d in sorted(log) if datetime.fromisoformat(d).date().toordinal() >= keep_from}
+
+
+def volume_markdown(log: dict, data: dict | None = None) -> list[str]:
+    if not log:
+        return []
+    lines = ["", "## Quantidade de posts por dia × visualizações", "",
+             "Cada dia é medido quando tem 2–3 dias. A quantidade de Shorts muda todo dia "
+             "e a que rende mais visualizações passa a ser usada com mais frequência.", "",
+             "| Dia | Shorts | Vídeos | Views em ~2 dias | Views por post |", "|---|---|---|---|---|"]
+    for day, e in sorted(log.items())[-21:]:
+        lines.append(f"| {day} | {e['shorts']} | {e['videos']} | {e['views']} | "
+                     f"{round(e['views'] / max(e['posts'], 1), 1)} |")
+    stats = schedule_plan.volume_stats({"volume_log": log})
+    if stats:
+        lines += ["", "| Shorts no dia | Dias medidos | Média de views do dia |", "|---|---|---|"]
+        lines += [f"| {n} | {len(v)} | {round(sum(v) / len(v), 1)} |" for n, v in sorted(stats.items())]
+        best = schedule_plan.best_volume({"volume_log": log})
+        if best:
+            lines += ["", f"Melhor até agora: **{best[0]} Shorts/dia** (média de {best[1]} views do dia)."]
+    return lines
+
+
 def hour_scores(rows: list[dict]) -> tuple[dict, dict]:
     """Lift (log2, encolhido para amostras pequenas) das visualizações/dia por hora de publicação."""
     recent = [r for r in rows if r.get("hour") is not None and r["age_days"] <= HOUR_MAX_AGE_DAYS]
@@ -192,6 +248,13 @@ def hour_scores(rows: list[dict]) -> tuple[dict, dict]:
     return scores, stats
 
 
+def _plan_text(plan) -> str:
+    if isinstance(plan, dict):
+        return (f"vídeos {' '.join(plan.get('videos', []))} | "
+                f"{len(plan.get('shorts', []))} Shorts {' '.join(plan.get('shorts', []))}")
+    return " ".join(plan)
+
+
 def report_markdown(data: dict) -> str:
     lines = [f"# Relatório de SEO — {data['channel']}", "",
              f"Gerado em {data['generated_at']} · {data['videos_analyzed']} vídeos públicos analisados", ""]
@@ -207,11 +270,12 @@ def report_markdown(data: dict) -> str:
     plans = data.get("schedule_plans") or {}
     if plans:
         lines += ["", "## Horários de publicação (Brasília)", ""]
-        lines += [f"- {day}: {' '.join(times)}" for day, times in sorted(plans.items())[-3:]]
+        lines += [f"- {day}: {_plan_text(times)}" for day, times in sorted(plans.items())[-3:]]
     if data.get("hour_stats"):
         lines += ["", "| Hora | Vídeos | Views/dia | Peso |", "|---|---|---|---|"]
         lines += [f"| {int(h):02d}h | {v['videos']} | {v['views_per_day']} | {data['hour_scores'].get(h, 0)} |"
                   for h, v in sorted(data["hour_stats"].items(), key=lambda kv: int(kv[0]))]
+    lines += volume_markdown(data.get("volume_log") or {})
     return "\n".join(lines) + "\n"
 
 
@@ -228,7 +292,10 @@ def main(argv=None) -> int:
     previous = schedule_plan.load(plan_path)
     try:
         token = access_token(config["refresh_token_env"])
-        data = summarize(fetch_videos(token, config["channel_id"]), args.channel)
+        videos = fetch_videos(token, config["channel_id"])
+        data = summarize(videos, args.channel)
+        previous = dict(previous)
+        previous["volume_log"] = update_volume_log(videos, previous.get("volume_log", {}))
     except Exception as exc:  # sem YouTube: horários seguem com o último aprendizado
         print(f"::warning::SEO_REVIEW_YOUTUBE_FAILED: {type(exc).__name__}: {exc}")
         previous_plan = dict(previous)
@@ -237,15 +304,21 @@ def main(argv=None) -> int:
         plan_path.write_text(json.dumps(previous_plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         for day, times in sorted(previous_plan["plans"].items()):
             if day >= today:
-                print(f"SCHEDULE_PLAN: {day} {' '.join(times)}")
+                print(f"SCHEDULE_PLAN: {day} {_plan_text(times)}")
         return 1
     schedule = schedule_plan.freeze_plans(previous, today, data["hour_scores"])
     schedule["updated_on"] = today
     schedule["videos_analyzed"] = data["videos_analyzed"]
     plan_path.write_text(json.dumps(schedule, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     data["schedule_plans"] = {d: t for d, t in schedule["plans"].items() if d >= today}
+    data["volume_log"] = schedule.get("volume_log", {})
+    for day, plan in sorted(data["schedule_plans"].items()):
+        print(f"VOLUME_PLAN: {day} {len(plan.get('videos', []))} vídeos + {len(plan.get('shorts', []))} Shorts")
+    best = schedule_plan.best_volume(schedule)
+    if best:
+        print(f"VOLUME_BEST: {best[0]} Shorts/dia (média {best[1]} views do dia)")
     for day, times in sorted(data["schedule_plans"].items()):
-        print(f"SCHEDULE_PLAN: {day} {' '.join(times)}")
+        print(f"SCHEDULE_PLAN: {day} {_plan_text(times)}")
     (out / f"learnings-{args.channel}.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / f"RELATORIO-SEO-{args.channel}.md").write_text(report_markdown(data), encoding="utf-8")

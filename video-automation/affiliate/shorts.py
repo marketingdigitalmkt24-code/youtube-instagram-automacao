@@ -92,19 +92,33 @@ def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str,
     """Título curto de gancho (formato que viraliza em Shorts), descrição com link na 1ª linha e tags."""
     from thumbnails import hook_for
     emoji = ICON_EMOJI.get(hook_for(topic)[1], "📱")
-    title = f"{hook.rstrip()} {emoji} #instagram #shorts"
-    if len(title) > 100:
-        title = title[:100].rsplit(" ", 1)[0]
+    # SEO: o título é a frase que as pessoas buscam (o assunto do tema, tirado de
+    # buscas reais), não só o gancho. Shorts aparecem na busca do YouTube e do Google
+    # pelo título; o gancho continua na tela e abre a descrição.
+    subject = " ".join(str(topic.get("subject", "")).split()).rstrip(" .")
+    title = ""
+    for candidate in (f"{subject} {emoji} #instagram #shorts", f"{subject} {emoji} #shorts"):
+        if subject and len(candidate) <= 100:
+            title = candidate
+            break
+    if not title:
+        title = f"{hook.rstrip()} {emoji} #instagram #shorts"
+        if len(title) > 100:
+            title = title[:100].rsplit(" ", 1)[0]
     suffix = " | Seguidores Instagram"
     core = long_title[: -len(suffix)] if long_title.endswith(suffix) else long_title
     offer_url = re.search(r"https?://\S+", offer_line).group(0)
     passos = "\n".join(f"{i}. {step}" for i, step in enumerate(steps, start=1))
+    search = " ".join(str(topic.get("search_keyword") or "").split())
+    also = [t for t in dict.fromkeys([search, *long_tags])
+            if t and len(t.split()) >= 3 and t.lower() != core.lower()][:4]
     description = (
         f"{offer_line}\n"
-        f"{core}: resolva em 3 passos. Quer um impulso? Conheça os {offer_name} no link acima "
-        f"e veja mais dicas no canal {CHANNEL_NAME}.\n\n"
+        f"{hook.rstrip()} {core}: resolva em 3 passos. Quer um impulso? Conheça os {offer_name} "
+        f"no link acima e veja mais dicas no canal {CHANNEL_NAME}.\n\n"
         f"PASSO A PASSO\n{passos}\n\n"
-        f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n\n"
+        + ("TAMBÉM PESQUISADO\n" + "\n".join(f"• {a}" for a in also) + "\n\n" if also else "")
+        + f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n\n"
         f"🔗 SEGUIDORES, CURTIDAS E VISUALIZAÇÕES: {offer_url}\n\n"
         "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"

@@ -979,6 +979,35 @@ def _hashtag(text: str) -> str:
     return "#" + "".join(part.capitalize() for part in re.findall(r"[A-Za-z0-9]+", plain))[:40]
 
 
+# Hashtag curta do recurso (as 3 primeiras aparecem acima do título e viram página de
+# busca do YouTube); hashtag gigante tirada do assunto inteiro ninguém pesquisa.
+FEATURE_HASHTAGS = (
+    ("muse", "#MuseMeta"), ("reels", "#ReelsInstagram"), ("stories", "#StoriesInstagram"),
+    ("story", "#StoriesInstagram"), ("direct", "#DirectInstagram"), ("live", "#LiveInstagram"),
+    ("bio", "#BioInstagram"), ("hack", "#ContaHackeada"), ("invadid", "#ContaHackeada"),
+    ("threads", "#Threads"), ("loja", "#LojaNoInstagram"), ("vend", "#VenderNoInstagram"),
+    ("algoritmo", "#AlgoritmoInstagram"), ("engajamento", "#EngajamentoInstagram"),
+    ("curtida", "#CurtidasInstagram"), ("visualiza", "#VisualizacoesInstagram"),
+)
+
+
+def topic_hashtag(topic: dict, seo_phrase: str) -> str:
+    own = _hashtag(seo_phrase)
+    if 3 < len(own) <= 24:
+        return own
+    text = " ".join(str(topic.get(k, "")) for k in ("search_keyword", "keyword", "subject")).lower()
+    for needle, tag in FEATURE_HASHTAGS:
+        if needle in text:
+            return tag
+    return "#InstagramDicas"
+
+
+def tip_steps(tip: str) -> list[str]:
+    """Orientação em passos numerados (Google e YouTube leem melhor listas)."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(tip).strip()) if p.strip()]
+    return parts if len(parts) >= 2 else [str(tip).strip()]
+
+
 MONEY_KEYWORD = "Seguidores Instagram"
 # Um gancho por estrutura de narração (mesma ordem de `variants` em build_copy).
 INSTAGRAM_TITLE_HOOKS = ["(o que fazer)", "(erro comum)", "(passo a passo)", "(o que importa)", "(teste rápido)"]
@@ -1160,9 +1189,21 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         "followers": "pacotes de seguidores para Instagram",
     }[offer_category]
     hashtags = hashtags_line([
-        _hashtag(seo_phrase), "#SeguidoresInstagram", "#DicasInstagram",
+        topic_hashtag(topic, seo_phrase), "#SeguidoresInstagram", "#DicasInstagram",
         "#Instagram", "#MarketingDigital",
     ], limit=5).split()
+    # Buscas reais do autocomplete do YouTube, filtradas pelo assunto da aula e
+    # ordenadas pelo que já performa no canal (aprendizado semanal).
+    suggestions = relevant_suggestions(research, seo_phrase, "instagram", learnings)
+    # Variações que as pessoas digitam (YouTube e Google leem a descrição): a busca
+    # real do tema primeiro, depois o autocomplete, sem repetir o título.
+    also_searched = []
+    for phrase in [search_keyword, *suggestions]:
+        phrase = " ".join(str(phrase).split()).strip()
+        if (phrase and phrase.lower() not in {a.lower() for a in also_searched}
+                and phrase.lower() != core.lower() and len(also_searched) < 5):
+            also_searched.append(phrase)
+    steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(tip_steps(tip), start=1))
     description = (
         f"{offer_line}\n"
         f"{core}: veja como resolver na prática e, para acelerar o perfil, "
@@ -1170,7 +1211,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         "APRENDA NESTE VÍDEO\n"
         f"{subject}\n\n"
         f"Problema abordado: {problem}\n\n"
-        f"Orientação prática: {tip}\n\n"
+        f"PASSO A PASSO\n{steps_text}\n\n"
         + endings[angle % len(endings)] + "\n\n"
         f"🔗 {offer_name.upper()}: {offer_url}\n"
         + {
@@ -1181,14 +1222,13 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
         + f"\n\nSOBRE ESTE VÍDEO\nDica prática sobre {seo_phrase} para quem quer crescer o perfil "
         "e conquistar seguidores no Instagram que se interessam de verdade pelo seu conteúdo. "
         "Inscreva-se no canal para receber novas dicas de Instagram toda semana."
+        + ("\n\nVOCÊ TAMBÉM PODE TER PESQUISADO\n" + "\n".join(f"• {a}" for a in also_searched)
+           if also_searched else "")
         + "\n\nIMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"
         + " ".join(hashtags)
     )
 
-    # Buscas reais do autocomplete do YouTube, filtradas pelo assunto da aula e
-    # ordenadas pelo que já performa no canal (aprendizado semanal).
-    suggestions = relevant_suggestions(research, seo_phrase, "instagram", learnings)
     tags = build_tags([
         seo_phrase.lower(), search_keyword.lower(), core.lower(), keyword.lower(), MONEY_KEYWORD.lower(),
         *suggestions[:10], subject.lower(),
