@@ -130,6 +130,50 @@ def youtube_client(channel: str):
     return build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
 
+CAPTION_SCOPES = ("/auth/youtube.force-ssl", "/auth/youtubepartner", "/auth/youtube")
+
+
+def upload_captions(channel: str, video_id: str, srt_path: str) -> bool:
+    """Envia a legenda falada (.srt pt-BR) quando o token permitir; nunca derruba o upload.
+
+    captions.insert exige o escopo youtube.force-ssl. O token é renovado sem pedir
+    escopos (o Google devolve todos os já autorizados): se ele não tiver a permissão,
+    só registra o aviso e o YouTube continua usando a legenda automática.
+    Desligar: YOUTUBE_UPLOAD_CAPTIONS=false.
+    """
+    if os.getenv("YOUTUBE_UPLOAD_CAPTIONS", "true").strip().lower() == "false":
+        return False
+    path = Path(srt_path or "")
+    if not path.is_file() or path.stat().st_size < 20:
+        print("YOUTUBE_CAPTIONS_SKIPPED: legenda .srt não encontrada.", flush=True)
+        return False
+    refresh_name = "YOUTUBE_REFRESH_TOKEN_SHOPEE" if channel == "shopee" else "YOUTUBE_REFRESH_TOKEN_INSTAGRAM"
+    try:
+        credentials = Credentials(
+            token=None, refresh_token=os.getenv(refresh_name, "").strip(),
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=os.getenv("YOUTUBE_CLIENT_ID", "").strip(),
+            client_secret=os.getenv("YOUTUBE_CLIENT_SECRET", "").strip(),
+        )
+        credentials.refresh(Request())
+        granted = list(getattr(credentials, "granted_scopes", None) or [])
+        if granted and not any(g.endswith(s) for g in granted for s in CAPTION_SCOPES):
+            print("YOUTUBE_CAPTIONS_SKIPPED: o token não tem o escopo youtube.force-ssl "
+                  "(o YouTube usa a legenda automática; o texto falado já está na descrição).", flush=True)
+            return False
+        youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
+        youtube.captions().insert(
+            part="snippet",
+            body={"snippet": {"videoId": video_id, "language": "pt-BR", "name": "Português", "isDraft": False}},
+            media_body=MediaFileUpload(str(path), mimetype="application/octet-stream", resumable=False),
+        ).execute()
+        print(f"YOUTUBE_CAPTIONS_OK: legenda pt-BR enviada para {video_id}", flush=True)
+        return True
+    except Exception as error:
+        print(f"YOUTUBE_CAPTIONS_SKIPPED: {type(error).__name__}: {str(error)[:200]}", flush=True)
+        return False
+
+
 def expected_channel_id(youtube, channel: str) -> str:
     mine = youtube.channels().list(part="id,snippet", mine=True, maxResults=50).execute()
     mine_ids = {item.get("id") for item in mine.get("items", [])}
@@ -268,6 +312,7 @@ def main():
             time.sleep(5 * (attempt + 1))
     # Registrado antes da verificação: se ela falhar, um novo disparo não reenvia o vídeo.
     verify_uploaded_video(youtube, video_id, channel_id, "public")
+    upload_captions(args.channel, video_id, str(metadata.get("subtitles", "")))
     print(f"YOUTUBE_PUBLIC_UPLOAD_OK: https://www.youtube.com/watch?v={video_id}", flush=True)
     return 0
 

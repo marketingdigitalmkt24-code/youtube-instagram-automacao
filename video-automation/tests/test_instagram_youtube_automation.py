@@ -281,6 +281,37 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertIn("https://www.agenciamkt.top/", desc.splitlines()[0])
             self.assertIn("não garantem", desc)
 
+    def test_spoken_text_goes_into_description_before_disclaimer(self):
+        desc = "👉 LINK: https://www.agenciamkt.top/?ig=Youtube\nAssunto\n\nIMPORTANTE\nNão garantem.\n\n#Instagram"
+        out = instagram.add_transcript(desc, "Sabe quando o Reels não entrega?  Faz assim: poste no horário certo.")
+        self.assertTrue(out.startswith("👉 LINK"))
+        self.assertLess(out.index("O QUE FALAMOS NO VÍDEO"), out.index("IMPORTANTE"))
+        self.assertIn("Faz assim: poste no horário certo.", out)
+        long_out = instagram.add_transcript(desc + "x" * 4600, "Frase longa. " * 200)
+        self.assertLessEqual(len(long_out), 5000)
+
+    def test_captions_upload_is_skipped_without_force_ssl_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            srt = Path(tmp) / "a.srt"
+            srt.write_text("1\n00:00:00,000 --> 00:00:02,000\nOlá\n", encoding="utf-8")
+            class Creds:
+                def __init__(self, **kwargs):
+                    self.granted_scopes = ["https://www.googleapis.com/auth/youtube.upload",
+                                           "https://www.googleapis.com/auth/youtube.readonly"]
+                def refresh(self, request):
+                    pass
+            with patch.object(upload_youtube, "Credentials", Creds), \
+                 patch.object(upload_youtube, "build") as build:
+                self.assertFalse(upload_youtube.upload_captions("instagram", "VID", str(srt)))
+                build.assert_not_called()
+            Creds.__init__ = lambda self, **kw: setattr(self, "granted_scopes",
+                                                        ["https://www.googleapis.com/auth/youtube.force-ssl"])
+            with patch.object(upload_youtube, "Credentials", Creds), \
+                 patch.object(upload_youtube, "build") as build:
+                self.assertTrue(upload_youtube.upload_captions("instagram", "VID", str(srt)))
+                body = build.return_value.captions.return_value.insert.call_args.kwargs["body"]
+                self.assertEqual(body["snippet"]["language"], "pt-BR")
+
     def test_offer_links_get_utm_per_video_and_format(self):
         text = ("👉 X: https://www.agenciamkt.top/?ig=Youtube\n"
                 "🔗 Y: https://www.agenciamkt.top/curtidas?ig=Youtube\n"
