@@ -37,10 +37,27 @@ jobs:
           path: videos.json
           key: site-videos-${{ github.run_id }}
           restore-keys: site-videos-
+      - name: Domínio próprio (liga sozinho quando o DNS apontar para o GitHub)
+        id: domain
+        env:
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'dicas.agenciamkt.top' }}
+        run: |
+          target=$(dig +short CNAME "$SITE_DOMAIN" | tr 'A-Z' 'a-z')
+          echo "DNS de $SITE_DOMAIN: ${target:-sem CNAME}"
+          if echo "$target" | grep -q "${GITHUB_REPOSITORY_OWNER,,}.github.io"; then
+            echo "url=https://$SITE_DOMAIN" >> "$GITHUB_OUTPUT"
+            echo "cname=$SITE_DOMAIN" >> "$GITHUB_OUTPUT"
+            echo "SITE_DOMAIN_OK: $SITE_DOMAIN"
+          else
+            echo "::notice title=Domínio do site::Crie no DNS o registro CNAME '${SITE_DOMAIN%%.*}' -> ${GITHUB_REPOSITORY_OWNER,,}.github.io (até lá o site fica no endereço github.io)."
+          fi
       - name: Gerar o site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SITE_URL: ${{ steps.domain.outputs.url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          SITE_CNAME: ${{ steps.domain.outputs.cname }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python video-automation/site/build_site.py --out _site --cache videos.json
       - name: Publicar no branch gh-pages
         run: |
