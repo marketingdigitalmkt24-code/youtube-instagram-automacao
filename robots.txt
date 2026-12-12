@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dicas.agenciamkt.top/sitemap.xml
