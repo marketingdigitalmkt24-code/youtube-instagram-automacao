@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: site-pages
@@ -23,6 +25,9 @@ concurrency:
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,10 +42,27 @@ jobs:
           path: videos.json
           key: site-videos-${{ github.run_id }}
           restore-keys: site-videos-
+      - name: Domínio próprio (liga sozinho quando o DNS apontar para o GitHub)
+        id: domain
+        env:
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'dicas.agenciamkt.top' }}
+        run: |
+          target=$(dig +short CNAME "$SITE_DOMAIN" | tr 'A-Z' 'a-z')
+          echo "DNS de $SITE_DOMAIN: ${target:-sem CNAME}"
+          if echo "$target" | grep -q "${GITHUB_REPOSITORY_OWNER,,}.github.io"; then
+            echo "url=https://$SITE_DOMAIN" >> "$GITHUB_OUTPUT"
+            echo "cname=$SITE_DOMAIN" >> "$GITHUB_OUTPUT"
+            echo "SITE_DOMAIN_OK: $SITE_DOMAIN"
+          else
+            echo "::notice title=Domínio do site::Crie no DNS o registro CNAME '${SITE_DOMAIN%%.*}' -> ${GITHUB_REPOSITORY_OWNER,,}.github.io (até lá o site fica no endereço github.io)."
+          fi
       - name: Gerar o site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SITE_URL: ${{ steps.domain.outputs.url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          SITE_CNAME: ${{ steps.domain.outputs.cname }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python video-automation/site/build_site.py --out _site --cache videos.json
       - name: Publicar no branch gh-pages
         run: |
@@ -52,3 +74,13 @@ jobs:
           git commit -q -m "Site de dicas: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
           echo "Site: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
+      # Também publica pelo modo "GitHub Actions" do Pages (Settings → Pages → Source).
+      # Se o Pages estiver no modo "Deploy from a branch", vale o branch gh-pages acima.
+      - name: Pacote do Pages (modo GitHub Actions)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar no Pages (modo GitHub Actions)
+        id: pages
+        continue-on-error: true
+        uses: actions/deploy-pages@v4

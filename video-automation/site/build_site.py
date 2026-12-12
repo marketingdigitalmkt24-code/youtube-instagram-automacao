@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = ROOT / "affiliate" / "instagram_topics.json"
-SITE_URL = os.getenv("SITE_URL", "https://marketingdigitalmkt24-code.github.io/youtube-instagram-automacao").rstrip("/")
+SITE_URL = (os.getenv("SITE_URL") or "https://marketingdigitalmkt24-code.github.io/youtube-instagram-automacao").rstrip("/")
 SHOP_URL = "https://www.agenciamkt.top/"
 CHANNEL_URL = "https://www.youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g"
 BRAND = "Agência MKT"
@@ -154,13 +154,18 @@ f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f
 """
 
 
+def verification_meta() -> str:
+    code = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
+    return f'\n<meta name="google-site-verification" content="{e(code)}">' if code else ""
+
+
 def layout(title: str, description: str, canonical: str, body: str, extra_head: str = "") -> str:
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description[:160])}">
-<link rel="canonical" href="{e(canonical)}">
+<link rel="canonical" href="{e(canonical)}">{verification_meta()}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description[:200])}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 {extra_head}<style>{CSS}</style></head><body>
@@ -236,6 +241,9 @@ def build(out: Path, cache: dict, topics: dict) -> int:
     pages = pages_from(cache, topics)
     out.mkdir(parents=True, exist_ok=True)
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    cname = os.getenv("SITE_CNAME", "").strip()
+    if cname:  # domínio próprio (ex.: dicas.agenciamkt.top) — o GitHub Pages lê este arquivo
+        (out / "CNAME").write_text(cname + "\n", encoding="utf-8")
     (out / "index.html").write_text(index_page(pages), encoding="utf-8")
     for i, page in enumerate(pages):
         related = [p for p in pages if p is not page][:]
