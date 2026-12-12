@@ -216,4 +216,17 @@ SHORT_SCRIPTS: dict[str, tuple[str, str, str, str]] = {
     "fixar-conversa": ("Clientes somem no Direct?", "Segure a conversa", "Toque em fixar", "Use etiquetas também"),
     "programar-mensagem-direct": ("Esquece de mandar mensagem?", "Escreva a mensagem", "Segure o enviar", "Escolha dia e hora"),
     "traduzir-direct": ("Mensagem em outra língua?", "Segure a mensagem", "Toque em traduzir", "Bio com uma linha em inglês"),
+    # Lote 12 (11/12/2026)
+    "baixar-proprio-reels": ("Seu Reels sai com marca?", "Abra Arquivamento e downloads", "Salve o original no celular", "Nada de app com senha"),
+    "blend-reels": ("Já usou o Blend?", "Abra a conversa no Direct", "Toque no ícone do Blend", "Vejam Reels juntos"),
+    "parceria-paga": ("Fez publi para uma marca?", "Use conta profissional", "Ative parceria paga", "Marque a empresa"),
+    "qr-code-perfil": ("Clientes não acham seu perfil?", "Toque em compartilhar perfil", "Salve o QR Code", "Coloque no balcão"),
+    "ordem-grade": ("Grade bagunçada?", "Toque em editar grade", "Arraste os posts", "Fixe os melhores no topo"),
+    "sugestoes-perfil": ("Não aparece nas sugestões?", "Toque em editar perfil", "Ative sugestões de contas", "Poste sempre no mesmo tema"),
+    "convidar-contatos": ("Perfil novo sem seguidores?", "Abra seguir e convidar amigos", "Envie pelo WhatsApp", "Peça na hora da compra"),
+    "notificacoes-posts": ("Seguidores não veem seus posts?", "Peça para tocarem no sino", "Ativar posts e Reels", "Lembre nos Stories"),
+    "rascunho-stories": ("Perdeu o Story editado?", "Escolha salvar rascunho", "Ache na câmera do Stories", "Publique antes de expirar"),
+    "apagar-comentarios": ("Post cheio de spam?", "Três pontinhos, gerenciar", "Marque vários e apague", "Ative palavras ocultas"),
+    "agendar-live": ("Ninguém entra na sua live?", "Toque em agendar ao vivo", "Escolha dia e horário", "Avise nos Stories"),
+    "instagram-no-google": ("Seu Instagram some do Google?", "Deixe o perfil público", "Permita mecanismos de pesquisa", "Nome e cidade na bio"),
 }
