@@ -331,6 +331,12 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertIn("não garantem", caption)
         self.assertNotRegex(caption.lower(), r"compr\w*|vend\w* (de )?seguidores")
 
+    def test_instagram_story_goes_on_alternate_shorts_only(self):
+        import upload_instagram
+        self.assertEqual([s for s in range(21, 36) if upload_instagram.story_due(s)], [21, 23, 25, 27, 29, 31, 33, 35])
+        self.assertFalse(upload_instagram.story_due(1))
+        self.assertFalse(upload_instagram.story_due(2))
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {
