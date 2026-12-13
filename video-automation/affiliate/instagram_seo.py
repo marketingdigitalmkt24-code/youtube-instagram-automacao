@@ -11,10 +11,13 @@ lê a legenda, o texto na tela e o texto alternativo. Por isso:
 """
 from __future__ import annotations
 
+import os
 import re
 
 CTA_QUESTION = "🚀 Quer aumentar seus seguidores ou curtidas?"
-CTA_LINK = "👉 Conheça nossos serviços no link da bio"
+# @ do perfil: na legenda vira link clicável para o perfil (onde fica o link da bio).
+HANDLE = os.getenv("INSTAGRAM_HANDLE", "agenciamkt_oficial").strip().lstrip("@")
+CTA_LINK = f"👉 Conheça nossos serviços no link da bio: @{HANDLE}" if HANDLE else "👉 Conheça nossos serviços no link da bio"
 SAVE_LINE = "💾 Salva pra não esquecer e manda pra quem precisa!"
 DISCLAIMER = ("⚠️ Os serviços não garantem engajamento, vendas ou crescimento orgânico. "
               "Os resultados também dependem do conteúdo, público e estratégia do perfil.")

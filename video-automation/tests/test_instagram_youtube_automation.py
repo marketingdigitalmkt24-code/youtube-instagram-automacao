@@ -347,6 +347,7 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertIn("1️⃣ Abra o Reels", caption)
         self.assertIn("Conheça nossos serviços no link da bio", caption)
         self.assertIn("Também pesquisado: fixar comentário no instagram", caption)
+        self.assertIn("link da bio: @agenciamkt_oficial", caption)
         self.assertIn("não garantem", caption)
         self.assertNotRegex(caption.lower(), r"compr\w*|vend\w* (de )?seguidores")
         self.assertLessEqual(len(caption.split("#")) - 1, 5)
