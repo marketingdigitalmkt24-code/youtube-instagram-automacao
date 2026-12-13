@@ -311,7 +311,14 @@ def main():
                 raise
             time.sleep(5 * (attempt + 1))
     # Registrado antes da verificação: se ela falhar, um novo disparo não reenvia o vídeo.
-    verify_uploaded_video(youtube, video_id, channel_id, "public")
+    try:
+        verify_uploaded_video(youtube, video_id, channel_id, "public")
+    except Exception as error:
+        # O vídeo já foi enviado e registrado; se a conferência só falhou por falta de
+        # cota, não derruba o job (antes isso pulava o Facebook do mesmo horário).
+        if "quota" not in str(error).lower():
+            raise
+        print(f"YOUTUBE_VERIFY_SKIPPED_QUOTA: {video_id} enviado; conferência adiada (cota do dia acabou).", flush=True)
     # Legenda enviada custa 400 unidades de cota: só nos vídeos horizontais (os que o
     # Google indexa e que levam ao link). Shorts ficam com a legenda automática do
     # YouTube + o texto falado na descrição (em 12/12 a cota acabou com legenda em tudo).
