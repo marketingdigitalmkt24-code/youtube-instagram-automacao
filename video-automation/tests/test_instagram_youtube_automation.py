@@ -432,7 +432,8 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             longs = [h * 60 + m for h, m in schedule_plan.times_for(date)]
             shorts = schedule_plan.short_times_for(date)
             self.assertEqual(len(longs), 2)
-            self.assertIn(len(shorts), range(schedule_plan.SHORTS_MIN, schedule_plan.SHORTS_MAX + 1))
+            # Dias já congelados no plano podem ter a quantidade antiga (até 15).
+            self.assertIn(len(shorts), range(schedule_plan.SHORTS_MIN, len(schedule_plan.SHORT_SLOTS) + 1))
             self.assertEqual([s for s, _, _ in shorts], list(range(21, 21 + len(shorts))))
             for _, h, m in shorts:
                 self.assertGreaterEqual(min(abs(h * 60 + m - t) for t in longs), 30)

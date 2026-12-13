@@ -43,7 +43,9 @@ SHORTS_PER_DAY = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_PE
 # SHORTS_PER_DAY todos os dias.
 VOLUME_MODE = os.getenv("INSTAGRAM_VOLUME_MODE", "auto").strip().lower()
 SHORTS_MIN = max(0, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_MIN", "9"))))
-SHORTS_MAX = max(SHORTS_MIN, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_MAX", "15"))))
+SHORTS_MAX = max(SHORTS_MIN, min(len(SHORT_SLOTS), int(os.getenv("INSTAGRAM_SHORTS_MAX", "13"))))
+# Máximo 13: em 12/12/2026 a cota diária da API do YouTube acabou com 15 Shorts
+# planejados (+ legendas). Subir só depois de ampliar a cota no Google Cloud.
 VOLUME_EXPLORE = 0.3         # chance de testar outra quantidade mesmo com uma campeã
 VOLUME_AGE_DAYS = (2, 3)     # mede o dia D quando ele tem 2–3 dias (mesma idade para todos)
 FIRST_MINUTE = 7 * 60 + 30   # 07:30

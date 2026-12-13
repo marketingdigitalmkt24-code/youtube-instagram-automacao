@@ -312,7 +312,11 @@ def main():
             time.sleep(5 * (attempt + 1))
     # Registrado antes da verificação: se ela falhar, um novo disparo não reenvia o vídeo.
     verify_uploaded_video(youtube, video_id, channel_id, "public")
-    upload_captions(args.channel, video_id, str(metadata.get("subtitles", "")))
+    # Legenda enviada custa 400 unidades de cota: só nos vídeos horizontais (os que o
+    # Google indexa e que levam ao link). Shorts ficam com a legenda automática do
+    # YouTube + o texto falado na descrição (em 12/12 a cota acabou com legenda em tudo).
+    if prefix != "short" or os.getenv("YOUTUBE_CAPTIONS_SHORTS", "").lower() == "true":
+        upload_captions(args.channel, video_id, str(metadata.get("subtitles", "")))
     print(f"YOUTUBE_PUBLIC_UPLOAD_OK: https://www.youtube.com/watch?v={video_id}", flush=True)
     return 0
 

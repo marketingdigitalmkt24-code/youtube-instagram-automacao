@@ -104,7 +104,7 @@ class PublicationMonitorTests(unittest.TestCase):
         longs = [s for s, _, _ in day1 if s <= 10]
         shorts = [s for s, _, _ in day1 if s >= 21]
         self.assertEqual(longs, list(range(1, 3)))
-        self.assertIn(len(shorts), range(9, 16))
+        self.assertIn(len(shorts), range(9, 14))
         self.assertEqual(shorts, list(range(21, 21 + len(shorts))))
         self.assertEqual([(h, m) for _, h, m in day1], sorted((h, m) for _, h, m in day1))
         times = [h * 60 + m for _, h, m in day1]
