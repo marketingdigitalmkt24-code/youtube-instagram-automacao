@@ -290,6 +290,21 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         long_out = instagram.add_transcript(desc + "x" * 4600, "Frase longa. " * 200)
         self.assertLessEqual(len(long_out), 5000)
 
+    def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
+        import upload_instagram
+        meta = {
+            "title": "como fixar comentario no reels 📌 #instagram #shorts",
+            "spoken_keyword": "Seu comentário some no meio?",
+            "description": "link\n\nPASSO A PASSO\n1. Abra o Reels\n2. Segure o comentário\n3. Toque em fixar\n",
+        }
+        caption = upload_instagram.instagram_caption(meta)
+        self.assertTrue(caption.startswith("🔥 como fixar comentario no reels"))
+        self.assertNotIn("#shorts", caption.split("\n")[0])
+        self.assertIn("✅ Abra o Reels", caption)
+        self.assertIn("LINK DA BIO", caption)
+        self.assertIn("não garantem", caption)
+        self.assertLessEqual(len(caption), 2200)
+
     def test_captions_upload_is_skipped_without_force_ssl_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
             srt = Path(tmp) / "a.srt"

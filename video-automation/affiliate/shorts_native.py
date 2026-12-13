@@ -97,6 +97,10 @@ CTA_SAY = {
     "facebook": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
                  "Clica no link da descrição: tem seguidores, curtidas e visualizações. "
                  "Os serviços não garantem resultados."),
+    # Instagram: link na legenda não é clicável -> link na bio do perfil.
+    "instagram": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
+                  "Toca no link da bio: tem seguidores, curtidas e visualizações. "
+                  "Os serviços não garantem resultados."),
 }
 
 
@@ -106,6 +110,7 @@ CTA_SAY = {
 FAST_CTA_SAY = {
     "youtube": "Quer mais seguidores? Visita o canal: link no topo.",
     "facebook": "Quer mais seguidores? Clica no link da descrição.",
+    "instagram": "Quer mais seguidores? Toca no link da bio.",
 }
 DISCLAIMER = "*Os serviços não garantem resultados"
 
@@ -284,6 +289,10 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
         link = _text_block("CLIQUE NO LINK", 80, WHITE, max_lines=1, stroke=7)
         channel = _text_block("DA DESCRIÇÃO", 64, YELLOW, stroke=6, max_lines=1)
         button = "SIGA A PÁGINA"
+    elif platform == "instagram":
+        link = _text_block("LINK NA BIO", 88, WHITE, max_lines=1, stroke=7)
+        channel = _text_block("SEGUIDORES • CURTIDAS • VIEWS", 46, YELLOW, stroke=5, max_lines=2)
+        button = "SIGA O PERFIL"
     else:
         link = _text_block("VISITE NOSSO CANAL", 72, WHITE, max_lines=1, stroke=7)
         channel = _text_block("E ACESSE O LINK DO SITE", 52, YELLOW, stroke=5, max_lines=2)
@@ -387,7 +396,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
 
 
 def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path,
-                      facebook_video: Path | None = None) -> dict:
+                      facebook_video: Path | None = None, instagram_video: Path | None = None) -> dict:
     """Gera áudio, legenda e MP4 do Short nativo (YouTube) e, se pedido, a versão do
     Facebook, igual mas com o final "clica no link da descrição"."""
     cache: dict = {}
@@ -409,6 +418,13 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
         render(fb_segs, fb_durations, fb_audio, facebook_video, topic, platform="facebook")
         info["facebook_video"] = str(facebook_video)
         info["facebook_narration"] = narration_text(fb_segs)
+    if instagram_video is not None:  # Reel do Instagram: final "toca no link da bio"
+        ig_segs = segments_for(topic, "instagram")
+        ig_audio = instagram_video.with_suffix(".mp3")
+        _, ig_durations = make_audio(ig_segs, ig_audio, tts, cache, min_total)
+        render(ig_segs, ig_durations, ig_audio, instagram_video, topic, platform="instagram")
+        info["instagram_video"] = str(instagram_video)
+        info["instagram_narration"] = narration_text(ig_segs)
     if fast:
         if previous_rate is None:
             os.environ.pop("AFFILIATE_TTS_RATE", None)

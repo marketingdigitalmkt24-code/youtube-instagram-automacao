@@ -134,8 +134,9 @@ class PublicationMonitorTests(unittest.TestCase):
     def test_facebook_markers_are_not_youtube_publications(self):
         yt = {"name": "2026-12-06-slot-21-short-real-x.json"}
         fb = {"name": "2026-12-06-slot-21-facebook-real-x.json"}
-        self.assertEqual(monitor.slot_markers(CONFIG, [yt, fb], "2026-12-06", 21), [yt])
-        self.assertEqual(monitor.slot_markers(CONFIG, [fb], "2026-12-06", 21), [])
+        ig = {"name": "2026-12-06-slot-21-instagram-real-x.json"}
+        self.assertEqual(monitor.slot_markers(CONFIG, [yt, fb, ig], "2026-12-06", 21), [yt])
+        self.assertEqual(monitor.slot_markers(CONFIG, [fb, ig], "2026-12-06", 21), [])
 
     def test_missing_slot_is_redispatched_once_with_explicit_date(self):
         hour, minute = first_slot()
