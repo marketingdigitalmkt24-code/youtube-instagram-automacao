@@ -135,7 +135,8 @@ class PublicationMonitorTests(unittest.TestCase):
         yt = {"name": "2026-12-06-slot-21-short-real-x.json"}
         fb = {"name": "2026-12-06-slot-21-facebook-real-x.json"}
         ig = {"name": "2026-12-06-slot-21-instagram-real-x.json"}
-        self.assertEqual(monitor.slot_markers(CONFIG, [yt, fb, ig], "2026-12-06", 21), [yt])
+        st = {"name": "2026-12-06-slot-21-story-real-x.json"}
+        self.assertEqual(monitor.slot_markers(CONFIG, [yt, fb, ig, st], "2026-12-06", 21), [yt])
         self.assertEqual(monitor.slot_markers(CONFIG, [fb, ig], "2026-12-06", 21), [])
 
     def test_missing_slot_is_redispatched_once_with_explicit_date(self):

@@ -9,7 +9,7 @@
   "publisher_workflow": "youtube-instagram.yml",
   "ledger_repository": "",
   "ledger_tag": "youtube-affiliate-instagram-{month}",
-  "ledger_slot_regex": "^{date}-slot-{slot02}-(?!facebook-|instagram-|carousel-)",
+  "ledger_slot_regex": "^{date}-slot-{slot02}-(?!facebook-|instagram-|carousel-|story-)",
   "ledger_token_env": "GITHUB_TOKEN",
   "refresh_token_env": "YOUTUBE_REFRESH_TOKEN_INSTAGRAM",
   "dispatch_inputs": {

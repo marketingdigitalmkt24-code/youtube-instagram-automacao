@@ -10,6 +10,11 @@ on:
         required: false
         type: boolean
         default: false
+      story:
+        description: "Também publicar o mesmo vídeo como Story?"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -66,4 +71,4 @@ jobs:
         run: python video-automation/affiliate/upload_instagram.py --date "${{ steps.gen.outputs.date }}" --slot 39 --dry-run
       - name: Publish test Reel on Instagram
         if: ${{ inputs.publicar }}
-        run: python video-automation/affiliate/upload_instagram.py --date "${{ steps.gen.outputs.date }}" --slot 39 --test
+        run: python video-automation/affiliate/upload_instagram.py --date "${{ steps.gen.outputs.date }}" --slot 39 --test ${{ inputs.story && '--with-story' || '' }}
