@@ -1,0 +1,69 @@
+name: Instagram — carrossel de fotos com SEO
+
+# 2 carrosséis por dia no feed do Instagram (slots 41 e 42), cada um com um tema real
+# buscado no YouTube. Nunca repete horário nem tema (marcador no arquivo do canal).
+on:
+  schedule:
+    - cron: "17 15 * * *"   # 12:17 Brasília -> slot 41
+    - cron: "43 22 * * *"   # 19:43 Brasília -> slot 42
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "41 ou 42"
+        default: "41"
+      date:
+        description: "AAAA-MM-DD (vazio = hoje em Brasília)"
+        default: ""
+      dry_run:
+        description: "true = gera e testa no Instagram sem publicar"
+        default: "true"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/instagram-carousel.yml"
+      - "video-automation/affiliate/instagram_carousel.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-carousel
+  cancel-in-progress: false
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install requests pillow
+      - name: Gerar e publicar o carrossel
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_CAROUSEL: ${{ vars.INSTAGRAM_CAROUSEL || 'true' }}
+          IN_SLOT: ${{ github.event.inputs.slot }}
+          IN_DATE: ${{ github.event.inputs.date }}
+          IN_DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          DATE="${IN_DATE:-$(TZ=America/Sao_Paulo date +%F)}"
+          if [ -n "$IN_SLOT" ]; then SLOT="$IN_SLOT"
+          elif [ "$(date -u +%H)" -lt 20 ]; then SLOT=41; else SLOT=42; fi
+          DRY=""
+          if [ "${{ github.event_name }}" = "push" ] || [ "$IN_DRY" = "true" ]; then DRY="--dry-run"; fi
+          echo "Carrossel $DATE slot $SLOT ${DRY:-(publicando)}"
+          python video-automation/affiliate/instagram_carousel.py --date "$DATE" --slot "$SLOT" $DRY --out instagram-carousel
+      - name: Guardar as fotos geradas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-carousel
+          path: instagram-carousel/
+          if-no-files-found: ignore

@@ -77,30 +77,15 @@ def _steps(meta: dict) -> list[str]:
 
 
 def instagram_caption(meta: dict) -> str:
-    """Legenda do Reel: gancho, passos, chamada para o link da bio, aviso e hashtags.
+    """Legenda do Reel com SEO (frase de busca na 1ª linha) e chamada para o link da bio.
 
     Link na legenda do Instagram não é clicável, então a chamada é para o link da bio.
     """
-    title = re.sub(r"\s*#\w+", "", meta["title"]).replace(" | Seguidores Instagram", "").strip()
-    hook = str(meta.get("spoken_keyword") or "").strip()
-    steps = "\n".join(f"✅ {step}" for step in _steps(meta))
-    lines = [f"🔥 {title}", ""]
-    if hook and hook.lower() not in title.lower():
-        lines += [hook, ""]
-    if steps:
-        lines += ["📌 Faz assim:", steps, ""]
-    lines += [
-        "🚀 Quer um impulso no perfil? Seguidores, curtidas e visualizações:",
-        "👉 toca no LINK DA BIO",
-        "",
-        "💾 Salva pra não esquecer e manda pra quem precisa!",
-        "",
-        "⚠️ Os serviços não garantem engajamento, vendas ou crescimento orgânico. "
-        "Os resultados também dependem do conteúdo, público e estratégia do perfil.",
-        "",
-        "#instagram #dicasdeinstagram #reels #marketingdigital #seguidores",
-    ]
-    return "\n".join(lines)[:2200]
+    from instagram_seo import related_from_description, seo_caption
+    keyword = meta.get("search_keyword") or re.sub(r"\s*#\w+", "", meta["title"]).split(" | ")[0]
+    keyword = re.sub(r"[^\w\s?!.,'-]", "", str(keyword)).strip()
+    return seo_caption(keyword, str(meta.get("spoken_keyword") or ""), _steps(meta),
+                       related_from_description(meta.get("description", "")))
 
 
 def _post(url: str, **kwargs) -> dict:
