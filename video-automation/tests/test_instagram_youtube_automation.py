@@ -290,6 +290,22 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         long_out = instagram.add_transcript(desc + "x" * 4600, "Frase longa. " * 200)
         self.assertLessEqual(len(long_out), 5000)
 
+    def test_user_token_is_exchanged_for_page_token(self):
+        import upload_facebook
+        from unittest import mock
+
+        class Resp:
+            def __init__(self, code, data):
+                self.status_code, self._data = code, data
+
+            def json(self):
+                return self._data
+
+        with mock.patch.object(upload_facebook.requests, "get", return_value=Resp(200, {"access_token": "PAGE", "id": "1"})):
+            self.assertEqual(upload_facebook.page_token("1", "USER"), "PAGE")
+        with mock.patch.object(upload_facebook.requests, "get", return_value=Resp(400, {"error": {}})):
+            self.assertEqual(upload_facebook.page_token("1", "PAGE"), "PAGE")
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {

@@ -149,6 +149,22 @@ def wait_status(video_id: str, token: str, minutes: int = 8) -> dict:
     return status
 
 
+def page_token(page_id: str, token: str) -> str:
+    """Se o secret for um token de usuário, troca pelo token da Página (que publica como Página).
+
+    Um token de Página já serve como está; qualquer falha devolve o token original.
+    """
+    try:
+        r = requests.get(f"{GRAPH}/{page_id}", params={"fields": "access_token", "access_token": token}, timeout=30)
+        exchanged = r.json().get("access_token") if r.status_code == 200 else None
+    except (requests.RequestException, ValueError):
+        exchanged = None
+    if exchanged and exchanged != token:
+        print("FACEBOOK_TOKEN: token de usuário trocado pelo token da Página.")
+        return exchanged
+    return token
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", required=True)
@@ -161,6 +177,7 @@ def main() -> int:
     if not page_id or not token:
         print("FACEBOOK_SKIPPED: secrets FACEBOOK_PAGE_ID/FACEBOOK_PAGE_TOKEN não configurados.")
         return 0
+    token = page_token(page_id, token)
     video, meta = find_video(args.date, args.slot)
     caption = facebook_caption(meta)
     if "utm_source=facebook" not in caption:

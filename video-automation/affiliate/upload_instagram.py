@@ -33,7 +33,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from upload_facebook import find_video, is_short  # noqa: E402
+from upload_facebook import find_video, is_short, page_token  # noqa: E402
 
 VERSION = os.getenv("FACEBOOK_GRAPH_VERSION", "v23.0")
 
@@ -62,6 +62,7 @@ def account_id(graph: str, token: str) -> str:
     page = os.getenv("FACEBOOK_PAGE_ID", "").strip()
     if not page:
         raise Skip("sem FACEBOOK_PAGE_ID para achar a conta do Instagram.")
+    token = page_token(page, token)
     r = requests.get(f"{graph}/{page}", params={"fields": "instagram_business_account",
                                                  "access_token": token}, timeout=30)
     ig = (r.json().get("instagram_business_account") or {}).get("id") if r.status_code == 200 else None
