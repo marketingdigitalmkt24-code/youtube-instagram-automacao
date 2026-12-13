@@ -135,6 +135,7 @@ def main() -> int:
     parser.add_argument("--date", required=True)
     parser.add_argument("--slot", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--test", action="store_true", help="publica sem gravar marcador (teste pedido pelo usuário)")
     args = parser.parse_args()
     if os.getenv("INSTAGRAM_REELS", "true").lower() == "false":
         print("INSTAGRAM_SKIPPED: desligado (INSTAGRAM_REELS=false).")
@@ -160,7 +161,7 @@ def main() -> int:
             print(f"INSTAGRAM_DRY_RUN_OK: conta {ig} com permissão de publicar | {limit.json().get('data')}")
             return 0
         from video_common import release_slot_published, upload_release_marker
-        already = release_slot_published("instagram", args.date, args.slot, "instagram")
+        already = None if args.test else release_slot_published("instagram", args.date, args.slot, "instagram")
         if already:
             print(f"INSTAGRAM_SKIP_SLOT_ALREADY_PUBLISHED: {already}")
             return 0
@@ -174,6 +175,8 @@ def main() -> int:
     if r.status_code == 200:
         link = r.json().get("permalink", "")
     print(f"INSTAGRAM_REEL_PUBLISHED: {link or media_id}")
+    if args.test:
+        return 0
     upload_release_marker("instagram", args.date, f"{args.date}-slot-{args.slot:02d}-instagram-{meta['content_id']}.json", {
         "channel": "instagram_profile", "ig_user_id": ig, "media_id": media_id, "date": args.date,
         "slot": args.slot, "content_id": meta["content_id"], "url": link,

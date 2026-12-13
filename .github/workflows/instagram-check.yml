@@ -48,7 +48,7 @@ jobs:
                       lim = get(f"https://graph.instagram.com/v23.0/{me['user_id']}/content_publishing_limit", access_token=token)
                       print("IG_CHECK:", label, "limite de publicação ->", lim)
                   continue
-              info = get(f"{G}/{page}", fields="name,instagram_business_account{id,username,followers_count}", access_token=token) if page else {}
+              info = get(f"{G}/{page}", fields="name,instagram_business_account{id,username,name,biography,website,followers_count}", access_token=token) if page else {}
               print("IG_CHECK:", label, "página ->", info)
               conn = get(f"{G}/{page}", fields="connected_instagram_account,has_transitioned_to_new_page_experience", access_token=token) if page else {}
               print("IG_CHECK:", label, "conta conectada ->", conn)
