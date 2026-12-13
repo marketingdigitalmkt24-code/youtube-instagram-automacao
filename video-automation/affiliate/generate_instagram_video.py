@@ -1319,7 +1319,11 @@ def main():
         from thumbnails import make_click_thumbnail
         # Versão do Facebook: mesmo Short, final "clica no link da descrição".
         fb_video = video.with_name(video.stem + "-facebook.mp4")
-        info = make_native_short(topic, make_audio, audio, subtitles, video, facebook_video=fb_video)
+        # Versão do Instagram (Reel): mesmo Short, final "toca no link da bio".
+        ig_video = (video.with_name(video.stem + "-instagram.mp4")
+                    if os.getenv("INSTAGRAM_REELS", "true").lower() != "false" else None)
+        info = make_native_short(topic, make_audio, audio, subtitles, video, facebook_video=fb_video,
+                                 instagram_video=ig_video)
         make_click_thumbnail(topic, offer_category, thumbnail)
         description = add_transcript(description, info["narration"])
         description = track_links(description, "shorts", content_id, args.date, slot)
@@ -1341,6 +1345,8 @@ def main():
             "narration": info["narration"],
             "facebook_video": info.get("facebook_video", ""),
             "facebook_narration": info.get("facebook_narration", ""),
+            "instagram_video": info.get("instagram_video", ""),
+            "instagram_narration": info.get("instagram_narration", ""),
             "title": title, "description": description, "tags": tags, "offer_category": offer_category,
             "youtube_agent_research": research,
             "video": str(video), "thumbnail": str(thumbnail), "subtitles": str(subtitles),

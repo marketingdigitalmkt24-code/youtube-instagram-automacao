@@ -1,0 +1,67 @@
+name: Verificar acesso ao Instagram (sem publicar)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/instagram-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir conta do Instagram e permissão de publicar (nunca imprime o token)
+        env:
+          PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          T_PAGE: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          T_IG1: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          T_IG2: ${{ secrets.INSTAGRAM_TOKEN }}
+          T_IG3: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
+          IG_ID_SECRET: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          def get(url, **params):
+              try:
+                  with urllib.request.urlopen(url + "?" + urllib.parse.urlencode(params), timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  body = json.loads(e.read() or b"{}").get("error", {})
+                  return {"error": f"{body.get('type')} {body.get('code')}: {body.get('message')}"}
+          G = "https://graph.facebook.com/v23.0"
+          page = os.environ.get("PAGE_ID", "").strip()
+          print("IG_CHECK: FACEBOOK_PAGE_ID configurado:", bool(page), "| INSTAGRAM_ACCOUNT_ID configurado:", bool(os.environ.get("IG_ID_SECRET")))
+          for name in ("T_PAGE", "T_IG1", "T_IG2", "T_IG3"):
+              token = os.environ.get(name, "").strip()
+              label = {"T_PAGE": "FACEBOOK_PAGE_TOKEN", "T_IG1": "INSTAGRAM_ACCESS_TOKEN",
+                       "T_IG2": "INSTAGRAM_TOKEN", "T_IG3": "INSTAGRAM_PAGE_TOKEN"}[name]
+              if not token:
+                  continue
+              print(f"IG_CHECK: secret {label} encontrado (prefixo {token[:4]}…)")
+              if token.startswith("IG"):
+                  me = get("https://graph.instagram.com/v23.0/me", fields="user_id,username,account_type", access_token=token)
+                  print("IG_CHECK:", label, "Instagram Login ->", me)
+                  if "user_id" in me:
+                      lim = get(f"https://graph.instagram.com/v23.0/{me['user_id']}/content_publishing_limit", access_token=token)
+                      print("IG_CHECK:", label, "limite de publicação ->", lim)
+                  continue
+              info = get(f"{G}/{page}", fields="name,instagram_business_account{id,username,followers_count}", access_token=token) if page else {}
+              print("IG_CHECK:", label, "página ->", info)
+              conn = get(f"{G}/{page}", fields="connected_instagram_account,has_transitioned_to_new_page_experience", access_token=token) if page else {}
+              print("IG_CHECK:", label, "conta conectada ->", conn)
+              dbg = get(f"{G}/debug_token", input_token=token, access_token=token).get("data", {})
+              print("IG_CHECK:", label, "tipo:", dbg.get("type"), "| válido:", dbg.get("is_valid"),
+                    "| expira:", dbg.get("expires_at"), "| app:", dbg.get("application"))
+              print("IG_CHECK:", label, "permissões:", sorted(dbg.get("scopes", [])))
+              for gs in dbg.get("granular_scopes", []):
+                  if "instagram" in gs.get("scope", ""):
+                      print("IG_CHECK:", label, "granular:", gs.get("scope"), "alvos:", len(gs.get("target_ids") or []))
+              ig = (info.get("instagram_business_account") or conn.get("connected_instagram_account") or {}).get("id")
+              if ig:
+                  lim = get(f"{G}/{ig}/content_publishing_limit", fields="quota_usage,config", access_token=token)
+                  print("IG_CHECK:", label, "limite de publicação (precisa instagram_content_publish) ->", lim)
+                  print("IG_CHECK_OK:" if "error" not in lim else "IG_CHECK_SEM_PERMISSAO:", label, "conta", ig)
+          PY

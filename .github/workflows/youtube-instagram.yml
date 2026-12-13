@@ -177,3 +177,14 @@ jobs:
           RUN_SLOT: ${{ steps.schedule.outputs.slot }}
         run: |
           python video-automation/affiliate/upload_facebook.py --date "$RUN_DATE" --slot "$RUN_SLOT"
+      - name: Publish the Short as an Instagram Reel
+        # Depois do YouTube e do Facebook; sem token/permissão só registra INSTAGRAM_SKIPPED.
+        if: ${{ steps.schedule.outputs.slot != '0' && steps.schedule.outputs.slot != '11' && steps.schedule.outputs.slot != '39' && env.YOUTUBE_PUBLIC_PUBLISH_APPROVED == 'true' }}
+        continue-on-error: true
+        env:
+          RUN_DATE: ${{ steps.schedule.outputs.date }}
+          RUN_SLOT: ${{ steps.schedule.outputs.slot }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: |
+          python video-automation/affiliate/upload_instagram.py --date "$RUN_DATE" --slot "$RUN_SLOT"

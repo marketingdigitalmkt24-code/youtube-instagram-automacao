@@ -72,6 +72,9 @@ def hour_weight(hour: int, hour_scores: dict) -> float:
     return PRIOR.get(hour, 0.5) * (2 ** max(-1.5, min(1.5, lift)))
 
 
+LONG_GAP = 180  # minutos mínimos entre os vídeos longos do dia
+
+
 def build_day(day: str, hour_scores: dict | None = None,
               shorts: int | None = None) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     """(vídeos, shorts) do dia, em ordem; determinístico por (dia, hour_scores).
@@ -104,6 +107,10 @@ def build_day(day: str, hour_scores: dict | None = None,
     longs = []
     for part in range(SLOTS):
         block = chosen[part * total // SLOTS:(part + 1) * total // SLOTS]
+        if longs:
+            # Pelo menos 3 h depois do vídeo anterior (o sorteio pode concentrar horários).
+            later = [m for m in chosen if m - longs[-1] >= LONG_GAP]
+            block = [m for m in block if m in later] or later or block
         longs.append(max(block, key=lambda m: (hour_weight(m // 60, hour_scores), -m)))
     shorts = [m for m in chosen if m not in longs]
     return [(m // 60, m % 60) for m in longs], [(m // 60, m % 60) for m in shorts]
