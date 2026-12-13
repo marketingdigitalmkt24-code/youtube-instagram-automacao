@@ -50,7 +50,16 @@ jobs:
                   continue
               info = get(f"{G}/{page}", fields="name,instagram_business_account{id,username,followers_count}", access_token=token) if page else {}
               print("IG_CHECK:", label, "página ->", info)
-              ig = (info.get("instagram_business_account") or {}).get("id")
+              conn = get(f"{G}/{page}", fields="connected_instagram_account,has_transitioned_to_new_page_experience", access_token=token) if page else {}
+              print("IG_CHECK:", label, "conta conectada ->", conn)
+              dbg = get(f"{G}/debug_token", input_token=token, access_token=token).get("data", {})
+              print("IG_CHECK:", label, "tipo:", dbg.get("type"), "| válido:", dbg.get("is_valid"),
+                    "| expira:", dbg.get("expires_at"), "| app:", dbg.get("application"))
+              print("IG_CHECK:", label, "permissões:", sorted(dbg.get("scopes", [])))
+              for gs in dbg.get("granular_scopes", []):
+                  if "instagram" in gs.get("scope", ""):
+                      print("IG_CHECK:", label, "granular:", gs.get("scope"), "alvos:", len(gs.get("target_ids") or []))
+              ig = (info.get("instagram_business_account") or conn.get("connected_instagram_account") or {}).get("id")
               if ig:
                   lim = get(f"{G}/{ig}/content_publishing_limit", fields="quota_usage,config", access_token=token)
                   print("IG_CHECK:", label, "limite de publicação (precisa instagram_content_publish) ->", lim)
