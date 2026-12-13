@@ -98,8 +98,9 @@ CTA_SAY = {
                  "Clica no link da descrição: tem seguidores, curtidas e visualizações. "
                  "Os serviços não garantem resultados."),
     # Instagram: link na legenda não é clicável -> link na bio do perfil.
-    "instagram": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
-                  "Toca no link da bio: tem seguidores, curtidas e visualizações. "
+    # Sem falar em comprar seguidores (pedido do usuário em 13/12/2026).
+    "instagram": ("Quer aumentar seus seguidores ou curtidas? "
+                  "Conheça nossos serviços no link da bio. "
                   "Os serviços não garantem resultados."),
 }
 
@@ -110,8 +111,9 @@ CTA_SAY = {
 FAST_CTA_SAY = {
     "youtube": "Quer mais seguidores? Visita o canal: link no topo.",
     "facebook": "Quer mais seguidores? Clica no link da descrição.",
-    "instagram": "Quer mais seguidores? Toca no link da bio.",
+    "instagram": "Quer aumentar seus seguidores? Conheça nossos serviços no link da bio.",
 }
+CTA_SHOW = {"instagram": "QUER AUMENTAR SEUS SEGUIDORES?"}
 DISCLAIMER = "*Os serviços não garantem resultados"
 
 
@@ -127,7 +129,7 @@ def segments_for(topic: dict, platform: str = "youtube", mode: str | None = None
         return [
             {"kind": "hook", "say": hook, "show": hook},
             {"kind": "steps", "say": f"{joined}.", "show": steps},  # "FAZ ASSIM" só na tela
-            {"kind": "cta", "say": FAST_CTA_SAY[platform], "show": "QUER MAIS SEGUIDORES?",
+            {"kind": "cta", "say": FAST_CTA_SAY[platform], "show": CTA_SHOW.get(platform, "QUER MAIS SEGUIDORES?"),
              "note": DISCLAIMER},
         ]
     ordinals = ["Primeiro", "Depois", "E por último"]
@@ -291,7 +293,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
         button = "SIGA A PÁGINA"
     elif platform == "instagram":
         link = _text_block("LINK NA BIO", 88, WHITE, max_lines=1, stroke=7)
-        channel = _text_block("SEGUIDORES • CURTIDAS • VIEWS", 46, YELLOW, stroke=5, max_lines=2)
+        channel = _text_block("CONHEÇA NOSSOS SERVIÇOS", 52, YELLOW, stroke=5, max_lines=2)
         button = "SIGA O PERFIL"
     else:
         link = _text_block("VISITE NOSSO CANAL", 72, WHITE, max_lines=1, stroke=7)

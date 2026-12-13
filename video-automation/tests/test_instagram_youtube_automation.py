@@ -306,20 +306,57 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         with mock.patch.object(upload_facebook.requests, "get", return_value=Resp(400, {"error": {}})):
             self.assertEqual(upload_facebook.page_token("1", "PAGE"), "PAGE")
 
+    def test_instagram_carousel_has_seo_cover_steps_and_bio_call(self):
+        import tempfile
+        import instagram_carousel as carousel
+        from real_problem_topics import build_topics
+        topics = build_topics()
+        first = carousel.pick_topic(topics, {}, "2026-12-13", 41, {"seguir": 2.0})
+        again = carousel.pick_topic(topics, {first["id"]: ["2026-12-13"]}, "2026-12-13", 42, {"seguir": 2.0})
+        self.assertNotEqual(first["id"], again["id"])  # nunca repete tema
+        everything = {t["id"]: ["2026-12-20"] for t in topics}
+        everything[topics[5]["id"]] = ["2026-12-01"]
+        self.assertEqual(carousel.pick_topic(topics, everything, "2026-12-21", 41)["id"], topics[5]["id"])
+        with tempfile.TemporaryDirectory() as tmp:
+            paths, alts = carousel.render_slides(first, Path(tmp))
+            from PIL import Image
+            self.assertTrue(4 <= len(paths) <= 10)
+            self.assertEqual(len(paths), len(alts))
+            for path in paths:
+                self.assertEqual(Image.open(path).size, (1080, 1350))
+                self.assertLess(path.stat().st_size, 8_000_000)
+        caption = carousel.carousel_caption(first, ["instagram nao deixa seguir ninguem 2026"])
+        self.assertTrue(caption.startswith(first["search_keyword"][:1].upper()))
+        self.assertIn("Conheça nossos serviços no link da bio", caption)
+        self.assertIn("não garantem", caption)
+        self.assertNotRegex(caption.lower(), r"compr\w*|vend\w* (de )?seguidores")
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {
             "title": "como fixar comentario no reels 📌 #instagram #shorts",
+            "search_keyword": "como fixar comentario no reels",
             "spoken_keyword": "Seu comentário some no meio?",
-            "description": "link\n\nPASSO A PASSO\n1. Abra o Reels\n2. Segure o comentário\n3. Toque em fixar\n",
+            "description": ("link\n\nPASSO A PASSO\n1. Abra o Reels\n2. Segure o comentário\n3. Toque em fixar\n\n"
+                            "TAMBÉM PESQUISADO\n• como fixar comentario no reels\n• fixar comentário no instagram\n\nfim"),
         }
         caption = upload_instagram.instagram_caption(meta)
-        self.assertTrue(caption.startswith("🔥 como fixar comentario no reels"))
-        self.assertNotIn("#shorts", caption.split("\n")[0])
-        self.assertIn("✅ Abra o Reels", caption)
-        self.assertIn("LINK DA BIO", caption)
+        first = caption.splitlines()[0]
+        self.assertTrue(first.startswith("Como fixar comentario no reels"))
+        self.assertNotIn("#", first)
+        self.assertIn("1️⃣ Abra o Reels", caption)
+        self.assertIn("Conheça nossos serviços no link da bio", caption)
+        self.assertIn("Também pesquisado: fixar comentário no instagram", caption)
         self.assertIn("não garantem", caption)
+        self.assertNotRegex(caption.lower(), r"compr\w*|vend\w* (de )?seguidores")
+        self.assertLessEqual(len(caption.split("#")) - 1, 5)
         self.assertLessEqual(len(caption), 2200)
+
+    def test_instagram_reel_ending_does_not_talk_about_buying(self):
+        import shorts_native
+        segs = shorts_native.segments_for({"id": "real-reels-sem-views", "search_keyword": "x"}, "instagram", "fast")
+        self.assertIn("Conheça nossos serviços no link da bio", segs[-1]["say"])
+        self.assertNotIn("compr", segs[-1]["say"].lower())
 
     def test_captions_upload_is_skipped_without_force_ssl_scope(self):
         with tempfile.TemporaryDirectory() as tmp:

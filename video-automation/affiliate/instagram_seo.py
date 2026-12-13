@@ -1,0 +1,87 @@
+"""SEO das legendas do Instagram (Reels e carrosséis de fotos).
+
+A busca do Instagram (e o Google, que indexa posts públicos de contas profissionais)
+lê a legenda, o texto na tela e o texto alternativo. Por isso:
+
+* 1ª linha = a frase de busca real do tema (palavra-chave), sem hashtag;
+* depois o problema em pergunta, o passo a passo e "também pesquisado" (variações reais);
+* chamada: "Quer aumentar seus seguidores ou curtidas? Conheça nossos serviços no link da bio";
+* nunca fala em comprar/vender seguidores (pedido do usuário em 13/12/2026);
+* 5 hashtags no máximo (recomendação atual do Instagram): a do recurso + 4 do nicho.
+"""
+from __future__ import annotations
+
+import re
+
+CTA_QUESTION = "🚀 Quer aumentar seus seguidores ou curtidas?"
+CTA_LINK = "👉 Conheça nossos serviços no link da bio"
+SAVE_LINE = "💾 Salva pra não esquecer e manda pra quem precisa!"
+DISCLAIMER = ("⚠️ Os serviços não garantem engajamento, vendas ou crescimento orgânico. "
+              "Os resultados também dependem do conteúdo, público e estratégia do perfil.")
+NICHE_TAGS = ["#dicasdeinstagram", "#instagram", "#marketingdigital", "#crescernoinstagram"]
+FEATURE_TAGS = (
+    ("muse", "#museinstagram"), ("reels", "#reelsinstagram"), ("stories", "#storiesinstagram"),
+    ("story", "#storiesinstagram"), ("direct", "#directinstagram"), ("live", "#liveinstagram"),
+    ("bio", "#bioinstagram"), ("hack", "#contahackeada"), ("invadid", "#contahackeada"),
+    ("threads", "#threads"), ("loja", "#lojanoinstagram"), ("algoritmo", "#algoritmoinstagram"),
+    ("engajamento", "#engajamentoinstagram"), ("curtida", "#curtidasinstagram"),
+    ("visualiza", "#visualizacoesinstagram"), ("seguidor", "#seguidoresinstagram"),
+)
+SELLING = re.compile(r"\b(compr|vend)\w*\s+(de\s+)?(seguidores|curtidas|visualiza)", re.I)
+
+
+def no_selling(text: str) -> str:
+    """Garante que a legenda não fala em comprar/vender seguidores, curtidas ou views."""
+    if SELLING.search(text):
+        raise ValueError("Legenda do Instagram fala em comprar/vender seguidores.")
+    return text
+
+
+def hashtags(text: str) -> list[str]:
+    low = text.lower()
+    feature = next((tag for needle, tag in FEATURE_TAGS if needle in low), "#instagramdicas")
+    return [feature] + [t for t in NICHE_TAGS if t != feature][:4]
+
+
+def keyword_line(keyword: str) -> str:
+    keyword = " ".join(str(keyword).split()).strip(" ?.!")
+    return keyword[:1].upper() + keyword[1:]
+
+
+def seo_caption(keyword: str, hook: str, steps: list[str], related: list[str] | None = None,
+                problem: str = "", lead: str = "📌 Passo a passo:") -> str:
+    """Legenda pensada para a busca do Instagram/Google (≤2.200 caracteres)."""
+    title = keyword_line(keyword)
+    lines = [f"{title} ✅", ""]
+    hook = " ".join(str(hook).split())
+    if hook and hook.lower().strip("?") not in title.lower():
+        lines.append(hook)
+    if problem:
+        lines.append(" ".join(problem.split()))
+    if lines[-1]:
+        lines.append("")
+    numbers = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+    if steps:
+        lines.append(lead)
+        lines += [f"{numbers[i]} {step.strip().rstrip('.')}" for i, step in enumerate(steps[:5])]
+        lines.append("")
+    lines += [CTA_QUESTION, CTA_LINK, "", SAVE_LINE, ""]
+    seen = {title.lower()}
+    extra = []
+    for item in related or []:
+        item = " ".join(str(item).split()).strip(" •-")
+        if item and item.lower() not in seen and not SELLING.search(item):
+            seen.add(item.lower())
+            extra.append(item)
+    if extra:
+        lines += ["🔎 Também pesquisado: " + " • ".join(extra[:4]), ""]
+    lines += [DISCLAIMER, "", " ".join(hashtags(f"{keyword} {' '.join(steps)}"))]
+    return no_selling("\n".join(lines))[:2200]
+
+
+def related_from_description(description: str) -> list[str]:
+    """Linhas "• ..." da seção TAMBÉM PESQUISADO da descrição do YouTube."""
+    match = re.search(r"TAMBÉM PESQUISADO\n((?:•[^\n]*\n?)+)", description or "")
+    if not match:
+        return []
+    return [line.lstrip("• ").strip() for line in match.group(1).splitlines() if line.strip()]
