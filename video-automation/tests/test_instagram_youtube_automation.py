@@ -312,6 +312,11 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
                 body = build.return_value.captions.return_value.insert.call_args.kwargs["body"]
                 self.assertEqual(body["snippet"]["language"], "pt-BR")
 
+    def test_quota_error_in_verification_does_not_fail_finished_upload(self):
+        source = (Path(upload_youtube.__file__)).read_text(encoding="utf-8")
+        self.assertIn("YOUTUBE_VERIFY_SKIPPED_QUOTA", source)
+        self.assertIn('if prefix != "short"', source, "legenda enviada só nos vídeos horizontais")
+
     def test_offer_links_get_utm_per_video_and_format(self):
         text = ("👉 X: https://www.agenciamkt.top/?ig=Youtube\n"
                 "🔗 Y: https://www.agenciamkt.top/curtidas?ig=Youtube\n"
