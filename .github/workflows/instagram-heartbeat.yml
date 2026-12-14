@@ -74,6 +74,15 @@ jobs:
                 && echo "SEO_REVIEW_DISPATCHED: horários de $today/amanhã serão recalculados"
             fi
             python3 video-automation/affiliate/schedule_plan.py "$today" || true
+            # Carrossel do Instagram (12:17 = slot 41, 19:43 = slot 42): o cron próprio quase não
+            # dispara; o relógio dispara uma vez por horário (o script não repete o que já saiu).
+            hm="$(TZ=America/Sao_Paulo date +%H%M)"
+            cslot=""
+            if [ "$hm" -ge 1943 ]; then cslot=42; elif [ "$hm" -ge 1217 ]; then cslot=41; fi
+            if [ "$TEST_MODE" != "true" ] && [ -n "$cslot" ] && [ ! -f "$RUNNER_TEMP/carousel-$today-$cslot" ]; then
+              gh workflow run instagram-carousel.yml --ref main -f slot=auto -f dry_run=false \
+                && touch "$RUNNER_TEMP/carousel-$today-$cslot" && echo "CAROUSEL_DISPATCHED: slot $cslot"
+            fi
             args=(watchdog --status-json "$RUNNER_TEMP/monitor-status.json")
             if [ "$TEST_MODE" = "true" ]; then
               args+=(--dry-run)
