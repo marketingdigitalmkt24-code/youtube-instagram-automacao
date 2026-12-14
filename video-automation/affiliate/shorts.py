@@ -23,6 +23,7 @@ SHORT_TEST_SLOT = 39
 SW, SH = 1080, 1920
 CHANNEL_NAME = "Agência MKT Instagram"
 CHANNEL_URL = "https://www.youtube.com/channel/UCvSLu2M778ex3WsBlGtGv3g"
+from video_common import INSTAGRAM_PROFILE_URL  # noqa: E402
 FONT = Path(__file__).resolve().parent / "fonts" / "Poppins-Bold.ttf"
 
 
@@ -71,7 +72,8 @@ def build_short_copy(topic: dict, angle: int, long_title: str, long_tags: list[s
         f"{offer_line}\n"
         f"{core}: dica rápida em vídeo curto. Para ver mais dicas e conhecer os {offer_name}, "
         f"visite o canal {CHANNEL_NAME} ou use o link acima.\n\n"
-        f"📺 VISITE O CANAL: {CHANNEL_URL}?sub_confirmation=1\n\n"
+        f"📺 VISITE O CANAL: {CHANNEL_URL}?sub_confirmation=1\n"
+        f"📸 SIGA NO INSTAGRAM: {INSTAGRAM_PROFILE_URL}\n\n"
         f"DICA RÁPIDA\n{subject}\n\n{tip}\n\n"
         f"🔗 {offer_name.upper()}: {offer_url}\n\n"
         "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
@@ -118,7 +120,8 @@ def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str,
         f"no link acima e veja mais dicas no canal {CHANNEL_NAME}.\n\n"
         f"PASSO A PASSO\n{passos}\n\n"
         + ("TAMBÉM PESQUISADO\n" + "\n".join(f"• {a}" for a in also) + "\n\n" if also else "")
-        + f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n\n"
+        + f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n"
+        f"📸 SIGA NO INSTAGRAM: {INSTAGRAM_PROFILE_URL}\n\n"
         f"🔗 SEGUIDORES, CURTIDAS E VISUALIZAÇÕES: {offer_url}\n\n"
         "IMPORTANTE\nOs serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.\n\n"

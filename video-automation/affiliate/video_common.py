@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1920, 1080
 API = "https://api.github.com"
+# Perfil do Instagram divulgado nas descrições do YouTube e na legenda do Facebook.
+INSTAGRAM_PROFILE_URL = os.getenv("INSTAGRAM_PROFILE_URL", "https://www.instagram.com/agenciamkt_oficial/").strip()
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
