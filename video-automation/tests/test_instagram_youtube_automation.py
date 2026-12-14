@@ -337,6 +337,33 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertFalse(upload_instagram.story_due(1))
         self.assertFalse(upload_instagram.story_due(2))
 
+    def test_instagram_profile_link_in_youtube_and_facebook_texts(self):
+        import shorts
+        import upload_facebook
+        url = "https://www.instagram.com/agenciamkt_oficial/"
+        topic = {"id": "real-link-na-bio", "keyword": "link na bio", "subject": "Como colocar link na bio do Instagram",
+                 "search_keyword": "como colocar link na bio do instagram", "tip": "Abra o perfil. Toque em editar. Salve.",
+                 "thumbnail_hook": "LINK NA BIO"}
+        _, desc, _ = shorts.native_short_copy(
+            topic, "Como coloca link na bio?", ["Abra o perfil", "Toque em editar", "Salve"],
+            "Como colocar link na bio do Instagram | Seguidores Instagram", [],
+            "👉 SEGUIDORES: https://www.agenciamkt.top/?ig=Youtube", "pacotes de seguidores")
+        self.assertIn(url, desc)
+        caption = upload_facebook.facebook_caption({
+            "title": "Como colocar link na bio | Seguidores Instagram", "content_id": "real-link-na-bio",
+            "date": "2026-12-14", "slot": 21, "video_format": "short",
+            "description": "👉 x: https://www.agenciamkt.top/?ig=Youtube\n\nPASSO A PASSO\n1. Abra\n2. Toque\n3. Salve\n"})
+        self.assertIn(url, caption)
+
+    def test_carousel_only_posts_after_its_time(self):
+        import instagram_carousel as carousel
+        self.assertIsNone(carousel.due_slot(7, 13))
+        self.assertIsNone(carousel.due_slot(12, 16))
+        self.assertEqual(carousel.due_slot(12, 17), 41)
+        self.assertEqual(carousel.due_slot(19, 42), 41)
+        self.assertEqual(carousel.due_slot(19, 43), 42)
+        self.assertEqual(carousel.due_slot(23, 50), 42)
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {

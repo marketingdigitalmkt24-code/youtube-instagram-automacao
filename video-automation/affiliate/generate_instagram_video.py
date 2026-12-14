@@ -20,6 +20,7 @@ from youtube_agent_research import (build_tags, hashtags_line, load_learnings,
                                     research_keyword, seo_audit)
 
 from video_common import (
+    INSTAGRAM_PROFILE_URL,
     W, H, gradient_background, get_font, draw_wrapped, wrap_text, build_srt,
     render_video, make_thumbnail, used_content_ids, content_history,
 )
@@ -1241,6 +1242,7 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
             "engagement": "Confira os pacotes de curtidas e engajamento e as condições no link.",
             "followers": "Confira os pacotes de seguidores, condições e detalhes diretamente no site.",
         }[offer_category]
+        + f"\n\n📸 SIGA NO INSTAGRAM: {INSTAGRAM_PROFILE_URL}"
         + f"\n\nSOBRE ESTE VÍDEO\nDica prática sobre {seo_phrase} para quem quer crescer o perfil "
         "e conquistar seguidores no Instagram que se interessam de verdade pelo seu conteúdo. "
         "Inscreva-se no canal para receber novas dicas de Instagram toda semana."

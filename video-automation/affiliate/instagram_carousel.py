@@ -40,6 +40,7 @@ YELLOW, WHITE, DARK, GREEN, PINK = (255, 221, 0), (255, 255, 255), (18, 12, 30),
 PALETTES = [((88, 24, 140), (232, 25, 90)), ((20, 40, 120), (130, 30, 160)),
             ((150, 20, 70), (255, 110, 40)), ((15, 70, 110), (110, 30, 150))]
 SLOTS = (41, 42)
+SLOT_TIMES = {41: (12, 17), 42: (19, 43)}  # horário de Brasília de cada carrossel
 MEDIA_BRANCH = os.getenv("INSTAGRAM_MEDIA_BRANCH", "instagram-media")
 LEARNINGS = Path(__file__).resolve().parents[1] / "seo" / "learnings-instagram.json"
 
@@ -298,14 +299,38 @@ def publish_carousel(children: list[str], caption: str, ig: str, graph: str, tok
     return _post(f"{graph}/{ig}/media_publish", data={"creation_id": parent["id"], "access_token": token})["id"]
 
 
+def due_slot(hour: int, minute: int) -> int | None:
+    """Carrossel cujo horário (Brasília) já chegou; o mais recente. Antes das 12:17, nenhum.
+
+    O agendamento do GitHub atrasa ou adianta: o workflow roda a cada 30 min e o
+    horário é decidido aqui (um carrossel atrasado sai assim que der; nunca antes da hora).
+    """
+    now = hour * 60 + minute
+    passed = [slot for slot, (h, m) in SLOT_TIMES.items() if now >= h * 60 + m]
+    return max(passed) if passed else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--date", required=True)
-    parser.add_argument("--slot", type=int, required=True, choices=SLOTS)
+    parser.add_argument("--date", default="")
+    parser.add_argument("--slot", default="auto", help="41, 42 ou auto (o que já está na hora)")
     parser.add_argument("--dry-run", action="store_true",
                         help="gera as fotos, hospeda e cria os itens no Instagram, mas não publica")
     parser.add_argument("--out", default="instagram-carousel")
     args = parser.parse_args()
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    args.date = args.date or now.strftime("%Y-%m-%d")
+    if args.slot == "auto":
+        slot = due_slot(now.hour, now.minute)
+        if slot is None:
+            print(f"INSTAGRAM_CAROUSEL_NOT_DUE: {now:%H:%M} (primeiro carrossel às 12:17)")
+            return 0
+        args.slot = slot
+    args.slot = int(args.slot)
+    if args.slot not in SLOTS:
+        raise SystemExit(f"slot inválido: {args.slot}")
     if os.getenv("INSTAGRAM_CAROUSEL", "true").lower() == "false":
         print("INSTAGRAM_CAROUSEL_SKIPPED: desligado (INSTAGRAM_CAROUSEL=false).")
         return 0

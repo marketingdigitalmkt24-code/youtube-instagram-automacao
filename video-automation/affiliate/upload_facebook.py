@@ -26,6 +26,7 @@ from pathlib import Path
 
 import requests
 
+INSTAGRAM_PROFILE_URL = os.getenv("INSTAGRAM_PROFILE_URL", "https://www.instagram.com/agenciamkt_oficial/").strip()
 GRAPH = f"https://graph.facebook.com/{os.getenv('FACEBOOK_GRAPH_VERSION', 'v23.0')}"
 
 
@@ -89,6 +90,7 @@ def facebook_caption(meta: dict) -> str:
         "",
         "💬 Ficou com dúvida? Comenta aqui que a gente responde!",
         "🔔 Siga a página para mais dicas de Instagram.",
+        f"📸 Siga no Instagram: {INSTAGRAM_PROFILE_URL}",
         "",
         "⚠️ Os serviços não garantem engajamento, vendas ou crescimento orgânico. "
         "Os resultados também dependem do conteúdo, público e estratégia do perfil.",
