@@ -36,9 +36,13 @@ from instagram_seo import keyword_line, no_selling, seo_caption  # noqa: E402
 
 W, H = 1080, 1350
 FONT = Path(__file__).resolve().parent / "fonts" / "Poppins-Bold.ttf"
-YELLOW, WHITE, DARK, GREEN, PINK = (255, 221, 0), (255, 255, 255), (18, 12, 30), (40, 210, 120), (232, 25, 90)
-PALETTES = [((88, 24, 140), (232, 25, 90)), ((20, 40, 120), (130, 30, 160)),
-            ((150, 20, 70), (255, 110, 40)), ((15, 70, 110), (110, 30, 150))]
+# Cores da marca (logo da Agência MKT): laranja #FD3F02, branco e preto.
+BRAND = (253, 63, 2)
+YELLOW, WHITE, DARK = (255, 255, 255), (255, 255, 255), (12, 10, 10)
+GREEN, PINK = DARK, DARK
+LOGO = Path(__file__).resolve().parent / "brand" / "logo-agencia-mkt.png"
+PALETTES = [((253, 63, 2), (196, 36, 0)), ((255, 96, 28), (214, 44, 0)),
+            ((236, 52, 0), (122, 24, 0)), ((253, 63, 2), (48, 20, 12))]
 SLOTS = (41, 42)
 SLOT_TIMES = {41: (12, 17), 42: (19, 43)}  # horário de Brasília de cada carrossel
 MEDIA_BRANCH = os.getenv("INSTAGRAM_MEDIA_BRANCH", "instagram-media")
@@ -120,7 +124,12 @@ def _base(palette, page: int, total: int) -> tuple[Image.Image, ImageDraw.ImageD
     # Formas próprias (sem foto de banco nem logo de terceiros).
     d.ellipse((W - 330, -170, W + 170, 330), outline=(255, 255, 255), width=10)
     d.ellipse((-160, H - 300, 220, H + 80), outline=YELLOW, width=10)
-    d.text((80, 60), "AGÊNCIA MKT INSTAGRAM", font=_font(30), fill=WHITE)
+    if LOGO.is_file():
+        img.paste(Image.open(LOGO).convert("RGBA").resize((96, 96), Image.LANCZOS), (70, 34),
+                  Image.open(LOGO).convert("RGBA").resize((96, 96), Image.LANCZOS))
+        d.text((182, 60), "AGÊNCIA MKT INSTAGRAM", font=_font(30), fill=WHITE)
+    else:
+        d.text((80, 60), "AGÊNCIA MKT INSTAGRAM", font=_font(30), fill=WHITE)
     tag = f"{page}/{total}"
     tw = d.textbbox((0, 0), tag, font=_font(32))[2]
     d.rounded_rectangle((W - tw - 130, 50, W - 70, 106), radius=28, fill=DARK)
@@ -177,8 +186,8 @@ def render_slides(topic: dict, out_dir: Path) -> tuple[list[Path], list[str]]:
     y = _text(d, "QUER AUMENTAR SEUS SEGUIDORES OU CURTIDAS?", 190, 78, YELLOW, max_lines=3)
     for k, label in enumerate(("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")):
         y0 = y + 40 + k * 130
-        d.rounded_rectangle((W // 2 - 300, y0, W // 2 + 300, y0 + 105), radius=52, fill=WHITE, outline=YELLOW, width=6)
-        d.text((W // 2 - 260, y0 + 14), "+", font=_font(60), fill=PINK)
+        d.rounded_rectangle((W // 2 - 300, y0, W // 2 + 300, y0 + 105), radius=52, fill=WHITE, outline=DARK, width=6)
+        d.text((W // 2 - 260, y0 + 14), "+", font=_font(60), fill=BRAND)
         lw = d.textbbox((0, 0), label, font=_font(48))[2]
         d.text(((W - lw) / 2 + 20, y0 + 22), label, font=_font(48), fill=DARK)
     y = _text(d, "CONHEÇA NOSSOS SERVIÇOS", y + 450, 62, WHITE, max_lines=2)

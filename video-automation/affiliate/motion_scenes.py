@@ -28,16 +28,16 @@ W, H, FPS = 1920, 1080, 30
 # Burned-in captions live at the bottom of the final render; keep it clear.
 SAFE_BOTTOM = 820
 
-BG_TOP = (9, 14, 28)
-BG_BOTTOM = (20, 26, 48)
-ORANGE = (255, 129, 40)
+BG_TOP = (14, 10, 9)  # cores da marca: preto + laranja #FD3F02
+BG_BOTTOM = (40, 16, 8)
+ORANGE = (253, 63, 2)
 TEAL = (56, 196, 210)
 RED = (238, 78, 78)
 GREEN = (78, 205, 130)
 WHITE = (246, 248, 252)
 MUTED = (160, 175, 198)
-CARD = (22, 32, 54)
-CARD_LINE = (58, 74, 102)
+CARD = (32, 22, 18)
+CARD_LINE = (92, 52, 36)
 
 
 # --------------------------------------------------------------------------- helpers
