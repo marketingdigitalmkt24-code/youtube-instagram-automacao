@@ -1,112 +1,112 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-14T00:05:09+00:00",
+  "generated_at": "2026-12-14T08:04:54+00:00",
   "videos_analyzed": 173,
   "boost_terms": {
     "audio": 1.5,
+    "abre": 1.327,
     "adicionar": 1.25,
     "ter": 1.25,
-    "direct": 1.236,
-    "conversas": 1.21,
-    "abre": 1.173,
-    "voce": 1.137,
-    "criar": 1.091,
-    "esta": 1.048,
-    "seguir": 1.013,
+    "esta": 1.155,
+    "conversas": 1.144,
+    "direct": 1.118,
+    "voce": 1.063,
+    "iphone": 1.025,
+    "seguir": 1.009,
+    "resolver": 1.001,
     "carrega": 1.0,
     "posta": 1.0,
     "entrar": 1.0,
     "deixa": 1.0,
     "comentar": 1.0,
-    "iphone": 0.944,
-    "comentario": 0.944,
-    "resolver": 0.9,
-    "celular": 0.889,
-    "whatsapp": 0.825,
-    "story": 0.812,
-    "abrindo": 0.766,
-    "rapido": 0.75,
-    "quando": 0.703,
-    "colocar": 0.675,
-    "entra": 0.675,
-    "notificacao": 0.668,
-    "videos": 0.625,
-    "minhas": 0.564,
-    "estou": 0.524,
-    "nao": 0.499,
-    "pressao": 0.495,
-    "erro": 0.473,
-    "consigo": 0.47,
-    "conseguindo": 0.429,
-    "atualiza": 0.424,
-    "meu": 0.41,
-    "pessoas": 0.404,
-    "divulgar": 0.396,
-    "shorts": 0.388
+    "story": 0.962,
+    "criar": 0.962,
+    "celular": 0.949,
+    "whatsapp": 0.83,
+    "comentario": 0.827,
+    "abrindo": 0.714,
+    "quando": 0.706,
+    "rapido": 0.696,
+    "entra": 0.654,
+    "notificacao": 0.644,
+    "videos": 0.618,
+    "colocar": 0.584,
+    "nao": 0.543,
+    "stories": 0.527,
+    "meu": 0.502,
+    "minhas": 0.5,
+    "pressao": 0.469,
+    "erro": 0.459,
+    "estou": 0.432,
+    "consigo": 0.432,
+    "destaque": 0.414,
+    "shorts": 0.389,
+    "atualiza": 0.374,
+    "pessoas": 0.365
   },
   "weak_terms": {
     "crescer": -1.0,
-    "marketing": -1.0,
     "digital": -1.0,
+    "marketing": -1.0,
     "muse": -1.0,
     "vender": -1.0,
     "feed": -1.0,
     "recuperar": -1.0,
     "porque": -1.0,
     "comentarios": -1.0,
-    "meta": -0.908,
-    "dicas": -0.833,
+    "meta": -0.999,
+    "mudar": -0.856,
+    "dicas": -0.844,
     "automatica": -0.833,
     "nome": -0.833,
     "organizar": -0.833,
     "tirar": -0.833,
-    "mudar": -0.803,
-    "video": -0.746,
-    "atualizar": -0.667,
-    "vez": -0.667,
-    "explorar": -0.667
+    "video": -0.782,
+    "bio": -0.698,
+    "youtube": -0.686,
+    "atualizar": -0.667
   },
   "hook_scores": {},
   "hour_scores": {
     "5": -0.2,
-    "6": -0.009,
-    "7": 0.005,
-    "8": -0.199,
-    "9": -0.076,
-    "10": 0.143,
-    "11": 0.124,
-    "12": 0.399,
-    "13": -0.381,
+    "6": -0.012,
+    "7": 0.016,
+    "8": -0.248,
+    "9": -0.042,
+    "10": 0.165,
+    "11": 0.008,
+    "12": 0.249,
+    "13": -0.42,
     "14": 1.0,
-    "15": 0.098,
-    "16": -0.169,
-    "17": -0.668,
-    "18": 0.248,
-    "19": 0.493,
+    "15": -0.028,
+    "16": -0.265,
+    "17": -0.697,
+    "18": 0.214,
+    "19": 0.8,
     "20": -1.0,
-    "21": -0.61,
-    "22": -0.553
+    "21": -0.614,
+    "22": -0.642
   },
   "hour_stats": {
     "5": {
       "videos": 1,
-      "views_per_day": 0.317
+      "views_per_day": 0.308
     },
     "6": {
       "videos": 1,
-      "views_per_day": 4.752
+      "views_per_day": 4.63
     },
     "7": {
       "videos": 5,
-      "views_per_day": 4.915
+      "views_per_day": 4.881
     },
     "8": {
       "videos": 9,
-      "views_per_day": 4.268
+      "views_per_day": 4.063
     },
     "9": {
       "videos": 14,
-      "views_per_day": 4.646
+      "views_per_day": 4.687
     },
     "10": {
       "videos": 10,
@@ -114,122 +114,122 @@
     },
     "11": {
       "videos": 14,
-      "views_per_day": 5.337
+      "views_per_day": 4.851
     },
     "12": {
       "videos": 10,
-      "views_per_day": 6.461
+      "views_per_day": 5.737
     },
     "13": {
       "videos": 13,
-      "views_per_day": 3.761
+      "views_per_day": 3.608
     },
     "14": {
       "videos": 10,
-      "views_per_day": 10.031
+      "views_per_day": 10.455
     },
     "15": {
       "videos": 11,
-      "views_per_day": 5.243
+      "views_per_day": 4.734
     },
     "16": {
       "videos": 10,
-      "views_per_day": 4.355
+      "views_per_day": 4.016
     },
     "17": {
       "videos": 9,
-      "views_per_day": 3.082
+      "views_per_day": 2.978
     },
     "18": {
       "videos": 14,
-      "views_per_day": 5.818
+      "views_per_day": 5.599
     },
     "19": {
       "videos": 11,
-      "views_per_day": 6.892
+      "views_per_day": 8.404
     },
     "20": {
       "videos": 8,
-      "views_per_day": 1.27
+      "views_per_day": 1.357
     },
     "21": {
       "videos": 12,
-      "views_per_day": 3.209
+      "views_per_day": 3.153
     },
     "22": {
       "videos": 11,
-      "views_per_day": 3.338
+      "views_per_day": 3.093
     }
   },
   "top_videos": [
     {
-      "id": "JKi-mkjUcVU",
-      "title": "Como usar duas contas no mesmo Instagram 📱 #instagram #shorts",
-      "views": 78,
-      "views_per_day": 60.991,
-      "engagement": 0.0
-    },
-    {
       "id": "rx5TSZxiVr8",
       "title": "Instagram não posta Stories: como resolver 🎬 #instagram #shorts",
-      "views": 63,
-      "views_per_day": 60.119,
-      "engagement": 0.0159
+      "views": 106,
+      "views_per_day": 76.751,
+      "engagement": 0.0094
+    },
+    {
+      "id": "JKi-mkjUcVU",
+      "title": "Como usar duas contas no mesmo Instagram 📱 #instagram #shorts",
+      "views": 109,
+      "views_per_day": 67.616,
+      "engagement": 0.0
     },
     {
       "id": "Nnm3eSKcF1g",
       "title": "Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts",
-      "views": 70,
-      "views_per_day": 51.723,
-      "engagement": 0.0143
+      "views": 76,
+      "views_per_day": 45.063,
+      "engagement": 0.0132
     },
     {
       "id": "d6ETE8X3f68",
       "title": "O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts",
-      "views": 475,
-      "views_per_day": 42.701,
-      "engagement": 0.0126
+      "views": 485,
+      "views_per_day": 42.332,
+      "engagement": 0.0124
     },
     {
       "id": "jmxH8znvGm4",
       "title": "Como ver os posts que você curtiu no Instagram 🧩 #instagram #shorts",
-      "views": 30,
-      "views_per_day": 24.061,
-      "engagement": 0.0
-    },
-    {
-      "id": "Zge1GbRK_tk",
-      "title": "Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts",
-      "views": 29,
-      "views_per_day": 20.521,
-      "engagement": 0.0
-    },
-    {
-      "id": "Sd2-spxE6jc",
-      "title": "Como anunciar loja de roupas no Instagram 📱 #instagram #shorts",
-      "views": 24,
-      "views_per_day": 20.049,
+      "views": 32,
+      "views_per_day": 20.253,
       "engagement": 0.0
     },
     {
       "id": "_gjSBVjAupY",
       "title": "O código do Instagram não chega? 📱 #instagram #shorts",
       "views": 207,
-      "views_per_day": 20.036,
+      "views_per_day": 19.41,
       "engagement": 0.0048
+    },
+    {
+      "id": "Sd2-spxE6jc",
+      "title": "Como anunciar loja de roupas no Instagram 📱 #instagram #shorts",
+      "views": 28,
+      "views_per_day": 18.298,
+      "engagement": 0.0
     },
     {
       "id": "KVnKdnBVZGs",
       "title": "Será que te bloquearam? 📱 #instagram #shorts",
-      "views": 81,
-      "views_per_day": 18.302,
+      "views": 85,
+      "views_per_day": 17.861,
+      "engagement": 0.0
+    },
+    {
+      "id": "Zge1GbRK_tk",
+      "title": "Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts",
+      "views": 31,
+      "views_per_day": 17.752,
       "engagement": 0.0
     },
     {
       "id": "WaTAT6KyGh0",
       "title": "Não aparece pra repostar o Story? 🎬 #instagram #shorts",
-      "views": 51,
-      "views_per_day": 17.078,
+      "views": 53,
+      "views_per_day": 15.966,
       "engagement": 0.0
     }
   ],
@@ -307,30 +307,13 @@
   ],
   "recommendations": [
     "Títulos curtos (≤70) estão trazendo mais visualizações por dia.",
-    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): audio, adicionar, ter, direct, conversas, abre, voce, criar, esta, seguir.",
-    "Termos abaixo da média (perdem prioridade): crescer, marketing, digital, muse, vender, feed, recuperar, porque.",
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): audio, abre, adicionar, ter, esta, conversas, direct, voce, iphone, seguir.",
+    "Termos abaixo da média (perdem prioridade): crescer, digital, marketing, muse, vender, feed, recuperar, porque.",
     "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 14h, 19h, 12h."
   ],
-  "median_views_per_day": 1.905,
-  "mean_views_per_day": 4.898,
+  "median_views_per_day": 1.883,
+  "mean_views_per_day": 4.826,
   "schedule_plans": {
-    "2026-12-13": {
-      "videos": [
-        "13:45",
-        "18:30"
-      ],
-      "shorts": [
-        "08:00",
-        "09:00",
-        "11:45",
-        "15:00",
-        "17:00",
-        "17:45",
-        "19:15",
-        "20:15",
-        "21:00"
-      ]
-    },
     "2026-12-14": {
       "videos": [
         "14:15",
@@ -354,20 +337,36 @@
     "2026-12-15": {
       "videos": [
         "14:30",
-        "19:00"
+        "19:45"
       ],
       "shorts": [
-        "09:00",
-        "11:15",
-        "12:15",
-        "13:00",
-        "13:45",
-        "15:30",
-        "17:00",
-        "18:15",
-        "19:45",
-        "21:00",
+        "08:30",
+        "10:15",
+        "11:00",
+        "12:00",
+        "13:15",
+        "15:45",
+        "16:45",
+        "18:30",
+        "21:15",
         "22:15"
+      ]
+    },
+    "2026-12-16": {
+      "videos": [
+        "12:15",
+        "19:15"
+      ],
+      "shorts": [
+        "07:30",
+        "09:30",
+        "10:15",
+        "11:30",
+        "14:00",
+        "16:00",
+        "18:30",
+        "20:15",
+        "22:00"
       ]
     }
   },
@@ -403,6 +402,14 @@
       "posts": 15,
       "age_days": 2,
       "measured_on": "2026-12-13"
+    },
+    "2026-12-12": {
+      "shorts": 11,
+      "videos": 2,
+      "views": 451,
+      "posts": 13,
+      "age_days": 2,
+      "measured_on": "2026-12-14"
     }
   }
 }
