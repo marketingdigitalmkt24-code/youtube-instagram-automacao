@@ -1,30 +1,30 @@
 # Relatório de SEO — instagram
 
-Gerado em 2026-12-13T08:00:24+00:00 · 160 vídeos públicos analisados
+Gerado em 2026-12-14T00:05:09+00:00 · 173 vídeos públicos analisados
 
-- Média: 4.025 visualizações/dia por vídeo (mediana 1.942)
+- Média: 4.898 visualizações/dia por vídeo (mediana 1.905)
 
 ## Recomendações aplicadas automaticamente
 
 - Títulos curtos (≤70) estão trazendo mais visualizações por dia.
-- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): seguir, voce, abre, quando, entra, audio, abrindo, comentar, resolver, consigo.
-- Termos abaixo da média (perdem prioridade): vender, feed, automatica, nome, organizar, tirar, usar, posts.
-- Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 18h, 07h, 14h.
+- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): audio, adicionar, ter, direct, conversas, abre, voce, criar, esta, seguir.
+- Termos abaixo da média (perdem prioridade): crescer, marketing, digital, muse, vender, feed, recuperar, porque.
+- Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 14h, 19h, 12h.
 
 ## Melhores vídeos
 
 | Vídeo | Views | Views/dia |
 |---|---|---|
-| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 465 | 44.481 |
-| [Como coloca link na bio? 📱 #instagram #shorts](https://youtu.be/gURCb_K8ztg) | 30 | 23.909 |
-| [Seu Instagram não abre? 📱 #instagram #shorts](https://youtu.be/lZQBJj2ZRao) | 35 | 22.019 |
-| [O código do Instagram não chega? 📱 #instagram #shorts](https://youtu.be/_gjSBVjAupY) | 207 | 21.425 |
-| [Será que te bloquearam? 📱 #instagram #shorts](https://youtu.be/KVnKdnBVZGs) | 79 | 21.034 |
-| [Não acha música brasileira no Instagram? 📱 #instagram #shorts](https://youtu.be/rvcDp-L2RlI) | 30 | 19.945 |
-| [Não aparece pra repostar o Story? 🎬 #instagram #shorts](https://youtu.be/WaTAT6KyGh0) | 45 | 19.427 |
-| [Sua foto fica cortada? 🎬 #instagram #shorts](https://youtu.be/nMmBkB3OYiQ) | 26 | 14.376 |
-| [Quer um perfil mais privado? 📱 #instagram #shorts](https://youtu.be/cvyZ1kV-fxw) | 134 | 14.019 |
-| [Não entra no Instagram pelo PC? 📱 #instagram #shorts](https://youtu.be/j7cSw61j1yc) | 129 | 13.083 |
+| [Como usar duas contas no mesmo Instagram 📱 #instagram #shorts](https://youtu.be/JKi-mkjUcVU) | 78 | 60.991 |
+| [Instagram não posta Stories: como resolver 🎬 #instagram #shorts](https://youtu.be/rx5TSZxiVr8) | 63 | 60.119 |
+| [Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts](https://youtu.be/Nnm3eSKcF1g) | 70 | 51.723 |
+| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 475 | 42.701 |
+| [Como ver os posts que você curtiu no Instagram 🧩 #instagram #shorts](https://youtu.be/jmxH8znvGm4) | 30 | 24.061 |
+| [Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts](https://youtu.be/Zge1GbRK_tk) | 29 | 20.521 |
+| [Como anunciar loja de roupas no Instagram 📱 #instagram #shorts](https://youtu.be/Sd2-spxE6jc) | 24 | 20.049 |
+| [O código do Instagram não chega? 📱 #instagram #shorts](https://youtu.be/_gjSBVjAupY) | 207 | 20.036 |
+| [Será que te bloquearam? 📱 #instagram #shorts](https://youtu.be/KVnKdnBVZGs) | 81 | 18.302 |
+| [Não aparece pra repostar o Story? 🎬 #instagram #shorts](https://youtu.be/WaTAT6KyGh0) | 51 | 17.078 |
 
 ## Vídeos com menor alcance
 
@@ -37,36 +37,36 @@ Gerado em 2026-12-13T08:00:24+00:00 · 160 vídeos públicos analisados
 | [Como usar o Muse para planejar 30 dias de posts | Seguidores Instagram](https://youtu.be/8vrc0vTTMKk) | 0 | 0.0 |
 | [Responde a mesma pergunta toda hora? 💬 #instagram #shorts](https://youtu.be/dqyjL3wW1UE) | 0 | 0.0 |
 | [Sua bio não convence ninguém? 📱 #instagram #shorts](https://youtu.be/kAT1G37puzA) | 0 | 0.0 |
-| [Trava na hora da legenda? 💬 #instagram #shorts](https://youtu.be/Mz-qupcJqZM) | 0 | 0.0 |
 | [Como usar o Muse para escrever uma bio que atrai seguidores | Seguidores Instagram](https://youtu.be/iCoQKjeYSKg) | 0 | 0.0 |
 | [Como usar o Muse para criar legendas e hashtags | Seguidores Instagram](https://youtu.be/DzracFLT-CQ) | 0 | 0.0 |
+| [Como vender como afiliado pelo Instagram | Seguidores Instagram](https://youtu.be/nyai98IcFy4) | 0 | 0.0 |
 
 ## Horários de publicação (Brasília)
 
 - 2026-12-13: vídeos 13:45 18:30 | 9 Shorts 08:00 09:00 11:45 15:00 17:00 17:45 19:15 20:15 21:00
-- 2026-12-14: vídeos 13:30 18:00 | 12 Shorts 07:30 08:15 09:00 11:15 12:00 14:15 15:30 16:45 18:45 20:00 21:45 22:30
-- 2026-12-15: vídeos 13:00 18:00 | 11 Shorts 08:45 11:15 12:00 14:15 15:30 16:45 18:45 19:30 20:30 21:30 22:30
+- 2026-12-14: vídeos 14:15 19:15 | 12 Shorts 07:45 08:45 09:30 10:45 12:00 13:00 15:45 16:45 18:00 20:30 21:15 22:00
+- 2026-12-15: vídeos 14:30 19:00 | 11 Shorts 09:00 11:15 12:15 13:00 13:45 15:30 17:00 18:15 19:45 21:00 22:15
 
 | Hora | Vídeos | Views/dia | Peso |
 |---|---|---|---|
-| 05h | 1 | 0.334 | -0.2 |
-| 06h | 1 | 5.018 | 0.064 |
-| 07h | 4 | 6.674 | 0.584 |
-| 08h | 9 | 4.703 | 0.225 |
-| 09h | 13 | 4.801 | 0.254 |
-| 10h | 9 | 5.131 | 0.35 |
-| 11h | 12 | 4.329 | 0.105 |
-| 12h | 9 | 1.681 | -1.0 |
-| 13h | 12 | 4.447 | 0.144 |
-| 14h | 9 | 5.278 | 0.391 |
-| 15h | 10 | 3.841 | -0.068 |
-| 16h | 9 | 3.253 | -0.307 |
-| 17h | 8 | 3.18 | -0.34 |
-| 18h | 13 | 6.448 | 0.68 |
-| 19h | 10 | 1.731 | -1.0 |
-| 20h | 8 | 1.416 | -1.0 |
-| 21h | 12 | 3.455 | -0.22 |
-| 22h | 11 | 4.184 | 0.056 |
+| 05h | 1 | 0.317 | -0.2 |
+| 06h | 1 | 4.752 | -0.009 |
+| 07h | 5 | 4.915 | 0.005 |
+| 08h | 9 | 4.268 | -0.199 |
+| 09h | 14 | 4.646 | -0.076 |
+| 10h | 10 | 5.41 | 0.143 |
+| 11h | 14 | 5.337 | 0.124 |
+| 12h | 10 | 6.461 | 0.399 |
+| 13h | 13 | 3.761 | -0.381 |
+| 14h | 10 | 10.031 | 1.0 |
+| 15h | 11 | 5.243 | 0.098 |
+| 16h | 10 | 4.355 | -0.169 |
+| 17h | 9 | 3.082 | -0.668 |
+| 18h | 14 | 5.818 | 0.248 |
+| 19h | 11 | 6.892 | 0.493 |
+| 20h | 8 | 1.27 | -1.0 |
+| 21h | 12 | 3.209 | -0.61 |
+| 22h | 11 | 3.338 | -0.553 |
 
 ## Quantidade de posts por dia × visualizações
 
