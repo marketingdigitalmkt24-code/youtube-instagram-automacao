@@ -1,16 +1,18 @@
 name: Instagram — carrossel de fotos com SEO
 
-# 2 carrosséis por dia no feed do Instagram (slots 41 e 42), cada um com um tema real
-# buscado no YouTube. Nunca repete horário nem tema (marcador no arquivo do canal).
+# 2 carrosséis por dia no feed do Instagram (12:17 = slot 41, 19:43 = slot 42), cada um
+# com um tema real buscado no YouTube. O agendamento do GitHub atrasa/adianta, então roda
+# a cada 30 min (11:20–23:50 Brasília) e o script publica o carrossel que já está na hora
+# e ainda não saiu. Nunca repete horário nem tema (marcador no arquivo do canal).
 on:
   schedule:
-    - cron: "17 15 * * *"   # 12:17 Brasília -> slot 41
-    - cron: "43 22 * * *"   # 19:43 Brasília -> slot 42
+    - cron: "20,50 14-23 * * *"
+    - cron: "20,50 0-2 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "41 ou 42"
-        default: "41"
+        description: "41, 42 ou auto"
+        default: "auto"
       date:
         description: "AAAA-MM-DD (vazio = hoje em Brasília)"
         default: ""
@@ -53,13 +55,12 @@ jobs:
           IN_DATE: ${{ github.event.inputs.date }}
           IN_DRY: ${{ github.event.inputs.dry_run }}
         run: |
-          DATE="${IN_DATE:-$(TZ=America/Sao_Paulo date +%F)}"
-          if [ -n "$IN_SLOT" ]; then SLOT="$IN_SLOT"
-          elif [ "$(date -u +%H)" -lt 20 ]; then SLOT=41; else SLOT=42; fi
+          SLOT="${IN_SLOT:-auto}"
           DRY=""
-          if [ "${{ github.event_name }}" = "push" ] || [ "$IN_DRY" = "true" ]; then DRY="--dry-run"; fi
-          echo "Carrossel $DATE slot $SLOT ${DRY:-(publicando)}"
-          python video-automation/affiliate/instagram_carousel.py --date "$DATE" --slot "$SLOT" $DRY --out instagram-carousel
+          if [ "${{ github.event_name }}" = "push" ]; then DRY="--dry-run"; SLOT=41; fi
+          if [ "$IN_DRY" = "true" ]; then DRY="--dry-run"; fi
+          echo "Carrossel ${IN_DATE:-hoje} slot $SLOT ${DRY:-(publicando)}"
+          python video-automation/affiliate/instagram_carousel.py --date "$IN_DATE" --slot "$SLOT" $DRY --out instagram-carousel
       - name: Guardar as fotos geradas
         if: always()
         uses: actions/upload-artifact@v4

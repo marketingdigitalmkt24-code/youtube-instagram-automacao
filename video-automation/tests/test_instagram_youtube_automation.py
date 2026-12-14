@@ -355,6 +355,15 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             "description": "👉 x: https://www.agenciamkt.top/?ig=Youtube\n\nPASSO A PASSO\n1. Abra\n2. Toque\n3. Salve\n"})
         self.assertIn(url, caption)
 
+    def test_carousel_only_posts_after_its_time(self):
+        import instagram_carousel as carousel
+        self.assertIsNone(carousel.due_slot(7, 13))
+        self.assertIsNone(carousel.due_slot(12, 16))
+        self.assertEqual(carousel.due_slot(12, 17), 41)
+        self.assertEqual(carousel.due_slot(19, 42), 41)
+        self.assertEqual(carousel.due_slot(19, 43), 42)
+        self.assertEqual(carousel.due_slot(23, 50), 42)
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {
