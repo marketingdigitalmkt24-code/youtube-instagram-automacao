@@ -438,7 +438,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 d.polygon([(ax - 70, ay), (ax + 70, ay), (ax, ay + 90)], fill=YELLOW)
             if tl > (0.9 if fast else 1.6):
                 frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
-                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=(232, 25, 60))
+                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=DARK)
                 sub = _font(52)
                 sw = d.textbbox((0, 0), button, font=sub)[2]
                 d.text(((W - sw) / 2, 1638), button, font=sub, fill=WHITE)

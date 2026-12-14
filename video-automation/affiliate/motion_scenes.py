@@ -31,11 +31,11 @@ SAFE_BOTTOM = 820
 BG_TOP = (14, 10, 9)  # cores da marca: preto + laranja #FD3F02
 BG_BOTTOM = (40, 16, 8)
 ORANGE = (253, 63, 2)
-TEAL = (56, 196, 210)
-RED = (238, 78, 78)
-GREEN = (78, 205, 130)
+TEAL = (255, 140, 80)  # laranja claro (marca)
+RED = (255, 72, 40)
+GREEN = (253, 63, 2)  # checklist na cor da logo
 WHITE = (246, 248, 252)
-MUTED = (160, 175, 198)
+MUTED = (200, 186, 178)
 CARD = (32, 22, 18)
 CARD_LINE = (92, 52, 36)
 
@@ -163,7 +163,7 @@ def chrome(frame, d, t, dur, chapter: int, label: str, accent, keyword: str):
     d.text((W - 80 - kww, 74), kw, font=kf, fill=mix(BG_TOP, MUTED, alpha))
     # progress across the whole video (4 chapters)
     total = (chapter - 1 + clamp(t / dur)) / 4
-    d.rectangle((0, 0, W, 8), fill=(30, 40, 62))
+    d.rectangle((0, 0, W, 8), fill=(40, 22, 14))
     d.rectangle((0, 0, int(W * total), 8), fill=accent)
 
 
@@ -175,7 +175,7 @@ def particles(d, t, seed):
         r = rnd.uniform(2, 5)
         y = (y0 - sp * t) % SAFE_BOTTOM
         x = x0 + 18 * math.sin(t * 0.8 + x0)
-        d.ellipse((x - r, y - r, x + r, y + r), fill=(90, 110, 150))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(150, 90, 60))
 
 
 # ----------------------------------------------------------------------- scenes
@@ -209,9 +209,9 @@ def scene_hook(frame, d, t, dur, topic):
     # phone mock sliding up with live counters
     pk = ease_out(phase(t, 0.2, 1.0))
     px, py = 1320, int(170 + (1 - pk) * 700)
-    d.rounded_rectangle((px, py, px + 380, py + 640), radius=52, fill=(4, 7, 14), outline=ORANGE, width=6)
-    d.rounded_rectangle((px + 20, py + 26, px + 360, py + 614), radius=36, fill=(28, 38, 62))
-    d.rounded_rectangle((px + 150, py + 40, px + 230, py + 52), radius=6, fill=(10, 14, 24))
+    d.rounded_rectangle((px, py, px + 380, py + 640), radius=52, fill=(8, 6, 5), outline=ORANGE, width=6)
+    d.rounded_rectangle((px + 20, py + 26, px + 360, py + 614), radius=36, fill=(38, 24, 18))
+    d.rounded_rectangle((px + 150, py + 40, px + 230, py + 52), radius=6, fill=(14, 10, 8))
     pulse = 1 + 0.08 * math.sin(t * 5)
     cx, cy, r = px + 190, py + 290, 62 * pulse
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=ORANGE)
@@ -220,9 +220,9 @@ def scene_hook(frame, d, t, dur, topic):
     likes = int(180 * ease_out(phase(t, 1.4, max(dur - 2.5, 1))))
     cf = get_font(30, True)
     d.text((px + 50, py + 450), f"▶  {views:,}".replace(",", "."), font=cf, fill=WHITE)
-    d.text((px + 50, py + 500), f"♥  {likes}", font=cf, fill=(255, 120, 140))
+    d.text((px + 50, py + 500), f"♥  {likes}", font=cf, fill=(255, 255, 255))
     bar = clamp((t % 4) / 4)
-    d.rounded_rectangle((px + 50, py + 570, px + 330, py + 580), radius=5, fill=(60, 72, 98))
+    d.rounded_rectangle((px + 50, py + 570, px + 330, py + 580), radius=5, fill=(96, 56, 38))
     d.rounded_rectangle((px + 50, py + 570, px + 50 + int(280 * bar), py + 580), radius=5, fill=WHITE)
 
 
@@ -291,7 +291,7 @@ def scene_solution(frame, d, t, dur, topic):
         font, lines = fit_lines(d, item, 1500, max_lines, 46, 30, bold=False)
         box_h = max(slot - 22, int(len(lines) * font.size * 1.25) + 30)
         active = start <= t < start + step
-        fill = (30, 46, 74) if active else CARD
+        fill = (70, 30, 14) if active else CARD
         d.rounded_rectangle((x, y, x + 1700, y + box_h), radius=22, fill=fill,
                             outline=GREEN if active else CARD_LINE, width=3)
         bx, by = x + 30, y + box_h // 2 - 28
@@ -367,7 +367,7 @@ def scene_result(frame, d, t, dur, topic):
         if 270 * k < 40:
             continue
         d.rounded_rectangle((x, yy, x + int(270 * k), yy + 70), radius=18,
-                            fill=(34, 56, 84) if active else CARD, outline=TEAL, width=3)
+                            fill=(70, 30, 14) if active else CARD, outline=TEAL, width=3)
         if k > 0.8:
             d.text((x + 26, yy + 18), label, font=get_font(30, True), fill=WHITE)
     # CTA pill
@@ -395,7 +395,7 @@ def render_scene(index: int, topic: dict, duration: float, output: Path) -> None
     label, accent, painter = SCENES[index]
     keyword = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram")
     bg = make_background()
-    glows = [Glow(accent, 420), Glow((70, 90, 200), 360)]
+    glows = [Glow(accent, 420), Glow((120, 30, 0), 360)]
     frames = max(int(round(duration * FPS)), FPS * 2)
     output.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
