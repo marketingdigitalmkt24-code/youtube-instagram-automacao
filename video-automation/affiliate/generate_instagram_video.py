@@ -61,8 +61,24 @@ def _stable_angle(content_id: str, uses: int) -> int:
     return (base + uses) % len(ANGLES)
 
 
+def viral_affinity(topic: dict, viral_terms: dict | None) -> int:
+    """0–3: quanto o tema se parece com os vídeos do canal que passaram de 2× a mediana.
+
+    Usa os termos de `viral_terms` (seo_performance_review.viral_detection) no
+    título/problema do tema. Em faixas inteiras para a rotação continuar valendo
+    entre temas parecidos (nunca repete tema: só muda a ordem dos inéditos).
+    """
+    if not viral_terms:
+        return 0
+    from youtube_agent_research import terms as _terms
+    text = " ".join(str(topic.get(k, "")) for k in ("subject", "search_keyword", "keyword", "problem"))
+    score = sum(float(viral_terms.get(t, 0)) for t in set(_terms(text)))
+    return 3 if score >= 4 else 2 if score >= 2 else 1 if score >= 0.75 else 0
+
+
 def select_topic(run_date: str, slot: int, topics: list[dict],
-                 history: dict[str, list[str]] | None = None) -> tuple[dict, int, str]:
+                 history: dict[str, list[str]] | None = None,
+                 viral_terms: dict | None = None) -> tuple[dict, int, str]:
     """Pick a topic that is new to the channel and from a lesson family not aired recently.
 
     Order of preference:
@@ -130,8 +146,10 @@ def select_topic(run_date: str, slot: int, topics: list[dict],
         fresh = [(r, t) for r, t in pool if not by_id.get(t["id"])]
         rested = [(r, t) for r, t in fresh
                   if days_since(family_last.get(topic_family_id(t["id"]))) >= FAMILY_COOLDOWN_DAYS]
-        # Temas em alta (trending) saem antes dos outros inéditos.
+        # Temas em alta (trending) saem antes dos outros inéditos; depois, os
+        # parecidos com os virais do próprio canal (≥2× a mediana de views/dia).
         chosen = pick(rested, lambda rt: (rt[0], not rt[1].get("trending"),
+                                          -viral_affinity(rt[1], viral_terms),
                                           family_last.get(topic_family_id(rt[1]["id"]), ""), rotation(rt[1])))
         if chosen:
             return chosen
@@ -1287,7 +1305,11 @@ def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
     # Shorts têm histórico próprio: o mesmo tema pode virar um vídeo longo e um Short.
     history = content_history("instagram", kind)
-    topic, angle, content_id = select_topic(args.date, slot, topics, history=history)
+    viral_terms = (load_learnings("instagram") or {}).get("viral_terms") or {}
+    topic, angle, content_id = select_topic(args.date, slot, topics, history=history,
+                                            viral_terms=viral_terms)
+    if viral_affinity(topic, viral_terms):
+        print(f"TOPIC_VIRAL_AFFINITY: {viral_affinity(topic, viral_terms)} (parecido com vídeos virais do canal)")
     research = research_keyword(seo_title_core(topic)[1], "instagram")
     narration, title, description, tags = build_copy(topic, angle, research=research)
     offer_category, offer_line, _ = get_offer_for_topic(topic)
