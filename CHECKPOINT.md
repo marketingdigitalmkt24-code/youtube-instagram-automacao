@@ -35,8 +35,16 @@ prioridade: alcance de gente nova → atenção → retenção → compartilhame
 - `python -m unittest test_youtube_seo_skill test_publication_monitor` → OK.
 - Todos os testes de temas/Shorts/ganchos de `test_instagram_youtube_automation` (rodados da raiz
   do repositório, um a um) → OK.
-- Pendente de confirmação em produção: primeira execução do `seo-review.yml` na `main` depois do
-  merge (ver se aparece `SEO_AUDIENCE:` ou `SEO_AUDIENCE_SKIPPED` e `SEO_VIRAL:` no log).
+- Produção: PR #60 mesclado; `seo-review.yml` rodado na `main` em 14/12/2026 → sucesso
+  (`SEO_AUDIENCE` e `SEO_VIRAL` no log, 181 vídeos).
+
+## Resultado real da 1ª medição (14/12/2026, últimos 28 dias)
+- 4.118 views, **99,9% de não inscritos** (meta interna de 90% já atingida — o canal quase não tem
+  inscritos, então o próximo foco é converter esse público novo em inscritos/visitas ao site).
+- Fontes: **busca do YouTube 71%**, feed de Shorts 27%, página do canal 1%, links externos 0,5%.
+  → A busca é o motor do canal: título = frase de busca real (já feito nos Shorts) está certo.
+- 20 vídeos acima de 2× a mediana; os maiores (22–80×) são todos Shorts de "X não funciona:
+  como resolver" (link não abre, Stories não posta, notificações não chegam, não deixa seguir).
 
 ## Métricas disponíveis × indisponíveis
 - Disponíveis: views/likes/comentários por vídeo (Data API), views por inscrito/não inscrito e
@@ -47,7 +55,8 @@ prioridade: alcance de gente nova → atenção → retenção → compartilhame
   do painel do site com os UTMs).
 
 ## Próximas tarefas (em ordem)
-1. Confirmar o primeiro `seo-review` pós-merge e o % de não inscritos real.
+1. Converter o público novo: medir inscritos ganhos e cliques no link (Analytics
+   `subscribersGained` por vídeo) e comparar fechamentos.
 2. Retenção por vídeo (`averageViewPercentage`, `averageViewDuration` por `video`) no seo-review →
    comparar Shorts de ~10 s por estilo de abertura.
 3. Insights do Instagram/Facebook (alcance de não seguidores, compartilhamentos, salvamentos) se o
