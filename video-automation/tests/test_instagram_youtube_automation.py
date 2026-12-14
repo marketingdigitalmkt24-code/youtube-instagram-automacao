@@ -364,6 +364,29 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertEqual(carousel.due_slot(19, 43), 42)
         self.assertEqual(carousel.due_slot(23, 50), 42)
 
+    def test_short_hook_styles_are_tested_then_best_wins(self):
+        import os
+        import shorts_native as sn
+        os.environ.pop("INSTAGRAM_HOOK_STYLE", None)
+        picks = {sn.choose_hook_style(f"2026-12-15-{i}") for i in range(40)}
+        self.assertEqual(picks, set(sn.HOOK_STYLES))  # sem dados: testa todos
+        stats = {"pergunta": {"videos": 9, "views_per_day": 2.0}, "alerta": {"videos": 9, "views_per_day": 6.0},
+                 "segredo": {"videos": 9, "views_per_day": 3.0}}
+        picks = [sn.choose_hook_style(f"2026-12-20-{i}", stats) for i in range(100)]
+        self.assertGreater(picks.count("alerta"), 60)  # o melhor ganha a maioria
+        topic = {"id": "real-acao-bloqueada", "hook_style": "alerta"}
+        segs = sn.segments_for(topic, "youtube", "fast")
+        self.assertTrue(segs[0]["say"].startswith("Atenção! "))
+        self.assertEqual(segs[0]["badge"], "Atenção!")
+        self.assertNotIn("Atenção", segs[0]["show"])
+        # O seo-review reconhece o estilo pela 2ª linha da descrição (mesmos prefixos).
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "seo"))
+        import seo_performance_review as review
+        self.assertEqual(dict(review.HOOK_PREFIXES), {k: v for k, v in sn.HOOK_STYLES.items() if v})
+        self.assertEqual(review.short_hook_style("x #shorts", "link\nAtenção! Seu Reels travou?"), "alerta")
+        self.assertEqual(review.short_hook_style("x #shorts", "link\nSeu Reels travou?"), "pergunta")
+        self.assertIsNone(review.short_hook_style("x | Seguidores Instagram", "link\nAtenção!"))
+
     def test_instagram_reel_caption_points_to_bio_and_keeps_disclaimer(self):
         import upload_instagram
         meta = {

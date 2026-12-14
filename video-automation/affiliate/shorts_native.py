@@ -88,6 +88,47 @@ def script_for(topic: dict) -> tuple[str, list[str]]:
     return hook, steps[:3]
 
 
+# Estilos de abertura (teste A/B para viralizar; o título de SEO não muda). O prefixo é
+# falado e aparece num selo acima do gancho; a 2ª linha da descrição também começa com
+# ele, e é por ela que o seo-review mede qual estilo traz mais views/dia.
+HOOK_STYLES = {
+    "pergunta": "",
+    "alerta": "Atenção!",
+    "segredo": "Pouca gente sabe disso!",
+}
+HOOK_EXPLORE = float(os.getenv("INSTAGRAM_HOOK_EXPLORE", "0.3"))
+HOOK_MIN_VIDEOS = 5
+
+
+def choose_hook_style(seed: str, stats: dict | None = None) -> str:
+    """Estilo de abertura do Short: testa todos e depois favorece o que traz mais views/dia."""
+    forced = os.getenv("INSTAGRAM_HOOK_STYLE", "").strip().lower()
+    if forced in HOOK_STYLES:
+        return forced
+    import random
+    rng = random.Random(f"hook-{seed}")
+    stats = stats or {}
+    styles = list(HOOK_STYLES)
+    untested = [s for s in styles if int((stats.get(s) or {}).get("videos", 0)) < HOOK_MIN_VIDEOS]
+    if untested or rng.random() < HOOK_EXPLORE:
+        return rng.choice(untested or styles)
+    return max(styles, key=lambda s: float(stats[s].get("views_per_day", 0)))
+
+
+def styled_hook(topic: dict, hook: str) -> str:
+    prefix = HOOK_STYLES.get(str(topic.get("hook_style", "pergunta")), "")
+    return f"{prefix} {hook}".strip()
+
+
+def hook_style_of(text: str) -> str:
+    """Estilo a partir da frase de abertura (usado na análise das descrições)."""
+    text = str(text).strip()
+    for style, prefix in HOOK_STYLES.items():
+        if prefix and text.startswith(prefix):
+            return style
+    return "pergunta"
+
+
 CTA_SAY = {
     # YouTube: link em Short não é clicável -> visitar o canal e acessar o link do site.
     "youtube": ("Quer um impulso pra conquistar mais seguidores no Instagram? "
@@ -126,8 +167,9 @@ def segments_for(topic: dict, platform: str = "youtube", mode: str | None = None
     hook, steps = script_for(topic)
     if (mode or short_mode()) == "fast":
         joined = ", ".join(steps[:-1]) + (" e " if len(steps) > 1 else "") + steps[-1]
+        badge = HOOK_STYLES.get(str(topic.get("hook_style", "pergunta")), "")
         return [
-            {"kind": "hook", "say": hook, "show": hook},
+            {"kind": "hook", "say": styled_hook(topic, hook), "show": hook, "badge": badge},
             {"kind": "steps", "say": f"{joined}.", "show": steps},  # "FAZ ASSIM" só na tela
             {"kind": "cta", "say": FAST_CTA_SAY[platform], "show": CTA_SHOW.get(platform, "QUER MAIS SEGUIDORES?"),
              "note": DISCLAIMER},
@@ -322,6 +364,12 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
         if seg["kind"] == "hook":
             wobble = int(10 * math.sin(t * 7)) if tl > 0.3 else 0
             frame.alpha_composite(shown, ((W - shown.width) // 2, 330 - (shown.height - block.height) // 2))
+            if seg.get("badge"):  # selo do estilo de abertura (ATENÇÃO! / POUCA GENTE SABE DISSO!)
+                bf = _font(50)
+                label = seg["badge"].upper()
+                bw = d.textbbox((0, 0), label, font=bf)[2]
+                d.rounded_rectangle(((W - bw) // 2 - 36, 200, (W + bw) // 2 + 36, 290), radius=45, fill=accent)
+                d.text(((W - bw) / 2, 212), label, font=bf, fill=WHITE)
             ph = _phone(0.0, 1, accent).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
             ph = ph.resize((int(ph.width * 0.82), int(ph.height * 0.82)))
             frame.alpha_composite(ph, ((W - ph.width) // 2, 330 + block.height + 40))

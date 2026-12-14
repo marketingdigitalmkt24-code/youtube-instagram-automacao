@@ -1298,8 +1298,12 @@ def main():
                       "followers": "pacotes de seguidores para Instagram"}[offer_category]
         if native:
             from shorts import native_short_copy
-            from shorts_native import narration_text, script_for, segments_for
+            from shorts_native import choose_hook_style, narration_text, script_for, segments_for, styled_hook
+            stats = (load_learnings("instagram") or {}).get("short_hook_styles") or {}
+            topic = dict(topic, hook_style=choose_hook_style(f"{args.date}-{slot}", stats))
+            print(f"INSTAGRAM_HOOK_STYLE: {topic['hook_style']}")
             hook, steps = script_for(topic)
+            hook = styled_hook(topic, hook)
             narration = narration_text(segments_for(topic))
             title, description, tags = native_short_copy(topic, hook, steps, title, tags, offer_line, offer_name)
         else:
@@ -1339,7 +1343,8 @@ def main():
             "topic": topic["keyword"], "angle": ANGLES[angle],
             "search_keyword": topic.get("search_keyword") or topic["keyword"],
             "primary_keyword": topic.get("search_keyword") or topic["keyword"],
-            "spoken_keyword": info["hook"], "script_topic": topic["subject"],
+            "spoken_keyword": info["hook"], "hook_style": topic.get("hook_style", "pergunta"),
+            "script_topic": topic["subject"],
             "script_problem": topic["problem"], "script_tip": topic["tip"],
             "script_relevance_validated": True, "title_format": "gancho_short",
             "thumbnail_hook": topic.get("thumbnail_hook", topic["subject"]),
