@@ -26,10 +26,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 FONT = Path(__file__).resolve().parent / "fonts" / "Poppins-Bold.ttf"
-YELLOW, WHITE, DARK = (255, 221, 0), (255, 255, 255), (18, 12, 30)
-PINK, ORANGE, GREEN = (232, 25, 90), (255, 120, 40), (40, 210, 120)
-PALETTES = [((88, 24, 140), (232, 25, 90)), ((20, 40, 120), (130, 30, 160)),
-            ((150, 20, 70), (255, 110, 40)), ((15, 70, 110), (110, 30, 150))]
+# Cores da marca (logo da Agência MKT, 14/12/2026): laranja #FD3F02, branco e preto.
+# Texto branco com contorno preto (como o "MKT" da logo); destaques em preto.
+BRAND = (253, 63, 2)
+YELLOW, WHITE, DARK = (255, 255, 255), (255, 255, 255), (12, 10, 10)  # YELLOW = cor de destaque
+PINK, ORANGE, GREEN = DARK, (30, 22, 20), DARK
+PALETTES = [((253, 63, 2), (196, 36, 0)), ((255, 96, 28), (214, 44, 0)),
+            ((236, 52, 0), (122, 24, 0)), ((253, 63, 2), (48, 20, 12))]
+LOGO = Path(__file__).resolve().parent / "brand" / "logo-agencia-mkt.png"
+LOOP_TAIL = 0.45  # s: o final volta suavemente para a 1ª imagem (o vídeo emenda no começo)
 GAP = 0.18  # pausa entre trechos (s)
 
 
@@ -311,7 +316,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
            platform: str = "youtube") -> float:
     total = sum(durations)
     palette = PALETTES[sum(map(ord, str(topic.get("id", "")))) % len(PALETTES)]
-    accent = PINK if palette[1] != PINK else ORANGE
+    accent = DARK
+    logo = Image.open(LOGO).convert("RGBA").resize((112, 112), Image.LANCZOS) if LOGO.is_file() else None
     starts = [sum(durations[:i]) for i in range(len(durations))]
     blocks = []
     for seg in segs:
@@ -345,7 +351,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(output)]
+           "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", f"{total + LOOP_TAIL:.3f}",
+           "-movflags", "+faststart", str(output)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     frames = int(math.ceil(total * FPS))
     for f in range(frames):
@@ -370,7 +377,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 bw = d.textbbox((0, 0), label, font=bf)[2]
                 d.rounded_rectangle(((W - bw) // 2 - 36, 200, (W + bw) // 2 + 36, 290), radius=45, fill=accent)
                 d.text(((W - bw) / 2, 212), label, font=bf, fill=WHITE)
-            ph = _phone(0.0, 1, accent).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
+            ph = _phone(0.0, 1, BRAND).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
             ph = ph.resize((int(ph.width * 0.82), int(ph.height * 0.82)))
             frame.alpha_composite(ph, ((W - ph.width) // 2, 330 + block.height + 40))
         elif seg["kind"] == "step":
@@ -384,7 +391,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
             d.text((cx - (nw[2] - nw[0]) / 2 - nw[0], cy - (nw[3] - nw[1]) / 2 - nw[1]), str(n), font=num, fill=WHITE)
             frame.alpha_composite(shown, ((W - shown.width) // 2, 430))
             pulse = 0.5 + 0.5 * math.sin(t * 6)
-            ph = _phone(pulse, n, accent)
+            ph = _phone(pulse, n, BRAND)
             ph = ph.resize((int(ph.width * 0.86), int(ph.height * 0.86)))
             slide = int(max(0.0, 1 - tl / 0.35) * 500)
             frame.alpha_composite(ph, ((W - ph.width) // 2, 470 + block.height + slide))
@@ -420,8 +427,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 s = _pop(appear)
                 bw, bh = int(640 * s), int(120 * s)
                 x0, y0 = (W - bw) // 2, 300 + block.height + 60 + k * 165
-                d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=60, fill=(255, 255, 255), outline=YELLOW, width=6)
-                d.text((x0 + 40, y0 + bh // 2 - 34), "+", font=_font(int(64 * s)), fill=accent)
+                d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=60, fill=(255, 255, 255), outline=DARK, width=6)
+                d.text((x0 + 40, y0 + bh // 2 - 34), "+", font=_font(int(64 * s)), fill=BRAND)
                 p = pill.resize((max(1, int(pill.width * s)), max(1, int(pill.height * s))))
                 frame.alpha_composite(p, (x0 + (bw - p.width) // 2 + 20, y0 + (bh - p.height) // 2))
             if tl > (0.5 if fast else 1.0):
@@ -431,18 +438,27 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 d.polygon([(ax - 70, ay), (ax + 70, ay), (ax, ay + 90)], fill=YELLOW)
             if tl > (0.9 if fast else 1.6):
                 frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
-                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=(232, 25, 60))
+                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=DARK)
                 sub = _font(52)
                 sw = d.textbbox((0, 0), button, font=sub)[2]
                 d.text(((W - sw) / 2, 1638), button, font=sub, fill=WHITE)
-        proc.stdin.write(frame.convert("RGB").tobytes())
+        if logo is not None:  # logo da marca no canto superior direito
+            frame.alpha_composite(logo, (W - logo.width - 46, 92))
+        last = frame.convert("RGB")
+        if f == 0:
+            first = last.copy()
+        proc.stdin.write(last.tobytes())
+    # Final emendado no começo: funde a última imagem com a primeira (loop sem corte).
+    tail = int(round(LOOP_TAIL * FPS))
+    for k in range(tail):
+        proc.stdin.write(Image.blend(last, first, (k + 1) / tail).tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("FFmpeg falhou ao montar o Short nativo.")
     if not output.is_file() or output.stat().st_size < 150_000:
         raise RuntimeError("MP4 do Short nativo ausente ou pequeno demais.")
     print(f"INSTAGRAM_NATIVE_SHORT_RENDERED: {output.name} {W}x{H} {total:.1f}s {len(segs)} trechos")
-    return total
+    return total + LOOP_TAIL
 
 
 def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path,
