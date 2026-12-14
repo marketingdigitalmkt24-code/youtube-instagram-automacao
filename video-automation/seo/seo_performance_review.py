@@ -45,7 +45,16 @@ SAO_PAULO = ZoneInfo("America/Sao_Paulo")
 HOUR_MAX_AGE_DAYS = 30  # só vídeos recentes: o efeito do horário some com o tempo
 
 API = "https://www.googleapis.com/youtube/v3"
+ANALYTICS_API = "https://youtubeanalytics.googleapis.com/v2/reports"
 MIN_AGE_DAYS = 1.0
+
+# Detecção viral: vídeo com views/dia >= VIRAL_MULTIPLIER × mediana do canal
+# (e um mínimo absoluto de views, para 3 views num vídeo de 1 dia não contar).
+VIRAL_MULTIPLIER = 2.0
+VIRAL_STRONG_MULTIPLIER = 5.0
+VIRAL_MIN_VIEWS = 20
+# Metas internas de audiência nova (não garantias): % de views de não inscritos.
+NEW_AUDIENCE_GOALS = (70, 80, 90)
 
 
 def access_token(refresh_env: str) -> str:
@@ -122,6 +131,7 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
     result = {"channel": channel, "generated_at": now.isoformat(timespec="seconds"),
               "videos_analyzed": len(rows), "boost_terms": {}, "weak_terms": {},
               "hook_scores": {}, "short_hook_styles": {}, "hour_scores": {}, "hour_stats": {},
+              "viral_videos": [], "viral_terms": {},
               "top_videos": [], "low_videos": [], "recommendations": []}
     if not rows:
         result["recommendations"].append("Ainda não há vídeos públicos com mais de 1 dia para analisar.")
@@ -164,6 +174,8 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
 
     result["hour_scores"], result["hour_stats"] = hour_scores(rows)
 
+    result["viral_videos"], result["viral_terms"] = viral_detection(rows, result["median_views_per_day"])
+
     ordered = sorted(rows, key=lambda r: -r["views_per_day"])
     keep = ("id", "title", "views", "views_per_day", "engagement")
     result["top_videos"] = [{k: r[k] for k in keep} for r in ordered[:10]]
@@ -193,11 +205,97 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
     if best_hours:
         recs.append("Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): "
                     + ", ".join(f"{int(h):02d}h" for h in best_hours) + ".")
+    if result["viral_videos"]:
+        recs.append(f"{len(result['viral_videos'])} vídeos acima de {VIRAL_MULTIPLIER:g}× a mediana "
+                    "(candidatos a viral); temas com estes termos saem antes: "
+                    + ", ".join(list(result["viral_terms"])[:8]) + ".")
     zero = sum(1 for r in rows if r["views"] == 0)
     if zero >= max(3, len(rows) // 3):
         recs.append(f"{zero} vídeos estão sem visualizações: revise se as palavras-chave têm busca "
                     "real e se as thumbnails estão chamativas.")
     return result
+
+
+def viral_detection(rows: list[dict], median: float) -> tuple[list[dict], dict]:
+    """Vídeos acima de 2× a mediana de views/dia e os termos que eles têm em comum (função pura).
+
+    O peso do termo soma log2(múltiplo da mediana) de cada vídeo viral que o
+    contém, encolhido quando o termo também aparece em muitos vídeos comuns
+    (termo genérico como "instagram" não ganha nada).
+    """
+    floor = max(median, 0.5)
+    viral = []
+    for r in rows:
+        ratio = r["views_per_day"] / floor
+        if ratio >= VIRAL_MULTIPLIER and r["views"] >= VIRAL_MIN_VIEWS:
+            viral.append({"id": r["id"], "title": r["title"], "views": r["views"],
+                          "views_per_day": r["views_per_day"], "x_median": round(ratio, 1),
+                          "level": "forte" if ratio >= VIRAL_STRONG_MULTIPLIER else "acima",
+                          "short": "#shorts" in r["title"].lower()})
+    viral.sort(key=lambda v: -v["x_median"])
+    if not viral:
+        return [], {}
+    viral_ids = {v["id"] for v in viral}
+    seen_all: dict[str, int] = {}
+    for r in rows:
+        for t in set(terms(r["title"])):
+            seen_all[t] = seen_all.get(t, 0) + 1
+    weights: dict[str, float] = {}
+    for v in viral:
+        for t in set(terms(v["title"])):
+            weights[t] = weights.get(t, 0.0) + math.log2(v["x_median"])
+    out = {}
+    for t, w in weights.items():
+        share = seen_all.get(t, 1) / len(rows)
+        if share > 0.5 or t in {"shorts", "instagram"}:
+            continue
+        hits = sum(1 for r in rows if r["id"] in viral_ids and t in terms(r["title"]))
+        out[t] = round(w * min(1.0, hits / max(seen_all.get(t, 1), 1) * 2), 3)
+    out = dict(sorted(((t, w) for t, w in out.items() if w >= 0.5), key=lambda kv: -kv[1])[:30])
+    return viral[:20], out
+
+
+def fetch_audience(token: str, now: datetime | None = None, days: int = 28) -> dict:
+    """Audiência nova pelo YouTube Analytics (escopo yt-analytics.readonly).
+
+    Views de inscritos × não inscritos e de onde vieram (Shorts, busca,
+    sugeridos, página inicial...). Só leitura; qualquer erro → {} (não quebra a revisão).
+    """
+    now = now or datetime.now(timezone.utc)
+    end = now.astimezone(SAO_PAULO).date()
+    start = end.fromordinal(end.toordinal() - days)
+    headers = {"Authorization": f"Bearer {token}"}
+    base = {"ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat()}
+
+    def report(**params) -> list[list]:
+        response = requests.get(ANALYTICS_API, params={**base, **params}, headers=headers, timeout=20)
+        response.raise_for_status()
+        return response.json().get("rows") or []
+
+    try:
+        subscribed = {str(k): int(v) for k, v in report(metrics="views", dimensions="subscribedStatus")}
+        sources = {str(k): int(v) for k, v in report(metrics="views", dimensions="insightTrafficSourceType",
+                                                     sort="-views")}
+    except Exception as exc:  # token sem escopo, cota, API desligada...
+        print(f"::warning::SEO_AUDIENCE_SKIPPED: {type(exc).__name__}: {exc}")
+        return {}
+    return audience_summary(subscribed, sources, start.isoformat(), end.isoformat())
+
+
+def audience_summary(subscribed: dict, sources: dict, start: str, end: str) -> dict:
+    """Função pura: % de views de não inscritos e principais fontes de tráfego."""
+    total = sum(subscribed.values())
+    if not total:
+        return {}
+    new = int(subscribed.get("UNSUBSCRIBED", 0))
+    pct = round(100 * new / total, 1)
+    reached = [g for g in NEW_AUDIENCE_GOALS if pct >= g]
+    all_sources = sum(sources.values()) or 1
+    return {"period": f"{start}..{end}", "views": total, "non_subscriber_views": new,
+            "non_subscriber_pct": pct, "goal_reached": max(reached) if reached else None,
+            "next_goal": next((g for g in NEW_AUDIENCE_GOALS if pct < g), None),
+            "traffic_sources": {k: {"views": v, "pct": round(100 * v / all_sources, 1)}
+                                for k, v in sorted(sources.items(), key=lambda kv: -kv[1])[:8]}}
 
 
 def update_volume_log(videos: list[dict], log: dict, now: datetime | None = None) -> dict:
@@ -286,12 +384,33 @@ def report_markdown(data: dict) -> str:
     if data.get("mean_views_per_day") is not None:
         lines += [f"- Média: {data['mean_views_per_day']} visualizações/dia por vídeo "
                   f"(mediana {data.get('median_views_per_day')})", ""]
+    audience = data.get("audience") or {}
+    if audience:
+        goal = audience.get("goal_reached")
+        lines += ["## Audiência nova (YouTube Analytics)", "",
+                  f"- Período {audience['period']}: {audience['views']} views, "
+                  f"**{audience['non_subscriber_pct']}% de não inscritos** "
+                  f"({audience['non_subscriber_views']} views).",
+                  f"- Meta interna: {'atingida a de ' + str(goal) + '%' if goal else 'abaixo de 70%'}"
+                  + (f"; próxima: {audience['next_goal']}%." if audience.get("next_goal") else ".")
+                  + " (metas internas, não garantia de desempenho)", "",
+                  "| Fonte de tráfego | Views | % |", "|---|---|---|"]
+        lines += [f"| {k} | {v['views']} | {v['pct']} |" for k, v in audience["traffic_sources"].items()]
+        lines += [""]
     lines += ["## Recomendações aplicadas automaticamente", ""]
     lines += [f"- {r}" for r in data["recommendations"]] or ["- Nenhuma ainda."]
     for key, label in (("top_videos", "Melhores vídeos"), ("low_videos", "Vídeos com menor alcance")):
         lines += ["", f"## {label}", "", "| Vídeo | Views | Views/dia |", "|---|---|---|"]
         lines += [f"| [{v['title']}](https://youtu.be/{v['id']}) | {v['views']} | {v['views_per_day']} |"
                   for v in data[key]]
+    if data.get("viral_videos"):
+        lines += ["", f"## Candidatos a viral (≥{VIRAL_MULTIPLIER:g}× a mediana de views/dia)", "",
+                  "| Vídeo | Views | × mediana | Nível |", "|---|---|---|---|"]
+        lines += [f"| [{v['title']}](https://youtu.be/{v['id']}) | {v['views']} | {v['x_median']} | {v['level']} |"
+                  for v in data["viral_videos"]]
+        if data.get("viral_terms"):
+            lines += ["", "Termos dos virais (temas inéditos com eles são escolhidos antes): "
+                      + ", ".join(f"{t} ({w})" for t, w in list(data["viral_terms"].items())[:12]) + "."]
     plans = data.get("schedule_plans") or {}
     if plans:
         lines += ["", "## Horários de publicação (Brasília)", ""]
@@ -319,6 +438,7 @@ def main(argv=None) -> int:
         token = access_token(config["refresh_token_env"])
         videos = fetch_videos(token, config["channel_id"])
         data = summarize(videos, args.channel)
+        data["audience"] = fetch_audience(token)
         previous = dict(previous)
         previous["volume_log"] = update_volume_log(videos, previous.get("volume_log", {}))
     except Exception as exc:  # sem YouTube: horários seguem com o último aprendizado
@@ -347,6 +467,11 @@ def main(argv=None) -> int:
     (out / f"learnings-{args.channel}.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / f"RELATORIO-SEO-{args.channel}.md").write_text(report_markdown(data), encoding="utf-8")
+    if data.get("audience"):
+        a = data["audience"]
+        print(f"SEO_AUDIENCE: {a['non_subscriber_pct']}% views de não inscritos ({a['period']})")
+    for v in data.get("viral_videos", [])[:5]:
+        print(f"SEO_VIRAL: {v['x_median']}× mediana | {v['title']}")
     print(f"SEO_REVIEW_OK: {data['videos_analyzed']} vídeos | "
           f"boost={len(data['boost_terms'])} | weak={len(data['weak_terms'])}")
     for rec in data["recommendations"]:

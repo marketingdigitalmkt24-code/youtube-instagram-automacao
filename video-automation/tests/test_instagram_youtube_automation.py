@@ -210,6 +210,17 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
             self.assertTrue(title.startswith(topic["subject"].rstrip("?")), title)
         selected, _, _ = instagram.select_topic("2026-12-01", 1, topics, history={})
         self.assertTrue(selected.get("real_problem"))
+        # Termos dos vídeos virais do canal puxam um tema real parecido para a frente.
+        stories = next(t for t in real if "stories" in t["subject"].lower())
+        viral_terms = {"stories": 6.0}
+        self.assertEqual(instagram.viral_affinity(stories, viral_terms), 3)
+        self.assertEqual(instagram.viral_affinity(stories, None), 0)
+        # Temas em alta continuam na frente; entre os demais, o parecido com o viral sai antes.
+        calm = [t for t in topics if not t.get("trending")]
+        plain, _, _ = instagram.select_topic("2026-12-01", 1, calm, history={})
+        boosted, _, _ = instagram.select_topic("2026-12-01", 1, calm, history={}, viral_terms=viral_terms)
+        self.assertTrue(boosted.get("real_problem"))
+        self.assertGreater(instagram.viral_affinity(boosted, viral_terms), 0)
         seg = next(t for t in topics if t["id"] == "seg-01-04")
         self.assertNotIn("Para um perfil de", seg["tip"])
         self.assertEqual(seg["problem"].count(". "), 0, "problema de nicho não pode trazer a solução junto")

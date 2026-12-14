@@ -118,6 +118,35 @@ class PerformanceReviewTests(unittest.TestCase):
                            data["hook_scores"]["veja antes de comprar"]["views_per_day"])
         self.assertIn("Relatório de SEO", review.report_markdown(data))
 
+    def test_viral_detection_flags_2x_median_and_learns_terms(self):
+        now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+        videos = [self.video(str(i), f"Dica {w} do Instagram #instagram #shorts", 20, 2)
+                  for i, w in enumerate(["bio", "feed", "legenda", "perfil", "destaque", "capa"])]
+        videos += [self.video("v1", "Instagram não posta Stories #instagram #shorts", 400, 2),
+                   self.video("v2", "Stories sumiram do Instagram #instagram #shorts", 90, 2),
+                   self.video("tiny", "Story pequeno #instagram #shorts", 15, 2)]
+        data = review.summarize(videos, "instagram", now=now)
+        ids = [v["id"] for v in data["viral_videos"]]
+        self.assertEqual(ids[:2], ["v1", "v2"])
+        self.assertNotIn("tiny", ids, "menos de VIRAL_MINIMO views não conta como viral")
+        self.assertEqual(data["viral_videos"][0]["level"], "forte")
+        self.assertIn("stories", data["viral_terms"])
+        self.assertNotIn("instagram", data["viral_terms"])
+        self.assertIn("Candidatos a viral", review.report_markdown(data))
+
+    def test_audience_summary_new_viewers_goal(self):
+        audience = review.audience_summary({"SUBSCRIBED": 150, "UNSUBSCRIBED": 850},
+                                           {"SHORTS": 700, "YT_SEARCH": 200, "SUBSCRIBER": 100},
+                                           "2026-11-16", "2026-12-14")
+        self.assertEqual(audience["non_subscriber_pct"], 85.0)
+        self.assertEqual(audience["goal_reached"], 80)
+        self.assertEqual(audience["next_goal"], 90)
+        self.assertEqual(list(audience["traffic_sources"])[0], "SHORTS")
+        self.assertEqual(review.audience_summary({}, {}, "a", "b"), {})
+        data = review.summarize([], "instagram")
+        data["audience"] = audience
+        self.assertIn("85.0% de não inscritos", review.report_markdown(data))
+
     def test_empty_channel_produces_safe_learnings(self):
         data = review.summarize([], "vivaleve")
         self.assertEqual(data["boost_terms"], {})
