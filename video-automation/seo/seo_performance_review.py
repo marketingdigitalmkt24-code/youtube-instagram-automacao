@@ -28,6 +28,19 @@ from youtube_agent_research import TITLE_VISIBLE, profile, terms  # noqa: E402
 import schedule_plan  # noqa: E402
 from zoneinfo import ZoneInfo  # noqa: E402
 
+# Teste A/B das aberturas dos Shorts (mesmos prefixos de shorts_native.HOOK_STYLES).
+HOOK_PREFIXES = (("alerta", "Atenção!"), ("segredo", "Pouca gente sabe disso!"))
+HOOK_TEST_START = "2026-12-15"
+
+
+def short_hook_style(title: str, description: str) -> str | None:
+    """Estilo de abertura do Short pela 2ª linha da descrição (None se não for Short)."""
+    if "#shorts" not in title.lower():
+        return None
+    lines = str(description).splitlines()
+    second = lines[1].strip() if len(lines) > 1 else ""
+    return next((style for style, prefix in HOOK_PREFIXES if second.startswith(prefix)), "pergunta")
+
 SAO_PAULO = ZoneInfo("America/Sao_Paulo")
 HOUR_MAX_AGE_DAYS = 30  # só vídeos recentes: o efeito do horário some com o tempo
 
@@ -103,10 +116,12 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
             "engagement": round((likes + comments) / max(views, 1), 4),
             "age_days": round(age, 1),
             "hour": published.astimezone(SAO_PAULO).hour,
+            "hook_style": (short_hook_style(snippet.get("title", ""), snippet.get("description", ""))
+                           if published.astimezone(SAO_PAULO).strftime("%Y-%m-%d") >= HOOK_TEST_START else None),
         })
     result = {"channel": channel, "generated_at": now.isoformat(timespec="seconds"),
               "videos_analyzed": len(rows), "boost_terms": {}, "weak_terms": {},
-              "hook_scores": {}, "hour_scores": {}, "hour_stats": {},
+              "hook_scores": {}, "short_hook_styles": {}, "hour_scores": {}, "hour_stats": {},
               "top_videos": [], "low_videos": [], "recommendations": []}
     if not rows:
         result["recommendations"].append("Ainda não há vídeos públicos com mais de 1 dia para analisar.")
@@ -140,6 +155,13 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
             result["hook_scores"][hook] = {"videos": len(hits),
                                            "views_per_day": round(statistics.mean(hits), 3)}
 
+    styles: dict[str, list[float]] = {}
+    for r in rows:
+        if r.get("hook_style"):
+            styles.setdefault(r["hook_style"], []).append(r["views_per_day"])
+    result["short_hook_styles"] = {k: {"videos": len(v), "views_per_day": round(statistics.mean(v), 3)}
+                                   for k, v in sorted(styles.items())}
+
     result["hour_scores"], result["hour_stats"] = hour_scores(rows)
 
     ordered = sorted(rows, key=lambda r: -r["views_per_day"])
@@ -163,6 +185,9 @@ def summarize(videos: list[dict], channel: str, now: datetime | None = None) -> 
     if scored_hooks:
         best = max(scored_hooks, key=lambda h: scored_hooks[h]["views_per_day"])
         recs.append(f"Gancho de título com melhor resultado: “{best}”.")
+    if result["short_hook_styles"]:
+        recs.append("Aberturas dos Shorts (teste A/B, views/dia): " + ", ".join(
+            f"{k} {v['views_per_day']} ({v['videos']})" for k, v in result["short_hook_styles"].items()) + ".")
     best_hours = sorted(result["hour_scores"].items(), key=lambda kv: -kv[1])
     best_hours = [h for h, lift in best_hours if lift > 0.1][:3]
     if best_hours:
