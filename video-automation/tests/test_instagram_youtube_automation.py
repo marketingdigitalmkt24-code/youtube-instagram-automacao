@@ -348,6 +348,18 @@ class InstagramYouTubeAutomationTests(unittest.TestCase):
         self.assertFalse(upload_instagram.story_due(1))
         self.assertFalse(upload_instagram.story_due(2))
 
+    def test_instagram_trial_reels_alternate_with_normal_reels(self):
+        import json as _json
+        from unittest import mock
+        import upload_instagram
+        trials = [s for s in range(21, 36) if upload_instagram.trial_due(s)]
+        self.assertEqual(trials, [22, 24, 26, 28, 30, 32, 34])
+        self.assertFalse(any(upload_instagram.story_due(s) for s in trials))  # Story fica com o Reel normal
+        self.assertFalse(upload_instagram.trial_due(1))
+        self.assertEqual(_json.loads(upload_instagram.trial_params()), {"graduation_strategy": "SS_PERFORMANCE"})
+        with mock.patch.dict("os.environ", {"INSTAGRAM_TRIAL_REELS": "false"}):
+            self.assertFalse(upload_instagram.trial_due(22))
+
     def test_instagram_profile_link_in_youtube_and_facebook_texts(self):
         import shorts
         import upload_facebook
