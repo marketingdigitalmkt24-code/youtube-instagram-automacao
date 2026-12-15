@@ -75,8 +75,8 @@ jobs:
 
           # YouTube
           tok = call("https://oauth2.googleapis.com/token", data={
-              "client_id": os.environ["YT_ID"], "client_secret": os.environ["YT_SECRET"],
-              "refresh_token": os.environ["YT_REFRESH"], "grant_type": "refresh_token"})
+              "client_id": os.environ["YT_ID"].strip(), "client_secret": os.environ["YT_SECRET"].strip(),
+              "refresh_token": os.environ["YT_REFRESH"].strip(), "grant_type": "refresh_token"})
           if "access_token" not in tok:
               print("YOUTUBE_ERRO token:", tok.get("error"))
           else:
