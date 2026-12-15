@@ -1,0 +1,138 @@
+name: Conferir posts nas redes (só leitura)
+
+# Pergunta às próprias plataformas (YouTube, Facebook, Instagram) o que está
+# publicado de verdade e compara com os marcadores do dia. Nunca publica nada
+# e nunca imprime tokens.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Data (AAAA-MM-DD, padrão: hoje em Brasília)"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/verify-posts.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir publicações
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DATE_IN: ${{ inputs.date }}
+          PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FB_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          YT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INSTAGRAM }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.parse, urllib.request
+
+          def call(url, params=None, data=None, headers=None):
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None,
+                                           headers=headers or {})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  raw = e.read() or b"{}"
+                  try:
+                      err = json.loads(raw).get("error", {})
+                  except Exception:
+                      err = raw[:200].decode(errors="replace")
+                  return {"error": f"HTTP {e.code}: {err.get('message') if isinstance(err, dict) else err}"}
+
+          brt = datetime.timezone(datetime.timedelta(hours=-3))
+          day = (os.environ.get("DATE_IN") or "").strip() or datetime.datetime.now(brt).strftime("%Y-%m-%d")
+          print(f"== Conferindo {day}")
+
+          # Marcadores do dia (o que o robô diz que publicou)
+          gh = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"}
+          rel = [r for r in call(f"https://api.github.com/repos/{os.environ['REPO']}/releases",
+                                 {"per_page": 30}, headers=gh) if isinstance(r, dict)
+                 and r.get("tag_name") == f"youtube-affiliate-instagram-{day[:7]}"]
+          markers = []
+          if rel:
+              page = 1
+              while True:
+                  batch = call(f"https://api.github.com/repos/{os.environ['REPO']}/releases/{rel[0]['id']}/assets",
+                               {"per_page": 100, "page": page}, headers=gh)
+                  if not batch or not isinstance(batch, list):
+                      break
+                  markers += [a["name"] for a in batch if a["name"].startswith(day)]
+                  page += 1
+          print("MARCADORES:", len(markers))
+
+          # YouTube
+          tok = call("https://oauth2.googleapis.com/token", data={
+              "client_id": os.environ["YT_ID"], "client_secret": os.environ["YT_SECRET"],
+              "refresh_token": os.environ["YT_REFRESH"], "grant_type": "refresh_token"})
+          if "access_token" not in tok:
+              print("YOUTUBE_ERRO token:", tok.get("error"))
+          else:
+              auth = {"Authorization": f"Bearer {tok['access_token']}"}
+              ch = call("https://www.googleapis.com/youtube/v3/channels",
+                        {"part": "contentDetails,snippet", "mine": "true"}, headers=auth)
+              item = (ch.get("items") or [{}])[0]
+              print("YOUTUBE canal:", item.get("snippet", {}).get("title"), item.get("id"))
+              uploads = item.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+              pl = call("https://www.googleapis.com/youtube/v3/playlistItems",
+                        {"part": "contentDetails", "playlistId": uploads, "maxResults": 25}, headers=auth)
+              ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+              vids = call("https://www.googleapis.com/youtube/v3/videos",
+                          {"part": "snippet,status,statistics", "id": ",".join(ids)}, headers=auth)
+              for v in vids.get("items", []):
+                  pub = v["snippet"]["publishedAt"]
+                  local = datetime.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(brt)
+                  if local.strftime("%Y-%m-%d") != day:
+                      continue
+                  st = v["status"]
+                  print(f"YOUTUBE {local:%H:%M} {st.get('privacyStatus'):8} upload={st.get('uploadStatus'):9} "
+                        f"views={v.get('statistics', {}).get('viewCount')} https://youtu.be/{v['id']} | {v['snippet']['title'][:60]}")
+
+          # Facebook
+          page, fb = os.environ.get("PAGE_ID", "").strip(), os.environ.get("FB_TOKEN", "").strip()
+          G = "https://graph.facebook.com/v23.0"
+          ptok = call(f"{G}/{page}", {"fields": "access_token,name", "access_token": fb})
+          ptoken = ptok.get("access_token") or fb
+          print("FACEBOOK página:", ptok.get("name"), ptok.get("error", ""))
+          for edge in ("video_reels", "videos"):
+              res = call(f"{G}/{page}/{edge}", {"fields": "id,created_time,permalink_url,published,status,description",
+                                                "limit": 25, "access_token": ptoken})
+              if "error" in res:
+                  print(f"FACEBOOK {edge} ERRO:", res["error"])
+              for v in res.get("data", []):
+                  t = datetime.datetime.strptime(v["created_time"], "%Y-%m-%dT%H:%M:%S%z").astimezone(brt)
+                  if t.strftime("%Y-%m-%d") == day:
+                      st = v.get("status") or {}
+                      print(f"FACEBOOK {edge} {t:%H:%M} publicado={v.get('published')} status={st.get('video_status')} "
+                            f"https://www.facebook.com{v.get('permalink_url', '')}")
+
+          # Instagram
+          ig_tok = os.environ.get("IG_TOKEN", "").strip() or ptoken
+          acc = call(f"{G}/{page}", {"fields": "instagram_business_account{id,username,media_count}", "access_token": ptoken})
+          ig = acc.get("instagram_business_account") or {}
+          print("INSTAGRAM conta:", ig.get("username"), "| total de posts:", ig.get("media_count"), acc.get("error", ""))
+          if ig.get("id"):
+              media = call(f"{G}/{ig['id']}/media", {"fields": "id,timestamp,media_type,media_product_type,permalink,caption",
+                                                     "limit": 30, "access_token": ig_tok})
+              if "error" in media:
+                  print("INSTAGRAM ERRO:", media["error"])
+              for m in media.get("data", []):
+                  t = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(brt)
+                  if t.strftime("%Y-%m-%d") == day:
+                      print(f"INSTAGRAM {t:%H:%M} {m.get('media_product_type'):8} {m.get('permalink')} | "
+                            f"{(m.get('caption') or '').splitlines()[0][:50]}")
+              stories = call(f"{G}/{ig['id']}/stories", {"fields": "id,timestamp,permalink", "access_token": ig_tok})
+              print("INSTAGRAM stories no ar agora:", len(stories.get("data", [])), stories.get("error", ""))
+          PY
