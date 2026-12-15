@@ -103,12 +103,43 @@ def _post(url: str, **kwargs) -> dict:
     return body
 
 
-def publish(video: Path, caption: str, ig: str, graph: str, token: str, story: bool = False) -> str:
-    """Reel (com legenda, também no feed) ou Story (o mesmo vídeo, sem legenda)."""
+def trial_due(slot: int) -> bool:
+    """Reel de teste (trial reel) nos Shorts pares (22, 24, 26...), Reel normal nos ímpares.
+
+    O Reel de teste aparece primeiro só para quem NÃO segue o perfil (audiência nova);
+    os ímpares continuam indo para os seguidores e recebem o Story.
+    Desligar: INSTAGRAM_TRIAL_REELS=false.
+    """
+    if os.getenv("INSTAGRAM_TRIAL_REELS", "true").lower() == "false":
+        return False
+    every = max(1, int(os.getenv("INSTAGRAM_TRIAL_EVERY", "2")))
+    return slot >= 22 and (slot - 22) % every == 0
+
+
+def trial_params() -> str:
+    """SS_PERFORMANCE: o Instagram mostra aos seguidores sozinho se o teste for bem; MANUAL: nunca."""
+    strategy = os.getenv("INSTAGRAM_TRIAL_GRADUATION", "SS_PERFORMANCE").strip().upper() or "SS_PERFORMANCE"
+    return json.dumps({"graduation_strategy": strategy})
+
+
+def publish(video: Path, caption: str, ig: str, graph: str, token: str, story: bool = False,
+            trial: bool = False) -> str:
+    """Reel (com legenda, também no feed), Reel de teste (só não seguidores) ou Story (sem legenda)."""
     data = ({"media_type": "STORIES", "upload_type": "resumable", "access_token": token} if story else
             {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
              "share_to_feed": "true", "access_token": token})
-    container = _post(f"{graph}/{ig}/media", data=data)
+    if trial and not story:
+        data["trial_params"] = trial_params()
+    try:
+        container = _post(f"{graph}/{ig}/media", data=data)
+    except RuntimeError as error:
+        if "trial_params" not in data:
+            raise
+        print(f"INSTAGRAM_TRIAL_UNSUPPORTED: {str(error)[:200]} -> publicando como Reel normal")
+        data.pop("trial_params")
+        container = _post(f"{graph}/{ig}/media", data=data)
+        trial = False
+    publish.last_trial = bool(trial and not story)
     cid = container["id"]
     upload_url = container.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VERSION}/{cid}"
     data = video.read_bytes()
@@ -139,6 +170,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--test", action="store_true", help="publica sem gravar marcador (teste pedido pelo usuário)")
     parser.add_argument("--with-story", action="store_true", help="no teste, também publica o Story")
+    parser.add_argument("--trial", action="store_true", help="publica como Reel de teste (só não seguidores)")
     args = parser.parse_args()
     if os.getenv("INSTAGRAM_REELS", "true").lower() == "false":
         print("INSTAGRAM_SKIPPED: desligado (INSTAGRAM_REELS=false).")
@@ -168,7 +200,9 @@ def main() -> int:
         if already:
             print(f"INSTAGRAM_SKIP_SLOT_ALREADY_PUBLISHED: {already}")
             return 0
-        media_id = publish(variant, caption, ig, graph, token)
+        trial = args.trial or (not args.test and trial_due(args.slot))
+        media_id = publish(variant, caption, ig, graph, token, trial=trial)
+        trial = getattr(publish, "last_trial", False)
     except Skip as reason:
         print(f"INSTAGRAM_SKIPPED: {reason}")
         print(f"::notice title=Instagram não publicou::{str(reason)[:300]}")
@@ -177,14 +211,14 @@ def main() -> int:
     r = requests.get(f"{graph}/{media_id}", params={"fields": "permalink", "access_token": token}, timeout=30)
     if r.status_code == 200:
         link = r.json().get("permalink", "")
-    print(f"INSTAGRAM_REEL_PUBLISHED: {link or media_id}")
+    print(f"INSTAGRAM_REEL_PUBLISHED: {link or media_id}" + (" (Reel de teste: só para não seguidores)" if trial else ""))
     if args.test:
         if args.with_story:
             print(f"INSTAGRAM_STORY_PUBLISHED: {publish(variant, '', ig, graph, token, story=True)}")
         return 0
     upload_release_marker("instagram", args.date, f"{args.date}-slot-{args.slot:02d}-instagram-{meta['content_id']}.json", {
         "channel": "instagram_profile", "ig_user_id": ig, "media_id": media_id, "date": args.date,
-        "slot": args.slot, "content_id": meta["content_id"], "url": link,
+        "slot": args.slot, "content_id": meta["content_id"], "url": link, "trial": trial,
         "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "github_run": os.getenv("GITHUB_RUN_ID", "")})
     post_story(args.date, args.slot, meta, variant, ig, graph, token)
