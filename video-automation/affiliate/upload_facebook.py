@@ -73,6 +73,9 @@ def facebook_caption(meta: dict) -> str:
     destaque logo no começo (o Facebook mostra só as primeiras linhas antes do "Ver mais")."""
     title = re.sub(r"\s*#\w+", "", meta["title"]).replace(" | Seguidores Instagram", "").strip()
     url = _facebook_url(meta)
+    if meta.get("offer_category") == "indique":
+        from indique import daily, caption
+        return f"Gere seu link de indicação: {url}\n\n" + caption(daily(meta["date"]))
     steps = "\n".join(f"✅ {step}" for step in _steps(meta))
     product = {"views": "visualizações para Reels", "engagement": "curtidas", "followers": "seguidores"}.get(
         meta.get("offer_category"), "serviços para Instagram")

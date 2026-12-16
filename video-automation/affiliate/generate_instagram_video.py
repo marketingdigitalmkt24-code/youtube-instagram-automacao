@@ -1296,42 +1296,49 @@ def youtube_chapters(segments: list[float]) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat())
-    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 36), 39], default=None)
+    parser.add_argument("--slot", type=int, choices=[*range(1, 12), *range(21, 37), 39], default=None)
     args = parser.parse_args()
     from shorts import build_short_copy, is_short_slot, render_short
     slot = args.slot or current_slot()
-    short = is_short_slot(slot)
-    kind = "short" if short else "topic"
-    topics = json.loads(TOPICS.read_text(encoding="utf-8"))
-    # Shorts têm histórico próprio: o mesmo tema pode virar um vídeo longo e um Short.
-    history = content_history("instagram", kind)
-    viral_terms = (load_learnings("instagram") or {}).get("viral_terms") or {}
-    topic, angle, content_id = select_topic(args.date, slot, topics, history=history,
-                                            viral_terms=viral_terms)
-    topic = dict(topic, visual_index=date.fromisoformat(args.date).toordinal() + slot)
-    if viral_affinity(topic, viral_terms):
-        print(f"TOPIC_VIRAL_AFFINITY: {viral_affinity(topic, viral_terms)} (parecido com vídeos virais do canal)")
-    research = research_keyword(seo_title_core(topic)[1], "instagram")
-    narration, title, description, tags = build_copy(topic, angle, research=research)
-    offer_category, offer_line, _ = get_offer_for_topic(topic)
-    native = short and os.getenv("INSTAGRAM_SHORT_FORMAT", "native").strip().lower() == "native"
-    if short:
-        offer_name = {"views": "pacotes de visualizações para Reels",
-                      "engagement": "pacotes de curtidas e engajamento",
-                      "followers": "pacotes de seguidores para Instagram"}[offer_category]
-        if native:
-            from shorts import native_short_copy
-            from shorts_native import choose_hook_style, narration_text, script_for, segments_for, styled_hook
-            stats = (load_learnings("instagram") or {}).get("short_hook_styles") or {}
-            topic = dict(topic, hook_style=choose_hook_style(f"{args.date}-{slot}", stats))
-            print(f"INSTAGRAM_HOOK_STYLE: {topic['hook_style']}")
-            hook, steps = script_for(topic)
-            hook = styled_hook(topic, hook)
-            narration = narration_text(segments_for(topic))
-            title, description, tags = native_short_copy(topic, hook, steps, title, tags, offer_line, offer_name)
-        else:
-            narration, title, description, tags = build_short_copy(
-                topic, angle, title, tags, offer_line, offer_name)
+    if slot == 36:
+        from indique import package
+        topic, title, description, tags = package(args.date)
+        content_id, kind, offer_category = topic["id"], "short", "indique"
+        short, native, angle = True, True, 2
+        research = research_keyword(topic["search_keyword"], "instagram")
+    else:
+        short = is_short_slot(slot)
+        kind = "short" if short else "topic"
+        topics = json.loads(TOPICS.read_text(encoding="utf-8"))
+        # Shorts têm histórico próprio: o mesmo tema pode virar um vídeo longo e um Short.
+        history = content_history("instagram", kind)
+        viral_terms = (load_learnings("instagram") or {}).get("viral_terms") or {}
+        topic, angle, content_id = select_topic(args.date, slot, topics, history=history,
+                                                viral_terms=viral_terms)
+        topic = dict(topic, visual_index=date.fromisoformat(args.date).toordinal() + slot)
+        if viral_affinity(topic, viral_terms):
+            print(f"TOPIC_VIRAL_AFFINITY: {viral_affinity(topic, viral_terms)} (parecido com vídeos virais do canal)")
+        research = research_keyword(seo_title_core(topic)[1], "instagram")
+        narration, title, description, tags = build_copy(topic, angle, research=research)
+        offer_category, offer_line, _ = get_offer_for_topic(topic)
+        native = short and os.getenv("INSTAGRAM_SHORT_FORMAT", "native").strip().lower() == "native"
+        if short:
+            offer_name = {"views": "pacotes de visualizações para Reels",
+                          "engagement": "pacotes de curtidas e engajamento",
+                          "followers": "pacotes de seguidores para Instagram"}[offer_category]
+            if native:
+                from shorts import native_short_copy
+                from shorts_native import choose_hook_style, narration_text, script_for, segments_for, styled_hook
+                stats = (load_learnings("instagram") or {}).get("short_hook_styles") or {}
+                topic = dict(topic, hook_style=choose_hook_style(f"{args.date}-{slot}", stats))
+                print(f"INSTAGRAM_HOOK_STYLE: {topic['hook_style']}")
+                hook, steps = script_for(topic)
+                hook = styled_hook(topic, hook)
+                narration = narration_text(segments_for(topic))
+                title, description, tags = native_short_copy(topic, hook, steps, title, tags, offer_line, offer_name)
+            else:
+                narration, title, description, tags = build_short_copy(
+                    topic, angle, title, tags, offer_line, offer_name)
 
     day = OUT / args.date
     day.mkdir(parents=True, exist_ok=True)
@@ -1357,7 +1364,7 @@ def main():
         description = add_transcript(description, info["narration"])
         description = track_links(description, "shorts", content_id, args.date, slot)
         offer_url = re.search(r"https?://\S+", description.splitlines()[0]).group(0)
-        audit = seo_audit(title, description, tags, seo_title_core(topic)[1],
+        audit = seo_audit(title, description, tags, topic["search_keyword"] if slot == 36 else seo_title_core(topic)[1],
                           link=offer_url, channel="instagram")
         log_seo(audit, research)
         metadata = {

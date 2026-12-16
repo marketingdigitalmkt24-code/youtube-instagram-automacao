@@ -81,6 +81,9 @@ def instagram_caption(meta: dict) -> str:
 
     Link na legenda do Instagram não é clicável, então a chamada é para o link da bio.
     """
+    if meta.get("offer_category") == "indique":
+        from indique import daily, caption
+        return caption(daily(meta["date"])) + "\n\nGere seu link em agenciamkt.top/indique"
     from instagram_seo import related_from_description, seo_caption
     keyword = meta.get("search_keyword") or re.sub(r"\s*#\w+", "", meta["title"]).split(" | ")[0]
     keyword = re.sub(r"[^\w\s?!.,'-]", "", str(keyword)).strip()
@@ -183,7 +186,8 @@ def main() -> int:
     if not variant.is_file():
         print("INSTAGRAM_SKIPPED: versão do Instagram (…-instagram.mp4) não foi gerada.")
         return 0
-    caption = instagram_caption(meta)
+    from instagram_seo import caption_experiment
+    caption = caption_experiment(instagram_caption(meta), args.date, args.slot)
     print(f"INSTAGRAM_READY: {variant.name} | {caption.splitlines()[0]}")
     try:
         token, graph = credentials()

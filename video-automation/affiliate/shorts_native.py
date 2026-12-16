@@ -169,6 +169,9 @@ def short_mode() -> str:
 
 def segments_for(topic: dict, platform: str = "youtube", mode: str | None = None) -> list[dict]:
     """Trechos falados + o que aparece na tela em cada um."""
+    if topic.get("referral"):
+        from indique import segments
+        return segments(topic, platform)
     hook, steps = script_for(topic)
     if (mode or short_mode()) == "fast":
         joined = ", ".join(steps[:-1]) + (" e " if len(steps) > 1 else "") + steps[-1]
@@ -418,6 +421,12 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 _check(d, 60, y + row.height // 2 - 50, 100, GREEN)
                 frame.alpha_composite(rr, (180, y))
                 y += row.height + 60
+        elif topic.get("referral"):
+            frame.alpha_composite(shown, ((W - shown.width) // 2, 350))
+            for line, size, y in (("agenciamkt.top/indique", 70, 780), ("1 recompensa por compra válida", 50, 1040),
+                                  ("Perfil público • Sem autoindicação", 46, 1190), ("Confira as regras no site", 52, 1410)):
+                card = _text_block(line, size, WHITE, stroke=5, max_lines=2)
+                frame.alpha_composite(card, ((W - card.width) // 2, y))
         else:
             frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
             if fast:
@@ -468,7 +477,7 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
     """Gera áudio, legenda e MP4 do Short nativo (YouTube) e, se pedido, a versão do
     Facebook, igual mas com o final "clica no link da descrição"."""
     cache: dict = {}
-    fast = short_mode() == "fast"
+    fast = short_mode() == "fast" and not topic.get("referral")
     min_total = 8.6 if fast else 0.0
     previous_rate = os.environ.get("AFFILIATE_TTS_RATE")
     if fast:  # ritmo um pouco mais rápido para caber em ~10 s

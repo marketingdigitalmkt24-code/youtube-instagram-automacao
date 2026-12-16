@@ -95,3 +95,14 @@ def related_from_description(description: str) -> list[str]:
     if not match:
         return []
     return [line.lstrip("• ").strip() for line in match.group(1).splitlines() if line.strip()]
+
+
+def caption_experiment(text, day, slot):
+    """Alterna pares de horários para incluir testes e Reels normais nos dois grupos."""
+    import re
+    from datetime import date
+    without = (date.fromisoformat(str(day)).toordinal() + (int(slot) - 1) // 2) % 2 == 0
+    if without:
+        text = re.sub(r"(?<!\S)#[\w]+", "", text).strip()
+    print("IG_CAPTION_GROUP:", "com_hashtags" if re.search(r"(?<!\S)#\w+", text) else "sem_hashtags")
+    return text

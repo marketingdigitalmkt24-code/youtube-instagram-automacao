@@ -66,6 +66,9 @@ def main() -> int:
     schedule = sorted([(h * 60 + m, i + 1) for i, (h, m) in enumerate(times)]
                       + [(h * 60 + m, s) for s, h, m in short_times_for(date)])
     due = [slot for at, slot in schedule if 0 <= current - at <= CATCHUP_MINUTES]
+    # Um explicativo adicional por dia, com recuperação até a meia-noite local.
+    if current >= 18 * 60 + 15:
+        due.append(36)
     done = published_slots(date) if due else set()
     pending = [slot for slot in due if slot not in done]
     slot = pending[0] if pending else 0

@@ -357,7 +357,8 @@ def main() -> int:
         boost = json.loads(LEARNINGS.read_text(encoding="utf-8")).get("boost_terms", {}) or {}
     topic = pick_topic(build_topics(), content_history("instagram", "carousel"), args.date, args.slot, boost)
     paths, alts = render_slides(topic, Path(args.out))
-    caption = carousel_caption(topic, related_searches(topic))
+    from instagram_seo import caption_experiment
+    caption = caption_experiment(carousel_caption(topic, related_searches(topic)), args.date, args.slot)
     (Path(args.out) / "caption.txt").write_text(caption, encoding="utf-8")
     print(f"INSTAGRAM_CAROUSEL_READY: {topic['id']} | {len(paths)} fotos | {caption.splitlines()[0]}")
     try:
