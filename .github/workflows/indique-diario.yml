@@ -1,0 +1,37 @@
+name: Indique e Ganhe — vídeo diário
+on:
+  schedule:
+    - cron: "15 21 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/indique-diario.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: indique-diario
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solicitar o vídeo do dia à automação da Agência MKT
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Sao_Paulo date +%F)
+          hour=$(TZ=America/Sao_Paulo date +%H%M)
+          if (( 10#$hour < 1815 )); then exit 0; fi
+          tag="youtube-affiliate-instagram-${day:0:7}"
+          rid=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id")
+          if [[ -n "$rid" ]]; then
+            names=$(gh api --paginate "repos/$GH_REPO/releases/$rid/assets?per_page=100" --jq '.[].name')
+            if grep -q "^$day-slot-36-short-" <<<"$names"; then
+              echo "Vídeo de hoje já registrado."
+              exit 0
+            fi
+          fi
+          gh workflow run youtube-instagram.yml --ref main -f slot=36 -f date="$day" -f source=indique -f publish_public=true
