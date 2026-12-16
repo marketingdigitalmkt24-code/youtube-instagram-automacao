@@ -208,9 +208,12 @@ def main() -> int:
         print(f"::notice title=Instagram não publicou::{str(reason)[:300]}")
         return 0
     link = ""
-    r = requests.get(f"{graph}/{media_id}", params={"fields": "permalink", "access_token": token}, timeout=30)
-    if r.status_code == 200:
-        link = r.json().get("permalink", "")
+    try:
+        r = requests.get(f"{graph}/{media_id}", params={"fields": "permalink", "access_token": token}, timeout=30)
+        if r.status_code == 200:
+            link = r.json().get("permalink", "")
+    except (requests.RequestException, ValueError):
+        print("Instagram publicou sem retornar o link. Registrando pelo ID.")
     print(f"INSTAGRAM_REEL_PUBLISHED: {link or media_id}" + (" (Reel de teste: só para não seguidores)" if trial else ""))
     if args.test:
         if args.with_story:

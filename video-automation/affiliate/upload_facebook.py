@@ -73,20 +73,19 @@ def facebook_caption(meta: dict) -> str:
     destaque logo no começo (o Facebook mostra só as primeiras linhas antes do "Ver mais")."""
     title = re.sub(r"\s*#\w+", "", meta["title"]).replace(" | Seguidores Instagram", "").strip()
     url = _facebook_url(meta)
-    offer = OFFER_LABEL.get(meta.get("offer_category", ""), "🚀 MAIS ALCANCE")
     steps = "\n".join(f"✅ {step}" for step in _steps(meta))
+    product = {"views": "visualizações para Reels", "engagement": "curtidas", "followers": "seguidores"}.get(
+        meta.get("offer_category"), "serviços para Instagram")
     lines = [
-        f"🔥 {title}",
+        title,
         "",
-        "👇 CLIQUE NO LINK EM DESTAQUE E DÊ UM IMPULSO NO SEU PERFIL 👇",
+        f"Compare preços e quantidades dos pacotes de {product} 👇",
         f"🔗 {url}",
         "",
         "📌 PASSO A PASSO:",
         steps,
         "",
-        f"💥 Quer acelerar? {offer} com a Agência MKT:",
-        "👥 Seguidores  •  ❤️ Curtidas  •  👀 Visualizações",
-        f"👉 Clique aqui: {url}",
+        f"👉 Veja os pacotes de {product}: {url}",
         "",
         "💬 Ficou com dúvida? Comenta aqui que a gente responde!",
         "🔔 Siga a página para mais dicas de Instagram.",

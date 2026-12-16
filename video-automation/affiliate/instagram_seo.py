@@ -68,7 +68,14 @@ def seo_caption(keyword: str, hook: str, steps: list[str], related: list[str] | 
         lines.append(lead)
         lines += [f"{numbers[i]} {step.strip().rstrip('.')}" for i, step in enumerate(steps[:5])]
         lines.append("")
-    lines += [CTA_QUESTION, CTA_LINK, "", SAVE_LINE, ""]
+    subject = title.casefold()
+    if re.search(r"\b(reels?|vídeos?|visualizações)\b", subject):
+        question = "Quer comparar os pacotes de visualizações para Reels?"
+    elif re.search(r"\b(curtidas?|engajamento)\b", subject):
+        question = "Quer ver as opções de curtidas para seus posts?"
+    else:
+        question = CTA_QUESTION
+    lines += [question, CTA_LINK, "Confira os preços e escolha a quantidade para o seu perfil.", "", SAVE_LINE, ""]
     seen = {title.lower()}
     extra = []
     for item in related or []:

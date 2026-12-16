@@ -1247,8 +1247,8 @@ def build_copy(topic: dict, angle: int, title_variant: int | None = None,
     steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(tip_steps(tip), start=1))
     description = (
         f"{offer_line}\n"
-        f"{core}: veja como resolver na prática e, para acelerar o perfil, "
-        f"confira os {offer_name} no link acima.\n\n"
+        f"{core} — veja o passo a passo neste vídeo.\n"
+        f"Compare preços e quantidades dos {offer_name} no link acima.\n\n"
         "APRENDA NESTE VÍDEO\n"
         f"{subject}\n\n"
         f"Problema abordado: {problem}\n\n"

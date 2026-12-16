@@ -70,8 +70,7 @@ def build_short_copy(topic: dict, angle: int, long_title: str, long_tags: list[s
     offer_url = re.search(r"https?://\S+", offer_line).group(0)
     description = (
         f"{offer_line}\n"
-        f"{core}: dica rápida em vídeo curto. Para ver mais dicas e conhecer os {offer_name}, "
-        f"visite o canal {CHANNEL_NAME} ou use o link acima.\n\n"
+        f"{core} — veja a dica e compare preços e quantidades dos {offer_name} pelo link no perfil do canal.\n\n"
         f"📺 VISITE O CANAL: {CHANNEL_URL}?sub_confirmation=1\n"
         f"📸 SIGA NO INSTAGRAM: {INSTAGRAM_PROFILE_URL}\n\n"
         f"DICA RÁPIDA\n{subject}\n\n{tip}\n\n"
@@ -116,8 +115,8 @@ def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str,
             if t and len(t.split()) >= 3 and t.lower() != core.lower()][:4]
     description = (
         f"{offer_line}\n"
-        f"{hook.rstrip()} {core}: resolva em 3 passos. Quer um impulso? Conheça os {offer_name} "
-        f"no link acima e veja mais dicas no canal {CHANNEL_NAME}.\n\n"
+        f"{core} em 3 passos. {hook.rstrip()}\n"
+        f"Compare preços e quantidades dos {offer_name} pelo link no perfil do canal.\n\n"
         f"PASSO A PASSO\n{passos}\n\n"
         + ("TAMBÉM PESQUISADO\n" + "\n".join(f"• {a}" for a in also) + "\n\n" if also else "")
         + f"📺 MAIS DICAS NO CANAL: {CHANNEL_URL}?sub_confirmation=1\n"

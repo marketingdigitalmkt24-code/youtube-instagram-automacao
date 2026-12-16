@@ -245,12 +245,17 @@ def content_history(channel: str, prefix: str) -> dict[str, list[str]]:
             break
         page += 1
     history: dict[str, list[str]] = {}
-    pattern = re.compile(rf"^(\d{{4}}-\d{{2}}-\d{{2}})-slot-\d{{2}}-{re.escape(prefix)}-([A-Za-z0-9_-]+)\.json$")
+    shared = channel == "instagram" and prefix in ("short", "carousel")
+    kinds = "(?:short|instagram|carousel)" if shared else re.escape(prefix)
+    pattern = re.compile(rf"^(\d{{4}}-\d{{2}}-\d{{2}})-slot-\d{{2}}-{kinds}-([A-Za-z0-9_-]+)\.json$")
     for item in releases:
         for asset in list_release_assets(session, repository, item):
             match = pattern.match(asset.get("name", ""))
             if match:
-                history.setdefault(match.group(2), []).append(match.group(1))
+                key = re.sub(r"-angle[1-5]$", "", match.group(2)) if shared else match.group(2)
+                dates = history.setdefault(key, [])
+                if match.group(1) not in dates:
+                    dates.append(match.group(1))
     return {key: sorted(dates) for key, dates in history.items()}
 
 
