@@ -1,46 +1,47 @@
 # Relatório de SEO — instagram
 
-Gerado em 2026-12-16T03:55:01+00:00 · 188 vídeos públicos analisados
+Gerado em 2026-12-16T19:06:24+00:00 · 185 vídeos públicos analisados
 
-- Média: 5.394 visualizações/dia por vídeo (mediana 1.958)
+- Média: 5.366 visualizações/dia por vídeo (mediana 1.85)
 
 ## Audiência nova (YouTube Analytics)
 
-- Período 2026-11-18..2026-12-16: 4771 views, **99.9% de não inscritos** (4765 views).
+- Período 2026-11-18..2026-12-16: 4769 views, **99.9% de não inscritos** (4763 views).
 - Meta interna: atingida a de 90%. (metas internas, não garantia de desempenho)
 
 | Fonte de tráfego | Views | % |
 |---|---|---|
-| YT_SEARCH | 3536 | 74.1 |
-| SHORTS | 1146 | 24.0 |
+| YT_SEARCH | 3537 | 74.2 |
+| SHORTS | 1144 | 24.0 |
 | YT_CHANNEL | 43 | 0.9 |
 | EXT_URL | 19 | 0.4 |
-| SUBSCRIBER | 17 | 0.4 |
+| SUBSCRIBER | 16 | 0.3 |
 | NO_LINK_OTHER | 6 | 0.1 |
 | YT_OTHER_PAGE | 4 | 0.1 |
 
 ## Recomendações aplicadas automaticamente
 
 - Títulos longos (>70) estão trazendo mais visualizações por dia.
-- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): consigo, link, abre, direct, deixa, live, ativar, adicionar, celular, resolver.
-- Termos abaixo da média (perdem prioridade): crescer, aparecer, muse, brasileiros, bio, vender, feed, mudar.
-- Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 17h, 21h, 14h.
-- 20 vídeos acima de 2× a mediana (candidatos a viral); temas com estes termos saem antes: nao, resolver, aparece, perfil, direct, deixa, fazer, link.
+- Termos que puxam audiência (priorizados nas tags e na escolha de buscas): online, consigo, desativar, direct, link, celular, deixa, outro, rapido, abre.
+- Termos abaixo da média (perdem prioridade): meus, quem, crescer, aparecer, muse, brasileiros, bio, vender.
+- Aberturas dos Shorts (teste A/B, views/dia): alerta 28.981 (1), pergunta 19.896 (3), segredo 16.62 (1).
+- Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 11h, 17h, 21h.
+- 20 vídeos acima de 2× a mediana (candidatos a viral); temas com estes termos saem antes: nao, resolver, perfil, aparece, deixa, voce, fazer, direct.
 
 ## Melhores vídeos
 
 | Vídeo | Views | Views/dia |
 |---|---|---|
-| [Link não abre no Instagram: como resolver 📱 #instagram #shorts](https://youtu.be/nBkjsPQijbo) | 184 | 80.253 |
-| [Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts](https://youtu.be/Jrl2upK6BAc) | 62 | 41.632 |
-| [Instagram não posta Stories: como resolver 🎬 #instagram #shorts](https://youtu.be/rx5TSZxiVr8) | 132 | 41.153 |
-| [Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts](https://youtu.be/9pJbRntgAJs) | 47 | 40.941 |
-| [Como usar duas contas no mesmo Instagram 📱 #instagram #shorts](https://youtu.be/JKi-mkjUcVU) | 133 | 38.68 |
-| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 502 | 37.791 |
-| [Opção de live não aparece no Instagram: por quê 📱 #instagram #shorts](https://youtu.be/Vczpf3Px9U0) | 68 | 31.528 |
-| [Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts](https://youtu.be/QsFeAwN6JZg) | 77 | 30.287 |
-| [Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts](https://youtu.be/Nnm3eSKcF1g) | 91 | 25.904 |
-| [Instagram deixando de seguir pessoas sozinho: o que fazer 📱 #instagram #shorts](https://youtu.be/GlKQwVhPH9o) | 28 | 23.801 |
+| [Link não abre no Instagram: como resolver 📱 #instagram #shorts](https://youtu.be/nBkjsPQijbo) | 189 | 64.601 |
+| [Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts](https://youtu.be/d1dH1f2nvV0) | 54 | 45.931 |
+| [Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts](https://youtu.be/9pJbRntgAJs) | 77 | 43.237 |
+| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 509 | 36.576 |
+| [Instagram não posta Stories: como resolver 🎬 #instagram #shorts](https://youtu.be/rx5TSZxiVr8) | 138 | 35.933 |
+| [Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts](https://youtu.be/Jrl2upK6BAc) | 75 | 35.342 |
+| [Como usar duas contas no mesmo Instagram 📱 #instagram #shorts](https://youtu.be/JKi-mkjUcVU) | 142 | 34.877 |
+| [Como deixar o vídeo acelerado ou em câmera lenta no Instagram 🎬 #instagram #shorts](https://youtu.be/4MtBYrzpiEI) | 35 | 28.981 |
+| [Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts](https://youtu.be/QsFeAwN6JZg) | 90 | 28.344 |
+| [Opção de live não aparece no Instagram: por quê 📱 #instagram #shorts](https://youtu.be/Vczpf3Px9U0) | 73 | 26.167 |
 
 ## Vídeos com menor alcance
 
@@ -61,53 +62,53 @@ Gerado em 2026-12-16T03:55:01+00:00 · 188 vídeos públicos analisados
 
 | Vídeo | Views | × mediana | Nível |
 |---|---|---|---|
-| [Link não abre no Instagram: como resolver 📱 #instagram #shorts](https://youtu.be/nBkjsPQijbo) | 184 | 41.0 | forte |
-| [Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts](https://youtu.be/Jrl2upK6BAc) | 62 | 21.3 | forte |
-| [Instagram não posta Stories: como resolver 🎬 #instagram #shorts](https://youtu.be/rx5TSZxiVr8) | 132 | 21.0 | forte |
-| [Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts](https://youtu.be/9pJbRntgAJs) | 47 | 20.9 | forte |
-| [Como usar duas contas no mesmo Instagram 📱 #instagram #shorts](https://youtu.be/JKi-mkjUcVU) | 133 | 19.8 | forte |
-| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 502 | 19.3 | forte |
-| [Opção de live não aparece no Instagram: por quê 📱 #instagram #shorts](https://youtu.be/Vczpf3Px9U0) | 68 | 16.1 | forte |
-| [Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts](https://youtu.be/QsFeAwN6JZg) | 77 | 15.5 | forte |
-| [Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts](https://youtu.be/Nnm3eSKcF1g) | 91 | 13.2 | forte |
-| [Instagram deixando de seguir pessoas sozinho: o que fazer 📱 #instagram #shorts](https://youtu.be/GlKQwVhPH9o) | 28 | 12.2 | forte |
-| [Como desconectar o Muse do seu Instagram 📱 #instagram #shorts](https://youtu.be/vX1-p3vDhEA) | 37 | 8.6 | forte |
+| [Link não abre no Instagram: como resolver 📱 #instagram #shorts](https://youtu.be/nBkjsPQijbo) | 189 | 34.9 | forte |
+| [Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts](https://youtu.be/d1dH1f2nvV0) | 54 | 24.8 | forte |
+| [Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts](https://youtu.be/9pJbRntgAJs) | 77 | 23.4 | forte |
+| [O Instagram não deixa você seguir ninguém? 💬 #instagram #shorts](https://youtu.be/d6ETE8X3f68) | 509 | 19.8 | forte |
+| [Instagram não posta Stories: como resolver 🎬 #instagram #shorts](https://youtu.be/rx5TSZxiVr8) | 138 | 19.4 | forte |
+| [Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts](https://youtu.be/Jrl2upK6BAc) | 75 | 19.1 | forte |
+| [Como usar duas contas no mesmo Instagram 📱 #instagram #shorts](https://youtu.be/JKi-mkjUcVU) | 142 | 18.9 | forte |
+| [Como deixar o vídeo acelerado ou em câmera lenta no Instagram 🎬 #instagram #shorts](https://youtu.be/4MtBYrzpiEI) | 35 | 15.7 | forte |
+| [Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts](https://youtu.be/QsFeAwN6JZg) | 90 | 15.3 | forte |
+| [Opção de live não aparece no Instagram: por quê 📱 #instagram #shorts](https://youtu.be/Vczpf3Px9U0) | 73 | 14.1 | forte |
+| [Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts](https://youtu.be/Nnm3eSKcF1g) | 94 | 12.3 | forte |
+| [Instagram deixando de seguir pessoas sozinho: o que fazer 📱 #instagram #shorts](https://youtu.be/GlKQwVhPH9o) | 37 | 11.1 | forte |
+| [Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts](https://youtu.be/Zge1GbRK_tk) | 82 | 10.5 | forte |
+| [Meta Verified para empresa no Instagram: como assinar 📱 #instagram #shorts](https://youtu.be/Z2wrbDteKk4) | 43 | 10.1 | forte |
 | [O código do Instagram não chega? 📱 #instagram #shorts](https://youtu.be/_gjSBVjAupY) | 207 | 8.5 | forte |
-| [Conta do Instagram restringida: como resolver 📱 #instagram #shorts](https://youtu.be/EP1suh8oZgk) | 22 | 8.4 | forte |
-| [Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts](https://youtu.be/Zge1GbRK_tk) | 57 | 8.1 | forte |
-| [Como colocar uma foto de perfil boa no Instagram 📱 #instagram #shorts](https://youtu.be/AZpJz4_e7vs) | 25 | 7.5 | forte |
-| [Como anunciar loja de roupas no Instagram 📱 #instagram #shorts](https://youtu.be/Sd2-spxE6jc) | 49 | 7.5 | forte |
-| [Como agendar Stories do Instagram 🎬 #instagram #shorts](https://youtu.be/Otb-cZK3PBI) | 37 | 7.1 | forte |
-| [Como editar Reels no app Edits da Meta 🎬 #instagram #shorts](https://youtu.be/LNJCGa4lNfU) | 21 | 7.0 | forte |
-| [Não aparece pra repostar o Story? 🎬 #instagram #shorts](https://youtu.be/WaTAT6KyGh0) | 71 | 7.0 | forte |
-| [Será que te bloquearam? 📱 #instagram #shorts](https://youtu.be/KVnKdnBVZGs) | 90 | 7.0 | forte |
+| [Como desconectar o Muse do seu Instagram 📱 #instagram #shorts](https://youtu.be/vX1-p3vDhEA) | 38 | 7.3 | forte |
+| [Como anunciar loja de roupas no Instagram 📱 #instagram #shorts](https://youtu.be/Sd2-spxE6jc) | 54 | 7.3 | forte |
+| [Será que te bloquearam? 📱 #instagram #shorts](https://youtu.be/KVnKdnBVZGs) | 90 | 6.7 | forte |
+| [Como agendar Stories do Instagram 🎬 #instagram #shorts](https://youtu.be/Otb-cZK3PBI) | 40 | 6.6 | forte |
+| [Não aparece pra repostar o Story? 🎬 #instagram #shorts](https://youtu.be/WaTAT6KyGh0) | 71 | 6.6 | forte |
 
-Termos dos virais (temas inéditos com eles são escolhidos antes): nao (59.619), resolver (16.774), aparece (15.428), perfil (13.303), direct (10.034), deixa (8.873), fazer (8.123), link (7.843), abre (7.527), story (6.714), meta (6.71), seguir (6.303).
+Termos dos virais (temas inéditos com eles são escolhidos antes): nao (56.731), resolver (15.994), perfil (12.834), aparece (10.796), deixa (9.285), voce (9.06), fazer (8.692), direct (8.586), video (8.521), seguir (7.78), link (7.585), abre (7.196).
 
 ## Horários de publicação (Brasília)
 
 - 2026-12-16: vídeos 11:00 17:30 | 12 Shorts 07:30 08:15 09:15 10:00 12:00 13:15 14:30 15:30 18:15 19:15 21:00 21:45
-- 2026-12-17: vídeos 13:45 17:15 | 11 Shorts 08:45 10:00 12:45 15:15 16:30 18:15 19:00 19:45 21:00 21:45 22:45
-- 2026-12-18: vídeos 17:00 21:00 | 10 Shorts 10:45 11:30 12:30 13:45 17:45 18:45 19:30 20:15 21:45 22:45
+- 2026-12-17: vídeos 17:00 21:00 | 11 Shorts 08:45 10:00 12:00 13:00 14:30 17:45 18:30 19:30 20:15 21:45 22:45
+- 2026-12-18: vídeos 11:15 21:15 | 10 Shorts 12:00 13:00 14:00 15:00 16:45 17:30 18:30 19:15 20:30 22:15
 
 | Hora | Vídeos | Views/dia | Peso |
 |---|---|---|---|
-| 07h | 6 | 5.838 | 0.114 |
-| 08h | 11 | 4.056 | -0.411 |
-| 09h | 15 | 4.62 | -0.223 |
-| 10h | 10 | 5.169 | -0.061 |
-| 11h | 15 | 5.814 | 0.108 |
-| 12h | 10 | 4.927 | -0.131 |
-| 13h | 14 | 5.764 | 0.096 |
-| 14h | 11 | 6.182 | 0.197 |
-| 15h | 12 | 3.196 | -0.755 |
-| 16h | 11 | 4.211 | -0.357 |
-| 17h | 10 | 11.204 | 1.0 |
-| 18h | 15 | 5.091 | -0.083 |
-| 19h | 12 | 5.113 | -0.077 |
-| 20h | 10 | 4.964 | -0.12 |
-| 21h | 14 | 7.463 | 0.468 |
-| 22h | 12 | 3.306 | -0.706 |
+| 07h | 6 | 5.149 | -0.06 |
+| 08h | 10 | 4.485 | -0.259 |
+| 09h | 15 | 3.672 | -0.547 |
+| 10h | 9 | 4.985 | -0.106 |
+| 11h | 16 | 9.63 | 0.844 |
+| 12h | 10 | 5.801 | 0.112 |
+| 13h | 13 | 4.839 | -0.149 |
+| 14h | 13 | 5.68 | 0.082 |
+| 15h | 12 | 2.928 | -0.874 |
+| 16h | 11 | 3.584 | -0.582 |
+| 17h | 10 | 9.395 | 0.808 |
+| 18h | 15 | 4.73 | -0.182 |
+| 19h | 12 | 4.49 | -0.257 |
+| 20h | 9 | 4.636 | -0.211 |
+| 21h | 13 | 7.509 | 0.485 |
+| 22h | 11 | 3.236 | -0.73 |
 
 ## Quantidade de posts por dia × visualizações
 
