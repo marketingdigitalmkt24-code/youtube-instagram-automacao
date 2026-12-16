@@ -315,7 +315,9 @@ def _pop(t_local: float, dur: float = 0.28) -> float:
 def render(segs: list[dict], durations: list[float], audio: Path, output: Path, topic: dict,
            platform: str = "youtube") -> float:
     total = sum(durations)
-    palette = PALETTES[sum(map(ord, str(topic.get("id", "")))) % len(PALETTES)]
+    from thumbnails import video_theme
+    dark, vivid, light = video_theme(topic)
+    palette = (vivid, dark)
     accent = DARK
     logo = Image.open(LOGO).convert("RGBA").resize((112, 112), Image.LANCZOS) if LOGO.is_file() else None
     starts = [sum(durations[:i]) for i in range(len(durations))]
@@ -377,7 +379,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 bw = d.textbbox((0, 0), label, font=bf)[2]
                 d.rounded_rectangle(((W - bw) // 2 - 36, 200, (W + bw) // 2 + 36, 290), radius=45, fill=accent)
                 d.text(((W - bw) / 2, 212), label, font=bf, fill=WHITE)
-            ph = _phone(0.0, 1, BRAND).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
+            ph = _phone(0.0, 1, vivid).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
             ph = ph.resize((int(ph.width * 0.82), int(ph.height * 0.82)))
             frame.alpha_composite(ph, ((W - ph.width) // 2, 330 + block.height + 40))
         elif seg["kind"] == "step":
@@ -391,7 +393,7 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
             d.text((cx - (nw[2] - nw[0]) / 2 - nw[0], cy - (nw[3] - nw[1]) / 2 - nw[1]), str(n), font=num, fill=WHITE)
             frame.alpha_composite(shown, ((W - shown.width) // 2, 430))
             pulse = 0.5 + 0.5 * math.sin(t * 6)
-            ph = _phone(pulse, n, BRAND)
+            ph = _phone(pulse, n, vivid)
             ph = ph.resize((int(ph.width * 0.86), int(ph.height * 0.86)))
             slide = int(max(0.0, 1 - tl / 0.35) * 500)
             frame.alpha_composite(ph, ((W - ph.width) // 2, 470 + block.height + slide))

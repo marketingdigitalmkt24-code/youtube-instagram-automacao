@@ -105,6 +105,21 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
+VIDEO_THEMES = (
+    ((103, 33, 10), (223, 64, 10), (255, 169, 47)),
+    ((14, 40, 111), (30, 93, 218), (64, 202, 255)),
+    ((81, 17, 107), (153, 46, 190), (244, 114, 238)),
+    ((4, 71, 69), (0, 136, 115), (49, 225, 166)),
+    ((103, 10, 50), (203, 33, 86), (255, 126, 138)),
+    ((34, 32, 101), (87, 72, 201), (151, 165, 255)),
+)
+
+
+def video_theme(topic):
+    fallback = sum(map(ord, str(topic.get("id", ""))))
+    return VIDEO_THEMES[topic.get("visual_index", fallback) % len(VIDEO_THEMES)]
+
+
 def background(colors) -> Image.Image:
     img = Image.new("RGB", (TW, TH))
     px = img.load()
@@ -186,12 +201,7 @@ def phone_layer(icon: str, accent) -> Image.Image:
 
 
 def make_click_thumbnail(topic: dict, offer_category: str, output: Path) -> None:
-    palettes = {
-        "followers": ((88, 22, 160), (225, 48, 108), (255, 150, 30)),
-        "views": ((40, 20, 120), (150, 40, 200), (255, 70, 120)),
-        "engagement": ((120, 10, 60), (230, 40, 80), (255, 140, 60)),
-    }
-    colors = palettes.get(offer_category, palettes["followers"])
+    colors = video_theme(topic)
     img = background(colors)
     hook, icon = hook_for(topic)
 

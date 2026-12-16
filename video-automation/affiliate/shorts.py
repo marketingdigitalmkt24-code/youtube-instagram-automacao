@@ -103,6 +103,10 @@ def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str,
             title = candidate
             break
     if not title:
+        query = " ".join(str(topic.get("search_keyword") or "").split())
+        if query and len(query) <= 78:
+            title = f"{query[:1].upper() + query[1:]} {emoji} #shorts"
+    if not title:
         title = f"{hook.rstrip()} {emoji} #instagram #shorts"
         if len(title) > 100:
             title = title[:100].rsplit(" ", 1)[0]

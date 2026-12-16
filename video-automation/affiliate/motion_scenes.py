@@ -118,11 +118,11 @@ def split_tip(tip: str, limit: int = 4) -> list[str]:
 
 
 # ------------------------------------------------------------------- background
-def make_background() -> Image.Image:
+def make_background(top=BG_TOP, bottom=BG_BOTTOM) -> Image.Image:
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     for y in range(H):
-        d.line((0, y, W, y), fill=mix(BG_TOP, BG_BOTTOM, y / H))
+        d.line((0, y, W, y), fill=mix(top, bottom, y / H))
     grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     g = ImageDraw.Draw(grid)
     for x in range(0, W, 80):
@@ -394,8 +394,10 @@ SCENES = [
 def render_scene(index: int, topic: dict, duration: float, output: Path) -> None:
     label, accent, painter = SCENES[index]
     keyword = str(topic.get("search_keyword") or topic.get("keyword") or "Instagram")
-    bg = make_background()
-    glows = [Glow(accent, 420), Glow((120, 30, 0), 360)]
+    from thumbnails import video_theme
+    dark, vivid, accent = video_theme(topic)
+    bg = make_background(mix(dark, (0, 0, 0), 0.65), dark)
+    glows = [Glow(accent, 420), Glow(vivid, 360)]
     frames = max(int(round(duration * FPS)), FPS * 2)
     output.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",

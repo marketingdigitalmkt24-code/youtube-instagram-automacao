@@ -42,8 +42,8 @@ def no_selling(text: str) -> str:
 
 def hashtags(text: str) -> list[str]:
     low = text.lower()
-    feature = next((tag for needle, tag in FEATURE_TAGS if needle in low), "#instagramdicas")
-    return [feature] + [t for t in NICHE_TAGS if t != feature][:4]
+    features = list(dict.fromkeys(tag for needle, tag in FEATURE_TAGS if needle in low))
+    return list(dict.fromkeys([*(features[:2] or ["#instagramdicas"]), *NICHE_TAGS]))[:5]
 
 
 def keyword_line(keyword: str) -> str:

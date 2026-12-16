@@ -1308,6 +1308,7 @@ def main():
     viral_terms = (load_learnings("instagram") or {}).get("viral_terms") or {}
     topic, angle, content_id = select_topic(args.date, slot, topics, history=history,
                                             viral_terms=viral_terms)
+    topic = dict(topic, visual_index=date.fromisoformat(args.date).toordinal() + slot)
     if viral_affinity(topic, viral_terms):
         print(f"TOPIC_VIRAL_AFFINITY: {viral_affinity(topic, viral_terms)} (parecido com vídeos virais do canal)")
     research = research_keyword(seo_title_core(topic)[1], "instagram")
