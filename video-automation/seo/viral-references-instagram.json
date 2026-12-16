@@ -1,5 +1,5 @@
 {
- "updated_on": "2026-12-15",
+ "updated_on": "2026-12-16",
  "window_days": 14,
  "queries": [
   "dica de instagram",
@@ -16,7 +16,7 @@
  "patterns": {
   "videos": 40,
   "median_seconds": 55.5,
-  "share_under_30s": 0.3,
+  "share_under_30s": 0.33,
   "share_question_title": 0.05,
   "share_emoji_title": 0.17,
   "median_title_chars": 87.0,
@@ -25,9 +25,9 @@
    "dica de",
    "cuidado com",
    "ideias de",
+   "como ninguém",
    "te mostro",
    "para dicas",
-   "como ninguém",
    "😱⚠️🔴 o",
    "⚠️😱🔴 tirar",
    "ia da"
@@ -57,7 +57,7 @@
    "whatsapp",
    "aqui",
    "pessoa",
-   "ganharvisualizacoes"
+   "jardinagem"
   ]
  },
  "top": [
@@ -68,10 +68,10 @@
    "channel": "Jef Dicas Tech 📱Tecnologia ",
    "published": "2026-12-08T01:15:35Z",
    "seconds": 88,
-   "views": 132406,
-   "views_per_hour": 762.4,
-   "likes": 3888,
-   "comments": 278
+   "views": 147562,
+   "views_per_hour": 755.8,
+   "likes": 4124,
+   "comments": 307
   },
   {
    "id": "E-tYu1o3ASQ",
@@ -80,10 +80,10 @@
    "channel": "By Rhani - lv5ani",
    "published": "2026-12-09T19:32:58Z",
    "seconds": 45,
-   "views": 26218,
-   "views_per_hour": 199.6,
-   "likes": 1578,
-   "comments": 22
+   "views": 26894,
+   "views_per_hour": 175.8,
+   "likes": 1592,
+   "comments": 23
   },
   {
    "id": "AoVASApMFr4",
@@ -92,33 +92,9 @@
    "channel": "Prof.Fernandao Personal Diferenciado ",
    "published": "2026-12-09T12:30:44Z",
    "seconds": 12,
-   "views": 14801,
-   "views_per_hour": 106.9,
+   "views": 14804,
+   "views_per_hour": 92.5,
    "likes": 139,
-   "comments": 0
-  },
-  {
-   "id": "fg85attiYfw",
-   "url": "https://youtube.com/shorts/fg85attiYfw",
-   "title": "Te mostro como usar o Muse, a IA da Meta, para descobrir quem não te segue de volta no Instagram!",
-   "channel": "Joás Benoit ",
-   "published": "2026-12-04T00:20:39Z",
-   "seconds": 84,
-   "views": 21311,
-   "views_per_hour": 78.8,
-   "likes": 370,
-   "comments": 17
-  },
-  {
-   "id": "PbU_oZuVqdg",
-   "url": "https://youtube.com/shorts/PbU_oZuVqdg",
-   "title": "Para dicas diárias de Guitarra siga meu perfil no Instagram! @frankhoenenguitarra. #guitarlicks",
-   "channel": "Frank Hoenen",
-   "published": "2026-12-13T14:55:59Z",
-   "seconds": 26,
-   "views": 2675,
-   "views_per_hour": 66.9,
-   "likes": 102,
    "comments": 0
   },
   {
@@ -128,10 +104,34 @@
    "channel": "Marciojohn",
    "published": "2026-12-04T15:24:46Z",
    "seconds": 49,
-   "views": 17080,
-   "views_per_hour": 66.8,
-   "likes": 194,
+   "views": 21239,
+   "views_per_hour": 76.6,
+   "likes": 236,
    "comments": 4
+  },
+  {
+   "id": "fg85attiYfw",
+   "url": "https://youtube.com/shorts/fg85attiYfw",
+   "title": "Te mostro como usar o Muse, a IA da Meta, para descobrir quem não te segue de volta no Instagram!",
+   "channel": "Joás Benoit ",
+   "published": "2026-12-04T00:20:39Z",
+   "seconds": 84,
+   "views": 21575,
+   "views_per_hour": 73.8,
+   "likes": 371,
+   "comments": 17
+  },
+  {
+   "id": "PbU_oZuVqdg",
+   "url": "https://youtube.com/shorts/PbU_oZuVqdg",
+   "title": "Para dicas diárias de Guitarra siga meu perfil no Instagram! @frankhoenenguitarra. #guitarlicks",
+   "channel": "Frank Hoenen",
+   "published": "2026-12-13T14:55:59Z",
+   "seconds": 26,
+   "views": 3642,
+   "views_per_hour": 59.1,
+   "likes": 138,
+   "comments": 0
   },
   {
    "id": "r2DbEjnzOKw",
@@ -140,9 +140,9 @@
    "channel": "Tony Tutoriais",
    "published": "2026-12-03T23:49:02Z",
    "seconds": 83,
-   "views": 14720,
-   "views_per_hour": 54.3,
-   "likes": 105,
+   "views": 14973,
+   "views_per_hour": 51.2,
+   "likes": 107,
    "comments": 17
   },
   {
@@ -152,9 +152,9 @@
    "channel": "Tony Tutoriais",
    "published": "2026-12-12T13:00:38Z",
    "seconds": 90,
-   "views": 3531,
-   "views_per_hour": 53.6,
-   "likes": 34,
+   "views": 3831,
+   "views_per_hour": 43.8,
+   "likes": 37,
    "comments": 1
   },
   {
@@ -164,10 +164,22 @@
    "channel": "Metrópoles",
    "published": "2026-12-06T22:41:38Z",
    "seconds": 118,
-   "views": 9427,
-   "views_per_hour": 47.1,
-   "likes": 103,
+   "views": 9544,
+   "views_per_hour": 43.0,
+   "likes": 104,
    "comments": 8
+  },
+  {
+   "id": "hqyxQZcj2wE",
+   "url": "https://youtube.com/shorts/hqyxQZcj2wE",
+   "title": "TIRAR O MUSE DO MEU INSTAGRAM #dicas #muse # #whatsapp",
+   "channel": "Tony Tutoriais",
+   "published": "2026-12-10T13:00:04Z",
+   "seconds": 71,
+   "views": 5615,
+   "views_per_hour": 41.4,
+   "likes": 40,
+   "comments": 1
   },
   {
    "id": "MKontwjRnjI",
@@ -176,9 +188,9 @@
    "channel": "Diário_de_Clara",
    "published": "2026-12-11T02:21:33Z",
    "seconds": 60,
-   "views": 4563,
-   "views_per_hour": 45.4,
-   "likes": 156,
+   "views": 4629,
+   "views_per_hour": 37.9,
+   "likes": 158,
    "comments": 8
   },
   {
@@ -188,34 +200,10 @@
    "channel": "pri cysne",
    "published": "2026-12-12T22:14:15Z",
    "seconds": 81,
-   "views": 2354,
-   "views_per_hour": 41.5,
-   "likes": 112,
+   "views": 2431,
+   "views_per_hour": 31.1,
+   "likes": 117,
    "comments": 1
-  },
-  {
-   "id": "hqyxQZcj2wE",
-   "url": "https://youtube.com/shorts/hqyxQZcj2wE",
-   "title": "TIRAR O MUSE DO MEU INSTAGRAM #dicas #muse # #whatsapp",
-   "channel": "Tony Tutoriais",
-   "published": "2026-12-10T13:00:04Z",
-   "seconds": 71,
-   "views": 4658,
-   "views_per_hour": 40.9,
-   "likes": 36,
-   "comments": 1
-  },
-  {
-   "id": "BYAC_mEvk1g",
-   "url": "https://youtube.com/shorts/BYAC_mEvk1g",
-   "title": "Você vai bloquear qualquer pessoa  sem ela perceber #dica #tecnologia #redessocias #instagram",
-   "channel": "FranciscoDicas",
-   "published": "2026-12-11T12:41:22Z",
-   "seconds": 82,
-   "views": 2682,
-   "views_per_hour": 29.7,
-   "likes": 113,
-   "comments": 0
   },
   {
    "id": "BhnoWJkaix8",
@@ -224,10 +212,22 @@
    "channel": "Jornada Top",
    "published": "2026-12-07T13:00:26Z",
    "seconds": 104,
-   "views": 5249,
-   "views_per_hour": 28.2,
-   "likes": 415,
+   "views": 5295,
+   "views_per_hour": 25.5,
+   "likes": 416,
    "comments": 5
+  },
+  {
+   "id": "BYAC_mEvk1g",
+   "url": "https://youtube.com/shorts/BYAC_mEvk1g",
+   "title": "Você vai bloquear qualquer pessoa  sem ela perceber #dica #tecnologia #redessocias #instagram",
+   "channel": "FranciscoDicas",
+   "published": "2026-12-11T12:41:22Z",
+   "seconds": 82,
+   "views": 2725,
+   "views_per_hour": 24.4,
+   "likes": 114,
+   "comments": 0
   },
   {
    "id": "Bk2BqMJ4ucE",
@@ -237,9 +237,21 @@
    "published": "2026-12-11T16:12:20Z",
    "seconds": 10,
    "views": 1931,
-   "views_per_hour": 22.3,
+   "views_per_hour": 17.8,
    "likes": 32,
    "comments": 0
+  },
+  {
+   "id": "VVImgeLja3A",
+   "url": "https://youtube.com/shorts/VVImgeLja3A",
+   "title": "Dica de Jardinagem, vídeo completo no Instagram",
+   "channel": "Mundo Jardinagem",
+   "published": "2026-12-09T09:15:46Z",
+   "seconds": 86,
+   "views": 1947,
+   "views_per_hour": 11.9,
+   "likes": 134,
+   "comments": 2
   },
   {
    "id": "qidOg0MmjEk",
@@ -249,7 +261,7 @@
    "published": "2026-12-12T11:02:59Z",
    "seconds": 40,
    "views": 1005,
-   "views_per_hour": 14.8,
+   "views_per_hour": 11.2,
    "likes": 8,
    "comments": 0
   },
@@ -260,22 +272,10 @@
    "channel": "Vitoria Arduin",
    "published": "2026-12-12T21:23:16Z",
    "seconds": 81,
-   "views": 803,
-   "views_per_hour": 14.0,
+   "views": 847,
+   "views_per_hour": 10.7,
    "likes": 15,
    "comments": 0
-  },
-  {
-   "id": "VVImgeLja3A",
-   "url": "https://youtube.com/shorts/VVImgeLja3A",
-   "title": "Dica de Jardinagem, vídeo completo no Instagram",
-   "channel": "Mundo Jardinagem",
-   "published": "2026-12-09T09:15:46Z",
-   "seconds": 86,
-   "views": 1859,
-   "views_per_hour": 13.1,
-   "likes": 126,
-   "comments": 2
   },
   {
    "id": "oyP-2QE2Tic",
@@ -285,7 +285,7 @@
    "published": "2026-12-10T17:56:17Z",
    "seconds": 41,
    "views": 1292,
-   "views_per_hour": 11.9,
+   "views_per_hour": 9.9,
    "likes": 9,
    "comments": 0
   },
@@ -297,7 +297,7 @@
    "published": "2026-12-03T09:44:23Z",
    "seconds": 43,
    "views": 2974,
-   "views_per_hour": 10.4,
+   "views_per_hour": 9.7,
    "likes": 30,
    "comments": 4
   },
@@ -309,8 +309,20 @@
    "published": "2026-12-07T12:57:33Z",
    "seconds": 13,
    "views": 1860,
-   "views_per_hour": 10.0,
+   "views_per_hour": 9.0,
    "likes": 35,
+   "comments": 0
+  },
+  {
+   "id": "6WpwzIIIlNU",
+   "url": "https://youtube.com/shorts/6WpwzIIIlNU",
+   "title": "Dica de Jardinagem, vídeo completo no Instagram",
+   "channel": "Mundo Jardinagem",
+   "published": "2026-12-08T09:02:37Z",
+   "seconds": 172,
+   "views": 1591,
+   "views_per_hour": 8.5,
+   "likes": 73,
    "comments": 0
   },
   {
@@ -321,21 +333,9 @@
    "published": "2026-12-10T13:04:19Z",
    "seconds": 56,
    "views": 1120,
-   "views_per_hour": 9.8,
+   "views_per_hour": 8.3,
    "likes": 37,
    "comments": 4
-  },
-  {
-   "id": "6WpwzIIIlNU",
-   "url": "https://youtube.com/shorts/6WpwzIIIlNU",
-   "title": "Dica de Jardinagem, vídeo completo no Instagram",
-   "channel": "Mundo Jardinagem",
-   "published": "2026-12-08T09:02:37Z",
-   "seconds": 172,
-   "views": 1541,
-   "views_per_hour": 9.3,
-   "likes": 72,
-   "comments": 0
   },
   {
    "id": "zmcZzaWtqBA",
@@ -344,8 +344,8 @@
    "channel": "60 Mais Digital",
    "published": "2026-12-10T13:00:08Z",
    "seconds": 108,
-   "views": 1013,
-   "views_per_hour": 8.9,
+   "views": 1027,
+   "views_per_hour": 7.6,
    "likes": 97,
    "comments": 3
   },
@@ -357,7 +357,7 @@
    "published": "2026-12-08T11:00:29Z",
    "seconds": 75,
    "views": 1419,
-   "views_per_hour": 8.7,
+   "views_per_hour": 7.6,
    "likes": 59,
    "comments": 4
   },
@@ -369,7 +369,7 @@
    "published": "2026-12-07T23:24:06Z",
    "seconds": 7,
    "views": 1387,
-   "views_per_hour": 7.9,
+   "views_per_hour": 7.0,
    "likes": 12,
    "comments": 0
   },
@@ -380,9 +380,9 @@
    "channel": "Js tutoriais ",
    "published": "2026-12-06T02:38:09Z",
    "seconds": 84,
-   "views": 1517,
-   "views_per_hour": 6.9,
-   "likes": 9,
+   "views": 1557,
+   "views_per_hour": 6.4,
+   "likes": 10,
    "comments": 0
   },
   {
@@ -393,7 +393,7 @@
    "published": "2026-12-05T17:18:42Z",
    "seconds": 21,
    "views": 1449,
-   "views_per_hour": 6.3,
+   "views_per_hour": 5.8,
    "likes": 13,
    "comments": 0
   },
@@ -405,32 +405,8 @@
    "published": "2026-12-06T14:32:07Z",
    "seconds": 19,
    "views": 1221,
-   "views_per_hour": 5.9,
+   "views_per_hour": 5.3,
    "likes": 23,
-   "comments": 0
-  },
-  {
-   "id": "oLvc1erbt-g",
-   "url": "https://youtube.com/shorts/oLvc1erbt-g",
-   "title": "4 erros que quebram teu engajamento",
-   "channel": "Actis Design",
-   "published": "2026-12-11T14:30:02Z",
-   "seconds": 26,
-   "views": 490,
-   "views_per_hour": 5.5,
-   "likes": 6,
-   "comments": 0
-  },
-  {
-   "id": "Eju5y7cnfbI",
-   "url": "https://youtube.com/shorts/Eju5y7cnfbI",
-   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
-   "channel": "Prof.Fernandao Personal Diferenciado ",
-   "published": "2026-12-06T14:33:10Z",
-   "seconds": 20,
-   "views": 1092,
-   "views_per_hour": 5.2,
-   "likes": 11,
    "comments": 0
   },
   {
@@ -440,21 +416,21 @@
    "channel": "Luca Amann",
    "published": "2026-12-03T21:00:39Z",
    "seconds": 57,
-   "views": 1436,
-   "views_per_hour": 5.2,
+   "views": 1437,
+   "views_per_hour": 4.9,
    "likes": 44,
    "comments": 4
   },
   {
-   "id": "WaQae-wgQQQ",
-   "url": "https://youtube.com/shorts/WaQae-wgQQQ",
-   "title": "Como Atrair 5 Mil Visualizações para o Instagram da Sua Loja",
-   "channel": "NEM TENTE",
-   "published": "2026-12-06T15:00:15Z",
-   "seconds": 37,
-   "views": 1061,
-   "views_per_hour": 5.1,
-   "likes": 5,
+   "id": "Eju5y7cnfbI",
+   "url": "https://youtube.com/shorts/Eju5y7cnfbI",
+   "title": "Sucesso no Instagram e YouTube QUER RESULTADO NOS TREINOS, DICAS, MEMES, SE INSCREVAM NO CANAL",
+   "channel": "Prof.Fernandao Personal Diferenciado ",
+   "published": "2026-12-06T14:33:10Z",
+   "seconds": 20,
+   "views": 1092,
+   "views_per_hour": 4.7,
+   "likes": 11,
    "comments": 0
   },
   {
@@ -464,8 +440,8 @@
    "channel": "Marília Medeiros",
    "published": "2026-12-04T21:11:56Z",
    "seconds": 8,
-   "views": 1248,
-   "views_per_hour": 5.0,
+   "views": 1250,
+   "views_per_hour": 4.6,
    "likes": 9,
    "comments": 0
   },
@@ -477,8 +453,20 @@
    "published": "2026-12-06T03:31:15Z",
    "seconds": 11,
    "views": 1102,
-   "views_per_hour": 5.0,
+   "views_per_hour": 4.6,
    "likes": 36,
+   "comments": 0
+  },
+  {
+   "id": "oLvc1erbt-g",
+   "url": "https://youtube.com/shorts/oLvc1erbt-g",
+   "title": "4 erros que quebram teu engajamento",
+   "channel": "Actis Design",
+   "published": "2026-12-11T14:30:02Z",
+   "seconds": 26,
+   "views": 490,
+   "views_per_hour": 4.5,
+   "likes": 6,
    "comments": 0
   },
   {
@@ -488,9 +476,9 @@
    "channel": "Joás Benoit ",
    "published": "2026-12-07T18:32:42Z",
    "seconds": 92,
-   "views": 896,
-   "views_per_hour": 5.0,
-   "likes": 38,
+   "views": 905,
+   "views_per_hour": 4.5,
+   "likes": 39,
    "comments": 1
   },
   {
@@ -500,8 +488,8 @@
    "channel": "Erico Rocha",
    "published": "2026-12-04T14:38:55Z",
    "seconds": 74,
-   "views": 1160,
-   "views_per_hour": 4.5,
+   "views": 1163,
+   "views_per_hour": 4.2,
    "likes": 45,
    "comments": 0
   },
@@ -513,7 +501,7 @@
    "published": "2026-12-03T09:46:03Z",
    "seconds": 34,
    "views": 1226,
-   "views_per_hour": 4.3,
+   "views_per_hour": 4.0,
    "likes": 17,
    "comments": 0
   },
@@ -524,9 +512,9 @@
    "channel": "Vitoria Arduin",
    "published": "2026-12-07T21:08:48Z",
    "seconds": 55,
-   "views": 763,
-   "views_per_hour": 4.3,
-   "likes": 19,
+   "views": 784,
+   "views_per_hour": 3.9,
+   "likes": 22,
    "comments": 2
   },
   {
@@ -536,10 +524,22 @@
    "channel": "Lucas B R",
    "published": "2026-12-11T00:34:48Z",
    "seconds": 3,
-   "views": 358,
-   "views_per_hour": 3.5,
-   "likes": 2,
+   "views": 394,
+   "views_per_hour": 3.2,
+   "likes": 3,
    "comments": 4
+  },
+  {
+   "id": "UDb8vLHAc0Q",
+   "url": "https://youtube.com/shorts/UDb8vLHAc0Q",
+   "title": "Psicólogos: Dicas de Postagem para Crescer no Instagram e Atrair Pacientes",
+   "channel": "Cyber Future MKT",
+   "published": "2026-12-14T13:59:04Z",
+   "seconds": 30,
+   "views": 95,
+   "views_per_hour": 2.5,
+   "likes": 2,
+   "comments": 0
   }
  ],
  "rule": "Referência de tema, gancho e duração; nunca copiar vídeo, roteiro ou arte de outro canal."
