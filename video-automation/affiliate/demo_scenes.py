@@ -102,6 +102,40 @@ def board(topic, step, n, progress):
             if u==1:
                 label(420,538,'Veja se o quiz aparece',44)
             x,y=666,207
+    elif 'cancelar envio' in key:
+        title='Direct'
+        box(58,124,482,94,PALE)
+        label(299,171,'A reunião é quando?',37)
+        if n!=1 or not hit:
+            box(242,254,543,104,dark)
+            label(513,306,typed('Quinta, às 15h') if n==2 else 'Quarta, às 15h',43,WHITE)
+        if n==1 and hit:
+            label(420,331,'Mensagem removida',46,dark)
+        elif n or hit:
+            row(422,'Editar' if n==2 else 'Cancelar envio',hit and n>0)
+        x,y=695,304 if n==0 else 475
+    elif 'restringir perfil' in key or 'silenciar perfil' in key:
+        title='Perfil'
+        mute='silenciar' in key
+        d.ellipse((59,123,201,265),light)
+        label(130,193,'R',64)
+        label(416,186,'@rafa',52)
+        label(703,172,'•••',54)
+        row(292,'Seguindo',mute and n==1 and hit)
+        if n==2 or (n==1 and hit):
+            row(444,'Silenciar' if mute else 'Restringir',n==2 and hit)
+        x,y=[(180,210),(705,349 if mute else 178),(679,498)][n]
+    elif 'programar mensagem' in key or 'traduzir direct' in key:
+        title='Conversa'
+        schedule='programar' in key
+        box(58,140,716,133,dark)
+        message='Te vejo amanhã!' if schedule else 'See you tomorrow!'
+        label(416,207,typed(message) if n==0 and schedule else message,44,WHITE)
+        if n>=1:
+            row(312,'Agendar envio' if schedule else 'Traduzir',hit)
+        if n==2 and hit:
+            label(420,516,'Amanhã, 09h' if schedule else 'Até amanhã!',58)
+        x,y=704,203 if n==0 else 353
     elif 'editar mensagem' in key:
         title = 'Direct'
         box(46,132,475,100,PALE)
@@ -258,20 +292,21 @@ def board(topic, step, n, progress):
             label(a+116,b+103,'Fixado' if selected and hit and 'fix' in action else str(i+1),46,
                   WHITE if selected and hit else INK)
         x,y=214+n*248,482
-    elif re.search('direct|mensagem|responda|comentario',action+' '+key):
+    elif 'direct vendas' in key or 'automacao direct' in key:
         title='Conversa'
-        for i,s in enumerate(['Tem em azul?','Sim, temos!','Quer ver as cores?']):
+        for i,s in enumerate(['Quanto custa?', 'Qual tamanho procura?', 'Veja o catálogo aqui']):
             a=48 if not i else 230
             box(a,150+i*142,550,108,PALE if not i else dark)
             label(a+275,204+i*142,typed(s) if i==n else s,42,INK if not i else WHITE,510)
         y=206+n*142
     else:
-        title='Plano de ação'
+        title=['Em foco','Próxima ação','Para finalizar'][n]
         # Keep unknown instructions literal rather than inventing app controls.
         from shorts_native import script_for
         _,plan=script_for(topic)
         if len(plan)==3 and max(map(len,plan))<=48:
-            for j,item in enumerate(plan):
+            # Build the sequence progressively, without showing future answers.
+            for j,item in enumerate(plan[:n+1]):
                 row(136+148*j,item,n==j and hit)
             x,y=739,186+n*148
             words=[]

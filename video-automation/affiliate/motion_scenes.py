@@ -186,8 +186,12 @@ def chapter(index):
         n = [0,0,int(pos),len(actions)-1][index]
         copy = [hook, topic.get("cause") or topic.get("problem") or hook,
                 actions[n], actions[-1]][index]
+        if index==3 and len(actions)>1:
+            copy="  •  ".join(actions)
         stage = ["NA PRÁTICA","ENTENDA",f"PASSO {n+1} DE {len(actions)}","PARA CONCLUIR"][index]
-        reverse = (sum(str(topic.get("id","")).encode())+index)%2
+        if index==3:
+            stage="RESUMO"
+        reverse = (int(topic.get("visual_index") or sum(str(topic.get("id","")).encode()))+index)%2
         left = 1020 if reverse else 110
         d.text((left,225),stage,font=get_font(42,True),fill=(255,222,93))
         f,lines = fit_lines(d,copy,785,6,84,40)

@@ -355,15 +355,26 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
                 n, p = int(pos), pos-int(pos)
                 shown = rows[idx][n]
             elif hook:
-                n = len(actions)-1
+                n = 0 if "cancelar-envio" in str(topic.get("id")) else (len(actions)-1 if int(topic.get("visual_index") or 0)%2 else 0)
             label = (seg.get("badge") or "VEJA COMO") if hook else f"PASSO {n+1} DE {len(actions)}"
-            d.text((520,242), label, font=_font(48), anchor="mm", fill=WHITE, stroke_width=3, stroke_fill=DARK)
+
             # Alternate between demonstration-first and headline-first layouts.
-            layout = sum(str(topic.get("id","")).encode()) % 3
+            layout = int(topic.get("visual_index") or sum(str(topic.get("id","")).encode())) % 3
+            if not hook and layout==1:
+                label = ["PRIMEIRO","DEPOIS","POR ÚLTIMO"][min(n,2)]
+            elif not hook and layout==2:
+                label = f"{n+1:02} / {len(actions):02}"
+            elif hook:
+                label = [label,"NA PRÁTICA","SIMULAÇÃO"][layout]
+            d.text((520,242),label,font=_font(48),anchor="mm",fill=WHITE,stroke_width=3,stroke_fill=DARK)
             top = [810,325,768][layout]
             center = [540,1250,520][layout]
             frame.alpha_composite(shown, ((1040-shown.width)//2, center-shown.height//2))
             panel = board(topic, actions[n], n, p)
+            if layout==1:
+                # Fill the upper stage with a close-up, then pull out to the full action.
+                k=1+.13*max(0,1-p*3)
+                panel=panel.resize((int(840*k),int(640*k)),Image.LANCZOS)
             if layout==2:
                 panel=panel.resize((920,701),Image.LANCZOS)
             shift=int(95*max(0,1-p*6)**2)
@@ -380,29 +391,20 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
         else:
             frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
             if fast:
-                frame.alpha_composite(disclaimer, ((W - disclaimer.width) // 2, 1800))
-            for k, pill in enumerate(pills):
-                appear = tl - (0.1 + k * 0.12 if fast else 0.25 + k * 0.18)
-                if appear <= 0:
-                    continue
-                s = _pop(appear)
-                bw, bh = int(640 * s), int(120 * s)
-                x0, y0 = (W - bw) // 2, 300 + block.height + 60 + k * 165
-                d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=60, fill=(255, 255, 255), outline=DARK, width=6)
-                d.text((x0 + 40, y0 + bh // 2 - 34), "+", font=_font(int(64 * s)), fill=BRAND)
-                p = pill.resize((max(1, int(pill.width * s)), max(1, int(pill.height * s))))
-                frame.alpha_composite(p, (x0 + (bw - p.width) // 2 + 20, y0 + (bh - p.height) // 2))
-            if tl > (0.5 if fast else 1.0):
-                bounce = int(18 * abs(math.sin(t * 5)))
-                frame.alpha_composite(link, ((W - link.width) // 2, 1110))
-                ax, ay = W // 2, 1260 + bounce
-                d.polygon([(ax - 70, ay), (ax + 70, ay), (ax, ay + 90)], fill=YELLOW)
-            if tl > (0.9 if fast else 1.6):
-                frame.alpha_composite(channel, ((W - channel.width) // 2, 1480))
-                d.rounded_rectangle((W // 2 - 300, 1620, W // 2 + 300, 1720), radius=50, fill=DARK)
-                sub = _font(52)
-                sw = d.textbbox((0, 0), button, font=sub)[2]
-                d.text(((W - sw) / 2, 1638), button, font=sub, fill=WHITE)
+                frame.alpha_composite(disclaimer, ((W - disclaimer.width) // 2, 1450))
+            variant=int(topic.get("visual_index") or 0)%3
+            if variant:
+                from demo_scenes import board
+                recap=board(topic,actions[-1],len(actions)-1,.99).resize((630,480),Image.LANCZOS)
+                frame.alpha_composite(recap,(207,570))
+            else:
+                for k,pill in enumerate(pills):
+                    x=208+int(920*max(0,1-(tl-.11*k)*4)**2)
+                    y=600+k*144
+                    d.rounded_rectangle((x,y,x+638,y+112),radius=56,fill=WHITE)
+                    frame.alpha_composite(pill,(x+(638-pill.width)//2,y+(112-pill.height)//2))
+            frame.alpha_composite(link,((1040-link.width)//2,1100))
+            frame.alpha_composite(channel,((1040-channel.width)//2,1260))
         if logo is not None:  # logo da marca no canto superior direito
             frame.alpha_composite(logo, (W - logo.width - 46, 92))
         last = frame.convert("RGB")
@@ -430,6 +432,12 @@ def timed_segments(topic, platform="youtube"):
                 result.append(dict(kind="step", n=n, show=step, say=step.rstrip(".")+"."))
         else:
             result.append(segment)
+    if not topic.get("referral") and result[-1].get("note"):
+        variant=int(topic.get("visual_index") or 0)%3
+        if variant:
+            destination={"youtube":"no link do canal","instagram":"no link da bio","facebook":"no link da descrição"}[platform]
+            phrase=["","Salve o passo a passo.","Teste no seu perfil."][variant]
+            result[-1].update(show=phrase.upper(),say=f"{phrase} Veja os serviços da Agência MKT {destination}.")
     return result
 
 
