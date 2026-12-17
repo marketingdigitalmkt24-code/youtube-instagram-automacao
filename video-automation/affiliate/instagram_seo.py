@@ -55,6 +55,8 @@ def seo_caption(keyword: str, hook: str, steps: list[str], related: list[str] | 
                 problem: str = "", lead: str = "📌 Passo a passo:") -> str:
     """Legenda pensada para a busca do Instagram/Google (≤2.200 caracteres)."""
     title = keyword_line(keyword)
+    if title and "instagram" not in title.casefold() and len(title) < 85:
+        title += " no Instagram"
     lines = [f"{title} ✅", ""]
     hook = " ".join(str(hook).split())
     if hook and hook.lower().strip("?") not in title.lower():

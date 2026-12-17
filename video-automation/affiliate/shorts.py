@@ -119,7 +119,7 @@ def native_short_copy(topic: dict, hook: str, steps: list[str], long_title: str,
             if t and len(t.split()) >= 3 and t.lower() != core.lower()][:4]
     description = (
         f"{offer_line}\n"
-        f"{core} em 3 passos. {hook.rstrip()}\n"
+        f"{core.rstrip('?.!')} — passo a passo no Instagram. {hook.rstrip()}\n"
         f"Compare preços e quantidades dos {offer_name} pelo link no perfil do canal.\n\n"
         f"PASSO A PASSO\n{passos}\n\n"
         + ("TAMBÉM PESQUISADO\n" + "\n".join(f"• {a}" for a in also) + "\n\n" if also else "")

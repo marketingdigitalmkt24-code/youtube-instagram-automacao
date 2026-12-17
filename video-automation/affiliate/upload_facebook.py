@@ -76,6 +76,9 @@ def facebook_caption(meta: dict) -> str:
     if meta.get("offer_category") == "indique":
         from indique import daily, caption
         return f"Gere seu link de indicação: {url}\n\n" + caption(daily(meta["date"]))
+    query = " ".join(str(meta.get("search_keyword") or "").split())
+    if query and "instagram" in query.lower() and "instagram" not in title.lower():
+        title = query[:1].upper() + query[1:]
     steps = "\n".join(f"✅ {step}" for step in _steps(meta))
     product = {"views": "visualizações para Reels", "engagement": "curtidas", "followers": "seguidores"}.get(
         meta.get("offer_category"), "serviços para Instagram")
@@ -85,7 +88,7 @@ def facebook_caption(meta: dict) -> str:
         f"Compare preços e quantidades dos pacotes de {product} 👇",
         f"🔗 {url}",
         "",
-        "📌 PASSO A PASSO:",
+        "📌 Passo a passo no Instagram",
         steps,
         "",
         f"👉 Veja os pacotes de {product}: {url}",

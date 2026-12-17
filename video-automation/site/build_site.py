@@ -92,6 +92,9 @@ def pages_from(cache: dict, topics: dict) -> list[dict]:
             continue
         day, _slot, kind, content_id = match.groups()
         topic = topics.get(marker.get("content_id") or content_id)
+        if content_id.startswith("indique-"):
+            topic = dict(id="indique-e-ganhe", subject="Como funciona o Indique e Ganhe da Agência MKT",
+                         tip="Gere seu link pessoal e compartilhe com quem tem interesse. A pessoa indicada deve comprar o pacote de 1.000 seguidores pelo link e ter o pagamento aprovado. Escolha no painel 100 seguidores brasileiros ou 1.000 visualizações em cada post novo por 30 dias. O perfil de destino precisa ser público. Compras para o próprio e-mail ou perfil não contam.")
         if not topic or not marker.get("video_id"):
             continue
         page = by_topic.setdefault(topic["id"], {"topic": topic, "videos": [], "first": day, "last": day})
@@ -165,6 +168,7 @@ def layout(title: str, description: str, canonical: str, body: str, extra_head: 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description[:160])}">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <link rel="canonical" href="{e(canonical)}">{verification_meta()}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description[:200])}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
@@ -181,9 +185,8 @@ def layout(title: str, description: str, canonical: str, body: str, extra_head: 
 
 def video_box(video: dict, title: str) -> str:
     vertical = " vertical" if video["kind"] == "short" else ""
-    thumb = f"https://i.ytimg.com/vi/{video['id']}/hqdefault.jpg"
-    return (f'<div class="video{vertical}" data-id="{e(video["id"])}" data-title="{e(title)}">'
-            f'<img src="{thumb}" alt="{e(title)}" loading="lazy"><button aria-label="Assistir ao vídeo">▶</button></div>')
+    return (f'<div class="video{vertical}"><iframe src="https://www.youtube-nocookie.com/embed/{e(video["id"])}" '
+            f'title="{e(title)}" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>')
 
 
 def topic_page(page: dict, related: list[dict]) -> str:
@@ -192,12 +195,12 @@ def topic_page(page: dict, related: list[dict]) -> str:
     url = f"{SITE_URL}/dicas/{page['slug']}/"
     problem, cause = sentence(t.get("problem")), sentence(t.get("cause"))
     steps = steps_of(t.get("tip"))
-    description = f"{subject}: {problem} Veja o passo a passo em vídeo." if problem else subject
+    description = f"{subject}. {steps[0] if steps and steps[0] else problem} Veja o passo a passo em vídeo."
     video_ld = {
         "@context": "https://schema.org", "@type": "VideoObject", "name": main["title"][:100] or subject,
         "description": description[:300], "thumbnailUrl": [f"https://i.ytimg.com/vi/{main['id']}/hqdefault.jpg"],
         "uploadDate": f"{main['date']}T12:00:00-03:00", "embedUrl": f"https://www.youtube.com/embed/{main['id']}",
-        "contentUrl": f"https://www.youtube.com/watch?v={main['id']}", "inLanguage": "pt-BR",
+        "url": url, "inLanguage": "pt-BR",
     }
     steps_html = "".join(f"<li>{e(s)}</li>" for s in steps)
     others = "".join(
@@ -217,7 +220,13 @@ def topic_page(page: dict, related: list[dict]) -> str:
 <a class="btn" href="{e(shop_link(page['slug']))}" rel="noopener">Conhecer os pacotes</a>
 <p class="small-print">{e(DISCLAIMER)}</p></div>
 <h2>Outras dicas</h2><div class="grid">{others}</div></article>"""
+    if t.get("id") == "indique-e-ganhe":
+        body = body.replace("Como resolver", "Como participar").replace("Versão rápida", "Outra explicação")
+        body = body.replace("Quer um impulso pro seu perfil?", "Uma recompensa por compra válida")
+        body = body.replace("Conhecer os pacotes", "Gerar meu link de indicação")
+        body = body.replace(f"{SHOP_URL}?ig=Site", f"{SHOP_URL}indique?ig=Site")
     head = f'<script type="application/ld+json">{json.dumps(video_ld, ensure_ascii=False)}</script>\n'
+    head += f'<meta property="og:image" content="https://i.ytimg.com/vi/{e(main["id"])}/hqdefault.jpg">'
     return layout(f"{subject} (passo a passo)", description, url, body, head)
 
 
@@ -237,6 +246,15 @@ def index_page(pages: list[dict]) -> str:
                   f"{SITE_URL}/", body)
 
 
+def video_xml(vid, title, description):
+    from html import escape
+    return ("<video:video><video:thumbnail_loc>https://i.ytimg.com/vi/" + escape(vid) +
+            "/hqdefault.jpg</video:thumbnail_loc><video:title>" + escape(title[:100]) +
+            "</video:title><video:description>" + escape(description[:2048]) +
+            "</video:description><video:player_loc>https://www.youtube.com/embed/" +
+            escape(vid) + "</video:player_loc></video:video>")
+
+
 def build(out: Path, cache: dict, topics: dict) -> int:
     pages = pages_from(cache, topics)
     out.mkdir(parents=True, exist_ok=True)
@@ -245,7 +263,10 @@ def build(out: Path, cache: dict, topics: dict) -> int:
     if cname:  # domínio próprio (ex.: dicas.agenciamkt.top) — o GitHub Pages lê este arquivo
         (out / "CNAME").write_text(cname + "\n", encoding="utf-8")
     (out / "index.html").write_text(index_page(pages), encoding="utf-8")
+    media = {}
     for i, page in enumerate(pages):
+        v, t = page["main"], page["topic"]
+        media[f"{SITE_URL}/dicas/{page['slug']}/"] = video_xml(v["id"], v["title"] or t["subject"], t["subject"] + ". " + str(t.get("tip") or t.get("problem") or ""))
         related = [p for p in pages if p is not page][:]
         related = (related[i:] + related[:i])[:6]
         folder = out / "dicas" / page["slug"]
@@ -254,8 +275,8 @@ def build(out: Path, cache: dict, topics: dict) -> int:
     urls = [(f"{SITE_URL}/", max([p["last"] for p in pages], default=datetime.now(timezone.utc).date().isoformat()))]
     urls += [(f"{SITE_URL}/dicas/{p['slug']}/", p["last"]) for p in pages]
     (out / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n",
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
+        + "".join(f"<url><loc>{e(u)}</loc><lastmod>{d}</lastmod>{media.get(u, '')}</url>\n" for u, d in urls) + "</urlset>\n",
         encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     (out / "404.html").write_text(layout("Página não encontrada", "Página não encontrada.", f"{SITE_URL}/",
