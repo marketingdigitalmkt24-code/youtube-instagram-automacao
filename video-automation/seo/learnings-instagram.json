@@ -1,258 +1,276 @@
 {
   "channel": "instagram",
-  "generated_at": "2026-12-17T08:00:18+00:00",
-  "videos_analyzed": 184,
+  "generated_at": "2026-12-17T15:20:12+00:00",
+  "videos_analyzed": 187,
   "boost_terms": {
     "consigo": 1.5,
-    "google": 1.5,
     "outro": 1.5,
-    "desativar": 1.5,
-    "online": 1.5,
-    "conseguindo": 1.462,
-    "direct": 1.389,
-    "rapido": 1.325,
-    "celular": 1.307,
-    "abre": 1.27,
+    "desativar": 1.454,
+    "google": 1.448,
+    "online": 1.43,
+    "conseguindo": 1.302,
     "outra": 1.25,
-    "estou": 1.11,
-    "link": 1.082,
-    "temporariamente": 0.996,
-    "iphone": 0.963,
-    "ativar": 0.959,
-    "resolver": 0.923,
-    "adicionar": 0.918,
-    "notificacao": 0.83,
-    "esta": 0.819,
-    "pessoa": 0.802,
-    "live": 0.8,
+    "abre": 1.224,
+    "celular": 1.216,
+    "direct": 1.214,
+    "link": 1.184,
+    "ativar": 1.13,
+    "rapido": 1.108,
+    "notificacao": 1.039,
+    "iphone": 0.977,
+    "story": 0.958,
+    "estou": 0.944,
+    "temporariamente": 0.892,
+    "resolver": 0.879,
+    "adicionar": 0.854,
+    "esta": 0.785,
+    "pessoa": 0.766,
+    "conversas": 0.759,
     "som": 0.75,
-    "carrega": 0.7,
-    "story": 0.692,
-    "caixinha": 0.688,
-    "deixa": 0.687,
-    "audio": 0.675,
-    "preto": 0.642,
-    "tem": 0.617,
-    "aparece": 0.616,
-    "reais": 0.598,
-    "entrar": 0.593,
-    "mensagem": 0.559,
-    "tirar": 0.546,
-    "acessar": 0.527,
-    "conta": 0.513,
-    "subliminal": 0.508,
-    "pesquisa": 0.504,
-    "fazenda": 0.492
+    "live": 0.722,
+    "carrega": 0.683,
+    "aparece": 0.665,
+    "deixa": 0.622,
+    "caixinha": 0.618,
+    "audio": 0.617,
+    "fotos": 0.615,
+    "preto": 0.583,
+    "entrar": 0.551,
+    "tem": 0.517,
+    "reais": 0.515,
+    "acessar": 0.465,
+    "tirar": 0.464,
+    "profissional": 0.463,
+    "ficam": 0.451,
+    "whatsapp": 0.445
   },
   "weak_terms": {
+    "trafego": -1.0,
+    "pago": -1.0,
+    "mensagens": -1.0,
     "crescer": -1.0,
+    "postar": -1.0,
     "youtube": -1.0,
     "usar": -1.0,
     "vender": -1.0,
     "site": -1.0,
     "graca": -1.0,
-    "quem": -1.0,
+    "recuperar": -1.0,
     "aparecer": -1.0,
-    "postar": -1.0,
     "nada": -1.0,
     "muse": -1.0,
-    "pago": -1.0,
-    "trafego": -1.0,
     "bio": -1.0,
     "mudar": -1.0,
     "ninguem": -1.0,
-    "posts": -0.908,
-    "quer": -0.903,
-    "quando": -0.872,
-    "mensagens": -0.833
+    "posts": -0.962,
+    "quer": -0.945,
+    "quando": -0.897
   },
   "hook_scores": {},
   "short_hook_styles": {
     "alerta": {
-      "videos": 3,
-      "views_per_day": 26.795
+      "videos": 4,
+      "views_per_day": 22.979
     },
     "pergunta": {
-      "videos": 3,
-      "views_per_day": 24.46
+      "videos": 5,
+      "views_per_day": 21.159
     },
     "segredo": {
-      "videos": 4,
-      "views_per_day": 15.521
+      "videos": 6,
+      "views_per_day": 15.748
     }
   },
   "hour_scores": {
-    "7": -0.27,
-    "8": -0.295,
-    "9": -0.623,
-    "10": -0.108,
-    "11": 0.899,
-    "12": 0.065,
-    "13": -0.338,
-    "14": -0.04,
-    "15": -0.941,
-    "16": -0.674,
-    "17": 0.616,
-    "18": -0.132,
-    "19": 0.448,
-    "20": -0.158,
-    "21": 0.298,
-    "22": -0.563
+    "7": 0.021,
+    "8": 0.055,
+    "9": -0.238,
+    "10": 0.331,
+    "11": 0.694,
+    "12": 0.273,
+    "13": -0.426,
+    "14": -0.117,
+    "15": -1.0,
+    "16": -0.77,
+    "17": 0.553,
+    "18": -0.262,
+    "19": 0.312,
+    "20": -0.277,
+    "21": 0.241,
+    "22": -0.919
   },
   "hour_stats": {
     "7": {
       "videos": 6,
-      "views_per_day": 4.596
+      "views_per_day": 5.611
     },
     "8": {
-      "videos": 10,
-      "views_per_day": 4.519
+      "videos": 11,
+      "views_per_day": 5.741
     },
     "9": {
-      "videos": 15,
-      "views_per_day": 3.6
+      "videos": 16,
+      "views_per_day": 4.689
     },
     "10": {
-      "videos": 9,
-      "views_per_day": 5.144
+      "videos": 10,
+      "views_per_day": 6.953
     },
     "11": {
-      "videos": 16,
-      "views_per_day": 10.335
+      "videos": 17,
+      "views_per_day": 8.94
     },
     "12": {
-      "videos": 10,
-      "views_per_day": 5.799
+      "videos": 11,
+      "views_per_day": 6.679
     },
     "13": {
       "videos": 13,
-      "views_per_day": 4.387
+      "views_per_day": 4.114
     },
     "14": {
       "videos": 12,
-      "views_per_day": 5.393
+      "views_per_day": 5.096
     },
     "15": {
       "videos": 11,
-      "views_per_day": 2.887
+      "views_per_day": 2.764
     },
     "16": {
       "videos": 11,
-      "views_per_day": 3.474
+      "views_per_day": 3.242
     },
     "17": {
       "videos": 10,
-      "views_per_day": 8.498
+      "views_per_day": 8.111
     },
     "18": {
       "videos": 15,
-      "views_per_day": 5.059
+      "views_per_day": 4.609
     },
     "19": {
       "videos": 12,
-      "views_per_day": 7.562
+      "views_per_day": 6.863
     },
     "20": {
       "videos": 8,
-      "views_per_day": 4.967
+      "views_per_day": 4.562
     },
     "21": {
-      "videos": 14,
-      "views_per_day": 6.816
+      "videos": 13,
+      "views_per_day": 6.533
     },
     "22": {
-      "videos": 12,
-      "views_per_day": 3.751
+      "videos": 11,
+      "views_per_day": 2.923
     }
   },
   "viral_videos": [
     {
-      "id": "d1dH1f2nvV0",
-      "title": "Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts",
-      "views": 100,
-      "views_per_day": 58.373,
-      "x_median": 32.1,
-      "level": "forte",
-      "short": true
-    },
-    {
       "id": "nBkjsPQijbo",
       "title": "Link não abre no Instagram: como resolver 📱 #instagram #shorts",
-      "views": 196,
-      "views_per_day": 56.597,
-      "x_median": 31.1,
+      "views": 203,
+      "views_per_day": 53.867,
+      "x_median": 29.8,
       "level": "forte",
       "short": true
     },
     {
-      "id": "I93gW5D0pSc",
-      "title": "Como sair da conta do Instagram no celular 📱 #instagram #shorts",
-      "views": 60,
-      "views_per_day": 41.892,
-      "x_median": 23.0,
+      "id": "d1dH1f2nvV0",
+      "title": "Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts",
+      "views": 105,
+      "views_per_day": 52.016,
+      "x_median": 28.8,
       "level": "forte",
       "short": true
     },
     {
       "id": "9pJbRntgAJs",
       "title": "Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts",
-      "views": 96,
-      "views_per_day": 41.409,
-      "x_median": 22.8,
+      "views": 98,
+      "views_per_day": 37.35,
+      "x_median": 20.7,
+      "level": "forte",
+      "short": true
+    },
+    {
+      "id": "I93gW5D0pSc",
+      "title": "Como sair da conta do Instagram no celular 📱 #instagram #shorts",
+      "views": 64,
+      "views_per_day": 36.829,
+      "x_median": 20.4,
       "level": "forte",
       "short": true
     },
     {
       "id": "9ed-CCIdkUI",
       "title": "Instagram não envia mensagem no Direct: como resolver 💬 #instagram #shorts",
-      "views": 55,
-      "views_per_day": 39.92,
-      "x_median": 21.9,
+      "views": 56,
+      "views_per_day": 33.269,
+      "x_median": 18.4,
       "level": "forte",
       "short": true
     },
     {
       "id": "rx5TSZxiVr8",
       "title": "Instagram não posta Stories: como resolver 🎬 #instagram #shorts",
-      "views": 148,
-      "views_per_day": 33.806,
-      "x_median": 18.6,
+      "views": 154,
+      "views_per_day": 32.882,
+      "x_median": 18.2,
       "level": "forte",
       "short": true
     },
     {
       "id": "JKi-mkjUcVU",
       "title": "Como usar duas contas no mesmo Instagram 📱 #instagram #shorts",
-      "views": 148,
-      "views_per_day": 32.112,
-      "x_median": 17.7,
+      "views": 150,
+      "views_per_day": 30.523,
+      "x_median": 16.9,
       "level": "forte",
       "short": true
     },
     {
       "id": "Jrl2upK6BAc",
       "title": "Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts",
-      "views": 82,
-      "views_per_day": 30.832,
-      "x_median": 16.9,
+      "views": 83,
+      "views_per_day": 27.993,
+      "x_median": 15.5,
       "level": "forte",
       "short": true
     },
     {
       "id": "4MtBYrzpiEI",
       "title": "Como deixar o vídeo acelerado ou em câmera lenta no Instagram 🎬 #instagram #shorts",
-      "views": 53,
-      "views_per_day": 30.37,
-      "x_median": 16.7,
+      "views": 56,
+      "views_per_day": 27.309,
+      "x_median": 15.1,
       "level": "forte",
       "short": true
     },
     {
       "id": "QsFeAwN6JZg",
       "title": "Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts",
-      "views": 103,
-      "views_per_day": 27.743,
-      "x_median": 15.3,
+      "views": 104,
+      "views_per_day": 25.882,
+      "x_median": 14.3,
+      "level": "forte",
+      "short": true
+    },
+    {
+      "id": "Qfo9Nygjrzs",
+      "title": "Onde ficam os rascunhos de Stories do Instagram 🎬 #instagram #shorts",
+      "views": 28,
+      "views_per_day": 25.621,
+      "x_median": 14.2,
+      "level": "forte",
+      "short": true
+    },
+    {
+      "id": "b7srTwf6JQs",
+      "title": "Como apagar várias fotos do Instagram de uma vez 📱 #instagram #shorts",
+      "views": 26,
+      "views_per_day": 23.178,
+      "x_median": 12.8,
       "level": "forte",
       "short": true
     },
@@ -260,8 +278,17 @@
       "id": "Vczpf3Px9U0",
       "title": "Opção de live não aparece no Instagram: por quê 📱 #instagram #shorts",
       "views": 81,
-      "views_per_day": 24.345,
-      "x_median": 13.4,
+      "views_per_day": 22.298,
+      "x_median": 12.3,
+      "level": "forte",
+      "short": true
+    },
+    {
+      "id": "fWJEDZ7RTnM",
+      "title": "Como colocar uma música no perfil do Instagram 📱 #instagram #shorts",
+      "views": 21,
+      "views_per_day": 20.824,
+      "x_median": 11.5,
       "level": "forte",
       "short": true
     },
@@ -269,44 +296,44 @@
       "id": "Nnm3eSKcF1g",
       "title": "Como criar figurinhas no Direct do Instagram 💬 #instagram #shorts",
       "views": 101,
-      "views_per_day": 21.566,
-      "x_median": 11.9,
+      "views_per_day": 20.245,
+      "x_median": 11.2,
+      "level": "forte",
+      "short": true
+    },
+    {
+      "id": "xEuXISkjbYM",
+      "title": "Como postar Reels sem perder qualidade 🎬 #instagram #shorts",
+      "views": 23,
+      "views_per_day": 19.753,
+      "x_median": 10.9,
       "level": "forte",
       "short": true
     },
     {
       "id": "Z2wrbDteKk4",
       "title": "Meta Verified para empresa no Instagram: como assinar 📱 #instagram #shorts",
-      "views": 58,
-      "views_per_day": 20.459,
-      "x_median": 11.2,
-      "level": "forte",
-      "short": true
-    },
-    {
-      "id": "GlKQwVhPH9o",
-      "title": "Instagram deixando de seguir pessoas sozinho: o que fazer 📱 #instagram #shorts",
-      "views": 47,
-      "views_per_day": 20.028,
-      "x_median": 11.0,
+      "views": 61,
+      "views_per_day": 19.424,
+      "x_median": 10.7,
       "level": "forte",
       "short": true
     },
     {
       "id": "Zge1GbRK_tk",
       "title": "Por que o Instagram não deixa turbinar o post 🧩 #instagram #shorts",
-      "views": 92,
-      "views_per_day": 19.396,
-      "x_median": 10.7,
+      "views": 93,
+      "views_per_day": 18.421,
+      "x_median": 10.2,
       "level": "forte",
       "short": true
     },
     {
-      "id": "c04L07roYBo",
-      "title": "Como editar uma mensagem enviada no Direct do Instagram 💬 #instagram #shorts",
-      "views": 29,
-      "views_per_day": 17.255,
-      "x_median": 9.5,
+      "id": "GlKQwVhPH9o",
+      "title": "Instagram deixando de seguir pessoas sozinho: o que fazer 📱 #instagram #shorts",
+      "views": 48,
+      "views_per_day": 18.098,
+      "x_median": 10.0,
       "level": "forte",
       "short": true
     },
@@ -314,140 +341,113 @@
       "id": "_gjSBVjAupY",
       "title": "O código do Instagram não chega? 📱 #instagram #shorts",
       "views": 207,
-      "views_per_day": 15.152,
-      "x_median": 8.3,
-      "level": "forte",
-      "short": true
-    },
-    {
-      "id": "Sd2-spxE6jc",
-      "title": "Como anunciar loja de roupas no Instagram 📱 #instagram #shorts",
-      "views": 60,
-      "views_per_day": 13.254,
-      "x_median": 7.3,
-      "level": "forte",
-      "short": true
-    },
-    {
-      "id": "vX1-p3vDhEA",
-      "title": "Como desconectar o Muse do seu Instagram 📱 #instagram #shorts",
-      "views": 41,
-      "views_per_day": 12.205,
-      "x_median": 6.7,
-      "level": "forte",
-      "short": true
-    },
-    {
-      "id": "KVnKdnBVZGs",
-      "title": "Será que te bloquearam? 📱 #instagram #shorts",
-      "views": 93,
-      "views_per_day": 11.991,
-      "x_median": 6.6,
+      "views_per_day": 14.821,
+      "x_median": 8.2,
       "level": "forte",
       "short": true
     }
   ],
   "viral_terms": {
-    "nao": 55.959,
-    "resolver": 20.242,
-    "direct": 17.507,
-    "perfil": 12.31,
-    "conta": 12.215,
-    "fazer": 11.07,
-    "aparece": 10.524,
-    "mensagem": 9.805,
-    "video": 8.573,
-    "link": 7.309,
-    "meta": 7.165,
-    "abre": 6.922,
-    "pelo": 6.917,
-    "story": 6.607,
-    "ver": 6.577,
-    "editar": 5.857,
-    "voce": 5.214,
-    "criar": 5.109,
-    "desativar": 5.005,
-    "excluir": 5.005,
-    "deixa": 4.956,
-    "sair": 4.524,
-    "voz": 4.511,
-    "ligacao": 4.511,
-    "envia": 4.453,
-    "vai": 4.285,
-    "posts": 4.232,
-    "duas": 4.146,
-    "contas": 4.146,
-    "mesmo": 4.146
+    "nao": 45.509,
+    "resolver": 19.634,
+    "direct": 16.755,
+    "perfil": 15.475,
+    "conta": 11.729,
+    "fazer": 10.719,
+    "aparece": 10.297,
+    "mensagem": 9.22,
+    "video": 8.288,
+    "stories": 7.984,
+    "link": 7.19,
+    "meta": 6.879,
+    "abre": 6.823,
+    "pelo": 6.75,
+    "fotos": 5.848,
+    "colocar": 5.816,
+    "editar": 5.477,
+    "ver": 5.446,
+    "musica": 5.331,
+    "criar": 4.971,
+    "voce": 4.969,
+    "desativar": 4.848,
+    "excluir": 4.848,
+    "deixa": 4.836,
+    "ficam": 4.828,
+    "onde": 4.828,
+    "reels": 4.438,
+    "ligacao": 4.372,
+    "voz": 4.372,
+    "sair": 4.35
   },
   "top_videos": [
     {
-      "id": "d1dH1f2nvV0",
-      "title": "Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts",
-      "views": 100,
-      "views_per_day": 58.373,
-      "engagement": 0.0
-    },
-    {
       "id": "nBkjsPQijbo",
       "title": "Link não abre no Instagram: como resolver 📱 #instagram #shorts",
-      "views": 196,
-      "views_per_day": 56.597,
+      "views": 203,
+      "views_per_day": 53.867,
       "engagement": 0.0
     },
     {
-      "id": "I93gW5D0pSc",
-      "title": "Como sair da conta do Instagram no celular 📱 #instagram #shorts",
-      "views": 60,
-      "views_per_day": 41.892,
+      "id": "d1dH1f2nvV0",
+      "title": "Como desativar ou excluir a conta do Instagram 📱 #instagram #shorts",
+      "views": 105,
+      "views_per_day": 52.016,
       "engagement": 0.0
     },
     {
       "id": "9pJbRntgAJs",
       "title": "Como fazer ligação de voz e vídeo pelo Direct do Instagram 🎬 #instagram #shorts",
-      "views": 96,
-      "views_per_day": 41.409,
+      "views": 98,
+      "views_per_day": 37.35,
+      "engagement": 0.0
+    },
+    {
+      "id": "I93gW5D0pSc",
+      "title": "Como sair da conta do Instagram no celular 📱 #instagram #shorts",
+      "views": 64,
+      "views_per_day": 36.829,
       "engagement": 0.0
     },
     {
       "id": "9ed-CCIdkUI",
       "title": "Instagram não envia mensagem no Direct: como resolver 💬 #instagram #shorts",
-      "views": 55,
-      "views_per_day": 39.92,
-      "engagement": 0.0182
+      "views": 56,
+      "views_per_day": 33.269,
+      "engagement": 0.0179
     },
     {
       "id": "rx5TSZxiVr8",
       "title": "Instagram não posta Stories: como resolver 🎬 #instagram #shorts",
-      "views": 148,
-      "views_per_day": 33.806,
-      "engagement": 0.0068
+      "views": 154,
+      "views_per_day": 32.882,
+      "engagement": 0.0065
     },
     {
       "id": "JKi-mkjUcVU",
       "title": "Como usar duas contas no mesmo Instagram 📱 #instagram #shorts",
-      "views": 148,
-      "views_per_day": 32.112,
+      "views": 150,
+      "views_per_day": 30.523,
       "engagement": 0.0
     },
     {
       "id": "Jrl2upK6BAc",
       "title": "Seu perfil não aparece na pesquisa do Instagram: o que fazer 📱 #instagram #shorts",
-      "views": 82,
-      "views_per_day": 30.832,
+      "views": 83,
+      "views_per_day": 27.993,
       "engagement": 0.0
     },
     {
       "id": "4MtBYrzpiEI",
       "title": "Como deixar o vídeo acelerado ou em câmera lenta no Instagram 🎬 #instagram #shorts",
-      "views": 53,
-      "views_per_day": 30.37,
-      "engagement": 0.0189
+      "views": 56,
+      "views_per_day": 27.309,
+      "engagement": 0.0179
     },
     {
       "id": "QsFeAwN6JZg",
       "title": "Notificações do Instagram não chegam: como resolver 📱 #instagram #shorts",
-      "views": 103,
-      "views_per_day": 27.743,
+      "views": 104,
+      "views_per_day": 25.882,
       "engagement": 0.0
     }
   ],
@@ -525,14 +525,14 @@
   ],
   "recommendations": [
     "Títulos longos (>70) estão trazendo mais visualizações por dia.",
-    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): consigo, google, outro, desativar, online, conseguindo, direct, rapido, celular, abre.",
-    "Termos abaixo da média (perdem prioridade): crescer, youtube, usar, vender, site, graca, quem, aparecer.",
-    "Aberturas dos Shorts (teste A/B, views/dia): alerta 26.795 (3), pergunta 24.46 (3), segredo 15.521 (4).",
-    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 11h, 17h, 19h.",
+    "Termos que puxam audiência (priorizados nas tags e na escolha de buscas): consigo, outro, desativar, google, online, conseguindo, outra, abre, celular, direct.",
+    "Termos abaixo da média (perdem prioridade): trafego, pago, mensagens, crescer, postar, youtube, usar, vender.",
+    "Aberturas dos Shorts (teste A/B, views/dia): alerta 22.979 (4), pergunta 21.159 (5), segredo 15.748 (6).",
+    "Faixas de horário com mais visualizações/dia (recebem mais vídeos amanhã): 11h, 17h, 10h.",
     "20 vídeos acima de 2× a mediana (candidatos a viral); temas com estes termos saem antes: nao, resolver, direct, perfil, conta, fazer, aparece, mensagem."
   ],
-  "median_views_per_day": 1.819,
-  "mean_views_per_day": 5.543,
+  "median_views_per_day": 1.807,
+  "mean_views_per_day": 5.528,
   "audience": {
     "period": "2026-11-19..2026-12-17",
     "views": 5294,
@@ -593,38 +593,38 @@
     },
     "2026-12-18": {
       "videos": [
-        "11:15",
-        "19:15"
+        "12:15",
+        "19:00"
       ],
       "shorts": [
         "10:00",
-        "12:30",
-        "13:15",
-        "15:45",
-        "17:15",
-        "18:00",
-        "20:15",
-        "21:00",
+        "10:45",
+        "14:00",
+        "15:00",
+        "17:30",
+        "18:15",
+        "19:45",
+        "20:45",
         "21:45"
       ]
     },
     "2026-12-19": {
       "videos": [
         "11:45",
-        "19:15"
+        "19:00"
       ],
       "shorts": [
-        "07:45",
-        "08:45",
-        "09:30",
-        "10:30",
-        "14:45",
+        "07:30",
+        "09:00",
+        "10:00",
+        "10:45",
+        "14:15",
+        "15:00",
         "17:00",
         "17:45",
-        "18:30",
-        "20:15",
-        "21:00",
-        "22:45"
+        "20:30",
+        "21:15",
+        "22:30"
       ]
     }
   },
