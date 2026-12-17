@@ -80,7 +80,9 @@ def board(topic, step, n, progress):
             row(134,('Link' if story else 'Adicionar link externo') if n==1 else 'Texto do link')
             row(286,typed('atelie.example' if n==1 else 'Ver catálogo'),True)
             if n==2 and u==1:
-                label(420,512,'Ver catálogo  →',58,dark)
+                label(420,512,'Ver catálogo',58,dark)
+                d.line([(639,510),(703,510)],dark,8)
+                d.polygon([(703,490),(729,510),(703,530)],dark)
             y=338
     elif 'historico pesquisa' in key:
         title='Sua atividade'
@@ -131,6 +133,28 @@ def board(topic, step, n, progress):
             d.ellipse((x-39,y-39,x+39,y+39),dark)
         else:
             y=360
+    elif 'bio que converte' in key or 'bio organizada' in key:
+        title='Editar bio'
+        label(420,160,'@ateliedaana',46)
+        for i,s in enumerate(['Bolsas feitas à mão','Escolha a cor e o tamanho','Veja os modelos no link']):
+            if i<=n:
+                row(224+i*128,typed(s) if i==n else s,i==n)
+        x,y=738,280+n*128
+    elif 'agendar post' in key and n==0:
+        title='Nova publicação'
+        box(56,130,728,300,light)
+        a=300-int(70*u)
+        d.arc((338,a-90,502,a+105),180,360,dark,18)
+        box(272,a,296,120,dark,19)
+        row(472,typed('Chegaram as bolsas!'))
+        x,y=705,504
+    elif 'assunto na tela' in action:
+        title='Texto no vídeo'
+        box(54,146,732,412,dark)
+        d.ellipse((300,176,540,416),vivid)
+        box(86,382,668,134,WHITE)
+        label(420,449,typed('Como editar Reels'),53)
+        x,y=718,466
     elif 'boa luz' in action:
         title='Iluminação'
         box(55,140,730,440,tuple(int(55+u*k) for k in (194,162,126)))
