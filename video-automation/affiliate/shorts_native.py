@@ -278,35 +278,6 @@ def _background(t: float, palette) -> np.ndarray:
     return img.astype(np.uint8)
 
 
-def _phone(highlight: float, step: int, accent) -> Image.Image:
-    """Celular ilustrado genérico (sem interface oficial) com o passo em destaque."""
-    pw, ph = 520, 900
-    img = Image.new("RGBA", (pw + 40, ph + 40), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((20, 20, pw + 20, ph + 20), radius=70, fill=(20, 18, 32), outline=WHITE, width=10)
-    d.rounded_rectangle((50, 60, pw - 10, ph - 10), radius=46, fill=(246, 244, 250))
-    d.rounded_rectangle((pw // 2 - 50, 34, pw // 2 + 90, 50), radius=8, fill=(60, 60, 70))
-    d.ellipse((90, 110, 190, 210), fill=accent)
-    for i, w in enumerate((230, 170, 200)):
-        d.rounded_rectangle((215, 120 + i * 32, 215 + w, 138 + i * 32), radius=9, fill=(200, 200, 210))
-    for row in range(3):
-        y = 280 + row * 175
-        active = row == (step - 1) % 3
-        fill = accent if active else (225, 225, 232)
-        grow = int(10 * highlight) if active else 0
-        d.rounded_rectangle((80 - grow, y - grow, pw - 40 + grow, y + 135 + grow), radius=26, fill=fill)
-        d.ellipse((105, y + 35, 170, y + 100), fill=WHITE if active else (200, 200, 210))
-        d.rounded_rectangle((195, y + 45, pw - 80, y + 65), radius=10, fill=WHITE if active else (200, 200, 210))
-        d.rounded_rectangle((195, y + 80, pw - 160, y + 96), radius=8, fill=WHITE if active else (210, 210, 218))
-    return img
-
-
-def _check(d: ImageDraw.ImageDraw, x: int, y: int, size: int, color) -> None:
-    d.ellipse((x, y, x + size, y + size), fill=color)
-    d.line([(x + size * .25, y + size * .52), (x + size * .44, y + size * .7), (x + size * .76, y + size * .3)],
-           fill=WHITE, width=max(4, size // 9))
-
-
 def _pop(t_local: float, dur: float = 0.28) -> float:
     """Escala de entrada com leve 'salto' (0.8 -> 1.06 -> 1)."""
     if t_local >= dur:
@@ -327,9 +298,9 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
     blocks = []
     for seg in segs:
         if seg["kind"] == "hook":
-            blocks.append(_text_block(seg["show"].upper(), 112, YELLOW, max_lines=5))
+            blocks.append(_text_block(seg["show"].upper(), 86, YELLOW, width=880, max_lines=4))
         elif seg["kind"] == "step":
-            blocks.append(_text_block(seg["show"], 88, WHITE, max_lines=4, stroke=7))
+            blocks.append(_text_block(seg["show"], 80, WHITE, width=880, max_lines=4, stroke=7))
         elif seg["kind"] == "steps":
             blocks.append(_text_block("FAZ ASSIM:", 84, YELLOW, max_lines=1))
         else:
@@ -338,7 +309,8 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
     rows = {i: [_text_block(step, 82, WHITE, width=W - 300, stroke=7, max_lines=3) for step in seg["show"]]
             for i, seg in enumerate(segs) if seg["kind"] == "steps"}
     disclaimer = _text_block(DISCLAIMER, 34, WHITE, stroke=3, max_lines=1)
-    fast = any(seg["kind"] == "steps" for seg in segs)
+    fast = any(seg.get("note") or seg["kind"] == "steps" for seg in segs)
+    actions = [s["show"] for s in segs if s["kind"]=="step"] or next((s["show"] for s in segs if s["kind"]=="steps"), ["Instagram"])
     pills = [_text_block(x, 50, DARK, width=560, stroke=0, max_lines=1) for x in ("SEGUIDORES", "CURTIDAS", "VISUALIZAÇÕES")]
     if platform == "facebook":
         link = _text_block("CLIQUE NO LINK", 80, WHITE, max_lines=1, stroke=7)
@@ -373,54 +345,32 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
         block = blocks[idx]
         scale = _pop(tl)
         shown = block.resize((max(1, int(block.width * scale)), max(1, int(block.height * scale))))
-        if seg["kind"] == "hook":
-            wobble = int(10 * math.sin(t * 7)) if tl > 0.3 else 0
-            frame.alpha_composite(shown, ((W - shown.width) // 2, 330 - (shown.height - block.height) // 2))
-            if seg.get("badge"):  # selo do estilo de abertura (ATENÇÃO! / POUCA GENTE SABE DISSO!)
-                bf = _font(50)
-                label = seg["badge"].upper()
-                bw = d.textbbox((0, 0), label, font=bf)[2]
-                d.rounded_rectangle(((W - bw) // 2 - 36, 200, (W + bw) // 2 + 36, 290), radius=45, fill=accent)
-                d.text(((W - bw) / 2, 212), label, font=bf, fill=WHITE)
-            ph = _phone(0.0, 1, vivid).rotate(-6 + wobble * 0.3, expand=True, resample=Image.BICUBIC)
-            ph = ph.resize((int(ph.width * 0.82), int(ph.height * 0.82)))
-            frame.alpha_composite(ph, ((W - ph.width) // 2, 330 + block.height + 40))
-        elif seg["kind"] == "step":
-            n = seg["n"]
-            # Número grande do passo.
-            r = int(95 * scale)
-            cx, cy = W // 2, 300
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=accent, outline=WHITE, width=8)
-            num = _font(int(120 * scale))
-            nw = d.textbbox((0, 0), str(n), font=num)
-            d.text((cx - (nw[2] - nw[0]) / 2 - nw[0], cy - (nw[3] - nw[1]) / 2 - nw[1]), str(n), font=num, fill=WHITE)
-            frame.alpha_composite(shown, ((W - shown.width) // 2, 430))
-            pulse = 0.5 + 0.5 * math.sin(t * 6)
-            ph = _phone(pulse, n, vivid)
-            ph = ph.resize((int(ph.width * 0.86), int(ph.height * 0.86)))
-            slide = int(max(0.0, 1 - tl / 0.35) * 500)
-            frame.alpha_composite(ph, ((W - ph.width) // 2, 470 + block.height + slide))
-            # Passos concluídos.
-            for k in range(1, 4):
-                x = W // 2 - 150 + (k - 1) * 110
-                if k < n or (k == n and tl > 0.6):
-                    _check(d, x, H - 210, 80, GREEN)
-                else:
-                    d.ellipse((x, H - 210, x + 80, H - 130), outline=WHITE, width=6)
-        elif seg["kind"] == "steps":
-            frame.alpha_composite(shown, ((W - shown.width) // 2, 300))
-            seg_dur = durations[idx]
-            stack = sum(r.height + 60 for r in rows[idx])
-            y = max(300 + block.height + 60, (H - stack) // 2 + 120)  # lista centralizada na tela
-            for k, row in enumerate(rows[idx]):
-                appear = tl - (seg_dur * 0.82) * k / len(rows[idx])  # entra quando é falado
-                if appear < 0:
-                    break
-                sc = _pop(appear)
-                rr = row.resize((max(1, int(row.width * sc)), max(1, int(row.height * sc))))
-                _check(d, 60, y + row.height // 2 - 50, 100, GREEN)
-                frame.alpha_composite(rr, (180, y))
-                y += row.height + 60
+        if seg["kind"] in ("hook", "step", "steps"):
+            from demo_scenes import board
+            p = min(.999, tl / max(.01, durations[idx]))
+            hook = seg["kind"] == "hook"
+            n = max(0, idx-1)
+            if seg["kind"] == "steps":
+                pos = p * len(seg["show"])
+                n, p = int(pos), pos-int(pos)
+                shown = rows[idx][n]
+            elif hook:
+                n = len(actions)-1
+            label = (seg.get("badge") or "VEJA COMO") if hook else f"PASSO {n+1} DE {len(actions)}"
+            d.text((520,242), label, font=_font(48), anchor="mm", fill=WHITE, stroke_width=3, stroke_fill=DARK)
+            # Alternate between demonstration-first and headline-first layouts.
+            layout = sum(str(topic.get("id","")).encode()) % 3
+            top = [810,325,768][layout]
+            center = [540,1250,520][layout]
+            frame.alpha_composite(shown, ((1040-shown.width)//2, center-shown.height//2))
+            panel = board(topic, actions[n], n, p)
+            if layout==2:
+                panel=panel.resize((920,701),Image.LANCZOS)
+            shift=int(95*max(0,1-p*6)**2)
+            frame.alpha_composite(panel, ((1040-panel.width)//2+shift*(-1 if n%2 else 1),top))
+            for j in range(len(actions)):
+                x = 520 + (j-(len(actions)-1)/2)*130
+                d.rounded_rectangle((x-52,1500,x+52,1518),9,YELLOW if j==n else WHITE)
         elif topic.get("referral"):
             frame.alpha_composite(shown, ((W - shown.width) // 2, 350))
             for line, size, y in (("agenciamkt.top/indique", 70, 780), ("1 recompensa por compra válida", 50, 1040),
@@ -472,6 +422,17 @@ def render(segs: list[dict], durations: list[float], audio: Path, output: Path, 
     return total + LOOP_TAIL
 
 
+def timed_segments(topic, platform="youtube"):
+    result = []
+    for segment in segments_for(topic, platform):
+        if segment["kind"] == "steps":
+            for n, step in enumerate(segment["show"], 1):
+                result.append(dict(kind="step", n=n, show=step, say=step.rstrip(".")+"."))
+        else:
+            result.append(segment)
+    return result
+
+
 def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Path,
                       facebook_video: Path | None = None, instagram_video: Path | None = None) -> dict:
     """Gera áudio, legenda e MP4 do Short nativo (YouTube) e, se pedido, a versão do
@@ -481,22 +442,22 @@ def make_native_short(topic: dict, tts, audio: Path, subtitles: Path, video: Pat
     min_total = 8.6 if fast else 0.0
     previous_rate = os.environ.get("AFFILIATE_TTS_RATE")
     if fast:  # ritmo um pouco mais rápido para caber em ~10 s
-        os.environ["AFFILIATE_TTS_RATE"] = os.getenv("SHORT_TTS_RATE", "+18%")
-    segs = segments_for(topic)
+        os.environ["AFFILIATE_TTS_RATE"] = os.getenv("SHORT_TTS_RATE", "+6%")
+    segs = timed_segments(topic)
     engine, durations = make_audio(segs, audio, tts, cache, min_total)
     write_srt(segs, durations, subtitles)
     total = render(segs, durations, audio, video, topic)
     info = {"audio_engine": engine, "duration": total, "segments": segs,
             "narration": narration_text(segs), "hook": segs[0]["say"]}
     if facebook_video is not None:
-        fb_segs = segments_for(topic, "facebook")
+        fb_segs = timed_segments(topic, "facebook")
         fb_audio = facebook_video.with_suffix(".mp3")
         _, fb_durations = make_audio(fb_segs, fb_audio, tts, cache, min_total)
         render(fb_segs, fb_durations, fb_audio, facebook_video, topic, platform="facebook")
         info["facebook_video"] = str(facebook_video)
         info["facebook_narration"] = narration_text(fb_segs)
     if instagram_video is not None:  # Reel do Instagram: final "toca no link da bio"
-        ig_segs = segments_for(topic, "instagram")
+        ig_segs = timed_segments(topic, "instagram")
         ig_audio = instagram_video.with_suffix(".mp3")
         _, ig_durations = make_audio(ig_segs, ig_audio, tts, cache, min_total)
         render(ig_segs, ig_durations, ig_audio, instagram_video, topic, platform="instagram")

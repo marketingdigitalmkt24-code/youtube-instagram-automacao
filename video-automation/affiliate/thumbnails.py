@@ -5,8 +5,7 @@ Rules applied (what usually wins clicks on small screens):
   * 2-4 word hook, huge, white with a thick dark outline, last word in yellow;
   * each lesson family has its own hook and icon (300 topics used to share the
     same "MAIS SEGUIDORES NO INSTAGRAM" text, so every thumbnail looked equal);
-  * one strong visual on the right: tilted phone + "+ seguidores" bubble +
-    rising arrow, in Instagram-like colours;
+  * worked example on the right;
   * niche badge ("PERFIL DE BARBEARIA") so the right audience recognises itself;
   * nothing important in the bottom-right corner (YouTube draws the duration there).
 Everything is drawn here: no stock photos, logos or third-party artwork.
@@ -179,48 +178,18 @@ def draw_icon(d, kind, cx, cy, s, color):
         d.rounded_rectangle((cx - s, cy + s * 0.25, cx + s, cy + s * 1.0), radius=s * 0.4, fill=color)
 
 
-def phone_layer(icon: str, accent) -> Image.Image:
-    w, h = 400, 700
-    layer = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0))
-    shadow = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((50, 60, w + 50, h + 60), radius=60, fill=(0, 0, 0, 150))
-    layer = Image.alpha_composite(layer, shadow.filter(ImageFilter.GaussianBlur(18)))
-    d = ImageDraw.Draw(layer)
-    d.rounded_rectangle((40, 40, w + 40, h + 40), radius=60, fill=(16, 16, 24), outline=WHITE, width=8)
-    d.rounded_rectangle((62, 66, w + 18, h + 14), radius=42, fill=(250, 248, 252))
-    d.rounded_rectangle((180, 78, 300, 96), radius=9, fill=(16, 16, 24))
-    # profile header
-    d.ellipse((90, 120, 190, 220), fill=accent)
-    for i, x in enumerate((220, 300, 380)):
-        d.rounded_rectangle((x - 10, 140, x + 50, 160), radius=8, fill=(40, 40, 56))
-        d.rounded_rectangle((x - 10, 172, x + 50, 186), radius=7, fill=(170, 170, 185))
-    d.rounded_rectangle((90, 240, 400, 290), radius=16, fill=accent)
-    d.text((170, 246), "SEGUIR", font=font(30), fill=WHITE)
-    draw_icon(d, icon, 245, 500, 120, accent)
-    return layer
-
-
 def make_click_thumbnail(topic: dict, offer_category: str, output: Path) -> None:
     colors = video_theme(topic)
     img = background(colors)
     hook, icon = hook_for(topic)
 
-    # phone, tilted, on the right
-    phone = phone_layer(icon, colors[1]).rotate(-8, resample=Image.Resampling.BICUBIC, expand=True)
-    img.paste(phone, (800, -10), phone)
+    from demo_scenes import board
+    from shorts_native import script_for
+    _, steps = script_for(topic)
+    steps = steps or [hook]
+    panel = board(topic, steps[-1], len(steps)-1, .91).resize((525,400),Image.LANCZOS)
+    img.paste(panel,(726,142),panel)
     d = ImageDraw.Draw(img)
-
-    # "+ seguidores" bubble and rising arrow
-    label = {"views": "+ VIEWS", "engagement": "+ CURTIDAS"}.get(offer_category, "+ SEGUIDORES")
-    bf = font(40)
-    bw = d.textbbox((0, 0), label, font=bf)[2] + 70
-    bx, by = 790, 560
-    d.rounded_rectangle((bx + 6, by + 8, bx + bw + 6, by + 88), radius=40, fill=(0, 0, 0))
-    d.rounded_rectangle((bx, by, bx + bw, by + 80), radius=40, fill=(255, 48, 64), outline=WHITE, width=5)
-    d.text((bx + 35, by + 10), label, font=bf, fill=WHITE)
-    ax, ay = 1190, 540
-    d.polygon([(ax - 40, ay), (ax + 40, ay), (ax + 40, ay - 150), (ax + 80, ay - 150), (ax, ay - 250),
-               (ax - 80, ay - 150), (ax - 40, ay - 150)], fill=(40, 220, 120), outline=INK)
 
     # niche badge (top-left)
     niche = niche_for(topic)
@@ -233,7 +202,7 @@ def make_click_thumbnail(topic: dict, offer_category: str, output: Path) -> None
         y_text = 130
 
     # giant hook
-    max_w = 660  # keeps the hook clear of the phone and the bubble
+    max_w = 660  # keeps the hook clear of the demonstration
     size = 150
     while size > 60:
         hf = font(size)
