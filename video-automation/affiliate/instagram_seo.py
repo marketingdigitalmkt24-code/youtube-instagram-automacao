@@ -56,7 +56,7 @@ def seo_caption(keyword: str, hook: str, steps: list[str], related: list[str] | 
     """Legenda pensada para a busca do Instagram/Google (≤2.200 caracteres)."""
     title = keyword_line(keyword)
     if title and "instagram" not in title.casefold() and len(title) < 85:
-        title += " no Instagram"
+        title += " | Instagram"
     lines = [f"{title} ✅", ""]
     hook = " ".join(str(hook).split())
     if hook and hook.lower().strip("?") not in title.lower():
@@ -78,7 +78,7 @@ def seo_caption(keyword: str, hook: str, steps: list[str], related: list[str] | 
     else:
         question = CTA_QUESTION
     lines += [question, CTA_LINK, "Confira os preços e escolha a quantidade para o seu perfil.", "", SAVE_LINE, ""]
-    seen = {title.lower()}
+    seen = {title.lower(), keyword_line(keyword).lower()}
     extra = []
     for item in related or []:
         item = " ".join(str(item).split()).strip(" •-")
