@@ -51,6 +51,57 @@ def board(topic, step, n, progress):
         for i,s in enumerate(['Gere seu link','Compra válida do indicado','Escolha a recompensa']):
             row(146+i*148,s,i==n and hit)
         y = 200+n*148
+    elif 'esconder story' in key:
+        title='Stories'
+        if n==0:
+            row(147,'Privacidade')
+            row(292,'Ocultar story e live',hit)
+            if hit:
+                label(420,510,'Escolher pessoas',47)
+            y=343
+        else:
+            label(420,151,'Ocultar de',43)
+            for i,name in enumerate(['Ana','Bia','Caio']):
+                b=255+i*122
+                color=[vivid,light,PALE][i]
+                d.ellipse((68,b-45,158,b+45),color)
+                label(113,b,name[0],38)
+                label(294,b,name,42)
+                d.ellipse((662,b-33,728,b+33),outline=INK,width=5)
+                if i==1 and (n==2 or hit):
+                    d.ellipse((662,b-33,728,b+33),dark)
+                    d.line([(676,b),(691,b+14),(716,b-13)],WHITE,7)
+            if n==2:
+                box(175,540,490,76,dark)
+                label(420,578,'Sem aviso para Bia',34,WHITE)
+            x,y=696,377
+    elif 'quiz sumiu' in key or 'atualize o instagram' in action or 'reinicie o celular' in action:
+        if 'atualize' in action:
+            title='Loja de apps'
+            box(74,167,155,155,vivid,42)
+            label(151,244,'IG',56)
+            label(470,230,'Instagram',60)
+            row(390,'Atualizar' if not hit else ('Abrir' if u==1 else 'Atualizando…'),hit)
+            if hit:
+                box(74,546,690,19,PALE,9)
+                box(74,546,1+int(u*690),19,dark,9)
+            x,y=640,440
+        elif 'reinicie' in action:
+            title='Reiniciar'
+            d.arc((295,145,545,395),-90,-89+int(359*p),dark,26)
+            d.line((420,196,420,301),vivid,26)
+            row(462,'Reiniciar' if not hit else 'Reiniciando…',hit)
+            x,y=705,518
+        else:
+            title='Figurinhas'
+            row(151,'Buscar' if not hit else typed('quiz'),hit)
+            for i,s in enumerate(['Enquete','Link','Perguntas']):
+                left=53+250*i
+                box(left,321,230,132,PALE)
+                label(left+115,387,s,36,INK,213)
+            if u==1:
+                label(420,538,'Veja se o quiz aparece',44)
+            x,y=666,207
     elif 'editar mensagem' in key:
         title = 'Direct'
         box(46,132,475,100,PALE)
